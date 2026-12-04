@@ -27,8 +27,9 @@ object PerformanceUtils {
             try {
                 privilegeManager.execText("pm trim-caches 4G")
                 val targets = withContext(Dispatchers.IO) {
-                    gamingModeEngine.getInstalledUserApps()
-                        .filter { it.packageName !in whitelist }
+                    // Apps holding a default role (keyboard, SMS, VPN, ...) are never force-stopped.
+                    val kept = whitelist + gamingModeEngine.getProtectedRoles().keys
+                    gamingModeEngine.getInstalledUserApps().filter { it.packageName !in kept }
                 }
                 val validPackages = targets.mapNotNull { ShellSanitizer.sanitizePackageName(it.packageName) }
                 if (validPackages.isNotEmpty()) {

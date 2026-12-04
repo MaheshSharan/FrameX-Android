@@ -140,6 +140,7 @@ class LedgerExecutor @Inject constructor(
 
     /**
      * Records manual (non-shell) operations like Background Apps suspend count or DND status.
+     * Pass `audit = false` when the caller already wrote a more specific audit entry.
      */
     fun recordManual(
         stage: Stage,
@@ -147,7 +148,8 @@ class LedgerExecutor @Inject constructor(
         displayValue: String,
         status: OpStatus,
         priority: OpPriority = OpPriority.PRIMARY,
-        rawCommand: String = ""
+        rawCommand: String = "",
+        audit: Boolean = true
     ) {
         executionLedger.upsert(
             AppliedOp(
@@ -159,6 +161,7 @@ class LedgerExecutor @Inject constructor(
                 priority = priority
             )
         )
+        if (!audit) return
         auditLogRepository.addLog(
             action = "${stage.name}: $key",
             details = rawCommand.ifEmpty { "$key = $displayValue" },

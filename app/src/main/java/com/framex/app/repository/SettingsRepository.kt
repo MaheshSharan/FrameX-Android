@@ -64,9 +64,15 @@ class SettingsRepository @Inject constructor(
     val launcherGames: StateFlow<Set<String>> get() = gaming.launcherGames
     val deepFreezeEnabled: StateFlow<Boolean> get() = gaming.deepFreezeEnabled
     val hasSeenDeepFreezeNotice: StateFlow<Boolean> get() = gaming.hasSeenDeepFreezeNotice
+    val rememberLiveAppChoices: StateFlow<Boolean> get() = gaming.rememberLiveAppChoices
+    val roleOverrides: StateFlow<Set<String>> get() = gaming.roleOverrides
     val isGamingModeActiveFlow: StateFlow<Boolean> get() = gaming.isGamingModeActiveFlow
 
-    fun toggleGamingWhitelistApp(packageName: String) = gaming.toggleGamingWhitelistApp(packageName)
+    fun setGamingWhitelistApp(packageName: String, whitelisted: Boolean) =
+        gaming.setGamingWhitelistApp(packageName, whitelisted)
+    fun setRoleOverride(packageName: String, allowSuspend: Boolean) =
+        gaming.setRoleOverride(packageName, allowSuspend)
+    fun setRememberLiveAppChoices(remember: Boolean) = gaming.setRememberLiveAppChoices(remember)
     fun setLauncherGames(games: Set<String>) = gaming.setLauncherGames(games)
     fun toggleLauncherGame(packageName: String) = gaming.toggleLauncherGame(packageName)
     fun setDeepFreezeEnabled(enabled: Boolean) = gaming.setDeepFreezeEnabled(enabled)

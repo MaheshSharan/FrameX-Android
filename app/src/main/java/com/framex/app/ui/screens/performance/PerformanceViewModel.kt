@@ -9,6 +9,7 @@ import com.framex.app.gaming.GamingDeviceReset
 import com.framex.app.gaming.GamingModeEngine
 import com.framex.app.gaming.GamingModeState
 import com.framex.app.gaming.GamingServiceController
+import com.framex.app.gaming.ProtectionRole
 import com.framex.app.gaming.ledger.ExecutionLedger
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.permissions.PermissionsManager
@@ -49,10 +50,10 @@ class PerformanceViewModel @Inject constructor(
 
     // Dynamic state streams
     private val _userApps = MutableStateFlow<List<AppInfo>>(emptyList())
-    val userApps = _userApps.asStateFlow()
 
-    private val _googleApps = MutableStateFlow<List<AppInfo>>(emptyList())
-    val googleApps = _googleApps.asStateFlow()
+    private val _systemApps = MutableStateFlow<List<AppInfo>>(emptyList())
+
+    private val _protectedRoles = MutableStateFlow<Map<String, ProtectionRole>>(emptyMap())
 
     // Banner message state
     private val _bannerMessage = MutableStateFlow<String?>(null)
@@ -104,10 +105,17 @@ class PerformanceViewModel @Inject constructor(
     private val systemSettingsStream = combine(
         settingsRepository.fixedPerformanceMode,
         settingsRepository.deepFreezeEnabled,
-        settingsRepository.hasSeenDeepFreezeNotice
-    ) { fixedPerf, deepFreeze, hasSeenNotice ->
-        SystemSettingsGroup(fixedPerf, deepFreeze, hasSeenNotice)
+        settingsRepository.hasSeenDeepFreezeNotice,
+        settingsRepository.rememberLiveAppChoices
+    ) { fixedPerf, deepFreeze, hasSeenNotice, remember ->
+        SystemSettingsGroup(fixedPerf, deepFreeze, hasSeenNotice, remember)
     }
+
+    private val liveAppsStream = combine(
+        gamingModeEngine.suspendedPackages,
+        _protectedRoles,
+        settingsRepository.roleOverrides
+    ) { suspended, roles, overrides -> LiveAppsGroup(suspended, roles, overrides) }
 
     private val actionStateStream = combine(
         combine(_isBoostingRam, _showRamResult, _isOptimizingNet) { bRam, sRam, oNet -> Triple(bRam, sRam, oNet) },
@@ -130,9 +138,10 @@ class PerformanceViewModel @Inject constructor(
         shizukuAndGamingStream,
         systemSettingsStream,
         metricsEngine.metricsState,
+        liveAppsStream,
         combine(
             _userApps,
-            _googleApps,
+            _systemApps,
             activeGamingSession,
             _bannerMessage,
             combine(dialogStateStream, permissionsManager.status, actionStateStream) { dialogs, access, actions ->
@@ -141,7 +150,7 @@ class PerformanceViewModel @Inject constructor(
         ) { user, google, session, banner, (dialogs, access, actions) ->
             IntermediateUiState(user, google, session, banner, actions, dialogs, access)
         }
-    ) { sg, sys, metrics, inter ->
+    ) { sg, sys, metrics, live, inter ->
         PerformanceUiState(
             gamingState = sg.gamingState,
             isShizukuAvailable = sg.isShizukuAvailable,
@@ -149,7 +158,11 @@ class PerformanceViewModel @Inject constructor(
             whitelist = sg.whitelist,
             launcherGames = sg.launcherGames,
             userApps = inter.userApps,
-            googleApps = inter.googleApps,
+            systemApps = inter.systemApps,
+            suspendedPackages = live.suspendedPackages,
+            protectedRoles = live.protectedRoles,
+            roleOverrides = live.roleOverrides,
+            rememberLiveAppChoices = sys.rememberLiveAppChoices,
             metricsState = metrics,
             fixedPerformanceMode = sys.fixedPerformanceMode,
             deepFreezeEnabled = sys.deepFreezeEnabled,
@@ -188,7 +201,9 @@ class PerformanceViewModel @Inject constructor(
             whitelist = settingsRepository.gamingModeWhitelist.value,
             launcherGames = settingsRepository.launcherGames.value,
             userApps = emptyList(),
-            googleApps = emptyList(),
+            systemApps = emptyList(),
+            suspendedPackages = gamingModeEngine.suspendedPackages.value,
+            rememberLiveAppChoices = settingsRepository.rememberLiveAppChoices.value,
             metricsState = metricsEngine.metricsState.value,
             fixedPerformanceMode = settingsRepository.fixedPerformanceMode.value,
             deepFreezeEnabled = settingsRepository.deepFreezeEnabled.value,
@@ -215,10 +230,12 @@ class PerformanceViewModel @Inject constructor(
 
     fun onEvent(event: PerformanceUiEvent) {
         when (event) {
-            is PerformanceUiEvent.ToggleWhitelist -> settingsRepository.toggleGamingWhitelistApp(event.packageName)
             is PerformanceUiEvent.ToggleLauncherGame -> settingsRepository.toggleLauncherGame(event.packageName)
             is PerformanceUiEvent.ToggleDeepFreeze -> settingsRepository.setDeepFreezeEnabled(event.enabled)
             PerformanceUiEvent.DismissDeepFreezeNotice -> settingsRepository.setHasSeenDeepFreezeNotice(true)
+            is PerformanceUiEvent.SetAppSwitch -> setAppSwitch(event.packageName, event.keepRunning)
+            is PerformanceUiEvent.SetRememberLiveAppChoices ->
+                settingsRepository.setRememberLiveAppChoices(event.remember)
             PerformanceUiEvent.EnableGamingMode -> enableGamingMode()
             PerformanceUiEvent.DisableGamingMode -> disableGamingMode()
             is PerformanceUiEvent.LaunchGame -> launchGameWithOptimizations(event.packageName)
@@ -238,13 +255,10 @@ class PerformanceViewModel @Inject constructor(
             val installedUser = withContext(Dispatchers.IO) {
                 gamingModeEngine.getInstalledUserApps()
             }
-            val installedGoogle = withContext(Dispatchers.IO) {
-                // OEM apps share the Deep Freeze list so users can protect them too.
-                (gamingModeEngine.getGoogleAppsForWhitelist() + gamingModeEngine.getOemAppsForWhitelist())
-                    .sortedBy { it.label.lowercase() }
-            }
+            val installedSystem = withContext(Dispatchers.IO) { gamingModeEngine.getSystemApps() }
+            _protectedRoles.value = withContext(Dispatchers.IO) { gamingModeEngine.getProtectedRoles() }
             _userApps.value = installedUser
-            _googleApps.value = installedGoogle
+            _systemApps.value = installedSystem
 
             val installedPkgs = installedUser.map { it.packageName }.toSet()
             if (installedPkgs.isNotEmpty()) {
@@ -254,6 +268,34 @@ class PerformanceViewModel @Inject constructor(
                     settingsRepository.setLauncherGames(validLauncher)
                 }
             }
+        }
+    }
+
+    /**
+     * One app's switch. During a session it suspends or restores the app now, and saves the
+     * choice only when the user asked to remember it. Outside a session it saves the choice for
+     * the next activation, which is the only effect it can have.
+     */
+    private fun setAppSwitch(packageName: String, keepRunning: Boolean) {
+        viewModelScope.launch {
+            if (gamingModeEngine.state.value !is GamingModeState.Active) {
+                saveAppChoice(packageName, keepRunning)
+                return@launch
+            }
+            val applied = gamingModeEngine.setAppSuspended(packageName, suspended = !keepRunning)
+            if (applied && settingsRepository.rememberLiveAppChoices.value) {
+                saveAppChoice(packageName, keepRunning)
+            }
+        }
+    }
+
+    /** A role app is kept by default, so its saved choice is an override, not a whitelist entry. */
+    private fun saveAppChoice(packageName: String, keepRunning: Boolean) {
+        if (packageName in _protectedRoles.value) {
+            settingsRepository.setRoleOverride(packageName, allowSuspend = !keepRunning)
+            if (!keepRunning) settingsRepository.setGamingWhitelistApp(packageName, false)
+        } else {
+            settingsRepository.setGamingWhitelistApp(packageName, keepRunning)
         }
     }
 

@@ -3,6 +3,7 @@ package com.framex.app.ui.screens.performance
 import androidx.compose.runtime.Immutable
 import com.framex.app.gaming.AppInfo
 import com.framex.app.gaming.GamingModeState
+import com.framex.app.gaming.ProtectionRole
 import com.framex.app.gaming.ledger.LedgerSummary
 import com.framex.app.metrics.MetricsState
 import com.framex.app.permissions.AppPermission
@@ -30,7 +31,17 @@ data class PerformanceUiState(
     val whitelist: Set<String> = emptySet(),
     val launcherGames: Set<String> = emptySet(),
     val userApps: List<AppInfo> = emptyList(),
-    val googleApps: List<AppInfo> = emptyList(),
+    val systemApps: List<AppInfo> = emptyList(),
+
+    /** Apps FrameX holds suspended right now; only meaningful while Gaming Mode is active. */
+    val suspendedPackages: Set<String> = emptySet(),
+
+    /** Apps that hold a default role; kept running unless the user overrides it. */
+    val protectedRoles: Map<String, ProtectionRole> = emptyMap(),
+    val roleOverrides: Set<String> = emptySet(),
+
+    /** Whether per-app switches flipped during a session are saved to the whitelist. */
+    val rememberLiveAppChoices: Boolean = false,
     val metricsState: MetricsState = MetricsState(),
     val fixedPerformanceMode: Boolean = false,
     val deepFreezeEnabled: Boolean = false,
@@ -60,13 +71,43 @@ data class PerformanceUiState(
 )
 
 /**
+ * Everything the per-app switches need. A switch that is on means the app keeps running: while
+ * Gaming Mode is active that is the live state, otherwise it is the saved whitelist.
+ */
+@Immutable
+data class AppSwitchState(
+    val whitelist: Set<String>,
+    val suspendedPackages: Set<String>,
+    val protectedRoles: Map<String, ProtectionRole>,
+    val roleOverrides: Set<String>,
+    val sessionActive: Boolean,
+    val rememberChoice: Boolean
+) {
+    /** Outside a session an app keeps running if whitelisted, or if it holds a role and was not overridden. */
+    fun keepRunning(apps: List<AppInfo>): Set<String> =
+        if (sessionActive) {
+            apps.mapNotNullTo(HashSet()) { app -> app.packageName.takeIf { it !in suspendedPackages } }
+        } else {
+            apps.mapNotNullTo(HashSet()) { app ->
+                val pkg = app.packageName
+                pkg.takeIf { it in whitelist || (it in protectedRoles && it !in roleOverrides) }
+            }
+        }
+
+    fun suspendedCount(apps: List<AppInfo>): Int = apps.count { it.packageName in suspendedPackages }
+}
+
+/**
  * Unidirectional UI events for Performance screen interactions.
  */
 sealed interface PerformanceUiEvent {
-    data class ToggleWhitelist(val packageName: String) : PerformanceUiEvent
     data class ToggleLauncherGame(val packageName: String) : PerformanceUiEvent
     data class ToggleDeepFreeze(val enabled: Boolean) : PerformanceUiEvent
     data object DismissDeepFreezeNotice : PerformanceUiEvent
+
+    /** One app's switch: suspends or restores it live during a session, else edits the saved choice. */
+    data class SetAppSwitch(val packageName: String, val keepRunning: Boolean) : PerformanceUiEvent
+    data class SetRememberLiveAppChoices(val remember: Boolean) : PerformanceUiEvent
 
     data object EnableGamingMode : PerformanceUiEvent
     data object DisableGamingMode : PerformanceUiEvent
@@ -99,7 +140,14 @@ sealed interface PerformanceUiEffect {
 data class SystemSettingsGroup(
     val fixedPerformanceMode: Boolean,
     val deepFreezeEnabled: Boolean,
-    val hasSeenDeepFreezeNotice: Boolean
+    val hasSeenDeepFreezeNotice: Boolean,
+    val rememberLiveAppChoices: Boolean
+)
+
+data class LiveAppsGroup(
+    val suspendedPackages: Set<String>,
+    val protectedRoles: Map<String, ProtectionRole>,
+    val roleOverrides: Set<String>
 )
 
 data class ShizukuAndGamingGroup(
@@ -136,7 +184,7 @@ data class ActionStateGroup(
 @Immutable
 data class IntermediateUiState(
     val userApps: List<AppInfo>,
-    val googleApps: List<AppInfo>,
+    val systemApps: List<AppInfo>,
     val activeSession: ActiveGamingSession?,
     val bannerMessage: String?,
     val actions: ActionStateGroup,

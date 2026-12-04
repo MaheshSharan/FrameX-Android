@@ -17,6 +17,13 @@ class GamingSettingsRepository @Inject constructor(
     )
     val gamingModeWhitelist: StateFlow<Set<String>> = _gamingModeWhitelist.asStateFlow()
 
+    private val _roleOverrides = MutableStateFlow(
+        store.getStringSet("gaming_role_overrides", emptySet())
+    )
+
+    /** Default-role apps the user chose to let Gaming Mode suspend despite their role. */
+    val roleOverrides: StateFlow<Set<String>> = _roleOverrides.asStateFlow()
+
     private val _launcherGames = MutableStateFlow(
         store.getStringSet("launcher_games", emptySet())
     )
@@ -26,6 +33,11 @@ class GamingSettingsRepository @Inject constructor(
         store.getBoolean("deep_freeze_enabled", false)
     )
     val deepFreezeEnabled: StateFlow<Boolean> = _deepFreezeEnabled.asStateFlow()
+
+    private val _rememberLiveAppChoices = MutableStateFlow(
+        store.getBoolean("remember_live_app_choices", false)
+    )
+    val rememberLiveAppChoices: StateFlow<Boolean> = _rememberLiveAppChoices.asStateFlow()
 
     private val _hasSeenDeepFreezeNotice = MutableStateFlow(
         store.getBoolean("has_seen_deep_freeze_notice", false)
@@ -40,19 +52,34 @@ class GamingSettingsRepository @Inject constructor(
     init {
         store.observeKey("gaming_settings") { prefs ->
             prefs[stringSetPreferencesKey("gaming_mode_whitelist")]?.let { _gamingModeWhitelist.value = it }
+            prefs[stringSetPreferencesKey("gaming_role_overrides")]?.let { _roleOverrides.value = it }
             prefs[stringSetPreferencesKey("launcher_games")]?.let { _launcherGames.value = it }
             prefs[booleanPreferencesKey("deep_freeze_enabled")]?.let { _deepFreezeEnabled.value = it }
+            prefs[booleanPreferencesKey("remember_live_app_choices")]?.let { _rememberLiveAppChoices.value = it }
             prefs[booleanPreferencesKey("has_seen_deep_freeze_notice")]?.let { _hasSeenDeepFreezeNotice.value = it }
             prefs[booleanPreferencesKey("is_gaming_mode_active")]?.let { _isGamingModeActiveFlow.value = it }
         }
     }
 
-    fun toggleGamingWhitelistApp(packageName: String) {
+    fun setGamingWhitelistApp(packageName: String, whitelisted: Boolean) {
         val current = _gamingModeWhitelist.value.toMutableSet()
-        if (packageName in current) current.remove(packageName) else current.add(packageName)
+        if (whitelisted) current.add(packageName) else current.remove(packageName)
         val copy = current.toSet()
         _gamingModeWhitelist.value = copy
         store.putStringSet("gaming_mode_whitelist", copy)
+    }
+
+    fun setRoleOverride(packageName: String, allowSuspend: Boolean) {
+        val current = _roleOverrides.value.toMutableSet()
+        if (allowSuspend) current.add(packageName) else current.remove(packageName)
+        val copy = current.toSet()
+        _roleOverrides.value = copy
+        store.putStringSet("gaming_role_overrides", copy)
+    }
+
+    fun setRememberLiveAppChoices(remember: Boolean) {
+        _rememberLiveAppChoices.value = remember
+        store.putBoolean("remember_live_app_choices", remember)
     }
 
     fun setLauncherGames(games: Set<String>) {

@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -40,7 +41,7 @@ import com.framex.app.ui.screens.performance.dialogs.GameConfigModal
 import com.framex.app.ui.screens.performance.dialogs.RamSuccessBanner
 import com.framex.app.ui.screens.performance.sections.AppWhitelistSection
 import com.framex.app.ui.screens.performance.sections.GameLauncherSection
-import com.framex.app.ui.screens.performance.sections.GoogleAppsSection
+import com.framex.app.ui.screens.performance.sections.SystemAppsSection
 import com.framex.app.ui.screens.performance.sections.HeroGamingCard
 import com.framex.app.ui.screens.performance.sections.RequirementsSection
 import com.framex.app.ui.screens.performance.sections.SystemHealthGaugesSection
@@ -63,6 +64,27 @@ fun PerformanceScreen(
 
     val isActive = uiState.gamingState is GamingModeState.Active
     val isBusy = uiState.gamingState is GamingModeState.Enabling || uiState.gamingState is GamingModeState.Disabling
+
+    val switchState = remember(
+        uiState.whitelist,
+        uiState.suspendedPackages,
+        uiState.protectedRoles,
+        uiState.roleOverrides,
+        isActive,
+        uiState.rememberLiveAppChoices
+    ) {
+        AppSwitchState(
+            whitelist = uiState.whitelist,
+            suspendedPackages = uiState.suspendedPackages,
+            protectedRoles = uiState.protectedRoles,
+            roleOverrides = uiState.roleOverrides,
+            sessionActive = isActive,
+            rememberChoice = uiState.rememberLiveAppChoices
+        )
+    }
+    val onAppSwitch: (String, Boolean) -> Unit = { pkg, keepRunning ->
+        onEvent(PerformanceUiEvent.SetAppSwitch(pkg, keepRunning))
+    }
 
     val activeColor = StatusGreen
     val primaryRed = MaterialTheme.colorScheme.primary
@@ -175,15 +197,17 @@ fun PerformanceScreen(
             // App Whitelist
             AppWhitelistSection(
                 userApps = uiState.userApps,
-                whitelist = uiState.whitelist,
-                onToggleWhitelist = { pkg -> onEvent(PerformanceUiEvent.ToggleWhitelist(pkg)) }
+                switchState = switchState,
+                onToggle = onAppSwitch,
+                onRememberChoiceChange = { onEvent(PerformanceUiEvent.SetRememberLiveAppChoices(it)) }
             )
 
-            // Google Apps
-            GoogleAppsSection(
-                googleApps = uiState.googleApps,
-                whitelist = uiState.whitelist,
-                onToggleWhitelist = { pkg -> onEvent(PerformanceUiEvent.ToggleWhitelist(pkg)) },
+            // Deep Freeze and system apps
+            SystemAppsSection(
+                systemApps = uiState.systemApps,
+                switchState = switchState,
+                onToggle = onAppSwitch,
+                onRememberChoiceChange = { onEvent(PerformanceUiEvent.SetRememberLiveAppChoices(it)) },
                 deepFreezeEnabled = uiState.deepFreezeEnabled,
                 onToggleDeepFreeze = { enabled -> onEvent(PerformanceUiEvent.ToggleDeepFreeze(enabled)) }
             )

@@ -33,21 +33,26 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.framex.app.R
 import com.framex.app.gaming.AppInfo
 import com.framex.app.ui.screens.performance.AppIconCache
 
 @Composable
 fun AppWhitelistRow(
     app: AppInfo,
-    isWhitelisted: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier = Modifier
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    note: String? = null
 ) {
     val context = LocalContext.current
+    val switchDescription = stringResource(R.string.perf_app_switch_description, app.label)
     var iconBitmap by remember(app.packageName) {
         mutableStateOf(AppIconCache.get(app.packageName))
     }
@@ -64,13 +69,14 @@ fun AppWhitelistRow(
             .fillMaxWidth()
             .defaultMinSize(minHeight = 48.dp)
             .toggleable(
-                value = isWhitelisted,
+                value = checked,
                 role = Role.Switch,
-                onValueChange = { onToggle() }
+                onValueChange = onCheckedChange
             )
             .padding(horizontal = 4.dp, vertical = 8.dp)
             .semantics {
-                contentDescription = "${app.label} whitelist switch"
+                contentDescription = switchDescription
+                testTag = "app_switch_${app.packageName}"
             },
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -110,8 +116,8 @@ fun AppWhitelistRow(
                 fontWeight = FontWeight.Medium
             )
             Text(
-                text = app.packageName,
-                color = Color.Gray,
+                text = note ?: app.packageName,
+                color = if (note != null) MaterialTheme.colorScheme.primary else Color.Gray,
                 fontSize = 10.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -119,7 +125,7 @@ fun AppWhitelistRow(
         }
 
         Switch(
-            checked = isWhitelisted,
+            checked = checked,
             onCheckedChange = null,
             modifier = Modifier.graphicsLayer { scaleX = 0.85f; scaleY = 0.85f },
             colors = SwitchDefaults.colors(
