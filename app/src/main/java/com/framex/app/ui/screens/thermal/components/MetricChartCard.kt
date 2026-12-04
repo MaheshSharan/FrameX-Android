@@ -130,8 +130,10 @@ internal fun MetricChartCard(
                 if (v < minV) minV = v
                 if (v > maxV) maxV = v
             }
-            val curV = primarySeries.selector(snapshots.last())
-            Triple(curV.roundToInt(), minV.roundToInt(), maxV.roundToInt())
+            // A NaN sample means "no reading", and a series with none has no min or max.
+            val curV = primarySeries.selector(snapshots.last()).takeUnless { it.isNaN() } ?: 0f
+            val hasReadings = maxV >= minV
+            Triple(curV.roundToInt(), if (hasReadings) minV.roundToInt() else 0, if (hasReadings) maxV.roundToInt() else 0)
         }
     }
     val chartSummary = stringResource(
@@ -244,27 +246,41 @@ internal fun MetricChartCard(
                         val areaPath = fillPaths[sIdx].apply { reset() }
                         val seriesMax = series.maxScale.coerceAtLeast(1f)
 
+                        // A NaN sample is a gap: the line and fill end there and restart at the next reading.
+                        var segmentOpen = false
+                        var lastX = 0f
                         for (i in 0 until count) {
-                            val raw = series.selector(snapshots[i]).coerceIn(0f, seriesMax)
+                            val sample = series.selector(snapshots[i])
+                            if (sample.isNaN()) {
+                                if (series.fillArea && segmentOpen) {
+                                    areaPath.lineTo(lastX, plotBottom)
+                                    areaPath.close()
+                                }
+                                segmentOpen = false
+                                continue
+                            }
+                            val raw = sample.coerceIn(0f, seriesMax)
                             val x = leftGutter + i * stepX
                             val y = plotBottom - (raw / seriesMax) * plotH
-                            if (i == 0) {
+                            if (segmentOpen) {
+                                linePath.lineTo(x, y)
+                                if (series.fillArea) areaPath.lineTo(x, y)
+                            } else {
                                 linePath.moveTo(x, y)
                                 if (series.fillArea) {
                                     areaPath.moveTo(x, plotBottom)
                                     areaPath.lineTo(x, y)
                                 }
-                            } else {
-                                linePath.lineTo(x, y)
-                                if (series.fillArea) {
-                                    areaPath.lineTo(x, y)
-                                }
+                                segmentOpen = true
                             }
+                            lastX = x
                         }
 
                         if (series.fillArea) {
-                            areaPath.lineTo(leftGutter + (count - 1) * stepX, plotBottom)
-                            areaPath.close()
+                            if (segmentOpen) {
+                                areaPath.lineTo(lastX, plotBottom)
+                                areaPath.close()
+                            }
                             drawPath(
                                 path = areaPath,
                                 brush = Brush.verticalGradient(

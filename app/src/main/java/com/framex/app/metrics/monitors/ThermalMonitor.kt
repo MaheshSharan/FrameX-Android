@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Build
 import android.os.PowerManager
 import com.framex.app.metrics.MetricReadStatus
+import com.framex.app.metrics.thermalStatusLabel
 import com.framex.app.metrics.ThermalServiceParser
 import com.framex.app.privilege.PrivilegeManager
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -33,17 +34,7 @@ class ThermalMonitor @Inject constructor(
         val hasBattery: Boolean = false,
         val isThrottling: Boolean = false
     ) {
-        val statusLabel: String
-            get() = when (status) {
-                0 -> "Normal"
-                1 -> "Light Throttling"
-                2 -> "Moderate Throttling"
-                3 -> "Severe Throttling"
-                4 -> "Critical Throttling"
-                5 -> "Emergency Mitigation"
-                6 -> "System Shutdown"
-                else -> "Unknown"
-            }
+        val statusLabel: String get() = thermalStatusLabel(status)
     }
 
     val thermalState: Flow<ThermalState> = flow {

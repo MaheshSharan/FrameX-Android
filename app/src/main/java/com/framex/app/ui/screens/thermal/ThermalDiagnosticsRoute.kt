@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.core.content.FileProvider
@@ -57,7 +59,7 @@ fun ThermalDiagnosticsRoute(
         installedApps = installedApps,
         platformInfo = viewModel.platformInfo,
         maxRefreshRateHz = viewModel.maxRefreshRateHz,
-        sessionTimestamp = lastMetadata?.startTimeFormatted ?: "Live Telemetry",
+        sessionTimestamp = lastMetadata?.startTimeFormatted ?: stringResource(R.string.thermal_live_telemetry),
         isRecording = isRecording,
         sampleCount = sampleCount,
         isShizukuAvailable = isShizukuAvailable,
@@ -75,13 +77,13 @@ fun ThermalDiagnosticsRoute(
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/csv"
                         putExtra(Intent.EXTRA_STREAM, uri)
-                        putExtra(Intent.EXTRA_SUBJECT, "FrameX session log — ${file.name}")
+                        putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.thermal_export_subject, file.name))
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
-                    context.startActivity(Intent.createChooser(shareIntent, "Share session log"))
+                    context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.thermal_export_chooser)))
                 },
                 onEmpty = {
-                    Toast.makeText(context, "Nothing recorded yet — start a session first", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.thermal_export_empty, Toast.LENGTH_SHORT).show()
                 }
             )
         },
@@ -89,8 +91,8 @@ fun ThermalDiagnosticsRoute(
             val activeList = recordedSnapshots.ifEmpty { snapshotHistory }
             val summary = buildDiagnosticSummaryText(metricsState, activeList)
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            clipboard.setPrimaryClip(ClipData.newPlainText("FrameX Diagnostic Summary", summary))
-            Toast.makeText(context, "Diagnostic summary copied to clipboard!", Toast.LENGTH_LONG).show()
+            clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.thermal_report_clip_label), summary))
+            Toast.makeText(context, R.string.thermal_report_copied, Toast.LENGTH_LONG).show()
         },
         modifier = modifier
     )

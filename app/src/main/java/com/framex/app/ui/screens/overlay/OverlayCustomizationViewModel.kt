@@ -57,6 +57,13 @@ class OverlayCustomizationViewModel @Inject constructor(
         val colorIndex: Int
     )
 
+    private data class ContainerStyleSnapshot(
+        val textSize: Int,
+        val bgColorIndex: Int,
+        val borderColorIndex: Int,
+        val textColorIndex: Int
+    )
+
     init {
         val moduleSettingsFlow = combine(
             settingsRepository.overlayMode,
@@ -79,6 +86,15 @@ class OverlayCustomizationViewModel @Inject constructor(
             StyleSettingsSnapshot(opacity, scale, monospace, colorIndex)
         }
 
+        val containerStyleFlow = combine(
+            settingsRepository.overlayTextSize,
+            settingsRepository.overlayBgColorIndex,
+            settingsRepository.overlayBorderColorIndex,
+            settingsRepository.overlayTextColorIndex
+        ) { textSize, bg, border, text ->
+            ContainerStyleSnapshot(textSize, bg, border, text)
+        }
+
         val capabilityFlow = combine(
             privilegeManager.isAvailable,
             privilegeManager.isReady,
@@ -87,7 +103,12 @@ class OverlayCustomizationViewModel @Inject constructor(
             (avail && perm) to metrics
         }
 
-        combine(moduleSettingsFlow, styleSettingsFlow, capabilityFlow) { modSnap, styleSnap, (shizukuReady, metricsState) ->
+        combine(
+            moduleSettingsFlow,
+            styleSettingsFlow,
+            containerStyleFlow,
+            capabilityFlow
+        ) { modSnap, styleSnap, containerSnap, (shizukuReady, metricsState) ->
             savedMode = modSnap.mode
             savedModuleOrder = modSnap.fullOrder
             savedEnabledSet = modSnap.enabledModules
@@ -111,6 +132,10 @@ class OverlayCustomizationViewModel @Inject constructor(
                         overlayScale = styleSnap.scale,
                         useMonospace = styleSnap.monospace,
                         colorIndex = styleSnap.colorIndex,
+                        textSize = containerSnap.textSize,
+                        bgColorIndex = containerSnap.bgColorIndex,
+                        borderColorIndex = containerSnap.borderColorIndex,
+                        textColorIndex = containerSnap.textColorIndex,
                         hasChanges = false
                     )
                 } else {
@@ -124,7 +149,11 @@ class OverlayCustomizationViewModel @Inject constructor(
                         opacity = styleSnap.opacity,
                         overlayScale = styleSnap.scale,
                         useMonospace = styleSnap.monospace,
-                        colorIndex = styleSnap.colorIndex
+                        colorIndex = styleSnap.colorIndex,
+                        textSize = containerSnap.textSize,
+                        bgColorIndex = containerSnap.bgColorIndex,
+                        borderColorIndex = containerSnap.borderColorIndex,
+                        textColorIndex = containerSnap.textColorIndex
                     )
                 }
             }

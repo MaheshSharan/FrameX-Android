@@ -18,17 +18,6 @@ import com.framex.app.metrics.MetricsState
 import com.framex.app.metrics.toCapability
 import java.util.Locale
 
-fun getThermalStatusLabel(status: Int): String = when (status) {
-    0 -> "Normal"
-    1 -> "Light Throttling"
-    2 -> "Moderate Throttling"
-    3 -> "Severe Throttling"
-    4 -> "Critical Throttling"
-    5 -> "Emergency Mitigation"
-    6 -> "System Shutdown"
-    else -> "Level $status"
-}
-
 fun getThermalDisplayValue(value: Float, present: Boolean, readStatus: MetricReadStatus): String = when (readStatus) {
     MetricReadStatus.NoShizuku -> "Needs Shizuku"
     MetricReadStatus.PermissionDenied -> "Restricted"
@@ -95,3 +84,29 @@ fun plateBgForLabel(label: String): Color = styleForLabel(label).color.copy(alph
 fun plateBorderForLabel(label: String): Color = styleForLabel(label).color.copy(alpha = 0.28f)
 fun iconColorForLabel(label: String): Color = styleForLabel(label).color
 fun iconForLabel(label: String): ImageVector = styleForLabel(label).icon
+
+/** Marks a sample as "no reading" so charts leave a gap instead of plotting zero. */
+internal fun Float.orNoReading(): Float = if (this > 0f) this else Float.NaN
+
+/** SoC temperature, falling back to the battery sensor on devices that expose no CPU sensor. */
+internal fun MetricsState.socOrBatteryC(): Float = if (thermalCpuC > 0f) thermalCpuC else batteryTempC
+
+/** Peak and average of the positive readings [selector] picks; (0, 0) when there are none. */
+internal fun List<MetricsEngine.MetricsSnapshot>.peakAvg(selector: (MetricsState) -> Float): Pair<Float, Float> {
+    var peak = 0f
+    var sum = 0f
+    var count = 0
+    for (snapshot in this) {
+        val value = selector(snapshot.state)
+        if (value > 0f) {
+            if (value > peak) peak = value
+            sum += value
+            count++
+        }
+    }
+    return peak to if (count > 0) sum / count else 0f
+}
+
+/** Change since [earlier]; 0 unless both readings are valid, so a gap never shows as a swing. */
+internal fun readingDelta(current: Float, earlier: Float?): Float =
+    if (earlier != null && earlier > 0f && current > 0f) current - earlier else 0f

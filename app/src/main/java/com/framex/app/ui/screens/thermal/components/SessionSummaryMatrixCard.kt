@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.screens.thermal.ThermalThresholds
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -181,7 +182,7 @@ fun SessionSummaryMatrixCard(
                     badge = "JITTER",
                     value = String.format(Locale.US, "%.1f%%", kpiSummary.jitterPercent),
                     unit = "FPS",
-                    valueColor = if (kpiSummary.jitterPercent >= 12f) Color(0xFFEF4444) else Color.White,
+                    valueColor = if (kpiSummary.jitterPercent >= ThermalThresholds.JITTER_WARN_PERCENT) Color(0xFFEF4444) else Color.White,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -204,14 +205,14 @@ fun SessionSummaryMatrixCard(
                     badge = "AVG",
                     value = String.format(Locale.US, "%.1f", kpiSummary.avgSocTempC),
                     unit = "SOC(°C)",
-                    valueColor = if (kpiSummary.avgSocTempC >= 70f) Color(0xFFF59E0B) else Color.White,
+                    valueColor = if (kpiSummary.avgSocTempC >= ThermalThresholds.SOC_WARN_C) Color(0xFFF59E0B) else Color.White,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricCell(
                     badge = "MAX",
                     value = String.format(Locale.US, "%.1f", kpiSummary.maxBatteryTempC),
                     unit = "Battery(°C)",
-                    valueColor = if (kpiSummary.maxBatteryTempC >= 42f) Color(0xFFEF4444) else Color.White,
+                    valueColor = if (kpiSummary.maxBatteryTempC >= ThermalThresholds.BATTERY_WARN_C) Color(0xFFEF4444) else Color.White,
                     modifier = Modifier.weight(1f)
                 )
                 KpiMetricCell(

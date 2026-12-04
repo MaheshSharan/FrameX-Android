@@ -39,6 +39,10 @@ fun OverlayPreviewCard(
     colorIndex: Int,
     fontFamily: FontFamily?,
     textScale: Float,
+    textSize: Int,
+    bgColorIndex: Int,
+    borderColorIndex: Int,
+    textColorIndex: Int,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -112,8 +116,12 @@ fun OverlayPreviewCard(
                     moduleOrder = moduleOrder,
                     opacity = opacity,
                     overlayScale = textScale,
+                    textSize = textSize,
                     useMonospace = fontFamily == FontFamily.Monospace,
                     colorIndex = colorIndex,
+                    bgColorIndex = bgColorIndex,
+                    borderColorIndex = borderColorIndex,
+                    textColorIndex = textColorIndex,
                     enabledModuleIcons = enabledModuleIcons
                 )
             )

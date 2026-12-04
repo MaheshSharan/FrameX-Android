@@ -29,6 +29,12 @@ data class OverlayCustomizationUiState(
     val overlayScale: Float = 1.0f,
     val useMonospace: Boolean = false,
     val colorIndex: Int = 0,
+
+    /** Container look saved in Appearance; shown here so the preview matches the real overlay. */
+    val textSize: Int = 1,
+    val bgColorIndex: Int = 0,
+    val borderColorIndex: Int = 0,
+    val textColorIndex: Int = 0,
     val hasChanges: Boolean = false
 )
 

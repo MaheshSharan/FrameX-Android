@@ -106,7 +106,7 @@ class SessionLogger @Inject constructor(
     private var collectorJob: Job? = null
     private var writerJob: Job? = null
     private var activeSessionFile: File? = null
-    private val recordedBuffer = ArrayList<MetricsEngine.MetricsSnapshot>(1800)
+    private val recordedBuffer = ArrayDeque<MetricsEngine.MetricsSnapshot>(1800)
     private val bufferLock = Any()
 
     fun updateConfig(newConfig: SessionRecordingConfig) {
@@ -159,7 +159,7 @@ class SessionLogger @Inject constructor(
                     channel.trySend(latest)
                     val snapshotCopy = synchronized(bufferLock) {
                         if (recordedBuffer.size >= MAX_SESSION_SAMPLES) {
-                            recordedBuffer.removeAt(0)
+                            recordedBuffer.removeFirst()
                         }
                         recordedBuffer.add(latest)
                         recordedBuffer.toList()

@@ -41,8 +41,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.framex.app.R
-import com.framex.app.ui.screens.appearance.BackgroundOption
-import com.framex.app.ui.screens.appearance.BorderStyleOption
+import com.framex.app.ui.components.BackgroundOption
+import com.framex.app.ui.components.BorderStyleOption
 import com.framex.app.ui.theme.PresetAccentColors
 
 @Composable

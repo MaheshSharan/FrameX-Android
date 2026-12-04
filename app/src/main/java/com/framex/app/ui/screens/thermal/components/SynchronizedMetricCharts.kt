@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.screens.thermal.orNoReading
+import com.framex.app.ui.screens.thermal.socOrBatteryC
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,7 +51,7 @@ fun SynchronizedMetricCharts(
                 listOf(
                     TelemetryLineSeries("FPS", PrimaryRed, maxFpsScale, fillArea = true) { it.state.fps.toFloat() },
                     TelemetryLineSeries("TEMP(°C)", Color(0xFFF59E0B), 100f) {
-                        if (it.state.thermalCpuC > 0f) it.state.thermalCpuC else it.state.batteryTempC
+                        it.state.socOrBatteryC().orNoReading()
                     },
                     TelemetryLineSeries("CPU(%)", Color(0xFFA78BFA), 100f) {
                         (it.state.cpuPercentage ?: 0).toFloat()
@@ -211,10 +213,10 @@ fun SynchronizedMetricCharts(
             val tempSeries = remember {
                 listOf(
                     TelemetryLineSeries("SOC(°C)", PrimaryRed, 100f, fillArea = true) {
-                        if (it.state.thermalCpuC > 0f) it.state.thermalCpuC else it.state.batteryTempC
+                        it.state.socOrBatteryC().orNoReading()
                     },
                     TelemetryLineSeries("Battery(°C)", Color(0xFF10B981), 100f) {
-                        it.state.batteryTempC
+                        it.state.batteryTempC.orNoReading()
                     }
                 )
             }

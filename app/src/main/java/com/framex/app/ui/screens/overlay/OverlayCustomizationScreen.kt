@@ -82,6 +82,10 @@ fun OverlayCustomizationScreen(
                 colorIndex = uiState.colorIndex,
                 fontFamily = fontFamily,
                 textScale = uiState.overlayScale,
+                textSize = uiState.textSize,
+                bgColorIndex = uiState.bgColorIndex,
+                borderColorIndex = uiState.borderColorIndex,
+                textColorIndex = uiState.textColorIndex,
                 modifier = Modifier.padding(horizontal = 24.dp)
             )
 

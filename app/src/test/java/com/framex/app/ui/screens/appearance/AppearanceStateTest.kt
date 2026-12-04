@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.appearance
 
+import com.framex.app.ui.components.BackgroundOption
+import com.framex.app.ui.components.BorderStyleOption
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

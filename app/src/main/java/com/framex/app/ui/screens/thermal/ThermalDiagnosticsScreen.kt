@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -91,44 +92,39 @@ fun ThermalDiagnosticsScreen(
     }
 
     val cpuDelta = remember(metricsState.thermalCpuC, snapshot30sAgo) {
-        if (snapshot30sAgo != null && snapshot30sAgo.state.thermalCpuC > 0 && metricsState.thermalCpuC > 0) {
-            metricsState.thermalCpuC - snapshot30sAgo.state.thermalCpuC
-        } else 0f
+        readingDelta(metricsState.thermalCpuC, snapshot30sAgo?.state?.thermalCpuC)
     }
     val skinDelta = remember(metricsState.thermalSkinC, snapshot30sAgo) {
-        if (snapshot30sAgo != null && snapshot30sAgo.state.thermalSkinC > 0 && metricsState.thermalSkinC > 0) {
-            metricsState.thermalSkinC - snapshot30sAgo.state.thermalSkinC
-        } else 0f
+        readingDelta(metricsState.thermalSkinC, snapshot30sAgo?.state?.thermalSkinC)
     }
     val batteryDelta = remember(metricsState.batteryTempC, snapshot30sAgo) {
-        if (snapshot30sAgo != null && snapshot30sAgo.state.batteryTempC > 0 && metricsState.batteryTempC > 0) {
-            metricsState.batteryTempC - snapshot30sAgo.state.batteryTempC
-        } else 0f
+        readingDelta(metricsState.batteryTempC, snapshot30sAgo?.state?.batteryTempC)
     }
 
     val (cpuPeak, cpuAvg) = remember(activeProfilerSnapshots) {
-        val valid = activeProfilerSnapshots.map { it.state.thermalCpuC }.filter { it > 0 }
-        Pair(valid.maxOrNull() ?: 0f, if (valid.isNotEmpty()) valid.average().toFloat() else 0f)
+        activeProfilerSnapshots.peakAvg { it.thermalCpuC }
     }
     val (gpuPeak, gpuAvg) = remember(activeProfilerSnapshots) {
-        val valid = activeProfilerSnapshots.map { it.state.thermalGpuC }.filter { it > 0 }
-        Pair(valid.maxOrNull() ?: 0f, if (valid.isNotEmpty()) valid.average().toFloat() else 0f)
+        activeProfilerSnapshots.peakAvg { it.thermalGpuC }
     }
     val (skinPeak, skinAvg) = remember(activeProfilerSnapshots) {
-        val valid = activeProfilerSnapshots.map { it.state.thermalSkinC }.filter { it > 0 }
-        Pair(valid.maxOrNull() ?: 0f, if (valid.isNotEmpty()) valid.average().toFloat() else 0f)
+        activeProfilerSnapshots.peakAvg { it.thermalSkinC }
     }
     val (batteryPeak, batteryAvg) = remember(activeProfilerSnapshots) {
-        val valid = activeProfilerSnapshots.map { it.state.batteryTempC }.filter { it > 0 }
-        Pair(valid.maxOrNull() ?: 0f, if (valid.isNotEmpty()) valid.average().toFloat() else 0f)
+        activeProfilerSnapshots.peakAvg { it.batteryTempC }
     }
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.TopCenter
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = FrameXSpacing.MaxContentWidth)
+                .fillMaxSize()
+        ) {
             FrameXTopBar(
                 title = stringResource(R.string.thermal_diagnostics_title),
                 onNavigateBack = onNavigateBack

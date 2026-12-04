@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.screens.thermal.ThermalThresholds
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -38,7 +39,7 @@ fun ThermalWarningBanner(
     thermalStatus: Int,
     modifier: Modifier = Modifier
 ) {
-    val showBanner = kpiSummary.maxSocTempC >= 70f || isThrottling || thermalStatus >= 2
+    val showBanner = kpiSummary.maxSocTempC >= ThermalThresholds.SOC_WARN_C || isThrottling || thermalStatus >= 2
     if (!showBanner) return
 
     val isSevere = kpiSummary.maxSocTempC >= SessionKpiSummary.HIGH_SOC_TEMP_THRESHOLD_C ||

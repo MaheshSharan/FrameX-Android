@@ -217,6 +217,21 @@
     <!-- Sub-screen Titles and Actions -->
     <string name="about_legal_title">About &amp; Legal</string>
     <string name="thermal_diagnostics_title">Thermal Diagnostics</string>
+    <string name="thermal_card_cpu">CPU</string>
+    <string name="thermal_card_gpu">GPU</string>
+    <string name="thermal_card_skin">SKIN</string>
+    <string name="thermal_card_npu">NPU</string>
+    <string name="thermal_card_battery">BATTERY</string>
+    <string name="thermal_card_jank_rate">JANK RATE</string>
+    <string name="thermal_jank_smooth">Smooth</string>
+    <string name="thermal_jank_minor">Minor</string>
+    <string name="thermal_jank_stutter">Stutter</string>
+    <string name="thermal_live_telemetry">Live Telemetry</string>
+    <string name="thermal_export_subject">FrameX session log — %1$s</string>
+    <string name="thermal_export_chooser">Share session log</string>
+    <string name="thermal_export_empty">Nothing recorded yet — start a session first</string>
+    <string name="thermal_report_clip_label">FrameX Diagnostic Summary</string>
+    <string name="thermal_report_copied">Diagnostic summary copied to clipboard!</string>
     <string name="performance_title">Performance</string>
     <string name="view_on_github">View on GitHub</string>
     <string name="contact_developer">Contact Developer</string>

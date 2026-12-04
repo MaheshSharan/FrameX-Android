@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal
 
+import com.framex.app.metrics.thermalStatusLabel
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.metrics.MetricsState
 import java.util.Locale
@@ -59,7 +60,7 @@ fun computeSessionKpiSummary(
             maxFrameTime = s.frameTimeMs
         }
 
-        val socC = if (s.thermalCpuC > 0f) s.thermalCpuC else s.batteryTempC
+        val socC = s.socOrBatteryC()
         if (socC > 0f) {
             socSum += socC
             socCount++
@@ -140,7 +141,7 @@ fun buildDiagnosticSummaryText(
         }
     )
     val topProcess = state.topProcessName ?: "None"
-    val statusText = getThermalStatusLabel(state.thermalStatus)
+    val statusText = thermalStatusLabel(state.thermalStatus)
 
     return """
 ### FrameX Performance & Thermal Diagnostic Report

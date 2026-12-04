@@ -1,7 +1,6 @@
 package com.framex.app.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -45,8 +44,6 @@ data class OverlayDisplayConfig(
     val enabledModuleIcons: Set<String> = emptySet(),
     val cpuHotWarningEnabled: Boolean = true
 )
-
-private val OVERLAY_BG_COLORS = listOf(Color.Black, Color(0xFF0D1117), Color(0xFF1C1C1E), Color.Transparent)
 
 private data class MetricRenderItem(
     val storageKey: String,
@@ -135,16 +132,10 @@ fun OverlayPreviewContent(
     val fontFamily = if (useMonospace) FontFamily.Monospace else MaterialTheme.typography.bodyMedium.fontFamily
     val textScale = if (overlayScale != 1.0f || textSize == 1) overlayScale else when (textSize) { 0 -> 0.8f; 2 -> 1.2f; else -> 1.0f }
 
-    val bgBase = OVERLAY_BG_COLORS.getOrElse(bgColorIndex) { Color.Black }
+    val bgBase = BackgroundOption.fromIndex(bgColorIndex).color
     val effectiveBg = if (bgBase == Color.Transparent) Color.Transparent else bgBase.copy(alpha = opacity)
 
-    val effectiveBorderColor = when (borderColorIndex) {
-        1 -> Color.Transparent
-        2 -> Color.White.copy(alpha = 0.2f)
-        3 -> Color.White.copy(alpha = 0.05f)
-        else -> accentColor
-    }
-    val effectiveBorderWidth = if (borderColorIndex == 1) 0.dp else 1.dp
+    val borderStyle = BorderStyleOption.fromIndex(borderColorIndex)
 
     val currentFps = metricsState?.fps ?: 60
     val autoFpsColor = when {
@@ -161,9 +152,9 @@ fun OverlayPreviewContent(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(OVERLAY_CORNER_RADIUS))
             .background(effectiveBg)
-            .border(effectiveBorderWidth, effectiveBorderColor, RoundedCornerShape(8.dp))
+            .overlayBorder(borderStyle, accentColor)
             .padding(if (mode == "Minimal") (4 * textScale).dp else (8 * textScale).dp)
     ) {
         if (activeList.isEmpty()) {

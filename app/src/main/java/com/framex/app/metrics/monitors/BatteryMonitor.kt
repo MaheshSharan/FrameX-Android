@@ -26,22 +26,24 @@ class BatteryMonitor @Inject constructor(
         val readStatus: MetricReadStatus = MetricReadStatus.Ok
     )
 
-    val batteryState: Flow<BatteryState> = flow {
-        val batteryManager = context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+    private val batteryFilter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+
+    /**
+     * Polls the sticky battery broadcast, which costs no IPC. The current-draw property is a
+     * binder call, so it is only read when [includePower] is set by a consumer that shows power.
+     */
+    fun batteryState(includePower: Boolean): Flow<BatteryState> = flow {
+        val batteryManager = if (includePower) context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager else null
         while (true) {
-            emit(readBatterySnapshot(context, batteryManager))
+            emit(readBatterySnapshot(batteryManager))
             delay(BATTERY_POLL_INTERVAL_MS)
         }
     }
 
-    private fun readBatterySnapshot(
-        context: Context,
-        batteryManager: BatteryManager?
-    ): BatteryState {
-        val intent = context.registerReceiver(
-            null,
-            IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-        )
+    private fun readBatterySnapshot(batteryManager: BatteryManager?): BatteryState {
+        // A null receiver only returns the sticky intent, so no receiver is registered and the
+        // Android 14 exported-flag rule does not apply.
+        val intent = context.registerReceiver(null, batteryFilter)
         val rawTemp = intent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0
         val tempC = rawTemp / 10.0f
 

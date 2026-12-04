@@ -1,5 +1,8 @@
 package com.framex.app.ui.screens.thermal.components
 
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
+import com.framex.app.ui.screens.thermal.ThermalThresholds
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -35,7 +38,7 @@ fun ThermalReadingsGrid(
             horizontalArrangement = Arrangement.spacedBy(FrameXSpacing.Medium)
         ) {
             ReadingCard(
-                label = "CPU",
+                label = stringResource(R.string.thermal_card_cpu),
                 value = getThermalDisplayValue(metricsState.thermalCpuC, metricsState.hasThermalCpu, metricsState.thermalReadStatus),
                 delta30s = cpuDelta,
                 peakVal = cpuPeak,
@@ -43,7 +46,7 @@ fun ThermalReadingsGrid(
                 modifier = Modifier.weight(1f).fillMaxHeight()
             )
             ReadingCard(
-                label = "GPU",
+                label = stringResource(R.string.thermal_card_gpu),
                 value = getThermalDisplayValue(metricsState.thermalGpuC, metricsState.hasThermalGpu, metricsState.thermalReadStatus),
                 delta30s = 0f,
                 peakVal = gpuPeak,
@@ -61,7 +64,7 @@ fun ThermalReadingsGrid(
             horizontalArrangement = Arrangement.spacedBy(FrameXSpacing.Medium)
         ) {
             ReadingCard(
-                label = "SKIN",
+                label = stringResource(R.string.thermal_card_skin),
                 value = getThermalDisplayValue(metricsState.thermalSkinC, metricsState.hasThermalSkin, metricsState.thermalReadStatus),
                 delta30s = skinDelta,
                 peakVal = skinPeak,
@@ -69,7 +72,7 @@ fun ThermalReadingsGrid(
                 modifier = Modifier.weight(1f).fillMaxHeight()
             )
             ReadingCard(
-                label = "NPU",
+                label = stringResource(R.string.thermal_card_npu),
                 value = getThermalDisplayValue(metricsState.thermalNpuC, metricsState.hasThermalNpu, metricsState.thermalReadStatus),
                 delta30s = 0f,
                 peakVal = 0f,
@@ -86,17 +89,23 @@ fun ThermalReadingsGrid(
             horizontalArrangement = Arrangement.spacedBy(FrameXSpacing.Medium)
         ) {
             ReadingCard(
-                label = "BATTERY",
+                label = stringResource(R.string.thermal_card_battery),
                 value = getBatteryDisplayValue(metricsState.batteryTempC),
                 delta30s = batteryDelta,
                 peakVal = batteryPeak,
                 avgVal = batteryAvg,
                 modifier = Modifier.weight(1f).fillMaxHeight()
             )
-            val jankRate = String.format(Locale.US, "%.1f/s", metricsState.jankyFrames / 3.0f)
-            val jankLabel = if (metricsState.jankyFrames == 0) "Smooth" else if (metricsState.jankyFrames < 5) "Minor" else "Stutter"
+            val jankRate = String.format(Locale.US, "%.1f/s", metricsState.jankyFrames / ThermalThresholds.JANK_RATE_DIVISOR)
+            val jankLabel = stringResource(
+                when {
+                    metricsState.jankyFrames == 0 -> R.string.thermal_jank_smooth
+                    metricsState.jankyFrames < JANK_MINOR_MAX_FRAMES -> R.string.thermal_jank_minor
+                    else -> R.string.thermal_jank_stutter
+                }
+            )
             ReadingCard(
-                label = "JANK RATE",
+                label = stringResource(R.string.thermal_card_jank_rate),
                 value = "$jankRate ($jankLabel)",
                 delta30s = 0f,
                 peakVal = 0f,
@@ -115,3 +124,5 @@ fun ThermalReadingsGrid(
         )
     }
 }
+
+private const val JANK_MINOR_MAX_FRAMES = 5

@@ -5,16 +5,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 /**
- * Immutable representations for container background color options.
- */
-enum class BackgroundOption(val color: Color, val labelRes: Int) {
-    BLACK(Color.Black, com.framex.app.R.string.appearance_bg_black),
-    NAVY(Color(0xFF0D1117), com.framex.app.R.string.appearance_bg_navy),
-    CHARCOAL(Color(0xFF1C1C1E), com.framex.app.R.string.appearance_bg_charcoal),
-    CLEAR(Color.Transparent, com.framex.app.R.string.appearance_bg_clear)
-}
-
-/**
  * Backdrops behind the preview card so overlay opacity can be judged against
  * dark, light, and busy in-game scenes. Selection is transient, never persisted.
  */
@@ -32,16 +22,6 @@ enum class PreviewBackground(val brush: Brush, val labelRes: Int) {
         ),
         com.framex.app.R.string.appearance_preview_bg_busy
     )
-}
-
-/**
- * Immutable representations for container border options.
- */
-enum class BorderStyleOption(val labelRes: Int) {
-    ACCENT(com.framex.app.R.string.appearance_border_accent),
-    NONE(com.framex.app.R.string.appearance_border_none),
-    SUBTLE(com.framex.app.R.string.appearance_border_subtle),
-    GHOST(com.framex.app.R.string.appearance_border_ghost)
 }
 
 /**

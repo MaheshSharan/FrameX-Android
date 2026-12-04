@@ -67,6 +67,9 @@ data class MetricsState(
     val hasThermalNpu: Boolean = false,
     val hasThermalSkin: Boolean = false,
     val hasThermalBattery: Boolean = false,
+
+    /** The thermal service's battery sensor; the fallback when the battery broadcast reports 0. */
+    val thermalBatteryC: Float = 0f,
     val isThrottling: Boolean = false,
     val topProcessName: String? = null,
     val topProcessCpuPercent: Float = 0f,
@@ -99,6 +102,7 @@ class MetricsEngine @Inject constructor(
 
     private val engineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val moduleJobs = mutableMapOf<String, Job>()
+    private var batteryJobWithPower = false
     private var snapshotTickJob: Job? = null
     private var sessionStartTimeMs: Long = SystemClock.elapsedRealtime()
 
@@ -239,32 +243,7 @@ class MetricsEngine @Inject constructor(
             }
         }
 
-        val needsBattery = "temp" in enabled || "battery_level" in enabled || "power" in enabled
-        if (needsBattery) {
-            if (moduleJobs["battery_combined"]?.isActive != true) {
-                moduleJobs["battery_combined"] = engineScope.launch {
-                    batteryMonitor.batteryState.collect { b ->
-                        _metricsState.value = _metricsState.value.copy(
-                            batteryTempC = b.tempC,
-                            batteryLevel = b.level,
-                            batteryVoltageMv = b.voltageMv,
-                            batteryCurrentMa = b.currentMa,
-                            powerWatts = b.powerWatts
-                        )
-                    }
-                }
-            }
-        } else {
-            moduleJobs["battery_combined"]?.cancel()
-            moduleJobs.remove("battery_combined")
-            _metricsState.value = _metricsState.value.copy(
-                batteryTempC = 0f,
-                batteryLevel = -1,
-                batteryVoltageMv = 0,
-                batteryCurrentMa = 0f,
-                powerWatts = 0f
-            )
-        }
+        updateBatteryCollector(enabled)
 
         toggleModule("thermal", enabled) {
             var lastThermalStatus = -1
@@ -281,6 +260,12 @@ class MetricsEngine @Inject constructor(
                     hasThermalNpu = t.hasNpu,
                     hasThermalSkin = t.hasSkin,
                     hasThermalBattery = t.hasBattery,
+                    thermalBatteryC = t.batteryC,
+                    batteryTempC = if (moduleJobs[BATTERY_JOB]?.isActive == true) {
+                        resolveBatteryTempC(_metricsState.value.batteryTempC, t.batteryC)
+                    } else {
+                        _metricsState.value.batteryTempC
+                    },
                     isThrottling = t.isThrottling
                 )
                 if (t.status != lastThermalStatus) {
@@ -351,6 +336,42 @@ class MetricsEngine @Inject constructor(
         }
     }
 
+    /**
+     * Battery sampling runs only while a consumer needs it: an overlay showing a battery module,
+     * a screen that asked for it, or a recording session. Power is a costlier read, so the job
+     * restarts without it when no consumer shows power.
+     */
+    private fun updateBatteryCollector(enabled: Set<String>) {
+        val needsBattery = "temp" in enabled || "battery_level" in enabled || "power" in enabled
+        if (!needsBattery) {
+            moduleJobs[BATTERY_JOB]?.cancel()
+            moduleJobs.remove(BATTERY_JOB)
+            _metricsState.value = _metricsState.value.copy(
+                batteryTempC = 0f,
+                batteryLevel = -1,
+                batteryVoltageMv = 0,
+                batteryCurrentMa = 0f,
+                powerWatts = 0f
+            )
+            return
+        }
+        val withPower = "power" in enabled
+        if (moduleJobs[BATTERY_JOB]?.isActive == true && withPower == batteryJobWithPower) return
+        moduleJobs[BATTERY_JOB]?.cancel()
+        batteryJobWithPower = withPower
+        moduleJobs[BATTERY_JOB] = engineScope.launch {
+            batteryMonitor.batteryState(withPower).collect { b ->
+                _metricsState.value = _metricsState.value.copy(
+                    batteryTempC = resolveBatteryTempC(b.tempC, _metricsState.value.thermalBatteryC),
+                    batteryLevel = b.level,
+                    batteryVoltageMv = b.voltageMv,
+                    batteryCurrentMa = b.currentMa,
+                    powerWatts = b.powerWatts
+                )
+            }
+        }
+    }
+
     private fun toggleModule(key: String, enabled: Set<String>, block: suspend () -> Unit) {
         if (key in enabled) {
             if (moduleJobs[key]?.isActive == true) return
@@ -397,5 +418,6 @@ class MetricsEngine @Inject constructor(
     companion object {
         private const val MAX_FPS_HISTORY_SIZE = 60
         private const val MAX_SNAPSHOTS = 3600
+        private const val BATTERY_JOB = "battery_combined"
     }
 }
