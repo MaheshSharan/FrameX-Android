@@ -8,79 +8,78 @@ import androidx.core.app.NotificationCompat
 import com.framex.app.MainActivity
 import com.framex.app.R
 
-/**
- * Builds the single, persistent FrameX overlay notification.
- *
- * Stateless and side-effect free: given the current overlay visibility, it always returns
- * the same [Notification] content, so callers can rebuild-and-renotify on every state change
- * without duplicating notifications or leaking state into this class.
- *
- * Action wiring:
- *  - Body tap            -> always opens MainActivity.
- *  - Primary action       -> Start Overlay (when hidden) / Stop Overlay (when visible).
- *                            Never tears down the foreground service or cancels the notification.
- *  - Secondary action     -> Open App (when hidden) / Exit App (when visible).
- *                            Exit App is the only action that fully removes this notification.
- */
+/** Builds the persistent FrameX overlay notification from the current visibility state. */
 object OverlayNotificationBuilder {
 
-    fun build(context: Context, isOverlayVisible: Boolean): Notification {
-        val contentIntent = pendingActivityIntent(context)
-
-        val primaryAction = if (isOverlayVisible) {
-            action(
-                context = context,
-                icon = R.drawable.ic_action_stop,
-                label = context.getString(R.string.overlay_notif_action_stop),
-                broadcastAction = OverlayNotificationActionReceiver.ACTION_STOP_OVERLAY,
-                requestCode = REQUEST_CODE_PRIMARY
-            )
-        } else {
-            action(
-                context = context,
-                icon = R.drawable.ic_action_play,
-                label = context.getString(R.string.overlay_notif_action_start),
-                broadcastAction = OverlayNotificationActionReceiver.ACTION_START_OVERLAY,
-                requestCode = REQUEST_CODE_PRIMARY
-            )
-        }
-
-        val secondaryAction = if (isOverlayVisible) {
-            action(
-                context = context,
-                icon = R.drawable.ic_action_close,
-                label = context.getString(R.string.overlay_notif_action_exit),
-                broadcastAction = OverlayNotificationActionReceiver.ACTION_EXIT_APP,
-                requestCode = REQUEST_CODE_SECONDARY
-            )
-        } else {
-            action(
-                context = context,
-                icon = R.drawable.ic_action_dashboard,
-                label = context.getString(R.string.overlay_notif_action_open),
-                broadcastAction = OverlayNotificationActionReceiver.ACTION_OPEN_APP,
-                requestCode = REQUEST_CODE_SECONDARY
-            )
-        }
-
-        val title = if (isOverlayVisible) {
-            context.getString(R.string.overlay_notif_title_active)
-        } else {
-            context.getString(R.string.overlay_notif_title_stopped)
-        }
+    fun build(
+        context: Context,
+        isOverlayVisible: Boolean,
+        isTemporarilyHidden: Boolean = false
+    ): Notification {
+        val active = isOverlayVisible || isTemporarilyHidden
+        val title = if (active) R.string.overlay_notif_title_active else R.string.overlay_notif_title_stopped
 
         return NotificationCompat.Builder(context, OverlayService.CHANNEL_ID)
-            .setContentTitle(title)
+            .setContentTitle(context.getString(title))
             .setContentText(context.getString(R.string.overlay_notif_content_text))
             .setSmallIcon(R.drawable.ic_notification)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
             .setSilent(true)
-            .setContentIntent(contentIntent)
+            .setContentIntent(pendingActivityIntent(context))
             .setStyle(NotificationCompat.BigTextStyle().bigText(context.getString(R.string.overlay_notif_content_text)))
-            .addAction(primaryAction)
-            .addAction(secondaryAction)
+            .addAction(primaryAction(context, isOverlayVisible, isTemporarilyHidden))
+            .addAction(secondaryAction(context, active))
             .build()
+    }
+
+    private fun primaryAction(
+        context: Context,
+        isOverlayVisible: Boolean,
+        isTemporarilyHidden: Boolean
+    ): NotificationCompat.Action = when {
+        isOverlayVisible -> action(
+            context,
+            R.drawable.ic_action_close,
+            context.getString(R.string.overlay_notif_action_hide_temporarily),
+            OverlayNotificationActionReceiver.ACTION_TEMP_HIDE_OVERLAY,
+            REQUEST_CODE_PRIMARY
+        )
+        isTemporarilyHidden -> action(
+            context,
+            R.drawable.ic_action_play,
+            context.getString(R.string.overlay_notif_action_restore),
+            OverlayNotificationActionReceiver.ACTION_RESTORE_OVERLAY,
+            REQUEST_CODE_PRIMARY
+        )
+        else -> action(
+            context,
+            R.drawable.ic_action_play,
+            context.getString(R.string.overlay_notif_action_start),
+            OverlayNotificationActionReceiver.ACTION_START_OVERLAY,
+            REQUEST_CODE_PRIMARY
+        )
+    }
+
+    private fun secondaryAction(
+        context: Context,
+        isSessionActive: Boolean
+    ): NotificationCompat.Action = if (isSessionActive) {
+        action(
+            context,
+            R.drawable.ic_action_close,
+            context.getString(R.string.overlay_notif_action_exit),
+            OverlayNotificationActionReceiver.ACTION_EXIT_APP,
+            REQUEST_CODE_SECONDARY
+        )
+    } else {
+        action(
+            context,
+            R.drawable.ic_action_dashboard,
+            context.getString(R.string.overlay_notif_action_open),
+            OverlayNotificationActionReceiver.ACTION_OPEN_APP,
+            REQUEST_CODE_SECONDARY
+        )
     }
 
     private fun action(
@@ -104,7 +103,7 @@ object OverlayNotificationBuilder {
 
     private fun pendingActivityIntent(context: Context): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
         return PendingIntent.getActivity(
             context,

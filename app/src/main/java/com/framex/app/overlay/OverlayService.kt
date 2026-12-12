@@ -163,10 +163,11 @@ class OverlayService : Service() {
                 return START_NOT_STICKY
             }
             ACTION_HIDE_OVERLAY -> {
-                overlayManager.hideOverlay()
+                overlayManager.temporarilyHideOverlay()
             }
             ACTION_SHOW_OVERLAY -> {
-                overlayManager.showOverlay()
+                if (overlayManager.isTemporarilyHidden.value) overlayManager.restoreTemporarilyHiddenOverlay()
+                else overlayManager.showOverlay()
             }
             ACTION_START_LOG -> {
                 acquireSamplingWakeLock()
@@ -192,7 +193,8 @@ class OverlayService : Service() {
             overlayManager.isOverlayVisible.collect { isVisible ->
                 val notification = OverlayNotificationBuilder.build(
                     context = this@OverlayService,
-                    isOverlayVisible = isVisible
+                    isOverlayVisible = isVisible,
+                    isTemporarilyHidden = overlayManager.isTemporarilyHidden.value
                 )
                 val manager = getSystemService(NotificationManager::class.java)
                 manager.notify(NOTIFICATION_ID, notification)

@@ -5,6 +5,8 @@
     <string name="overlay_notif_content_text">Tap to open App</string>
     <string name="overlay_notif_action_start">Start Overlay</string>
     <string name="overlay_notif_action_stop">Stop Overlay</string>
+    <string name="overlay_notif_action_hide_temporarily">Hide Overlay</string>
+    <string name="overlay_notif_action_restore">Restore Overlay</string>
     <string name="overlay_notif_action_open">Open App</string>
     <string name="overlay_notif_action_exit">Exit App</string>
     <string name="quick_tile_overlay">FrameX Overlay</string>

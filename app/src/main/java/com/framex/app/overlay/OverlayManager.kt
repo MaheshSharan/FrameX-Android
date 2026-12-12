@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
@@ -41,6 +42,7 @@ import com.framex.app.gaming.LogStatus
 import com.framex.app.gaming.SystemAuditLogRepository
 import com.framex.app.utils.FrameXLog
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -64,15 +66,19 @@ class OverlayManager @Inject constructor(
     // Single source of truth for "is the overlay currently drawn on screen", independent of
     // whether OverlayService/its foreground notification is alive. The notification action
     // receiver observes this to decide which action set to render (Start vs Stop).
+    private val _isOverlayCollapsed = MutableStateFlow(false)
     private val _isOverlayVisible = MutableStateFlow(false)
     val isOverlayVisible: StateFlow<Boolean> = _isOverlayVisible.asStateFlow()
+
+    private val _isTemporarilyHidden = MutableStateFlow(false)
+    val isTemporarilyHidden: StateFlow<Boolean> = _isTemporarilyHidden.asStateFlow()
 
     fun onScreenOff() {
         overlayLifecycleOwner?.pause()
     }
 
     fun onScreenOn() {
-        if (composeView != null) {
+        if (composeView != null && !_isTemporarilyHidden.value) {
             overlayLifecycleOwner?.resume()
         }
     }
@@ -80,7 +86,8 @@ class OverlayManager @Inject constructor(
     fun showOverlay() {
         FrameXLog.d("Attempting to show overlay...")
         if (composeView != null) {
-            FrameXLog.d("Overlay already exists, returning.")
+            if (_isTemporarilyHidden.value) restoreTemporarilyHiddenOverlay()
+            else FrameXLog.d("Overlay already exists, returning.")
             return
         }
 
@@ -105,8 +112,18 @@ class OverlayManager @Inject constructor(
                     val bgColorIndex by settingsRepository.overlayBgColorIndex.collectAsStateWithLifecycle()
                     val borderColorIndex by settingsRepository.overlayBorderColorIndex.collectAsStateWithLifecycle()
                     val textColorIndex by settingsRepository.overlayTextColorIndex.collectAsStateWithLifecycle()
-                    val metricsState by metricsEngine.metricsState.collectAsStateWithLifecycle()
-                    
+                    val isCollapsed by _isOverlayCollapsed.collectAsStateWithLifecycle()
+                    val fpsHistory by metricsEngine.fpsHistory.collectAsStateWithLifecycle()
+                    val metricsState by produceState(
+                        initialValue = metricsEngine.metricsState.value,
+                        isCollapsed
+                    ) {
+                        while (true) {
+                            value = metricsEngine.metricsState.value
+                            delay(if (isCollapsed) 500L else 150L)
+                        }
+                    }
+
                     OverlayContent(
                         mode = mode,
                         enabledModules = enabledModules,
@@ -122,6 +139,9 @@ class OverlayManager @Inject constructor(
                         borderColorIndex = borderColorIndex,
                         textColorIndex = textColorIndex,
                         metricsState = metricsState,
+                        fpsHistory = fpsHistory,
+                        isCollapsed = isCollapsed,
+                        onToggleCollapse = { _isOverlayCollapsed.value = !_isOverlayCollapsed.value },
                         onDrag = { dx, dy ->
                             windowParams?.let { p ->
                                 dragAccumulatorX += dx
@@ -245,9 +265,46 @@ class OverlayManager @Inject constructor(
         }
     }
 
+    /**
+     * Temporarily removes only the WindowManager view while keeping service, metrics, and wake
+     * lock alive so restoring does not reset the session.
+     */
+    fun temporarilyHideOverlay() {
+        val view = composeView ?: return
+        if (_isTemporarilyHidden.value) return
+        try {
+            windowManager.removeView(view)
+            overlayLifecycleOwner?.pause()
+            _isTemporarilyHidden.value = true
+            _isOverlayVisible.value = false
+            auditLogRepository.addLog("Overlay: Temporarily Hidden", "Sampling service remains active", LogStatus.INFO)
+        } catch (e: Exception) {
+            FrameXLog.e("Failed to temporarily hide overlay", e)
+        }
+    }
+
+    /** Reattaches the retained view without resetting metrics or the session timer. */
+    fun restoreTemporarilyHiddenOverlay() {
+        val view = composeView ?: return
+        if (!_isTemporarilyHidden.value) return
+        val params = windowParams ?: return
+        try {
+            windowManager.addView(view, params)
+            overlayLifecycleOwner?.resume()
+            _isTemporarilyHidden.value = false
+            _isOverlayVisible.value = true
+            auditLogRepository.addLog("Overlay: Restored", "Existing sampling session retained", LogStatus.SUCCESS)
+        } catch (e: Exception) {
+            FrameXLog.e("Failed to restore temporarily hidden overlay", e)
+        }
+    }
+
     fun hideOverlay() {
         composeView?.let {
-            windowManager.removeView(it)
+            if (!_isTemporarilyHidden.value) {
+                runCatching { windowManager.removeView(it) }
+                    .onFailure { err -> FrameXLog.w("Overlay view was already detached", err) }
+            }
             overlayLifecycleOwner?.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
             composeView = null
             overlayLifecycleOwner = null
@@ -256,6 +313,7 @@ class OverlayManager @Inject constructor(
         dragAccumulatorX = 0f
         dragAccumulatorY = 0f
         _isOverlayVisible.value = false
+        _isTemporarilyHidden.value = false
         metricsEngine.setOverlayActive(false)
         auditLogRepository.addLog("Overlay: Hidden", "Overlay removed from WindowManager", LogStatus.INFO)
         metricsEngine.resetSessionTimer()
@@ -283,11 +341,13 @@ class OverlayManager @Inject constructor(
             windowParams?.let { params ->
                 params.x = targetX
                 params.y = targetY
-                composeView?.let { view ->
-                    try {
-                        windowManager.updateViewLayout(view, params)
-                    } catch (e: Exception) {
-                        com.framex.app.utils.FrameXLog.e("Failed to update window layout on orientation change", e)
+                if (!_isTemporarilyHidden.value) {
+                    composeView?.let { view ->
+                        try {
+                            windowManager.updateViewLayout(view, params)
+                        } catch (e: Exception) {
+                            com.framex.app.utils.FrameXLog.e("Failed to update window layout on orientation change", e)
+                        }
                     }
                 }
             }
@@ -318,6 +378,9 @@ fun OverlayContent(
     borderColorIndex: Int = 0,
     textColorIndex: Int = 0,
     metricsState: com.framex.app.metrics.MetricsState,
+    fpsHistory: List<Int> = emptyList(),
+    isCollapsed: Boolean = false,
+    onToggleCollapse: () -> Unit = {},
     onDrag: (Float, Float) -> Unit,
     onDragEnd: () -> Unit = {},
     onModeToggle: () -> Unit = {}
@@ -338,9 +401,15 @@ fun OverlayContent(
         borderColorIndex = borderColorIndex,
         textColorIndex = textColorIndex,
         metricsState = metricsState,
+        fpsHistory = fpsHistory,
+        isCollapsed = isCollapsed,
         modifier = Modifier
             .pointerInput(Unit) {
                 detectTapGestures(
+                    onTap = {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onToggleCollapse()
+                    },
                     onLongPress = {
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onModeToggle()

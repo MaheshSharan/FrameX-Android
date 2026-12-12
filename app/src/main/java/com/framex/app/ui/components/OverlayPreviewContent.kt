@@ -42,7 +42,8 @@ data class OverlayDisplayConfig(
     val borderColorIndex: Int = 0,
     val textColorIndex: Int = 0,
     val enabledModuleIcons: Set<String> = emptySet(),
-    val cpuHotWarningEnabled: Boolean = true
+    val cpuHotWarningEnabled: Boolean = true,
+    val isCollapsed: Boolean = false
 )
 
 private data class MetricRenderItem(
@@ -60,7 +61,8 @@ private const val COMPACT_SINGLE_ROW_MAX_ITEMS = 3
 fun OverlayPreviewContent(
     config: OverlayDisplayConfig,
     modifier: Modifier = Modifier,
-    metricsState: MetricsState? = null
+    metricsState: MetricsState? = null,
+    fpsHistory: List<Int> = emptyList()
 ) {
     OverlayPreviewContent(
         mode = config.mode,
@@ -76,7 +78,9 @@ fun OverlayPreviewContent(
         textColorIndex = config.textColorIndex,
         enabledModuleIcons = config.enabledModuleIcons,
         cpuHotWarningEnabled = config.cpuHotWarningEnabled,
+        isCollapsed = config.isCollapsed,
         metricsState = metricsState,
+        fpsHistory = fpsHistory,
         modifier = modifier
     )
 }
@@ -98,17 +102,20 @@ fun OverlayPreviewContent(
     textColorIndex: Int = 0,
     enabledModuleIcons: Set<String> = emptySet(),
     cpuHotWarningEnabled: Boolean = true,
-    metricsState: MetricsState? = null
+    metricsState: MetricsState? = null,
+    fpsHistory: List<Int> = emptyList(),
+    isCollapsed: Boolean = false
 ) {
     val activeList = remember(
         moduleOrder,
         enabledModules,
         metricsState,
         cpuHotWarningEnabled,
-        enabledModuleIcons
+        enabledModuleIcons,
+        isCollapsed
     ) {
         resolveMetricModuleOrder(moduleOrder)
-            .filter { enabledModules.contains(it.storageKey) }
+            .filter { if (isCollapsed) it.storageKey == "fps" else enabledModules.contains(it.storageKey) }
             .map { id ->
                 val info = METRIC_MODULE_REGISTRY.getValue(id)
                 val icon = resolveModuleIcon(id, metricsState)
@@ -155,9 +162,19 @@ fun OverlayPreviewContent(
             .clip(RoundedCornerShape(OVERLAY_CORNER_RADIUS))
             .background(effectiveBg)
             .overlayBorder(borderStyle, accentColor)
-            .padding(if (mode == "Minimal") (4 * textScale).dp else (8 * textScale).dp)
+            .padding(if (isCollapsed || mode == "Minimal") (5 * textScale).dp else (8 * textScale).dp)
     ) {
-        if (activeList.isEmpty()) {
+        if (isCollapsed) {
+            Text(
+                text = activeList.firstOrNull()?.displayValue ?: "--",
+                color = textValueColor,
+                fontSize = (18 * textScale).sp,
+                fontFamily = fontFamily,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false
+            )
+        } else if (activeList.isEmpty()) {
             EmptyModulesText(textScale, fontFamily)
         } else {
             when (mode) {
@@ -166,6 +183,12 @@ fun OverlayPreviewContent(
                         modifier = Modifier.widthIn(min = (130 * textScale).dp, max = (200 * textScale).dp),
                         verticalArrangement = Arrangement.spacedBy((6 * textScale).dp)
                     ) {
+                        if ("fps" in enabledModules && fpsHistory.size > 1) {
+                            FpsHistorySparkline(
+                                values = fpsHistory,
+                                modifier = Modifier.fillMaxWidth().height((30 * textScale).dp)
+                            )
+                        }
                         activeList.forEach { item ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),

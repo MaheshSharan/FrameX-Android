@@ -54,6 +54,14 @@ class OverlayNotificationActionReceiver : BroadcastReceiver() {
                 overlayManager.hideOverlay()
                 renotify(context)
             }
+            ACTION_TEMP_HIDE_OVERLAY -> {
+                overlayManager.temporarilyHideOverlay()
+                renotify(context)
+            }
+            ACTION_RESTORE_OVERLAY -> {
+                overlayManager.restoreTemporarilyHiddenOverlay()
+                renotify(context)
+            }
             ACTION_OPEN_APP -> {
                 openApp(context)
             }
@@ -67,7 +75,8 @@ class OverlayNotificationActionReceiver : BroadcastReceiver() {
     private fun renotify(context: Context) {
         val notification = OverlayNotificationBuilder.build(
             context = context,
-            isOverlayVisible = overlayManager.isOverlayVisible.value
+            isOverlayVisible = overlayManager.isOverlayVisible.value,
+            isTemporarilyHidden = overlayManager.isTemporarilyHidden.value
         )
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.notify(OverlayService.NOTIFICATION_ID, notification)
@@ -122,6 +131,8 @@ class OverlayNotificationActionReceiver : BroadcastReceiver() {
     companion object {
         const val ACTION_START_OVERLAY = "com.framex.app.ACTION_NOTIF_START_OVERLAY"
         const val ACTION_STOP_OVERLAY = "com.framex.app.ACTION_NOTIF_STOP_OVERLAY"
+        const val ACTION_TEMP_HIDE_OVERLAY = "com.framex.app.ACTION_NOTIF_TEMP_HIDE_OVERLAY"
+        const val ACTION_RESTORE_OVERLAY = "com.framex.app.ACTION_NOTIF_RESTORE_OVERLAY"
         const val ACTION_OPEN_APP = "com.framex.app.ACTION_NOTIF_OPEN_APP"
         const val ACTION_EXIT_APP = "com.framex.app.ACTION_NOTIF_EXIT_APP"
 
