@@ -48,10 +48,10 @@
     <string name="dashboard_theme_desc">Appearance</string>
     <string name="dashboard_performance_title">Performance</string>
     <string name="dashboard_performance_desc">Game mode</string>
-    <string name="dashboard_system_title">System Status</string>
+    <string name="dashboard_system_title">System</string>
     <string name="dashboard_system_ready">Ready</string>
     <string name="dashboard_system_setup_needed">Setup needed</string>
-    <string name="dashboard_thermal_title">Thermal diagnostics</string>
+    <string name="dashboard_thermal_title">Thermal</string>
     <string name="dashboard_thermal_desc">Track throttling</string>
     <string name="dashboard_hero_desc_ready">Start the overlay to see real-time FPS, CPU, GPU, RAM and more in your games.</string>
     <string name="dashboard_hero_desc_active">Overlay is currently active and gathering telemetry metrics.</string>
@@ -144,6 +144,8 @@
     <string name="perm_listener_title">Notification Listener</string>
     <string name="perm_listener_desc">Optional. Hides notifications that bypass Do Not Disturb</string>
     <string name="perm_listener_enable">Enable</string>
+    <string name="perm_accessibility_title">Game Detection Service</string>
+    <string name="perm_accessibility_desc">Event-driven window detection for Automatic Gaming Mode without a background notification</string>
     <string name="perm_granted_count">%1$d of %2$d</string>
     <string name="perm_why_title">Why are these needed?</string>
     <string name="perm_why_desc">FrameX reads system metrics through Shizuku or Root. Overlay access lets it draw the HUD over your game and notifications show its status. The rest unlock Gaming Mode features such as Do Not Disturb.</string>
@@ -216,7 +218,7 @@
 
     <!-- Sub-screen Titles and Actions -->
     <string name="about_legal_title">About &amp; Legal</string>
-    <string name="thermal_diagnostics_title">Thermal Diagnostics</string>
+    <string name="thermal_diagnostics_title">Thermal</string>
     <string name="thermal_card_cpu">CPU</string>
     <string name="thermal_card_gpu">GPU</string>
     <string name="thermal_card_skin">SKIN</string>
@@ -362,6 +364,23 @@
     <string name="cd_timeline_window_label">Timeline span</string>
     <string name="cd_metric_chart_summary">%1$s chart, current %2$s %3$s, minimum %4$s %3$s, maximum %5$s %3$s</string>
     <string name="cd_gauge_summary">%1$s gauge, current %2$s</string>
+
+    <!-- Automatic Gaming Mode -->
+    <string name="auto_gaming_service_label">FrameX Auto Gaming Detection</string>
+    <string name="auto_gaming_service_desc">Detects when a selected game opens or closes to toggle Gaming Mode automatically without background polling or persistent notifications.</string>
+    <string name="gamefeatures_title">AUTO GAMING MODE</string>
+    <string name="gamefeatures_auto_title">Automatic Gaming Mode</string>
+    <string name="gamefeatures_auto_desc">Turn Gaming Mode on when one of your games opens and off after you leave it.</string>
+    <string name="gamefeatures_needs_games">Add at least one game in Performance so there is something to watch for.</string>
+    <string name="gamefeatures_need_accessibility">Needs the Game Detection accessibility service to detect when a game opens.</string>
+    <string name="gamefeatures_need_generic">A permission is missing.</string>
+    <string name="gamefeatures_grant">Enable</string>
+    <string name="auto_gaming_activated_banner">FrameX Gaming Mode Activated</string>
+
+    <!-- Seasonal Holiday Effects -->
+    <string name="seasonal_section_title">SEASONAL EFFECTS</string>
+    <string name="seasonal_toggle_title">Holiday Theme</string>
+    <string name="seasonal_toggle_desc">Snowfall, string lights, and festive logo through Jan 2.</string>
 
     <!-- Additional Service & Performance Toast Strings -->
 </resources>

@@ -3,7 +3,6 @@ package com.framex.app.ui.screens.dashboard.components
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -22,11 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.framex.app.R
+import com.framex.app.ui.seasonal.FrameXLogo
 
 @Composable
 fun DashboardHeader(
@@ -49,12 +48,10 @@ fun DashboardHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(
-                painter = painterResource(id = R.drawable.framex_logo),
+            FrameXLogo(
                 contentDescription = stringResource(R.string.cd_app_logo),
-                modifier = Modifier
-                    .size(36.dp)
-                    .graphicsLayer(scaleX = 1.40f, scaleY = 1.40f)
+                vectorScale = 1.40f,
+                modifier = Modifier.size(36.dp)
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(

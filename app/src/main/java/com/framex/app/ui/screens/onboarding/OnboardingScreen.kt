@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.framex.app.R
+import com.framex.app.ui.seasonal.FrameXLogo
 import com.framex.app.permissions.AppPermission
 import com.framex.app.ui.screens.onboarding.components.OnboardingEssentialsPage
 import com.framex.app.ui.screens.onboarding.components.OnboardingPageIndicator
@@ -60,12 +61,10 @@ fun OnboardingScreen(
                 .padding(horizontal = 24.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.framex_logo),
+            FrameXLogo(
                 contentDescription = stringResource(R.string.cd_app_logo),
-                modifier = Modifier
-                    .size(32.dp)
-                    .graphicsLayer(scaleX = 1.40f, scaleY = 1.40f)
+                vectorScale = 1.40f,
+                modifier = Modifier.size(32.dp)
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(

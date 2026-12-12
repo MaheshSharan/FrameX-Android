@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.framex.app.R
+import com.framex.app.ui.seasonal.FrameXLogo
 import com.framex.app.ui.components.FrameXTopBar
 import com.framex.app.ui.screens.about.AboutHeroCache
 
@@ -193,16 +194,13 @@ private fun HeroBrandingContent(
             modifier = Modifier
                 .size(76.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFF0F1015))
-                .border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(20.dp)),
+                .background(Color(0xFF0F1015)),
             contentAlignment = Alignment.Center
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.framex_logo),
+            FrameXLogo(
                 contentDescription = "FrameX Logo",
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer(scaleX = 1.70f, scaleY = 1.70f)
+                vectorScale = 1.70f,
+                modifier = Modifier.fillMaxSize()
             )
         }
 

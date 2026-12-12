@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +31,8 @@ import com.framex.app.ui.screens.dashboard.components.LiveFpsSparklineCard
 import com.framex.app.ui.screens.dashboard.components.QuickAccessGrid
 import com.framex.app.ui.screens.dashboard.components.RecentSessionsSection
 import com.framex.app.ui.screens.dashboard.components.ToolsSection
+import com.framex.app.ui.seasonal.HolidayLightsBar
+import com.framex.app.ui.seasonal.SnowfallOverlay
 import com.framex.app.ui.theme.FrameXMotion
 import com.framex.app.ui.theme.FrameXSpacing
 
@@ -63,6 +67,8 @@ fun DashboardScreen(
             .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.TopCenter
     ) {
+        SnowfallOverlay(flakeCount = 26)
+
         Column(
             modifier = Modifier
                 .widthIn(max = FrameXSpacing.MaxContentWidth)
@@ -70,6 +76,12 @@ fun DashboardScreen(
         ) {
             DashboardHeader(
                 onNavigateToAbout = onNavigateToAbout
+            )
+
+            HolidayLightsBar(
+                modifier = Modifier
+                    .padding(horizontal = 20.dp)
+                    .offset(y = (-12).dp)
             )
 
             AnimatedVisibility(

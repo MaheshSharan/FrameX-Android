@@ -31,6 +31,8 @@ import com.framex.app.ui.screens.about.components.LegalDialogType
 import com.framex.app.ui.screens.about.components.LegalInfoDialog
 import com.framex.app.ui.screens.about.components.LegalListCard
 import com.framex.app.ui.screens.about.components.PrivacyCommitmentCard
+import com.framex.app.ui.screens.about.components.SeasonalEffectsCard
+import com.framex.app.ui.seasonal.SeasonalConfig
 import com.framex.app.ui.theme.FrameXSpacing
 
 /**
@@ -44,7 +46,8 @@ fun AboutScreen(
     onEvent: (AboutUiEvent) -> Unit,
     onNavigateBack: () -> Unit,
     onOpenUrl: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    gameFeatures: @Composable () -> Unit = {}
 ) {
     var activeLegalDialog by remember { mutableStateOf<LegalDialogType?>(null) }
 
@@ -89,6 +92,19 @@ fun AboutScreen(
                 CreatorCard(
                     onOpenUrl = onOpenUrl
                 )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Hosted by the caller so this screen stays free of view models.
+                gameFeatures()
+
+                if (SeasonalConfig.isChristmasSeason()) {
+                    Spacer(modifier = Modifier.height(24.dp))
+                    SeasonalEffectsCard(
+                        enabled = state.seasonalEffectsEnabled,
+                        onToggle = { onEvent(AboutUiEvent.SetSeasonalEffects(it)) }
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(24.dp))
 

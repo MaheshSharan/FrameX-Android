@@ -14,6 +14,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.framex.app.ui.screens.gamefeatures.GameFeaturesRoute
 import com.framex.app.update.DownloadState
 
 @Composable
@@ -81,6 +82,7 @@ fun AboutRoute(
                 context.startActivity(intent)
             }
         },
-        modifier = modifier
+        modifier = modifier,
+        gameFeatures = { GameFeaturesRoute() }
     )
 }

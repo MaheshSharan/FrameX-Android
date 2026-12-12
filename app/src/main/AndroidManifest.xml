@@ -53,7 +53,11 @@
             android:name=".overlay.OverlayService"
             android:exported="false"
             android:foregroundServiceType="specialUse"
-            android:stopWithTask="false" />
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Displays a real-time floating FPS, CPU, memory, and thermal performance overlay on top of games and apps." />
+        </service>
 
         <!-- System Quick Settings Tile for FrameX Overlay -->
         <service
@@ -88,6 +92,23 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Aggressive background process suspension and RAM optimization to maximize gaming performance. Uses Shizuku ADB bridge to suspend OEM bloatware and revoke background execution permissions." />
+        </service>
+
+        <!--
+            Event-driven Accessibility Service for Automatic Gaming Mode.
+            Zero persistent notification and zero background polling.
+        -->
+        <service
+            android:name=".autogaming.GameDetectionAccessibilityService"
+            android:exported="false"
+            android:label="@string/auto_gaming_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/game_detection_service_config" />
         </service>
 
         <!--

@@ -11,6 +11,7 @@ import android.os.Process
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.framex.app.autogaming.GameDetectionAccessibilityService
 import com.framex.app.privilege.PrivilegeManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -65,6 +66,8 @@ class PermissionsManager @Inject constructor(
             ?.isNotificationPolicyAccessGranted == true
         AppPermission.NOTIF_LISTENER ->
             NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
+        AppPermission.ACCESSIBILITY ->
+            GameDetectionAccessibilityService.isEnabled(context)
     }
 
     private fun hasNotificationPermission(): Boolean =

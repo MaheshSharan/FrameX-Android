@@ -16,6 +16,7 @@ import com.framex.app.privilege.PrivilegeManager
 import com.framex.app.utils.FrameXLog
 import com.framex.app.utils.ShellSanitizer
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -70,6 +71,7 @@ class GamingModeEngine @Inject constructor(
     internal val recoveryScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val recoveryCoordinator = GamingRecoveryCoordinator(context, privilegeManager, settingsRepository)
     private val engineMutex = Mutex()
+    private val recoverySettled = CompletableDeferred<Unit>()
 
     private val _state = MutableStateFlow<GamingModeState>(GamingModeState.Idle)
     val state: StateFlow<GamingModeState> = _state.asStateFlow()
@@ -175,10 +177,17 @@ class GamingModeEngine @Inject constructor(
             recoveryCoordinator.watch(
                 isSessionActive = { _isSessionActive.value },
                 disable = { disableGamingMode() },
-                legacyCleanup = { gamingDeviceReset.performLegacyCleanupIfNeeded() }
+                legacyCleanup = { gamingDeviceReset.performLegacyCleanupIfNeeded() },
+                onSettled = { recoverySettled.complete(Unit) }
             )
         }
     }
+
+    /**
+     * Suspends until the first recovery pass has finished. A session started automatically must
+     * wait for it, or recovery could tear down the session it has just started.
+     */
+    suspend fun awaitRecoverySettled() = recoverySettled.await()
 
     suspend fun enableGamingMode(
         whitelist: Set<String> = settingsRepository.gamingModeWhitelist.value

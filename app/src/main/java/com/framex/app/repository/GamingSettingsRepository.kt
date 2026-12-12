@@ -49,6 +49,11 @@ class GamingSettingsRepository @Inject constructor(
     )
     val isGamingModeActiveFlow: StateFlow<Boolean> = _isGamingModeActiveFlow.asStateFlow()
 
+    private val _autoGameModeEnabled = MutableStateFlow(
+        store.getBoolean(KEY_AUTO_GAME_MODE, false)
+    )
+    val autoGameModeEnabled: StateFlow<Boolean> = _autoGameModeEnabled.asStateFlow()
+
     init {
         store.observeKey("gaming_settings") { prefs ->
             prefs[stringSetPreferencesKey("gaming_mode_whitelist")]?.let { _gamingModeWhitelist.value = it }
@@ -58,6 +63,7 @@ class GamingSettingsRepository @Inject constructor(
             prefs[booleanPreferencesKey("remember_live_app_choices")]?.let { _rememberLiveAppChoices.value = it }
             prefs[booleanPreferencesKey("has_seen_deep_freeze_notice")]?.let { _hasSeenDeepFreezeNotice.value = it }
             prefs[booleanPreferencesKey("is_gaming_mode_active")]?.let { _isGamingModeActiveFlow.value = it }
+            prefs[booleanPreferencesKey(KEY_AUTO_GAME_MODE)]?.let { _autoGameModeEnabled.value = it }
         }
     }
 
@@ -205,6 +211,11 @@ class GamingSettingsRepository @Inject constructor(
         }
     }
 
+    fun setAutoGameModeEnabled(enabled: Boolean) {
+        _autoGameModeEnabled.value = enabled
+        store.putBoolean(KEY_AUTO_GAME_MODE, enabled)
+    }
+
     fun getGameConfigBoostRam(pkg: String): Boolean =
         store.getBoolean("game_config_${pkg}_boost_ram", true)
 
@@ -216,6 +227,7 @@ class GamingSettingsRepository @Inject constructor(
         private const val KEY_GAMING_BASELINES = "gaming_command_baselines"
         private const val KEY_ACTIVE_GAME_PACKAGE = "gaming_active_game_package"
         private const val KEY_ACTIVE_GAME_UID = "gaming_active_game_uid"
+        private const val KEY_AUTO_GAME_MODE = "auto_game_mode_enabled"
         private const val BASELINE_SEPARATOR = '\u0001'
         private const val NO_UID = -1
     }

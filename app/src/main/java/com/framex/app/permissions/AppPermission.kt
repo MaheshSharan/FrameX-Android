@@ -10,7 +10,8 @@ enum class AppPermission {
     BATTERY_OPT,
     WRITE_SETTINGS,
     DND,
-    NOTIF_LISTENER;
+    NOTIF_LISTENER,
+    ACCESSIBILITY;
 
     companion object {
         /** Needed before the overlay is useful; every screen uses this one definition of "ready". */

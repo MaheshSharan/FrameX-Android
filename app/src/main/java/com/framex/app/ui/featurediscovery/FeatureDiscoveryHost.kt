@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -27,8 +27,8 @@ fun FeatureDiscoveryHost(
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
-    val guideState by viewModel.guideState.collectAsState()
-    val completionEvent by viewModel.completionEvent.collectAsState()
+    val guideState by viewModel.guideState.collectAsStateWithLifecycle()
+    val completionEvent by viewModel.completionEvent.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel) {
         viewModel.effect.collect { effect ->

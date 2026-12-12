@@ -5,7 +5,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Facade delegating preference operations to the four domain-scoped DataStore repositories:
+ * Facade delegating preference operations to the domain-scoped DataStore repositories:
  * [OverlaySettingsRepository], [GamingSettingsRepository],
  * [ExecutionCenterSettingsRepository], and [AppPreferencesRepository].
  */
@@ -121,9 +121,15 @@ class SettingsRepository @Inject constructor(
     // --- App Preferences domain ---
     val isOnboardingCompleted: StateFlow<Boolean> get() = appPrefs.isOnboardingCompleted
     val autoUpdateCheckEnabled: StateFlow<Boolean> get() = appPrefs.autoUpdateCheckEnabled
+    val seasonalEffectsEnabled: StateFlow<Boolean> get() = appPrefs.seasonalEffectsEnabled
 
     fun setOnboardingCompleted(completed: Boolean) = appPrefs.setOnboardingCompleted(completed)
     fun setAutoUpdateCheckEnabled(enabled: Boolean) = appPrefs.setAutoUpdateCheckEnabled(enabled)
+    fun setSeasonalEffectsEnabled(enabled: Boolean) = appPrefs.setSeasonalEffectsEnabled(enabled)
+
+    val autoGameModeEnabled: StateFlow<Boolean> get() = gaming.autoGameModeEnabled
+
+    fun setAutoGameModeEnabled(enabled: Boolean) = gaming.setAutoGameModeEnabled(enabled)
 
     suspend fun awaitSettingsLoaded() = appPrefs.awaitLoaded()
     suspend fun flushRecoveryWrites() = gaming.flushWrites()

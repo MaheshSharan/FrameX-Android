@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import com.framex.app.R
 import com.framex.app.ui.components.SignatureMismatchDialog
 import com.framex.app.ui.components.UpdateDialog
+import com.framex.app.ui.seasonal.SnowfallOverlay
 import com.framex.app.ui.screens.splash.components.SplashAnimatedLogo
 import com.framex.app.ui.screens.splash.components.SplashProgressSection
 import kotlinx.coroutines.delay
@@ -78,6 +79,8 @@ fun SplashScreen(
             .background(SplashBackgroundColor),
         contentAlignment = Alignment.Center
     ) {
+        SnowfallOverlay(flakeCount = 22)
+
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center

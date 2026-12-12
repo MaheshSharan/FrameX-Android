@@ -1,14 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.6.1
 
 ### Fixed
 - **Apps not suspended when Gaming Mode activates.** Messengers, browsers, AI apps and VPN clients were kept running because FrameX protected every app that could handle SMS, voice assistant or VPN requests, not just the one you chose. Now only the app that actually holds each role is kept, and a VPN client is kept only while a VPN is connected.
-
 - **Ghost overlay border looked the same as the others.** Ghost is now a dashed outline, so it is clearly different from Accent, Subtle and None. The Overlay screen preview also shows your saved background, border and text style.
 - **Battery temperature on the Thermal screen.** Time with no reading now shows as a gap in the charts instead of a drop to zero, a thermal-service reading fills in when the battery reports none, and the screen keeps the same width as other screens.
 
 ### Added
+- **Automatic Gaming Mode.** Optional and off by default. Enable it in About > Auto Gaming Mode and grant the event-driven Accessibility service to turn Gaming Mode on when a selected game opens (with a brief `"FrameX Gaming Mode Activated"` overlay banner) and off 10 seconds after you leave, with zero background polling and no persistent watchdog notification. A session you started by hand is never stopped, and one you stop by hand is not restarted until you reopen the game. Closes #123.
+- **Seasonal Holiday Theme.** Subtle Christmas touches (Santa-hat logo, falling snowflakes on Splash and Dashboard, and hanging string lights under the Dashboard header) active through January 2, with a toggle in About > Seasonal Effects.
 - **Switch apps while Gaming Mode runs.** In App Whitelist and the Deep Freeze list, switch an app off to suspend it now or on to bring it back, without restarting Gaming Mode. Apps that are still running sit at the top.
 - **Remember my choices.** A checkbox under the lists saves your live switches for the next activation. Leave it off to keep changes to the current session.
 - **Switches for default apps.** The default SMS, phone, home, browser, assistant, keyboard, accessibility, autofill and active VPN apps now have a switch too. FrameX keeps them running by default and shows a warning before you suspend one.

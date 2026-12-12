@@ -6,6 +6,7 @@ import com.framex.app.utils.FrameXLog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.roundToInt
@@ -60,16 +61,20 @@ class PingMonitor @Inject constructor(
     }
 
     private fun executePing(): String {
+        var process: Process? = null
         return try {
-            val process = Runtime.getRuntime().exec("ping -c 1 -w 2 8.8.8.8")
-            try {
-                process.inputStream.bufferedReader().use { it.readText() }
-            } finally {
-                process.destroy()
+            process = Runtime.getRuntime().exec(arrayOf("ping", "-c", "1", "-w", "2", "8.8.8.8"))
+            if (!process.waitFor(4, TimeUnit.SECONDS)) {
+                process.destroyForcibly()
+                FrameXLog.w("executePing timed out")
+                return ""
             }
+            process.inputStream.bufferedReader().use { it.readText() }
         } catch (e: Exception) {
             FrameXLog.w("executePing failed", e)
             ""
+        } finally {
+            process?.destroy()
         }
     }
 }

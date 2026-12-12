@@ -16,51 +16,73 @@ internal class GamingRecoveryCoordinator(
     private val privilegeManager: PrivilegeManager,
     private val settingsRepository: SettingsRepository
 ) {
+    private var triedRecordedBackend = false
+
+    /**
+     * [onSettled] runs after every pass, including passes that found nothing to recover, so a
+     * caller can wait for the first one before starting a session of its own.
+     */
     suspend fun watch(
+        isSessionActive: () -> Boolean,
+        disable: suspend () -> Unit,
+        legacyCleanup: suspend () -> Unit,
+        onSettled: () -> Unit = {}
+    ) {
+        settingsRepository.awaitSettingsLoaded()
+        privilegeManager.isReady.collect { ready ->
+            try {
+                reconcile(ready, isSessionActive, disable, legacyCleanup)
+            } finally {
+                onSettled()
+            }
+        }
+    }
+
+    private suspend fun reconcile(
+        ready: Boolean,
         isSessionActive: () -> Boolean,
         disable: suspend () -> Unit,
         legacyCleanup: suspend () -> Unit
     ) {
-        settingsRepository.awaitSettingsLoaded()
-        var triedRecordedBackend = false
-        privilegeManager.isReady.collect { ready ->
-            val wasActive = settingsRepository.isGamingModeActive()
-            val hasBaselines = settingsRepository.getGamingBaselines().isNotEmpty()
-            val affected = settingsRepository.getGamingAffectedPackages()
+        val wasActive = settingsRepository.isGamingModeActive()
+        val hasBaselines = settingsRepository.getGamingBaselines().isNotEmpty()
+        val affected = settingsRepository.getGamingAffectedPackages()
 
-            if (!wasActive && !hasBaselines && affected.isEmpty()) {
-                return@collect
-            }
+        if (!wasActive && !hasBaselines && affected.isEmpty()) return
+        if (isSessionActive()) return
 
-            if (isSessionActive()) {
-                return@collect
-            }
+        // Undo through the backend that applied the changes, not the one selected now.
+        val recorded = settingsRepository.getGamingAppliedVia()
+        val current = privilegeManager.currentMode.value
+        if (recorded != null && recorded != current) {
+            recoverThroughRecordedBackend(recorded, disable, legacyCleanup)
+            return
+        }
 
-            // Undo through the backend that applied the changes, not the one selected now.
-            val recorded = settingsRepository.getGamingAppliedVia()
-            val current = privilegeManager.currentMode.value
-            if (recorded != null && recorded != current) {
-                if (triedRecordedBackend) return@collect
-                triedRecordedBackend = true
-                FrameXLog.w("Recovering Gaming Mode through recorded backend ${recorded.key}", tag = TAG)
-                val recovered = privilegeManager.runWithBackend(recorded) {
-                    disable()
-                    legacyCleanup()
-                    true
-                }
-                if (recovered != true || settingsRepository.isGamingModeActive()) {
-                    GamingNotificationHelper.showRecoveryNotification(context)
-                }
-                return@collect
-            }
+        if (ready) {
+            FrameXLog.w("Recovering interrupted Gaming Mode session via the selected privilege backend", tag = TAG)
+            disable()
+            legacyCleanup()
+        } else {
+            GamingNotificationHelper.showRecoveryNotification(context)
+        }
+    }
 
-            if (ready) {
-                FrameXLog.w("Recovering interrupted Gaming Mode session via the selected privilege backend", tag = TAG)
-                disable()
-                legacyCleanup()
-            } else {
-                GamingNotificationHelper.showRecoveryNotification(context)
-            }
+    private suspend fun recoverThroughRecordedBackend(
+        recorded: PrivilegeMode,
+        disable: suspend () -> Unit,
+        legacyCleanup: suspend () -> Unit
+    ) {
+        if (triedRecordedBackend) return
+        triedRecordedBackend = true
+        FrameXLog.w("Recovering Gaming Mode through recorded backend ${recorded.key}", tag = TAG)
+        val recovered = privilegeManager.runWithBackend(recorded) {
+            disable()
+            legacyCleanup()
+            true
+        }
+        if (recovered != true || settingsRepository.isGamingModeActive()) {
+            GamingNotificationHelper.showRecoveryNotification(context)
         }
     }
 

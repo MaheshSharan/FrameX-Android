@@ -15,6 +15,7 @@ data class AboutUiState(
     val versionName: String = "",
     val versionCode: Long = 0L,
     val autoUpdateEnabled: Boolean = false,
+    val seasonalEffectsEnabled: Boolean = true,
     val isCheckingUpdate: Boolean = false,
     val statusMessage: String? = null,
     val updateInfoState: AppUpdateInfo? = null,
@@ -41,6 +42,7 @@ data class AboutUiState(
 
 sealed interface AboutUiEvent {
     data class SetAutoUpdateCheck(val enabled: Boolean) : AboutUiEvent
+    data class SetSeasonalEffects(val enabled: Boolean) : AboutUiEvent
     data object CheckForUpdates : AboutUiEvent
     data class SelectExecutionCenterTab(val tab: ExecutionCenterTab) : AboutUiEvent
     data class SetDisableThermalThrottling(val enabled: Boolean) : AboutUiEvent

@@ -21,6 +21,11 @@ class AppPreferencesRepository @Inject constructor(
     )
     val autoUpdateCheckEnabled: StateFlow<Boolean> = _autoUpdateCheckEnabled.asStateFlow()
 
+    private val _seasonalEffectsEnabled = MutableStateFlow(
+        store.getBoolean("seasonal_effects_enabled", true)
+    )
+    val seasonalEffectsEnabled: StateFlow<Boolean> = _seasonalEffectsEnabled.asStateFlow()
+
     init {
         store.observeKey("app_preferences") { prefs ->
             prefs[booleanPreferencesKey("onboarding_completed")]?.let {
@@ -28,6 +33,9 @@ class AppPreferencesRepository @Inject constructor(
             }
             prefs[booleanPreferencesKey("auto_update_check_enabled")]?.let {
                 _autoUpdateCheckEnabled.value = it
+            }
+            prefs[booleanPreferencesKey("seasonal_effects_enabled")]?.let {
+                _seasonalEffectsEnabled.value = it
             }
         }
     }
@@ -40,6 +48,11 @@ class AppPreferencesRepository @Inject constructor(
     fun setAutoUpdateCheckEnabled(enabled: Boolean) {
         _autoUpdateCheckEnabled.value = enabled
         store.putBoolean("auto_update_check_enabled", enabled)
+    }
+
+    fun setSeasonalEffectsEnabled(enabled: Boolean) {
+        _seasonalEffectsEnabled.value = enabled
+        store.putBoolean("seasonal_effects_enabled", enabled)
     }
 
     fun isFeatureDiscoveryGloballyDismissed(): Boolean {

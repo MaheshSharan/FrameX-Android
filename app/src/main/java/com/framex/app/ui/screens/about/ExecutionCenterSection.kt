@@ -274,7 +274,7 @@ private fun CommonCommandsTab(
         if (ExecutionCenterCapabilities.RAM_TRIM in state.capableCommandIds) {
             CommandToggleCard(
                 title = "RAM Cache Pre-Trimming",
-                commandSummary = "• 'pm trim-caches', 'am compact background', 'cmd pinner repin'\n• Halts background cache bloat before match render loop",
+                commandSummary = "• 'pm trim-caches', 'am kill-all', 'cmd pinner repin'\n• Halts background cache bloat before match render loop",
                 statusText = if (state.ramCachePreTrimEnabled) "Pre-Trim Active" else "Trim Skipped",
                 statusColor = if (state.ramCachePreTrimEnabled) Color(0xFF10B981) else Color.Gray,
                 isChecked = state.ramCachePreTrimEnabled,

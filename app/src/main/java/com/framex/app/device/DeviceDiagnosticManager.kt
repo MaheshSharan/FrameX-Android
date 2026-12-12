@@ -4,6 +4,7 @@ import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.BufferedReader
 import java.io.InputStreamReader
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -41,11 +42,19 @@ open class DeviceDiagnosticManager @Inject constructor(
     }
 
     private fun readSystemProperty(key: String): String {
+        var process: Process? = null
         return try {
-            val process = Runtime.getRuntime().exec(arrayOf("getprop", key))
+            process = Runtime.getRuntime().exec(arrayOf("getprop", key))
+            val completed = process.waitFor(2, TimeUnit.SECONDS)
+            if (!completed) {
+                process.destroyForcibly()
+                return ""
+            }
             BufferedReader(InputStreamReader(process.inputStream)).use { it.readLine().orEmpty().trim() }
         } catch (_: Exception) {
             ""
+        } finally {
+            process?.destroy()
         }
     }
 }
