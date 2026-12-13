@@ -42,6 +42,14 @@ jobs:
       - name: Lint, unit tests, debug build
         run: ./gradlew lint testDebugUnitTest assembleDebug --stacktrace
 
+      - name: Upload debug APK
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: framex-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+
       - name: Upload reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
