@@ -8,6 +8,8 @@ import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -29,14 +31,14 @@ fun OptimizationSlidersSection(
 ) {
     Column(modifier = modifier.padding(horizontal = 24.dp)) {
         Text(
-            "OPTIMIZATION",
+            stringResource(R.string.perf_opt_section),
             style = MaterialTheme.typography.labelSmall,
             color = Color.Gray,
             modifier = Modifier.padding(bottom = 12.dp, start = 4.dp)
         )
 
         SwipeToActivate(
-            text = "SWIPE TO BOOST MEMORY",
+            text = stringResource(R.string.perf_swipe_boost_ram),
             icon = Icons.Default.Bolt,
             palette = SliderEffects.SliderPalette.fromPrimary(MaterialTheme.colorScheme.primary),
             isBusy = isBoostingRam,
@@ -47,26 +49,26 @@ fun OptimizationSlidersSection(
         Spacer(modifier = Modifier.height(14.dp))
 
         SwipeToActivate(
-            text = "SWIPE TO CHECK PING",
+            text = stringResource(R.string.perf_swipe_check_ping),
             icon = Icons.Default.SettingsInputAntenna,
             palette = SliderEffects.SliderPalette.NetworkPing,
             isBusy = isOptimizingNet,
             showResult = showPingResult,
-            busyText = "CHECKING…",
-            resultText = "CHECKED",
+            busyText = stringResource(R.string.perf_swipe_checking),
+            resultText = stringResource(R.string.perf_swipe_checked),
             onActivated = onCheckPing
         )
 
         Spacer(modifier = Modifier.height(14.dp))
 
         SwipeToActivate(
-            text = "SWIPE TO RESET DEVICE DEFAULTS",
+            text = stringResource(R.string.perf_swipe_reset_defaults),
             icon = Icons.Default.RestoreFromTrash,
             palette = SliderEffects.SliderPalette.ResetDefaults,
             isBusy = isResettingDefaults,
             showResult = showResetResult,
-            busyText = "RESETTING…",
-            resultText = "RESET DONE",
+            busyText = stringResource(R.string.perf_swipe_resetting),
+            resultText = stringResource(R.string.perf_swipe_reset_done),
             onActivated = onResetDefaults
         )
 

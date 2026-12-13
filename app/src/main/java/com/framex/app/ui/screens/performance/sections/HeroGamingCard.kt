@@ -34,6 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -132,7 +133,7 @@ fun HeroGamingCard(
                                 horizontalAlignment = Alignment.Start
                             ) {
                                 Text(
-                                    text = "Gaming Mode Active",
+                                    text = stringResource(R.string.perf_hero_active_title),
                                     style = MaterialTheme.typography.titleLarge.copy(
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 24.sp
@@ -141,9 +142,13 @@ fun HeroGamingCard(
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 val activeSubtext = if (activeSession != null) {
-                                    "${activeSession.summary.totalApplied} optimizations applied • ${activeSession.suspendedAppsCount} apps suspended"
+                                    stringResource(
+                                        R.string.perf_hero_active_stats,
+                                        activeSession.summary.totalApplied,
+                                        activeSession.suspendedAppsCount
+                                    )
                                 } else {
-                                    "System optimizations active and monitoring performance."
+                                    stringResource(R.string.perf_hero_active_sub)
                                 }
                                 Text(
                                     text = activeSubtext,
@@ -158,7 +163,7 @@ fun HeroGamingCard(
                                 horizontalAlignment = Alignment.Start
                             ) {
                                 Text(
-                                    text = "Gaming Mode",
+                                    text = stringResource(R.string.perf_hero_standby_title),
                                     style = MaterialTheme.typography.headlineMedium.copy(
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 26.sp
@@ -167,7 +172,7 @@ fun HeroGamingCard(
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Optimize system performance, prioritize games, and reduce background load.",
+                                    text = stringResource(R.string.perf_hero_standby_sub),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                                     color = Color.LightGray.copy(alpha = 0.80f)
                                 )
@@ -229,7 +234,7 @@ private fun HeroConsoleHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "PERFORMANCE ENGINE",
+            text = stringResource(R.string.perf_engine_header),
             style = MaterialTheme.typography.labelSmall.copy(
                 letterSpacing = 1.2.sp,
                 fontWeight = FontWeight.Bold
@@ -264,13 +269,15 @@ private fun ConsoleStatusBadge(
         else -> Color.Gray
     }
 
-    val badgeLabel = when {
-        isActive -> "ACTIVE"
-        gamingState is GamingModeState.Enabling -> "TUNING"
-        gamingState is GamingModeState.Disabling -> "REVERTING"
-        gamingState is GamingModeState.Error -> "ERROR"
-        else -> "STANDBY"
-    }
+    val badgeLabel = stringResource(
+        when {
+            isActive -> R.string.perf_status_active
+            gamingState is GamingModeState.Enabling -> R.string.perf_status_tuning
+            gamingState is GamingModeState.Disabling -> R.string.perf_status_reverting
+            gamingState is GamingModeState.Error -> R.string.perf_status_error
+            else -> R.string.perf_status_standby
+        }
+    )
 
     Box(
         modifier = modifier
@@ -331,7 +338,7 @@ private fun ErrorBannerAlert(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = (gamingState as? GamingModeState.Error)?.message ?: "Operation failed",
+                    text = (gamingState as? GamingModeState.Error)?.message ?: stringResource(R.string.perf_op_failed),
                     color = primaryRed,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
@@ -378,7 +385,9 @@ private fun HeroActionButton(
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = if (gamingState is GamingModeState.Enabling) "Activating Gaming Mode…" else "Restoring System…",
+                text = stringResource(
+                    if (gamingState is GamingModeState.Enabling) R.string.perf_btn_activating else R.string.perf_btn_restoring
+                ),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 0.5.sp
@@ -401,7 +410,7 @@ private fun HeroActionButton(
             Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(FrameXSpacing.Small))
             Text(
-                text = "Deactivate Gaming Mode",
+                text = stringResource(R.string.perf_btn_deactivate),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
@@ -423,7 +432,7 @@ private fun HeroActionButton(
             Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(FrameXSpacing.Small))
             Text(
-                text = "Retry Deactivation",
+                text = stringResource(R.string.perf_btn_retry_deactivate),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
@@ -452,7 +461,7 @@ private fun HeroActionButton(
             )
             Spacer(modifier = Modifier.width(FrameXSpacing.Small))
             Text(
-                text = if (canActivate) "Activate Gaming Mode" else "Complete setup first",
+                text = stringResource(if (canActivate) R.string.perf_btn_activate else R.string.perf_btn_complete_setup),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp

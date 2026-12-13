@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -79,7 +80,7 @@ fun CreatorCard(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "CREATOR",
+                text = stringResource(R.string.about_creator_section),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -178,7 +179,7 @@ private fun CreatorProfileHeader(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                        contentDescription = "Open GitHub profile",
+                        contentDescription = stringResource(R.string.about_creator_github_cd),
                         tint = Color.White.copy(alpha = 0.70f),
                         modifier = Modifier.size(16.dp)
                     )
@@ -188,7 +189,7 @@ private fun CreatorProfileHeader(
             Spacer(modifier = Modifier.height(1.dp))
 
             Text(
-                text = "Developer & Maintainer of FrameX",
+                text = stringResource(R.string.about_creator_role),
                 fontSize = 12.sp,
                 color = Color.White.copy(alpha = 0.85f),
                 fontWeight = FontWeight.Medium
@@ -197,7 +198,7 @@ private fun CreatorProfileHeader(
             Spacer(modifier = Modifier.height(3.dp))
 
             Text(
-                text = "Follow on GitHub for updates, new features and to support the project.",
+                text = stringResource(R.string.about_creator_bio),
                 fontSize = 11.sp,
                 color = Color.Gray,
                 lineHeight = 15.sp
@@ -234,7 +235,7 @@ private fun BuyMeACoffeeSection(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Buy me a coffee",
+                text = stringResource(R.string.about_creator_coffee_title),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 color = Color.Black
@@ -273,7 +274,7 @@ private fun BuyMeACoffeeSection(
                 if (currentQr != null) {
                     Image(
                         bitmap = currentQr,
-                        contentDescription = "Buy Me a Coffee QR Code",
+                        contentDescription = stringResource(R.string.about_creator_qr_cd),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit
                     )
@@ -290,14 +291,14 @@ private fun BuyMeACoffeeSection(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Scan to Support",
+                    text = stringResource(R.string.about_creator_scan_title),
                     fontSize = 13.5.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(
-                    text = "Scan this QR code or tap to open buymeacoffee.com/maheshshar3 to support FrameX.",
+                    text = stringResource(R.string.about_creator_scan_desc),
                     fontSize = 11.5.sp,
                     color = Color(0xFFA0A0A0),
                     lineHeight = 15.sp

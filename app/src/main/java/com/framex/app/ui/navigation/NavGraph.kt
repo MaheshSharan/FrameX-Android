@@ -1,10 +1,13 @@
 package com.framex.app.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.framex.app.i18n.AppLanguage
 import com.framex.app.ui.screens.about.AboutRoute
 import com.framex.app.ui.screens.appearance.AppearanceRoute
 import com.framex.app.ui.screens.dashboard.DashboardRoute
@@ -35,9 +38,18 @@ fun FrameXNavGraph(
     navController: NavHostController = rememberNavController(),
     startDestination: String = Screen.Splash.route
 ) {
+    val resumedFromLocaleSwitch = remember { AppLanguage.consumeSwitchingLocale() }
+    val resolvedStart = if (resumedFromLocaleSwitch) Screen.Dashboard.route else startDestination
+
+    LaunchedEffect(resumedFromLocaleSwitch) {
+        if (resumedFromLocaleSwitch) {
+            navController.navigate(Screen.About.route)
+        }
+    }
+
     NavHost(
         navController = navController,
-        startDestination = startDestination
+        startDestination = resolvedStart
     ) {
         composable(Screen.Splash.route) {
             SplashRoute(

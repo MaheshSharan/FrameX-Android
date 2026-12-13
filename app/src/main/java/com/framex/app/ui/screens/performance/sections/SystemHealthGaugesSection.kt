@@ -81,7 +81,7 @@ fun SystemHealthGaugesSection(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "Live Performance",
+                    text = stringResource(R.string.perf_live_performance),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = Color.White
                 )
@@ -103,7 +103,7 @@ fun SystemHealthGaugesSection(
                 )
                 Spacer(modifier = Modifier.width(5.dp))
                 Text(
-                    text = "Real-time",
+                    text = stringResource(R.string.perf_real_time),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                     color = Color.Gray
                 )
@@ -214,7 +214,7 @@ fun SystemHealthGaugesSection(
                 ) {
                     Column {
                         Text(
-                            text = "Frame Time",
+                            text = stringResource(R.string.perf_frame_time_title),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp
@@ -232,7 +232,7 @@ fun SystemHealthGaugesSection(
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "≈ $displayFps FPS",
+                            text = stringResource(R.string.perf_approx_fps, displayFps),
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                             color = Color.Gray
                         )

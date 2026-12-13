@@ -130,14 +130,14 @@ fun AppUpdatesCard(
 
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Auto-check for updates",
+                                text = stringResource(R.string.about_auto_update_title),
                                 color = Color.White,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 15.sp
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Check for new releases from GitHub automatically on app startup.",
+                                text = stringResource(R.string.about_auto_update_desc),
                                 color = Color(0xFFA0A0A0),
                                 fontSize = 12.sp,
                                 lineHeight = 16.sp

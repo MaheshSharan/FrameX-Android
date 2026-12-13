@@ -25,6 +25,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,7 +58,7 @@ fun CrashDiagnosticsCard(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "CRASH DIAGNOSTICS",
+                text = stringResource(R.string.about_crash_section),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -82,14 +84,14 @@ fun CrashDiagnosticsCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.BugReport,
-                            contentDescription = "Crash Detected",
+                            contentDescription = stringResource(R.string.about_crash_cd),
                             tint = Color.White,
                             modifier = Modifier.size(18.dp)
                         )
                     }
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "Recent Crash Log Detected",
+                        text = stringResource(R.string.about_crash_title),
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp
@@ -99,7 +101,7 @@ fun CrashDiagnosticsCard(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "FrameX captured a local crash stack trace. No telemetry was sent. You can share this log on GitHub to help fix issues.",
+                    text = stringResource(R.string.about_crash_desc),
                     color = Color.Gray,
                     fontSize = 12.sp,
                     lineHeight = 16.sp
@@ -120,7 +122,7 @@ fun CrashDiagnosticsCard(
                             .height(44.dp)
                     ) {
                         Text(
-                            text = "Share Log",
+                            text = stringResource(R.string.about_crash_share),
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
                             color = Color.White
@@ -136,7 +138,7 @@ fun CrashDiagnosticsCard(
                             .height(44.dp)
                     ) {
                         Text(
-                            text = "Clear Log",
+                            text = stringResource(R.string.about_crash_clear),
                             color = Color.Gray,
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp

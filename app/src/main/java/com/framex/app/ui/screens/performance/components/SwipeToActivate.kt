@@ -14,6 +14,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -221,7 +223,7 @@ fun SwipeToActivate(
                     text = when {
                         isBusy -> busyText
                         showResult -> resultText
-                        isCompleted -> "DONE"
+                        isCompleted -> stringResource(R.string.perf_swipe_done)
                         else -> text
                     },
                     color = Color.White.copy(alpha = (0.75f * textAlpha).coerceIn(0f, 1f)),

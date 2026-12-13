@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.thermal.components
 
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -115,7 +117,11 @@ fun CollapsibleRecorderCard(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = if (isRecording) "Recording: ${config.targetAppLabel}" else "Session Studio",
+                                text = if (isRecording) {
+                                    stringResource(R.string.thermal_recorder_recording, config.targetAppLabel)
+                                } else {
+                                    stringResource(R.string.thermal_recorder_studio)
+                                },
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp,
@@ -123,7 +129,12 @@ fun CollapsibleRecorderCard(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = "${config.targetAppLabel} · ${config.selectedMetrics.size} metrics · ${formatDurationMinSec(sampleCount)}",
+                                text = stringResource(
+                                    R.string.thermal_recorder_summary,
+                                    config.targetAppLabel,
+                                    config.selectedMetrics.size,
+                                    formatDurationMinSec(sampleCount)
+                                ),
                                 color = if (isRecording) Amber else Color.Gray,
                                 fontSize = 11.sp,
                                 maxLines = 1,
@@ -177,7 +188,7 @@ fun CollapsibleRecorderCard(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         Text(
-                            text = "TARGET APPLICATION / GAME",
+                            text = stringResource(R.string.thermal_recorder_target),
                             color = Color.White,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -185,7 +196,7 @@ fun CollapsibleRecorderCard(
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Showing System-Wide and games added in Performance → Game Launcher. Please add your game in Game Mode Manager first.",
+                            text = stringResource(R.string.thermal_recorder_target_hint),
                             color = Color.Gray,
                             fontSize = 11.sp
                         )
@@ -209,7 +220,7 @@ fun CollapsibleRecorderCard(
 
                         Spacer(modifier = Modifier.height(14.dp))
                         Text(
-                            text = "METRICS TO RECORD & GRAPH",
+                            text = stringResource(R.string.thermal_recorder_metrics),
                             color = Color.White,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -257,7 +268,7 @@ fun CollapsibleRecorderCard(
                             ) {
                                 Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color.White)
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Export CSV", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                                Text(stringResource(R.string.thermal_recorder_export_csv), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
                             }
                             OutlinedButton(
                                 onClick = onCopyReport,
@@ -267,7 +278,7 @@ fun CollapsibleRecorderCard(
                             ) {
                                 Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color.White)
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Copy Summary", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                                Text(stringResource(R.string.thermal_recorder_copy_summary), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
                             }
                         }
                     }

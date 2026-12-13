@@ -19,6 +19,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,7 +48,7 @@ fun PrivacyCommitmentCard(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "OUR PRIVACY COMMITMENT",
+                text = stringResource(R.string.about_privacy_section),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -64,16 +66,16 @@ fun PrivacyCommitmentCard(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 CommitmentRow(
-                    title = "No user data collected",
-                    subtitle = "Your personal info stays on device."
+                    title = stringResource(R.string.about_privacy_no_data_title),
+                    subtitle = stringResource(R.string.about_privacy_no_data_desc)
                 )
                 CommitmentRow(
-                    title = "No background tracking",
-                    subtitle = "The app sleeps when you do."
+                    title = stringResource(R.string.about_privacy_no_tracking_title),
+                    subtitle = stringResource(R.string.about_privacy_no_tracking_desc)
                 )
                 CommitmentRow(
-                    title = "No ads - ever",
-                    subtitle = "FrameX is completely ad-free."
+                    title = stringResource(R.string.about_privacy_no_ads_title),
+                    subtitle = stringResource(R.string.about_privacy_no_ads_desc)
                 )
             }
         }

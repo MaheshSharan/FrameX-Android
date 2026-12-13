@@ -225,7 +225,7 @@ private fun HeroBrandingContent(
         Spacer(modifier = Modifier.height(3.dp))
 
         Text(
-            text = "v$versionName (Build $versionCode)",
+            text = stringResource(R.string.about_version_build, versionName, versionCode),
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFFA0A0A0)
@@ -234,7 +234,7 @@ private fun HeroBrandingContent(
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
-            text = "Real-time performance\nmonitoring for gamers.",
+            text = stringResource(R.string.about_hero_tagline),
             fontSize = 13.sp,
             color = Color(0xFFCCCCCC),
             lineHeight = 18.sp
