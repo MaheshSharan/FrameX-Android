@@ -18,6 +18,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,12 +49,13 @@ fun ThermalWarningBanner(
         thermalStatus >= 3
     val accentColor = if (isSevere) Color(0xFFEF4444) else Color(0xFFF59E0B)
 
-    val leftText = remember(kpiSummary.maxSocTempC, isThrottling) {
-        if (kpiSummary.maxSocTempC > 0f) {
-            String.format(Locale.US, "SoC temperature elevated MAX: %.1f°C", kpiSummary.maxSocTempC)
-        } else {
-            "Hardware thermal throttling detected"
+    val leftText = if (kpiSummary.maxSocTempC > 0f) {
+        val tempFormatted = remember(kpiSummary.maxSocTempC) {
+            String.format(Locale.US, "%.1f", kpiSummary.maxSocTempC)
         }
+        stringResource(R.string.thermal_warn_soc_elevated, tempFormatted)
+    } else {
+        stringResource(R.string.thermal_warn_throttling)
     }
 
     val rightText = remember(kpiSummary.highTempDurationSec) {

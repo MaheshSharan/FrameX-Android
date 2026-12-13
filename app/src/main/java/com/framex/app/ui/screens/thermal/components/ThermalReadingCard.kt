@@ -15,6 +15,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -108,7 +110,7 @@ fun ReadingCard(
                     ) {
                         if (avgVal > 0f) {
                             Text(
-                                text = "Avg: ${String.format(Locale.US, "%.1f°C", avgVal)}",
+                                text = stringResource(R.string.thermal_avg_format, String.format(Locale.US, "%.1f", avgVal)),
                                 color = Color.White.copy(alpha = 0.65f),
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Medium
@@ -116,7 +118,7 @@ fun ReadingCard(
                         }
                         if (peakVal > 0f) {
                             Text(
-                                text = "Peak: ${String.format(Locale.US, "%.1f°C", peakVal)}",
+                                text = stringResource(R.string.thermal_peak_format, String.format(Locale.US, "%.1f", peakVal)),
                                 color = Color.Gray,
                                 fontSize = 10.sp
                             )
@@ -173,7 +175,7 @@ fun TopProcessCard(
                             )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("TOP PROCESS", color = Color.Gray, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.thermal_top_process_label), color = Color.Gray, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                     }
 
                     IconButton(
@@ -182,7 +184,9 @@ fun TopProcessCard(
                     ) {
                         Icon(
                             imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                            contentDescription = if (isExpanded) "Collapse processes" else "Expand processes",
+                            contentDescription = stringResource(
+                                if (isExpanded) R.string.thermal_cd_collapse_proc else R.string.thermal_cd_expand_proc
+                            ),
                             tint = Color.Gray
                         )
                     }
@@ -206,7 +210,7 @@ fun TopProcessCard(
                             color = Color.White.copy(alpha = 0.08f)
                         )
                         Text(
-                            text = "TOP CPU CONSUMERS",
+                            text = stringResource(R.string.thermal_top_consumers),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.Gray,
@@ -214,7 +218,7 @@ fun TopProcessCard(
                         )
                         if (topProcesses.isEmpty()) {
                             Text(
-                                text = "No process telemetry available",
+                                text = stringResource(R.string.thermal_no_process_telemetry),
                                 fontSize = 11.sp,
                                 color = Color.Gray,
                                 modifier = Modifier.padding(vertical = 4.dp)

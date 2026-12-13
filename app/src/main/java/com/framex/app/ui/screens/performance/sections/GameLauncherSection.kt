@@ -39,6 +39,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -86,13 +88,13 @@ fun GameLauncherSection(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "Game Launcher",
+                    text = stringResource(R.string.perf_launcher_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = Color.White
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "${installedLauncherGames.size} games",
+                    text = stringResource(R.string.perf_launcher_count, installedLauncherGames.size),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp
@@ -113,7 +115,7 @@ fun GameLauncherSection(
                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(15.dp))
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Add Game",
+                    text = stringResource(R.string.perf_launcher_add),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
                 )
             }
@@ -157,7 +159,7 @@ fun GameLauncherSection(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Text(
-                        text = "No Games Added to Launcher",
+                        text = stringResource(R.string.perf_launcher_empty_title),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = Color.White
                     )
@@ -165,7 +167,7 @@ fun GameLauncherSection(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = "Add games to customize per-game performance and RAM boosts.",
+                        text = stringResource(R.string.perf_launcher_empty_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.Gray
                     )
@@ -179,7 +181,7 @@ fun GameLauncherSection(
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Add Your First Game", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.perf_launcher_add_first), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -258,7 +260,7 @@ fun GameLauncherSection(
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = "Configure >",
+                                        text = stringResource(R.string.perf_launcher_configure),
                                         color = MaterialTheme.colorScheme.primary,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Medium
@@ -281,7 +283,7 @@ fun GameLauncherSection(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Remove ${app.label}",
+                                contentDescription = stringResource(R.string.perf_launcher_remove_cd, app.label),
                                 tint = Color(0xFFFF5252),
                                 modifier = Modifier.size(12.dp)
                             )

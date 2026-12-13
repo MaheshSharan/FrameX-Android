@@ -1,13 +1,15 @@
 package com.framex.app.ui.screens.about
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import com.framex.app.R
 import com.framex.app.update.AppUpdateInfo
 import com.framex.app.update.DownloadState
 import java.io.File
 
-enum class ExecutionCenterTab(val label: String) {
-    COMMON("Common"),
-    GENERIC("Generic")
+enum class ExecutionCenterTab(@StringRes val labelRes: Int) {
+    COMMON(R.string.about_exec_tab_common),
+    GENERIC(R.string.about_exec_tab_generic)
 }
 
 @Immutable

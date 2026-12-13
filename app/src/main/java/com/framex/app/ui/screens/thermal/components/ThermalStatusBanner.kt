@@ -15,6 +15,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -49,18 +51,18 @@ fun ThermalStatusBanner(
     ) {
         Column(modifier = Modifier.padding(FrameXSpacing.Standard)) {
             Text(
-                text = if (!isShizukuAvailable) "Shizuku Service Not Running" else "Shizuku Authorization Required",
+                text = stringResource(
+                    if (!isShizukuAvailable) R.string.thermal_shizuku_not_running else R.string.thermal_shizuku_auth_req
+                ),
                 color = PrimaryRed,
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(modifier = Modifier.height(FrameXSpacing.XSmall))
             Text(
-                text = if (!isShizukuAvailable) {
-                    "Start Shizuku via wireless debugging or adb to read privileged CPU/GPU thermal zones and FPS."
-                } else {
-                    "Authorize FrameX in the Shizuku app to read system thermal stats and CPU dumps."
-                },
+                text = stringResource(
+                    if (!isShizukuAvailable) R.string.thermal_shizuku_not_running_desc else R.string.thermal_shizuku_auth_req_desc
+                ),
                 color = Color.LightGray,
                 style = MaterialTheme.typography.bodySmall
             )
@@ -75,7 +77,7 @@ fun ThermalStatusBanner(
                     modifier = Modifier.height(36.dp),
                     shape = FrameXShapes.Pill
                 ) {
-                    Text("Open Shizuku", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.thermal_shizuku_open), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
                 if (isShizukuAvailable && !hasShizukuPermission) {
                     Button(
@@ -83,7 +85,7 @@ fun ThermalStatusBanner(
                         modifier = Modifier.height(36.dp),
                         shape = FrameXShapes.Pill
                     ) {
-                        Text("Grant Permission", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.thermal_shizuku_grant), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }

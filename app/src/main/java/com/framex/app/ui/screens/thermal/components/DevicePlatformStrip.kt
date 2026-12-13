@@ -24,6 +24,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -68,28 +70,28 @@ fun DevicePlatformStrip(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 PlatformItem(
-                    label = "CHIPSET",
+                    label = stringResource(R.string.thermal_strip_chipset),
                     value = platformInfo.socName,
                     icon = Icons.Outlined.Memory,
                     tint = Purple,
                     modifier = Modifier.weight(1f)
                 )
                 PlatformItem(
-                    label = "DEVICE",
+                    label = stringResource(R.string.thermal_strip_device),
                     value = platformInfo.modelName,
                     icon = Icons.Outlined.PhoneAndroid,
                     tint = MutedBlue,
                     modifier = Modifier.weight(1f)
                 )
                 PlatformItem(
-                    label = "SYSTEM",
+                    label = stringResource(R.string.thermal_strip_system),
                     value = platformInfo.osVersion,
                     icon = Icons.Outlined.Android,
                     tint = MutedGreen,
                     modifier = Modifier.weight(1f)
                 )
                 PlatformItem(
-                    label = "DISPLAY",
+                    label = stringResource(R.string.thermal_strip_display),
                     value = "${platformInfo.displayRefreshHz} Hz",
                     icon = Icons.Outlined.Speed,
                     tint = PrimaryRed,

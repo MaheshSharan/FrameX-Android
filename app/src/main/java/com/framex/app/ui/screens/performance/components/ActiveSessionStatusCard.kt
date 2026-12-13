@@ -32,6 +32,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.unit.sp
 import com.framex.app.gaming.ledger.LedgerSummary
 import com.framex.app.gaming.ledger.OpStatus
@@ -93,7 +95,7 @@ fun ActiveSessionStatusCard(
             verticalArrangement = Arrangement.spacedBy(FrameXSpacing.Small)
         ) {
             ActiveSessionHeaderRow(
-                title = session?.title ?: "Console Engine Synchronized",
+                title = session?.title ?: stringResource(R.string.perf_session_sync),
                 hasStages = stages.isNotEmpty(),
                 allExpanded = allExpanded,
                 onToggleExpandAll = {
@@ -127,14 +129,14 @@ private fun ActiveSessionStatsSummary(
     modifier: Modifier = Modifier
 ) {
     if (summary.totalApplied <= 0 && summary.totalFailed <= 0) return
-    val statsText = buildString {
-        append("Applied ${summary.totalApplied}")
-        if (summary.totalFailed > 0) {
-            append(" · ${summary.totalFailed} failed")
-        }
+    val appliedText = stringResource(R.string.perf_session_applied, summary.totalApplied)
+    val failedText = if (summary.totalFailed > 0) {
+        stringResource(R.string.perf_session_failed, summary.totalFailed)
+    } else {
+        ""
     }
     Text(
-        text = statsText,
+        text = appliedText + failedText,
         color = accentColor.copy(alpha = 0.85f),
         fontSize = 11.sp,
         fontWeight = FontWeight.SemiBold,

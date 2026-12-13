@@ -26,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,7 +65,7 @@ fun LegalListCard(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "LEGAL",
+                text = stringResource(R.string.about_legal_section),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -81,8 +82,8 @@ fun LegalListCard(
             Column(modifier = Modifier.fillMaxWidth()) {
                 LegalListItem(
                     iconRes = R.drawable.ic_doc_text,
-                    title = "Open Source Licenses",
-                    subtitle = "Third-party libraries and licenses",
+                    title = stringResource(R.string.about_legal_licenses_title),
+                    subtitle = stringResource(R.string.about_legal_licenses_desc),
                     onClick = { onSelectLegalItem(LegalDialogType.OPEN_SOURCE_LICENSES) }
                 )
 
@@ -93,8 +94,8 @@ fun LegalListCard(
 
                 LegalListItem(
                     iconRes = R.drawable.ic_shield_check,
-                    title = "Privacy Policy",
-                    subtitle = "How we handle your data",
+                    title = stringResource(R.string.about_legal_privacy_title),
+                    subtitle = stringResource(R.string.about_legal_privacy_desc),
                     onClick = { onSelectLegalItem(LegalDialogType.PRIVACY_POLICY) }
                 )
 
@@ -105,8 +106,8 @@ fun LegalListCard(
 
                 LegalListItem(
                     iconRes = R.drawable.ic_doc_text,
-                    title = "Terms of Service",
-                    subtitle = "Usage terms and conditions",
+                    title = stringResource(R.string.about_legal_terms_title),
+                    subtitle = stringResource(R.string.about_legal_terms_desc),
                     onClick = { onSelectLegalItem(LegalDialogType.TERMS_OF_SERVICE) }
                 )
             }

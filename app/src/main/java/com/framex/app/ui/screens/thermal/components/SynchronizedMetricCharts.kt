@@ -11,6 +11,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -78,8 +80,8 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
-                title = "FPS & Temperature (°C)",
-                rightSubtitle = "Left: FPS · Right: °C / %",
+                title = stringResource(R.string.thermal_chart_fps_temp_title),
+                rightSubtitle = stringResource(R.string.thermal_chart_fps_temp_sub),
                 snapshots = snapshots,
                 seriesList = fpsTempSeries,
                 leftYLabels = fpsYLabels,
@@ -101,17 +103,15 @@ fun SynchronizedMetricCharts(
             val ftYLabels = remember(ftTop) {
                 listOf("${ftTop}ms", "${(ftTop * 3) / 4}ms", "${ftTop / 2}ms", "${ftTop / 4}ms", "0ms")
             }
-            val footer = remember(kpiSummary.maxFrameTimeMs) {
-                "MAX: ${kpiSummary.maxFrameTimeMs} ms    Dashed Line = 16.6 ms (60 FPS)"
-            }
+            val ftFooterTemplate = stringResource(R.string.thermal_chart_ft_footer, kpiSummary.maxFrameTimeMs)
             MetricChartCard(
-                title = "Frame Time (ms)",
-                rightSubtitle = "Frame Pacing Spikes",
+                title = stringResource(R.string.thermal_chart_ft_title),
+                rightSubtitle = stringResource(R.string.thermal_chart_ft_sub),
                 snapshots = snapshots,
                 seriesList = ftSeries,
                 leftYLabels = ftYLabels,
                 referenceLineRatio = (16.6f / maxFtScale).coerceIn(0f, 1f),
-                footerText = footer
+                footerText = ftFooterTemplate
             )
         }
 
@@ -135,8 +135,8 @@ fun SynchronizedMetricCharts(
             }
             val pctYLabels = remember { listOf("100%", "75%", "50%", "25%", "0%") }
             MetricChartCard(
-                title = "CPU Usage (%)",
-                rightSubtitle = "Total & Per-Cluster Load",
+                title = stringResource(R.string.thermal_chart_cpu_usage_title),
+                rightSubtitle = stringResource(R.string.thermal_chart_cpu_usage_sub),
                 snapshots = snapshots,
                 seriesList = cpuUsageSeries,
                 leftYLabels = pctYLabels,
@@ -163,8 +163,8 @@ fun SynchronizedMetricCharts(
             }
             val mhzYLabels = remember { listOf("3600", "2700", "1800", "900", "0") }
             MetricChartCard(
-                title = "CPU Frequency (MHz)",
-                rightSubtitle = "Per-Cluster Clock (MHz)",
+                title = stringResource(R.string.thermal_chart_cpu_freq_title),
+                rightSubtitle = stringResource(R.string.thermal_chart_cpu_freq_sub),
                 snapshots = snapshots,
                 seriesList = cpuFreqSeries,
                 leftYLabels = mhzYLabels,
@@ -199,8 +199,8 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
-                title = "Power (W) & Capacity (%)",
-                rightSubtitle = "Left: Watts · Right: Battery %",
+                title = stringResource(R.string.thermal_chart_power_title),
+                rightSubtitle = stringResource(R.string.thermal_chart_power_sub),
                 snapshots = snapshots,
                 seriesList = powerSeries,
                 leftYLabels = powerLeftLabels,
@@ -231,8 +231,8 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
-                title = "CPU / SoC Temperature (°C)",
-                rightSubtitle = "0–100°C Scale",
+                title = stringResource(R.string.thermal_chart_soc_temp_title),
+                rightSubtitle = stringResource(R.string.thermal_chart_soc_temp_sub),
                 snapshots = snapshots,
                 seriesList = tempSeries,
                 leftYLabels = tempYLabels,

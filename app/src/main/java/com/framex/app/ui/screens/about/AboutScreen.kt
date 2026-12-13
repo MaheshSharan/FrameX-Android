@@ -27,6 +27,7 @@ import com.framex.app.ui.screens.about.components.AboutHeroCard
 import com.framex.app.ui.screens.about.components.AppUpdatesCard
 import com.framex.app.ui.screens.about.components.CrashDiagnosticsCard
 import com.framex.app.ui.screens.about.components.CreatorCard
+import com.framex.app.ui.screens.about.components.LanguageCard
 import com.framex.app.ui.screens.about.components.LegalDialogType
 import com.framex.app.ui.screens.about.components.LegalInfoDialog
 import com.framex.app.ui.screens.about.components.LegalListCard
@@ -97,6 +98,10 @@ fun AboutScreen(
 
                 // Hosted by the caller so this screen stays free of view models.
                 gameFeatures()
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                LanguageCard()
 
                 if (SeasonalConfig.isChristmasSeason()) {
                     Spacer(modifier = Modifier.height(24.dp))

@@ -1,5 +1,7 @@
 package com.framex.app.metrics
 
+import androidx.annotation.StringRes
+import com.framex.app.R
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Battery3Bar
 import androidx.compose.material.icons.outlined.BatteryAlert
@@ -49,7 +51,8 @@ data class MetricModuleInfo(
     /** Compact caps label shown in the on-screen overlay itself, where space is tight. */
     val overlayShortLabel: String,
     val icon: ImageVector,
-    val previewSampleValue: String
+    val previewSampleValue: String,
+    @StringRes val displayNameRes: Int = 0
 )
 
 /**
@@ -79,29 +82,31 @@ val DEFAULT_ENABLED_METRIC_MODULES: Set<MetricModuleId> = setOf(
 )
 
 val METRIC_MODULE_REGISTRY: Map<MetricModuleId, MetricModuleInfo> = listOf(
-    MetricModuleInfo(MetricModuleId.FPS, "Frames Per Second", "FPS", Icons.Outlined.Speed, "120"),
-    MetricModuleInfo(MetricModuleId.CPU_FREQUENCY, "CPU Frequency", "CPU", Icons.Outlined.Memory, "2.8 GHz"),
+    MetricModuleInfo(MetricModuleId.FPS, "Frames Per Second", "FPS", Icons.Outlined.Speed, "120", R.string.metric_module_fps),
+    MetricModuleInfo(MetricModuleId.CPU_FREQUENCY, "CPU Frequency", "CPU", Icons.Outlined.Memory, "2.8 GHz", R.string.metric_module_cpu_mhz),
     MetricModuleInfo(
         MetricModuleId.CPU_CLUSTERS,
         "CPU Clusters",
         "CLUSTERS",
         Icons.Outlined.DeveloperBoard,
-        "U:2.8G P:2.2G E:1.6G"
+        "U:2.8G P:2.2G E:1.6G",
+        R.string.metric_module_cpu_clusters
     ),
-    MetricModuleInfo(MetricModuleId.RAM_USAGE, "RAM Usage", "RAM", Icons.Outlined.Storage, "4.2 GB"),
-    MetricModuleInfo(MetricModuleId.BATTERY_TEMPERATURE, "Battery Temp", "TEMP", Icons.Outlined.DeviceThermostat, "38°C"),
+    MetricModuleInfo(MetricModuleId.RAM_USAGE, "RAM Usage", "RAM", Icons.Outlined.Storage, "4.2 GB", R.string.metric_module_ram_usage),
+    MetricModuleInfo(MetricModuleId.BATTERY_TEMPERATURE, "Battery Temp", "TEMP", Icons.Outlined.DeviceThermostat, "38°C", R.string.metric_module_battery_temp),
     MetricModuleInfo(
         MetricModuleId.THERMAL_MONITOR,
         "Thermal Monitor",
         "THERMAL",
         Icons.Outlined.LocalFireDepartment,
-        "CPU 63°C · MODERATE"
+        "CPU 63°C · MODERATE",
+        R.string.metric_module_thermal_monitor
     ),
-    MetricModuleInfo(MetricModuleId.BATTERY_LEVEL, "Battery Level", "BAT", Icons.Outlined.BatteryStd, "85%"),
-    MetricModuleInfo(MetricModuleId.CLOCK, "Clock (Time)", "TIME", Icons.Outlined.Schedule, "18:08"),
-    MetricModuleInfo(MetricModuleId.SESSION_TIMER, "Session Timer", "SESSION", Icons.Outlined.Timer, "24:10"),
-    MetricModuleInfo(MetricModuleId.NETWORK_SPEED, "Network Speed", "NET", Icons.Outlined.SwapVert, "1.2 MB"),
-    MetricModuleInfo(MetricModuleId.PING, "Ping Latency", "PING", Icons.Outlined.Sensors, "35 ms")
+    MetricModuleInfo(MetricModuleId.BATTERY_LEVEL, "Battery Level", "BAT", Icons.Outlined.BatteryStd, "85%", R.string.metric_module_battery_level),
+    MetricModuleInfo(MetricModuleId.CLOCK, "Clock (Time)", "TIME", Icons.Outlined.Schedule, "18:08", R.string.metric_module_clock),
+    MetricModuleInfo(MetricModuleId.SESSION_TIMER, "Session Timer", "SESSION", Icons.Outlined.Timer, "24:10", R.string.metric_module_session_timer),
+    MetricModuleInfo(MetricModuleId.NETWORK_SPEED, "Network Speed", "NET", Icons.Outlined.SwapVert, "1.2 MB", R.string.metric_module_network_speed),
+    MetricModuleInfo(MetricModuleId.PING, "Ping Latency", "PING", Icons.Outlined.Sensors, "35 ms", R.string.metric_module_ping)
 ).associateBy { it.id }
 
 /**

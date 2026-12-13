@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about
 
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -88,7 +90,7 @@ fun ExecutionCenterSection(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "EXECUTION CENTER",
+                text = stringResource(R.string.about_exec_section),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -188,14 +190,17 @@ private fun ExecutionCenterHeader(
             Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Command Execution Center",
+                    text = stringResource(R.string.about_exec_title),
                     color = Color.White,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.5.sp
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = if (isExpanded) "Tap to collapse options" else "Manage individual optimization commands",
+                    text = stringResource(
+                        if (isExpanded) R.string.about_exec_expanded_desc
+                        else R.string.about_exec_collapsed_desc
+                    ),
                     color = Color.White.copy(alpha = 0.6f),
                     fontSize = 12.5.sp
                 )
@@ -204,7 +209,9 @@ private fun ExecutionCenterHeader(
 
         Icon(
             imageVector = Icons.Default.KeyboardArrowDown,
-            contentDescription = if (isExpanded) "Collapse" else "Expand",
+            contentDescription = stringResource(
+                if (isExpanded) R.string.about_exec_collapse else R.string.about_exec_expand
+            ),
             tint = Color.White.copy(alpha = 0.7f),
             modifier = Modifier
                 .size(24.dp)
@@ -242,7 +249,7 @@ private fun ExecutionTabBar(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = tab.label,
+                    text = stringResource(tab.labelRes),
                     fontSize = 12.sp,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                     color = if (isSelected) Color.White else Color.White.copy(alpha = 0.5f)
@@ -260,22 +267,26 @@ private fun CommonCommandsTab(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (ExecutionCenterCapabilities.THERMAL_OVERRIDE in state.capableCommandIds) {
             CommandToggleCard(
-                title = "Bypass Thermal Throttling",
-                commandSummary = "• 'cmd thermalservice override-status 0'",
-                statusText = if (state.disableThermalThrottling) "Override Active (Aggressive)" else "Safe Mode (Protected)",
+                title = stringResource(R.string.about_exec_thermal_title),
+                commandSummary = stringResource(R.string.about_exec_thermal_summary),
+                statusText = stringResource(
+                    if (state.disableThermalThrottling) R.string.about_exec_thermal_on else R.string.about_exec_thermal_off
+                ),
                 statusColor = if (state.disableThermalThrottling) Color(0xFFEF4444) else Color(0xFF10B981),
                 isChecked = state.disableThermalThrottling,
                 onCheckedChange = { onEvent(AboutUiEvent.SetDisableThermalThrottling(it)) },
                 icon = Icons.Default.Thermostat,
-                warningText = "Bypassing thermal safety prevents CPU/GPU downclocking during heat buildup, which can increase device temperature and long-term hardware wear."
+                warningText = stringResource(R.string.about_exec_thermal_warning)
             )
         }
 
         if (ExecutionCenterCapabilities.RAM_TRIM in state.capableCommandIds) {
             CommandToggleCard(
-                title = "RAM Cache Pre-Trimming",
-                commandSummary = "• 'pm trim-caches', 'am kill-all', 'cmd pinner repin'\n• Halts background cache bloat before match render loop",
-                statusText = if (state.ramCachePreTrimEnabled) "Pre-Trim Active" else "Trim Skipped",
+                title = stringResource(R.string.about_exec_ram_title),
+                commandSummary = stringResource(R.string.about_exec_ram_summary),
+                statusText = stringResource(
+                    if (state.ramCachePreTrimEnabled) R.string.about_exec_ram_on else R.string.about_exec_ram_off
+                ),
                 statusColor = if (state.ramCachePreTrimEnabled) Color(0xFF10B981) else Color.Gray,
                 isChecked = state.ramCachePreTrimEnabled,
                 onCheckedChange = { onEvent(AboutUiEvent.SetRamCachePreTrim(it)) },
@@ -284,14 +295,16 @@ private fun CommonCommandsTab(
         }
 
         ExperimentalSectionDivider(
-            description = "Low-level system and cgroup overrides. Safe for standard operation."
+            description = stringResource(R.string.about_exec_footer_note)
         )
 
         if (ExecutionCenterCapabilities.PHANTOM_PROC_KILLER in state.capableCommandIds) {
             CommandToggleCard(
-                title = "Disable Phantom Process Killer",
-                commandSummary = "• 'device_config put activity_manager max_phantom_processes 2147483647'\n• Disables 32 child process limit for game engines",
-                statusText = if (state.disablePhantomProcKiller) "PPK Disabled (Max Limit)" else "AOSP Default (32 Procs)",
+                title = stringResource(R.string.about_exec_ppk_title),
+                commandSummary = stringResource(R.string.about_exec_ppk_summary),
+                statusText = stringResource(
+                    if (state.disablePhantomProcKiller) R.string.about_exec_ppk_on else R.string.about_exec_ppk_off
+                ),
                 statusColor = if (state.disablePhantomProcKiller) Color(0xFF10B981) else Color.Gray,
                 isChecked = state.disablePhantomProcKiller,
                 onCheckedChange = { onEvent(AboutUiEvent.SetDisablePhantomProcKiller(it)) },
@@ -301,9 +314,11 @@ private fun CommonCommandsTab(
 
         if (ExecutionCenterCapabilities.CPU_PRIORITY_LOCK in state.capableCommandIds) {
             CommandToggleCard(
-                title = "Cgroup CPU Priority Lock",
-                commandSummary = "• 'cmd activity set-bg-restriction-level <pkg> unrestricted'\n• Locks game process to top-app cpusets & prevents down-migration",
-                statusText = if (state.cpuPriorityLock) "Top-App Cpuset Locked" else "Standard Priority",
+                title = stringResource(R.string.about_exec_cpu_title),
+                commandSummary = stringResource(R.string.about_exec_cpu_summary),
+                statusText = stringResource(
+                    if (state.cpuPriorityLock) R.string.about_exec_cpu_on else R.string.about_exec_cpu_off
+                ),
                 statusColor = if (state.cpuPriorityLock) Color(0xFF10B981) else Color.Gray,
                 isChecked = state.cpuPriorityLock,
                 onCheckedChange = { onEvent(AboutUiEvent.SetCpuPriorityLock(it)) },
@@ -321,9 +336,11 @@ private fun GenericCommandsTab(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (ExecutionCenterCapabilities.FIXED_PERFORMANCE_MODE in state.capableCommandIds) {
             CommandToggleCard(
-                title = "Fixed Performance Governor",
-                commandSummary = "• 'cmd power set-fixed-performance-mode-enabled true'\n• Disables dynamic frequency scaling on supported devices",
-                statusText = if (state.fixedPerformanceMode) "Fixed Mode Active" else "Default Dynamic Scaling",
+                title = stringResource(R.string.about_exec_fixed_title),
+                commandSummary = stringResource(R.string.about_exec_fixed_summary),
+                statusText = stringResource(
+                    if (state.fixedPerformanceMode) R.string.about_exec_fixed_on else R.string.about_exec_fixed_off
+                ),
                 statusColor = if (state.fixedPerformanceMode) Color(0xFFF59E0B) else Color.Gray,
                 isChecked = state.fixedPerformanceMode,
                 onCheckedChange = { onEvent(AboutUiEvent.SetFixedPerformanceMode(it)) },
@@ -333,9 +350,11 @@ private fun GenericCommandsTab(
 
         if (ExecutionCenterCapabilities.NETWORK_FIREWALL in state.capableCommandIds) {
             CommandToggleCard(
-                title = "Network & Doze Firewall",
-                commandSummary = "• 'cmd netpolicy add restrict-background-whitelist', 'cmd deviceidle whitelist +<pkg>'\n• Grants network and sleep immunity to active match package",
-                statusText = if (state.networkFirewall) "Doze Whitelist Active" else "Default Network Rules",
+                title = stringResource(R.string.about_exec_net_title),
+                commandSummary = stringResource(R.string.about_exec_net_summary),
+                statusText = stringResource(
+                    if (state.networkFirewall) R.string.about_exec_net_on else R.string.about_exec_net_off
+                ),
                 statusColor = if (state.networkFirewall) Color(0xFF10B981) else Color.Gray,
                 isChecked = state.networkFirewall,
                 onCheckedChange = { onEvent(AboutUiEvent.SetNetworkFirewall(it)) },
@@ -345,9 +364,11 @@ private fun GenericCommandsTab(
 
         if (ExecutionCenterCapabilities.REFRESH_RATE_LOCK in state.capableCommandIds) {
             CommandToggleCard(
-                title = "Peak Refresh Rate Lock",
-                commandSummary = "• 'settings put system peak_refresh_rate / min_refresh_rate'\n• Locks framework refresh rate floor and ceiling to highest display mode",
-                statusText = if (state.refreshRateLock) "Display Mode Pinned" else "Adaptive Refresh Rate",
+                title = stringResource(R.string.about_exec_refresh_title),
+                commandSummary = stringResource(R.string.about_exec_refresh_summary),
+                statusText = stringResource(
+                    if (state.refreshRateLock) R.string.about_exec_refresh_on else R.string.about_exec_refresh_off
+                ),
                 statusColor = if (state.refreshRateLock) Color(0xFF10B981) else Color.Gray,
                 isChecked = state.refreshRateLock,
                 onCheckedChange = { onEvent(AboutUiEvent.SetRefreshRateLock(it)) },
@@ -357,9 +378,11 @@ private fun GenericCommandsTab(
 
         if (ExecutionCenterCapabilities.TOUCH_BOOST in state.capableCommandIds) {
             CommandToggleCard(
-                title = "Touch Response Boost",
-                commandSummary = "• 'settings put system touch_response_speed 2'\n• Minimizes touch latency and optimizes digitizer dispatch",
-                statusText = if (state.touchBoost) "Low Latency Touch" else "Default Touch Filtering",
+                title = stringResource(R.string.about_exec_touch_title),
+                commandSummary = stringResource(R.string.about_exec_touch_summary),
+                statusText = stringResource(
+                    if (state.touchBoost) R.string.about_exec_touch_on else R.string.about_exec_touch_off
+                ),
                 statusColor = if (state.touchBoost) Color(0xFF10B981) else Color.Gray,
                 isChecked = state.touchBoost,
                 onCheckedChange = { onEvent(AboutUiEvent.SetTouchBoost(it)) },
@@ -408,7 +431,7 @@ private fun RescanDeviceAction(isRescanning: Boolean, onRescan: () -> Unit) {
         }
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = "Rescan Device",
+            text = stringResource(R.string.about_exec_rescan),
             color = Color.White.copy(alpha = 0.7f),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
