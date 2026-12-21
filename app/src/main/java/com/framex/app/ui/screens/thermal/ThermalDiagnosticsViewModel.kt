@@ -28,7 +28,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -76,24 +78,26 @@ class ThermalDiagnosticsViewModel @Inject constructor(
 
     val maxRefreshRateHz: Int = deviceDiagnosticManager.getMaxHardwareRefreshRate().toInt().coerceAtLeast(60)
 
-    val platformInfo: DevicePlatformInfo = run {
-        val soc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            Build.SOC_MODEL.takeIf { it.isNotBlank() && it != Build.UNKNOWN }
-                ?: deviceDiagnosticManager.getProperty("ro.board.platform")
-                ?: Build.HARDWARE
-        } else {
-            deviceDiagnosticManager.getProperty("ro.board.platform") ?: Build.HARDWARE
-        }
+    private val _platformInfo = MutableStateFlow(
         DevicePlatformInfo(
-            socName = soc.uppercase(),
+            socName = (deviceDiagnosticManager.buildSocName() ?: Build.HARDWARE).uppercase(),
             modelName = Build.MODEL,
             osVersion = "Android ${Build.VERSION.RELEASE}",
             displayRefreshHz = maxRefreshRateHz
         )
-    }
+    )
+
+    /** Starts with what the build knows; below Android 12 the exact SoC name follows from a property. */
+    val platformInfo: StateFlow<DevicePlatformInfo> = _platformInfo.asStateFlow()
 
     init {
         observeLauncherGames()
+        if (deviceDiagnosticManager.buildSocName() == null) {
+            viewModelScope.launch(Dispatchers.IO) {
+                val soc = deviceDiagnosticManager.socIdentifier().uppercase()
+                _platformInfo.update { it.copy(socName = soc) }
+            }
+        }
     }
 
     /** Polls only while the screen is on display; a running recording keeps its own request. */

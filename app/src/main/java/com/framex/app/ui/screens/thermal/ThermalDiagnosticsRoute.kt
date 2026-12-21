@@ -33,6 +33,7 @@ fun ThermalDiagnosticsRoute(
         onStopOrDispose { viewModel.setScreenPolling(false) }
     }
 
+    val platformInfo by viewModel.platformInfo.collectAsStateWithLifecycle()
     val metricsState by viewModel.metricsState.collectAsStateWithLifecycle()
     val snapshotHistory by viewModel.snapshotHistory.collectAsStateWithLifecycle()
     val recordedSnapshots by viewModel.recordedSnapshots.collectAsStateWithLifecycle()
@@ -64,7 +65,7 @@ fun ThermalDiagnosticsRoute(
         recordedSnapshots = recordedSnapshots,
         recordingConfig = recordingConfig,
         installedApps = installedApps,
-        platformInfo = viewModel.platformInfo,
+        platformInfo = platformInfo,
         maxRefreshRateHz = viewModel.maxRefreshRateHz,
         sessionTimestamp = lastMetadata?.startTimeFormatted ?: stringResource(R.string.thermal_live_telemetry),
         isRecording = isRecording,
