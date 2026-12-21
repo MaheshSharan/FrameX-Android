@@ -713,7 +713,6 @@
     <string name="session_logs_copy">コピー</string>
     <string name="session_logs_share_chooser">セッションログを共有</string>
     <string name="recent_sessions_toggle_title">最近のセッションを記録</string>
-    <string name="recent_sessions_toggle_desc">既定ではオフ。ゲームモードのセッションごとに、平均 FPS、最高温度、バッテリー消費を保存します。オン中は、ゲームモード中にこれらの値を読み取ります。</string>
     <string name="session_stat_fps">平均 FPS</string>
     <string name="session_stat_temp">最高温度</string>
     <string name="session_stat_battery">バッテリー</string>
@@ -732,4 +731,21 @@
     <plurals name="perf_launcher_count">
         <item quantity="other">%1$d 本のゲーム</item>
     </plurals>
+    <string name="metric_fps">FPS と安定性</string>
+    <string name="metric_frame_time">フレーム時間</string>
+    <string name="metric_temperatures">温度</string>
+    <string name="metric_cpu_usage">CPU 使用率</string>
+    <string name="metric_cpu_frequency">CPU 周波数</string>
+    <string name="metric_power">電力とバッテリー</string>
+    <string name="metric_ram">RAM 使用量</string>
+    <string name="recent_sessions_metrics_hint">各セッションで記録する項目を選びます。CPU の計測がいちばんバッテリーを使います。</string>
+    <string name="recent_sessions_toggle_desc_v2">既定ではオフ。ゲームモードの各セッションのタイムラインを保存します。プレイ中は選んだ項目だけを読み取ります。</string>
+    <string name="session_day_today">今日</string>
+    <string name="session_day_yesterday">昨日</string>
+    <string name="session_detail_no_timeline">このセッションのタイムラインは記録されていません。</string>
+    <string name="session_detail_share">セッションデータを共有</string>
+    <string name="session_fact_duration">時間</string>
+    <string name="session_fact_battery_used">バッテリー消費</string>
+    <string name="thermal_duration_sec">%1$d秒</string>
+    <string name="thermal_duration_min_sec">%1$d分%2$02d秒</string>
 </resources>

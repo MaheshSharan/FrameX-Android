@@ -713,7 +713,6 @@
     <string name="session_logs_copy">复制</string>
     <string name="session_logs_share_chooser">分享会话日志</string>
     <string name="recent_sessions_toggle_title">记录最近的会话</string>
-    <string name="recent_sessions_toggle_desc">默认关闭。每次游戏模式会话结束后，保存平均 FPS、峰值温度和电量下降。开启后，游戏模式期间会读取这些数值。</string>
     <string name="session_stat_fps">平均 FPS</string>
     <string name="session_stat_temp">峰值温度</string>
     <string name="session_stat_battery">电量</string>
@@ -732,4 +731,21 @@
     <plurals name="perf_launcher_count">
         <item quantity="other">%1$d 个游戏</item>
     </plurals>
+    <string name="metric_fps">FPS 与稳定性</string>
+    <string name="metric_frame_time">帧时间</string>
+    <string name="metric_temperatures">温度</string>
+    <string name="metric_cpu_usage">CPU 使用率</string>
+    <string name="metric_cpu_frequency">CPU 频率</string>
+    <string name="metric_power">功耗与电量</string>
+    <string name="metric_ram">内存使用</string>
+    <string name="recent_sessions_metrics_hint">选择每次会话记录的内容。读取 CPU 数据最耗电。</string>
+    <string name="recent_sessions_toggle_desc_v2">默认关闭。保存每次游戏模式会话的时间线。游戏时只读取你选择的指标。</string>
+    <string name="session_day_today">今天</string>
+    <string name="session_day_yesterday">昨天</string>
+    <string name="session_detail_no_timeline">此会话未记录时间线。</string>
+    <string name="session_detail_share">分享会话数据</string>
+    <string name="session_fact_duration">时长</string>
+    <string name="session_fact_battery_used">耗电</string>
+    <string name="thermal_duration_sec">%1$d秒</string>
+    <string name="thermal_duration_min_sec">%1$d分%2$02d秒</string>
 </resources>

@@ -723,7 +723,6 @@
     <string name="session_logs_copy">نسخ</string>
     <string name="session_logs_share_chooser">مشاركة سجل الجلسة</string>
     <string name="recent_sessions_toggle_title">تسجيل الجلسات الأخيرة</string>
-    <string name="recent_sessions_toggle_desc">متوقف افتراضيًا. يحفظ متوسط FPS وأعلى حرارة ونسبة انخفاض البطارية بعد كل جلسة لوضع الألعاب. عند التفعيل تُقرأ هذه القيم أثناء وضع الألعاب.</string>
     <string name="session_stat_fps">متوسط FPS</string>
     <string name="session_stat_temp">أعلى حرارة</string>
     <string name="session_stat_battery">البطارية</string>
@@ -747,4 +746,21 @@
         <item quantity="many">%1$d لعبة</item>
         <item quantity="other">%1$d لعبة</item>
     </plurals>
+    <string name="metric_fps">FPS والثبات</string>
+    <string name="metric_frame_time">زمن الإطار</string>
+    <string name="metric_temperatures">درجات الحرارة</string>
+    <string name="metric_cpu_usage">استخدام المعالج</string>
+    <string name="metric_cpu_frequency">تردد المعالج</string>
+    <string name="metric_power">الطاقة والبطارية</string>
+    <string name="metric_ram">استخدام الذاكرة</string>
+    <string name="recent_sessions_metrics_hint">اختر ما تسجله كل جلسة. قراءات المعالج تستهلك أكبر قدر من البطارية.</string>
+    <string name="recent_sessions_toggle_desc_v2">متوقف افتراضيًا. يحتفظ بخط زمني لكل جلسة لوضع الألعاب. تُقرأ فقط المقاييس التي تختارها أثناء اللعب.</string>
+    <string name="session_day_today">اليوم</string>
+    <string name="session_day_yesterday">أمس</string>
+    <string name="session_detail_no_timeline">لم يُسجَّل خط زمني لهذه الجلسة.</string>
+    <string name="session_detail_share">مشاركة بيانات الجلسة</string>
+    <string name="session_fact_duration">المدة</string>
+    <string name="session_fact_battery_used">البطارية المستهلكة</string>
+    <string name="thermal_duration_sec">%1$d ث</string>
+    <string name="thermal_duration_min_sec">%1$d د %2$02d ث</string>
 </resources>

@@ -1,5 +1,10 @@
 package com.framex.app.ui.screens.thermal
 
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Composable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.DeveloperBoard
@@ -59,10 +64,25 @@ fun List<MetricsEngine.MetricsSnapshot>.lastWindow(windowSec: Int?): List<Metric
 
 private const val MS_PER_SEC = 1000L
 
-fun formatDurationMinSec(totalSec: Int): String {
-    if (totalSec <= 0) return "0s"
-    val mins = totalSec / 60
-    return if (mins > 0) "${mins}m${String.format(Locale.US, "%02ds", totalSec % 60)}" else "${totalSec}s"
+/** Localized "%d s" and "%d min %02d s" patterns, resolved once per composition. */
+@Immutable
+data class DurationFormats(val seconds: String, val minutesSeconds: String)
+
+@Composable
+fun rememberDurationFormats(): DurationFormats {
+    val seconds = stringResource(R.string.thermal_duration_sec)
+    val minutesSeconds = stringResource(R.string.thermal_duration_min_sec)
+    return remember(seconds, minutesSeconds) { DurationFormats(seconds, minutesSeconds) }
+}
+
+fun formatDurationMinSec(totalSec: Int, formats: DurationFormats): String {
+    val safe = totalSec.coerceAtLeast(0)
+    val mins = safe / 60
+    return if (mins > 0) {
+        String.format(Locale.getDefault(), formats.minutesSeconds, mins, safe % 60)
+    } else {
+        String.format(Locale.getDefault(), formats.seconds, safe)
+    }
 }
 
 private data class ReadingCardStyle(val color: Color, val icon: ImageVector)

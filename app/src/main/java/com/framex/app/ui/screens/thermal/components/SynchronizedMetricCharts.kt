@@ -29,7 +29,8 @@ fun SynchronizedMetricCharts(
     history: List<MetricsEngine.MetricsSnapshot>,
     selectedMetrics: Set<RecordableMetric>,
     maxRefreshRateHz: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    elapsedAxis: Boolean = false
 ) {
     val maxFpsScale = maxRefreshRateHz.toFloat().coerceAtLeast(60f)
     // UI-only choice, so it lives here rather than in the ViewModel.
@@ -80,6 +81,7 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_fps_temp_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_fps_temp_sub),
                 snapshots = snapshots,
@@ -105,6 +107,7 @@ fun SynchronizedMetricCharts(
             }
             val ftFooterTemplate = stringResource(R.string.thermal_chart_ft_footer, kpiSummary.maxFrameTimeMs)
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_ft_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_ft_sub),
                 snapshots = snapshots,
@@ -135,6 +138,7 @@ fun SynchronizedMetricCharts(
             }
             val pctYLabels = remember { listOf("100%", "75%", "50%", "25%", "0%") }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_cpu_usage_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_cpu_usage_sub),
                 snapshots = snapshots,
@@ -163,6 +167,7 @@ fun SynchronizedMetricCharts(
             }
             val mhzYLabels = remember { listOf("3600", "2700", "1800", "900", "0") }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_cpu_freq_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_cpu_freq_sub),
                 snapshots = snapshots,
@@ -199,6 +204,7 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_power_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_power_sub),
                 snapshots = snapshots,
@@ -231,6 +237,7 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_soc_temp_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_soc_temp_sub),
                 snapshots = snapshots,

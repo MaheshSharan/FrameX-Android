@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.screens.thermal.rememberDurationFormats
 import com.framex.app.ui.screens.thermal.targetDisplayLabel
 import androidx.compose.ui.res.stringResource
 import com.framex.app.R
@@ -134,7 +135,7 @@ fun CollapsibleRecorderCard(
                                     R.string.thermal_recorder_summary,
                                     targetDisplayLabel(config.targetAppLabel),
                                     config.selectedMetrics.size,
-                                    formatDurationMinSec(sampleCount)
+                                    formatDurationMinSec(sampleCount, rememberDurationFormats())
                                 ),
                                 color = if (isRecording) Amber else Color.Gray,
                                 fontSize = 11.sp,

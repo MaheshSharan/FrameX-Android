@@ -715,7 +715,6 @@
     <string name="session_logs_copy">कॉपी</string>
     <string name="session_logs_share_chooser">सत्र लॉग साझा करें</string>
     <string name="recent_sessions_toggle_title">हाल के सत्र रिकॉर्ड करें</string>
-    <string name="recent_sessions_toggle_desc">डिफ़ॉल्ट रूप से बंद। हर गेमिंग मोड सत्र के बाद औसत FPS, अधिकतम तापमान और बैटरी में गिरावट सहेजता है। चालू रहने पर गेमिंग मोड के दौरान ये मान पढ़े जाते हैं।</string>
     <string name="session_stat_fps">औसत FPS</string>
     <string name="session_stat_temp">अधिकतम तापमान</string>
     <string name="session_stat_battery">बैटरी</string>
@@ -735,4 +734,21 @@
         <item quantity="one">%1$d गेम</item>
         <item quantity="other">%1$d गेम</item>
     </plurals>
+    <string name="metric_fps">FPS और स्थिरता</string>
+    <string name="metric_frame_time">फ़्रेम टाइम</string>
+    <string name="metric_temperatures">तापमान</string>
+    <string name="metric_cpu_usage">CPU उपयोग</string>
+    <string name="metric_cpu_frequency">CPU फ़्रीक्वेंसी</string>
+    <string name="metric_power">पावर और बैटरी</string>
+    <string name="metric_ram">RAM उपयोग</string>
+    <string name="recent_sessions_metrics_hint">चुनें कि हर सत्र क्या रिकॉर्ड करे। CPU रीडिंग सबसे ज़्यादा बैटरी लेती है।</string>
+    <string name="recent_sessions_toggle_desc_v2">डिफ़ॉल्ट रूप से बंद। हर गेमिंग मोड सत्र की टाइमलाइन रखता है। खेलते समय केवल आपके चुने मेट्रिक पढ़े जाते हैं।</string>
+    <string name="session_day_today">आज</string>
+    <string name="session_day_yesterday">कल</string>
+    <string name="session_detail_no_timeline">इस सत्र के लिए कोई टाइमलाइन रिकॉर्ड नहीं हुई।</string>
+    <string name="session_detail_share">सत्र डेटा साझा करें</string>
+    <string name="session_fact_duration">अवधि</string>
+    <string name="session_fact_battery_used">उपयोग हुई बैटरी</string>
+    <string name="thermal_duration_sec">%1$d से</string>
+    <string name="thermal_duration_min_sec">%1$d मि %2$02d से</string>
 </resources>

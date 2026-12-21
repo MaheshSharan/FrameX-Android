@@ -18,6 +18,7 @@ internal object SessionSummaryJson {
                     .put("fps", s.avgFps)
                     .put("temp", s.peakTempC)
                     .put("drop", s.batteryDropPercent ?: NO_DROP)
+                    .put("metrics", s.metricIds.joinToString(","))
             )
         }
         return array.toString()
@@ -37,7 +38,8 @@ internal object SessionSummaryJson {
                 label = o.optString("label", ""),
                 avgFps = o.optInt("fps", 0),
                 peakTempC = o.optInt("temp", 0),
-                batteryDropPercent = o.optInt("drop", NO_DROP).takeIf { it != NO_DROP }
+                batteryDropPercent = o.optInt("drop", NO_DROP).takeIf { it != NO_DROP },
+                metricIds = o.optString("metrics", "").split(',').filter { it.isNotBlank() }.toSet()
             )
         }
     }

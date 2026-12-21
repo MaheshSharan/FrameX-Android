@@ -715,7 +715,6 @@
     <string name="session_logs_copy">Kopieren</string>
     <string name="session_logs_share_chooser">Sitzungsprotokoll teilen</string>
     <string name="recent_sessions_toggle_title">Letzte Sitzungen aufzeichnen</string>
-    <string name="recent_sessions_toggle_desc">Standardmäßig aus. Speichert nach jeder Spielmodus-Sitzung durchschnittliche FPS, Höchsttemperatur und Akkuverbrauch. Solange aktiv, werden diese Werte im Spielmodus gelesen.</string>
     <string name="session_stat_fps">Ø FPS</string>
     <string name="session_stat_temp">Max. Temp.</string>
     <string name="session_stat_battery">Akku</string>
@@ -735,4 +734,21 @@
         <item quantity="one">%1$d Spiel</item>
         <item quantity="other">%1$d Spiele</item>
     </plurals>
+    <string name="metric_fps">FPS &amp; Stabilität</string>
+    <string name="metric_frame_time">Frame-Zeit</string>
+    <string name="metric_temperatures">Temperaturen</string>
+    <string name="metric_cpu_usage">CPU-Auslastung</string>
+    <string name="metric_cpu_frequency">CPU-Frequenz</string>
+    <string name="metric_power">Leistung &amp; Akku</string>
+    <string name="metric_ram">RAM-Nutzung</string>
+    <string name="recent_sessions_metrics_hint">Wähle, was jede Sitzung aufzeichnet. CPU-Messungen kosten am meisten Akku.</string>
+    <string name="recent_sessions_toggle_desc_v2">Standardmäßig aus. Speichert einen Verlauf jeder Spielmodus-Sitzung. Beim Spielen werden nur die gewählten Werte gelesen.</string>
+    <string name="session_day_today">Heute</string>
+    <string name="session_day_yesterday">Gestern</string>
+    <string name="session_detail_no_timeline">Für diese Sitzung wurde kein Verlauf aufgezeichnet.</string>
+    <string name="session_detail_share">Sitzungsdaten teilen</string>
+    <string name="session_fact_duration">Dauer</string>
+    <string name="session_fact_battery_used">Akkuverbrauch</string>
+    <string name="thermal_duration_sec">%1$d s</string>
+    <string name="thermal_duration_min_sec">%1$d min %2$02d s</string>
 </resources>

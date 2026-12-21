@@ -27,7 +27,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.framex.app.R
 import com.framex.app.sessions.GameSessionSummary
-import com.framex.app.ui.screens.sessionhistory.components.SessionSummaryRow
+import com.framex.app.ui.screens.sessionhistory.components.SessionCompactRow
+import com.framex.app.ui.screens.sessionhistory.components.SessionEmptyRow
+import com.framex.app.ui.screens.sessionhistory.formatSessionStart
+import java.util.Locale
 
 private val ViewAllShape = RoundedCornerShape(6.dp)
 
@@ -39,6 +42,7 @@ private val ViewAllShape = RoundedCornerShape(6.dp)
 fun RecentSessionsSection(
     sessions: List<GameSessionSummary>,
     onViewAll: () -> Unit,
+    onOpenSession: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -48,12 +52,7 @@ fun RecentSessionsSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Schedule,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(16.dp)
-                )
+                Icon(Icons.Default.Schedule, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = stringResource(R.string.dashboard_recent_sessions),
@@ -67,10 +66,17 @@ fun RecentSessionsSection(
         }
 
         if (sessions.isEmpty()) {
-            EmptyRecentSessions()
+            SessionEmptyRow()
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                sessions.forEach { session -> SessionSummaryRow(session) }
+            val locale = Locale.getDefault()
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                sessions.forEach { session ->
+                    SessionCompactRow(
+                        session = session,
+                        timeText = formatSessionStart(session.startedAtMs, locale),
+                        onClick = { onOpenSession(session.startedAtMs) }
+                    )
+                }
             }
         }
     }
@@ -91,30 +97,6 @@ private fun ViewAllButton(onClick: () -> Unit) {
             color = Color(0xFF9E9E9E)
         )
         Spacer(modifier = Modifier.width(2.dp))
-        Icon(
-            imageVector = Icons.Default.ChevronRight,
-            contentDescription = null,
-            tint = Color(0xFF9E9E9E),
-            modifier = Modifier.size(14.dp)
-        )
-    }
-}
-
-@Composable
-private fun EmptyRecentSessions() {
-    Column {
-        Text(
-            text = stringResource(R.string.dashboard_no_recent_sessions),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = Color.White
-        )
-        Text(
-            text = stringResource(R.string.dashboard_no_recent_sessions_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = Color(0xFF9E9E9E),
-            fontSize = 11.sp,
-            modifier = Modifier.padding(top = 2.dp)
-        )
+        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF9E9E9E), modifier = Modifier.size(14.dp))
     }
 }

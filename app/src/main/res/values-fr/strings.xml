@@ -717,7 +717,6 @@
     <string name="session_logs_copy">Copier</string>
     <string name="session_logs_share_chooser">Partager le journal de session</string>
     <string name="recent_sessions_toggle_title">Enregistrer les sessions récentes</string>
-    <string name="recent_sessions_toggle_desc">Désactivé par défaut. Enregistre les FPS moyens, la température maximale et la batterie consommée après chaque session du Mode Jeu. Une fois activé, ces valeurs sont lues pendant le Mode Jeu.</string>
     <string name="session_stat_fps">FPS moy.</string>
     <string name="session_stat_temp">Temp. max</string>
     <string name="session_stat_battery">Batterie</string>
@@ -738,4 +737,21 @@
         <item quantity="many">%1$d jeux</item>
         <item quantity="other">%1$d jeux</item>
     </plurals>
+    <string name="metric_fps">FPS et stabilité</string>
+    <string name="metric_frame_time">Temps d\'image</string>
+    <string name="metric_temperatures">Températures</string>
+    <string name="metric_cpu_usage">Utilisation du CPU</string>
+    <string name="metric_cpu_frequency">Fréquence du CPU</string>
+    <string name="metric_power">Puissance et batterie</string>
+    <string name="metric_ram">Utilisation de la RAM</string>
+    <string name="recent_sessions_metrics_hint">Choisissez ce que chaque session enregistre. Les mesures du CPU consomment le plus de batterie.</string>
+    <string name="recent_sessions_toggle_desc_v2">Désactivé par défaut. Conserve une chronologie de chaque session du Mode Jeu. Seules les mesures choisies sont lues pendant le jeu.</string>
+    <string name="session_day_today">Aujourd\'hui</string>
+    <string name="session_day_yesterday">Hier</string>
+    <string name="session_detail_no_timeline">Aucune chronologie n\'a été enregistrée pour cette session.</string>
+    <string name="session_detail_share">Partager les données de session</string>
+    <string name="session_fact_duration">Durée</string>
+    <string name="session_fact_battery_used">Batterie utilisée</string>
+    <string name="thermal_duration_sec">%1$d s</string>
+    <string name="thermal_duration_min_sec">%1$d min %2$02d s</string>
 </resources>

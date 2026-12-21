@@ -114,7 +114,9 @@ fun AboutScreen(
                 Spacer(modifier = Modifier.height(24.dp))
                 RecentSessionsCard(
                     enabled = state.recentSessionsEnabled,
-                    onToggle = { onEvent(AboutUiEvent.SetRecentSessions(it)) }
+                    selectedMetricIds = state.recentSessionMetrics,
+                    onToggle = { onEvent(AboutUiEvent.SetRecentSessions(it)) },
+                    onToggleMetric = { id, on -> onEvent(AboutUiEvent.SetRecentSessionMetric(id, on)) }
                 )
 
                 if (SeasonalConfig.isChristmasSeason()) {

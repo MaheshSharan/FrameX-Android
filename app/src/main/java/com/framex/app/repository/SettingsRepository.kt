@@ -128,12 +128,14 @@ class SettingsRepository @Inject constructor(
     val seasonalEffectsEnabled: StateFlow<Boolean> get() = appPrefs.seasonalEffectsEnabled
     val startOnBootEnabled: StateFlow<Boolean> get() = appPrefs.startOnBootEnabled
     val recentSessionsEnabled: StateFlow<Boolean> get() = appPrefs.recentSessionsEnabled
+    val recentSessionMetrics: StateFlow<Set<String>> get() = appPrefs.recentSessionMetrics
 
     fun setOnboardingCompleted(completed: Boolean) = appPrefs.setOnboardingCompleted(completed)
     fun setAutoUpdateCheckEnabled(enabled: Boolean) = appPrefs.setAutoUpdateCheckEnabled(enabled)
     fun setSeasonalEffectsEnabled(enabled: Boolean) = appPrefs.setSeasonalEffectsEnabled(enabled)
     fun setStartOnBootEnabled(enabled: Boolean) = appPrefs.setStartOnBootEnabled(enabled)
     fun setRecentSessionsEnabled(enabled: Boolean) = appPrefs.setRecentSessionsEnabled(enabled)
+    fun setRecentSessionMetric(metricId: String, enabled: Boolean) = appPrefs.setRecentSessionMetric(metricId, enabled)
 
     val autoGameModeEnabled: StateFlow<Boolean> get() = gaming.autoGameModeEnabled
 

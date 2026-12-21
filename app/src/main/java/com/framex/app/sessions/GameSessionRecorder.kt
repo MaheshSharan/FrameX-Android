@@ -4,10 +4,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.SystemClock
 import com.framex.app.gaming.GamingModeEngine
-import com.framex.app.metrics.MODULE_BATTERY_LEVEL
-import com.framex.app.metrics.MODULE_FPS
-import com.framex.app.metrics.MODULE_THERMAL
 import com.framex.app.metrics.MetricsEngine
+import com.framex.app.metrics.RecordableMetric
 import com.framex.app.repository.SettingsRepository
 import com.framex.app.utils.FrameXLog
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -15,21 +13,21 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Keeps a summary of each Gaming Mode session when the person turned recording on.
+ * Records each Gaming Mode session when the person turned recent sessions on.
  *
- * It adds no collectors of its own: it asks [MetricsEngine] for the FPS, thermal and battery
- * modules the overlay already uses, reads the latest value every [SAMPLE_INTERVAL_MS] and folds
- * it into a [SessionSummaryAccumulator]. Nothing runs while the setting is off or Gaming Mode is
- * not active, and the summary is written once, when the session ends.
+ * It adds no collectors of its own: it asks [MetricsEngine] for the modules of the metrics the
+ * person picked, takes the engine's latest state once a second and keeps a reference to it. The
+ * timeline and its summary are written once, when the session ends. Nothing runs while the
+ * setting is off or Gaming Mode is not active.
  */
 @Singleton
 class GameSessionRecorder @Inject constructor(
@@ -41,19 +39,23 @@ class GameSessionRecorder @Inject constructor(
 ) {
     /** Follows [scope] for as long as it lives; the foreground Gaming Mode service owns it. */
     fun attach(scope: CoroutineScope): Job = scope.launch {
-        combine(settings.recentSessionsEnabled, settings.isGamingModeActiveFlow) { enabled, active ->
-            enabled && active
-        }
+        combine(
+            settings.recentSessionsEnabled,
+            settings.isGamingModeActiveFlow,
+            settings.recentSessionMetrics
+        ) { enabled, active, metricIds -> if (enabled && active) metricIds else null }
             .distinctUntilChanged()
-            .collectLatest { recording -> if (recording) record() }
+            .collectLatest { metricIds -> if (metricIds != null) record(metricIds) }
     }
 
-    private suspend fun record() {
+    private suspend fun record(metricIds: Set<String>) {
+        val metrics = RecordableMetric.entries.filter { it.id in metricIds }.toSet()
         var packageName = ""
         val startedAtMs = System.currentTimeMillis()
         val startedElapsed = SystemClock.elapsedRealtime()
         val totals = SessionSummaryAccumulator()
-        metricsEngine.setScreenOverrideModules(MODULES, REQUESTER_KEY)
+        val timeline = ArrayList<MetricsEngine.MetricsSnapshot>(INITIAL_CAPACITY)
+        metricsEngine.setScreenOverrideModules(metrics.flatMap { it.engineModules }.toSet(), REQUESTER_KEY)
         try {
             while (true) {
                 delay(SAMPLE_INTERVAL_MS)
@@ -61,6 +63,7 @@ class GameSessionRecorder @Inject constructor(
                 engine.activeGamePackage.value?.let { packageName = it }
                 val state = metricsEngine.metricsState.value
                 totals.add(state.fps, state.thermalCpuC.takeIf { it > 0f } ?: state.batteryTempC, state.batteryLevel)
+                if (timeline.size < MAX_SAMPLES) timeline.add(MetricsEngine.MetricsSnapshot(System.currentTimeMillis(), state))
             }
         } finally {
             // Runs on cancellation too, which is how a session end reaches this block.
@@ -68,7 +71,8 @@ class GameSessionRecorder @Inject constructor(
                 metricsEngine.setScreenOverrideModules(emptySet(), REQUESTER_KEY)
                 val seconds = ((SystemClock.elapsedRealtime() - startedElapsed) / 1000L).toInt()
                 if (seconds >= MIN_SESSION_SEC && totals.sampleCount >= MIN_SAMPLES) {
-                    history.add(totals.build(startedAtMs, seconds, packageName, labelOf(packageName)))
+                    val summary = totals.build(startedAtMs, seconds, packageName, labelOf(packageName), metricIds)
+                    history.add(summary, timeline)
                 }
             }
         }
@@ -88,9 +92,12 @@ class GameSessionRecorder @Inject constructor(
     private companion object {
         const val TAG = "GameSessionRecorder"
         const val REQUESTER_KEY = "session_summary"
-        const val SAMPLE_INTERVAL_MS = 2_000L
+        const val SAMPLE_INTERVAL_MS = 1_000L
         const val MIN_SESSION_SEC = 60
-        const val MIN_SAMPLES = 5
-        val MODULES = setOf(MODULE_FPS, MODULE_THERMAL, MODULE_BATTERY_LEVEL)
+        const val MIN_SAMPLES = 30
+        const val INITIAL_CAPACITY = 1_800
+
+        /** Four hours at one sample a second; a longer session keeps its first four hours. */
+        const val MAX_SAMPLES = 14_400
     }
 }

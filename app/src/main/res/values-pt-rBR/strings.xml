@@ -717,7 +717,6 @@
     <string name="session_logs_copy">Copiar</string>
     <string name="session_logs_share_chooser">Compartilhar log da sessão</string>
     <string name="recent_sessions_toggle_title">Gravar sessões recentes</string>
-    <string name="recent_sessions_toggle_desc">Desativado por padrão. Salva FPS médio, temperatura máxima e queda de bateria após cada sessão do Modo Jogo. Quando ativo, esses valores são lidos durante o Modo Jogo.</string>
     <string name="session_stat_fps">FPS médio</string>
     <string name="session_stat_temp">Temp. máx.</string>
     <string name="session_stat_battery">Bateria</string>
@@ -738,4 +737,21 @@
         <item quantity="many">%1$d jogos</item>
         <item quantity="other">%1$d jogos</item>
     </plurals>
+    <string name="metric_fps">FPS e estabilidade</string>
+    <string name="metric_frame_time">Tempo de quadro</string>
+    <string name="metric_temperatures">Temperaturas</string>
+    <string name="metric_cpu_usage">Uso da CPU</string>
+    <string name="metric_cpu_frequency">Frequência da CPU</string>
+    <string name="metric_power">Energia e bateria</string>
+    <string name="metric_ram">Uso de RAM</string>
+    <string name="recent_sessions_metrics_hint">Escolha o que cada sessão grava. As leituras da CPU gastam mais bateria.</string>
+    <string name="recent_sessions_toggle_desc_v2">Desativado por padrão. Guarda uma linha do tempo de cada sessão do Modo Jogo. Só as métricas escolhidas são lidas enquanto você joga.</string>
+    <string name="session_day_today">Hoje</string>
+    <string name="session_day_yesterday">Ontem</string>
+    <string name="session_detail_no_timeline">Nenhuma linha do tempo foi gravada para esta sessão.</string>
+    <string name="session_detail_share">Compartilhar dados da sessão</string>
+    <string name="session_fact_duration">Duração</string>
+    <string name="session_fact_battery_used">Bateria usada</string>
+    <string name="thermal_duration_sec">%1$d s</string>
+    <string name="thermal_duration_min_sec">%1$d min %2$02d s</string>
 </resources>

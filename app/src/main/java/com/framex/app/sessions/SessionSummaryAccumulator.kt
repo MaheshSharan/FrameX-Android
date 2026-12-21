@@ -28,7 +28,13 @@ internal class SessionSummaryAccumulator {
         }
     }
 
-    fun build(startedAtMs: Long, durationSec: Int, packageName: String, label: String) = GameSessionSummary(
+    fun build(
+        startedAtMs: Long,
+        durationSec: Int,
+        packageName: String,
+        label: String,
+        metricIds: Set<String> = emptySet()
+    ) = GameSessionSummary(
         startedAtMs = startedAtMs,
         durationSec = durationSec,
         packageName = packageName,
@@ -36,7 +42,8 @@ internal class SessionSummaryAccumulator {
         avgFps = if (fpsCount > 0) (fpsSum / fpsCount).toInt() else 0,
         peakTempC = Math.round(peakTempC),
         batteryDropPercent = (firstBatteryLevel - lastBatteryLevel)
-            .takeIf { firstBatteryLevel != NO_LEVEL && it > 0 }
+            .takeIf { firstBatteryLevel != NO_LEVEL && it > 0 },
+        metricIds = metricIds
     )
 
     private companion object {

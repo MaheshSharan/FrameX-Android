@@ -293,12 +293,14 @@ class MetricsEngine @Inject constructor(
                 val current = _metricsState.updateAndGet {
                     it.copy(currentTime = timeStr, sessionElapsedSec = elapsed.coerceAtLeast(0L))
                 }
+                // The ring always grows, but the full copy is only made while someone collects
+                // the history; a collector that starts between ticks sees it on the next tick.
                 val snapList = synchronized(ringLock) {
                     snapshotRing.addLast(MetricsSnapshot(System.currentTimeMillis(), current))
                     if (snapshotRing.size > MAX_SNAPSHOTS) snapshotRing.removeFirst()
-                    ArrayList(snapshotRing)
+                    if (_snapshotHistory.subscriptionCount.value > 0) ArrayList(snapshotRing) else null
                 }
-                _snapshotHistory.value = snapList
+                if (snapList != null) _snapshotHistory.value = snapList
                 delay(1000L)
             }
         }

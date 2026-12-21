@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.screens.thermal.rememberDurationFormats
 import com.framex.app.ui.screens.thermal.ThermalThresholds
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -58,8 +59,9 @@ fun ThermalWarningBanner(
         stringResource(R.string.thermal_warn_throttling)
     }
 
-    val rightText = remember(kpiSummary.highTempDurationSec) {
-        "≥${SessionKpiSummary.HIGH_SOC_TEMP_THRESHOLD_C.toInt()}°C ${formatDurationMinSec(kpiSummary.highTempDurationSec)}"
+    val durationFormats = rememberDurationFormats()
+    val rightText = remember(kpiSummary.highTempDurationSec, durationFormats) {
+        "≥${SessionKpiSummary.HIGH_SOC_TEMP_THRESHOLD_C.toInt()}°C ${formatDurationMinSec(kpiSummary.highTempDurationSec, durationFormats)}"
     }
 
     Card(

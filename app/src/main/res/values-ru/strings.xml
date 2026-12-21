@@ -719,7 +719,6 @@
     <string name="session_logs_copy">Копировать</string>
     <string name="session_logs_share_chooser">Поделиться журналом сессии</string>
     <string name="recent_sessions_toggle_title">Записывать недавние сессии</string>
-    <string name="recent_sessions_toggle_desc">По умолчанию выключено. Сохраняет средний FPS, максимальную температуру и расход батареи после каждой сессии игрового режима. Пока включено, эти значения считываются во время игрового режима.</string>
     <string name="session_stat_fps">Средн. FPS</string>
     <string name="session_stat_temp">Макс. темп.</string>
     <string name="session_stat_battery">Батарея</string>
@@ -741,4 +740,21 @@
         <item quantity="many">%1$d игр</item>
         <item quantity="other">%1$d игры</item>
     </plurals>
+    <string name="metric_fps">FPS и стабильность</string>
+    <string name="metric_frame_time">Время кадра</string>
+    <string name="metric_temperatures">Температуры</string>
+    <string name="metric_cpu_usage">Загрузка CPU</string>
+    <string name="metric_cpu_frequency">Частота CPU</string>
+    <string name="metric_power">Мощность и батарея</string>
+    <string name="metric_ram">Использование RAM</string>
+    <string name="recent_sessions_metrics_hint">Выберите, что записывать в каждой сессии. Показания CPU расходуют больше всего заряда.</string>
+    <string name="recent_sessions_toggle_desc_v2">По умолчанию выключено. Сохраняет хронологию каждой сессии игрового режима. Во время игры считываются только выбранные показатели.</string>
+    <string name="session_day_today">Сегодня</string>
+    <string name="session_day_yesterday">Вчера</string>
+    <string name="session_detail_no_timeline">Для этой сессии хронология не записана.</string>
+    <string name="session_detail_share">Поделиться данными сессии</string>
+    <string name="session_fact_duration">Длительность</string>
+    <string name="session_fact_battery_used">Израсходовано</string>
+    <string name="thermal_duration_sec">%1$d с</string>
+    <string name="thermal_duration_min_sec">%1$d мин %2$02d с</string>
 </resources>

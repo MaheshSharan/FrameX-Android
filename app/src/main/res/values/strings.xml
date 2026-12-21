@@ -714,7 +714,6 @@
     <string name="session_logs_copy">Copy</string>
     <string name="session_logs_share_chooser">Share session log</string>
     <string name="recent_sessions_toggle_title">Record recent sessions</string>
-    <string name="recent_sessions_toggle_desc">Off by default. Saves average FPS, peak temperature and battery drop after each Gaming Mode session. While on, these values are read during Gaming Mode.</string>
     <string name="session_stat_fps">Avg FPS</string>
     <string name="session_stat_temp">Peak temp</string>
     <string name="session_stat_battery">Battery</string>
@@ -734,4 +733,21 @@
         <item quantity="one">%1$d game</item>
         <item quantity="other">%1$d games</item>
     </plurals>
+    <string name="metric_fps">FPS &amp; stability</string>
+    <string name="metric_frame_time">Frame time</string>
+    <string name="metric_temperatures">Temperatures</string>
+    <string name="metric_cpu_usage">CPU usage</string>
+    <string name="metric_cpu_frequency">CPU frequency</string>
+    <string name="metric_power">Power &amp; battery</string>
+    <string name="metric_ram">RAM usage</string>
+    <string name="recent_sessions_metrics_hint">Pick what each session records. CPU readings cost the most battery.</string>
+    <string name="recent_sessions_toggle_desc_v2">Off by default. Keeps a timeline of each Gaming Mode session. Only the metrics you pick are read while you play.</string>
+    <string name="session_day_today">Today</string>
+    <string name="session_day_yesterday">Yesterday</string>
+    <string name="session_detail_no_timeline">No timeline was recorded for this session.</string>
+    <string name="session_detail_share">Share session data</string>
+    <string name="session_fact_duration">Duration</string>
+    <string name="session_fact_battery_used">Battery used</string>
+    <string name="thermal_duration_sec">%1$ds</string>
+    <string name="thermal_duration_min_sec">%1$dm %2$02ds</string>
 </resources>

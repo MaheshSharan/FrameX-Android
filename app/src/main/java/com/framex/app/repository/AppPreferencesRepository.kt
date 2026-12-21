@@ -1,5 +1,7 @@
 package com.framex.app.repository
 
+import com.framex.app.metrics.RecordableMetric
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -39,6 +41,11 @@ class AppPreferencesRepository @Inject constructor(
     )
     val recentSessionsEnabled: StateFlow<Boolean> = _recentSessionsEnabled.asStateFlow()
 
+    private val _recentSessionMetrics = MutableStateFlow(
+        store.getStringSet("recent_session_metrics", RecordableMetric.SESSION_DEFAULT_IDS)
+    )
+    val recentSessionMetrics: StateFlow<Set<String>> = _recentSessionMetrics.asStateFlow()
+
     init {
         store.observeKey("app_preferences") { prefs ->
             prefs[booleanPreferencesKey("onboarding_completed")]?.let {
@@ -49,6 +56,9 @@ class AppPreferencesRepository @Inject constructor(
             }
             prefs[booleanPreferencesKey("seasonal_effects_enabled")]?.let {
                 _seasonalEffectsEnabled.value = it
+            }
+            prefs[stringSetPreferencesKey("recent_session_metrics")]?.let {
+                _recentSessionMetrics.value = it
             }
             prefs[booleanPreferencesKey("recent_sessions_enabled")]?.let {
                 _recentSessionsEnabled.value = it
@@ -77,6 +87,12 @@ class AppPreferencesRepository @Inject constructor(
     fun setRecentSessionsEnabled(enabled: Boolean) {
         _recentSessionsEnabled.value = enabled
         store.putBoolean("recent_sessions_enabled", enabled)
+    }
+
+    fun setRecentSessionMetric(metricId: String, enabled: Boolean) {
+        val updated = if (enabled) _recentSessionMetrics.value + metricId else _recentSessionMetrics.value - metricId
+        _recentSessionMetrics.value = updated
+        store.putStringSet("recent_session_metrics", updated)
     }
 
     fun setStartOnBootEnabled(enabled: Boolean) {

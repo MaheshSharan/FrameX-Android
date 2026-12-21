@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import androidx.compose.ui.res.stringResource
 import com.framex.app.ui.screens.thermal.targetDisplayLabel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -129,7 +130,7 @@ internal fun MetricCheckboxItem(
         )
         Spacer(modifier = Modifier.width(4.dp))
         Text(
-            text = metric.label,
+            text = stringResource(metric.labelRes),
             color = if (checked) Color.White else Color.Gray,
             fontSize = 11.sp,
             fontWeight = if (checked) FontWeight.SemiBold else FontWeight.Normal,

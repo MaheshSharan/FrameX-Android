@@ -61,8 +61,9 @@ class AboutViewModel @Inject constructor(
         settingsRepository.autoUpdateCheckEnabled,
         settingsRepository.seasonalEffectsEnabled,
         settingsRepository.startOnBootEnabled,
-        settingsRepository.recentSessionsEnabled
-    ) { auto, seasonal, onBoot, recent -> SettingsSnapshot(auto, seasonal, onBoot, recent) }
+        settingsRepository.recentSessionsEnabled,
+        settingsRepository.recentSessionMetrics
+    ) { auto, seasonal, onBoot, recent, metrics -> SettingsSnapshot(auto, seasonal, onBoot, recent, metrics) }
 
     private val executionCenterCommonStream = combine(
         _selectedExecutionTab,
@@ -136,6 +137,7 @@ class AboutViewModel @Inject constructor(
             seasonalEffectsEnabled = settings.seasonalEffects,
             startOnBootEnabled = settings.startOnBoot,
             recentSessionsEnabled = settings.recentSessions,
+            recentSessionMetrics = settings.recentSessionMetrics,
             isCheckingUpdate = actions.isChecking,
             statusMessage = actions.statusMsg,
             updateInfoState = actions.updateInfo,
@@ -229,6 +231,7 @@ class AboutViewModel @Inject constructor(
             is AboutUiEvent.SetSeasonalEffects -> settingsRepository.setSeasonalEffectsEnabled(event.enabled)
             is AboutUiEvent.SetStartOnBoot -> settingsRepository.setStartOnBootEnabled(event.enabled)
             is AboutUiEvent.SetRecentSessions -> settingsRepository.setRecentSessionsEnabled(event.enabled)
+            is AboutUiEvent.SetRecentSessionMetric -> settingsRepository.setRecentSessionMetric(event.metricId, event.enabled)
             is AboutUiEvent.SelectExecutionCenterTab -> _selectedExecutionTab.value = event.tab
             is AboutUiEvent.SetDisableThermalThrottling -> settingsRepository.setDisableThermalThrottling(event.enabled)
             is AboutUiEvent.SetRamCachePreTrim -> settingsRepository.setRamCachePreTrimEnabled(event.enabled)

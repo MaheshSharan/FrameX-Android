@@ -10,7 +10,8 @@ internal data class SettingsSnapshot(
     val autoUpdate: Boolean,
     val seasonalEffects: Boolean,
     val startOnBoot: Boolean,
-    val recentSessions: Boolean
+    val recentSessions: Boolean,
+    val recentSessionMetrics: Set<String>
 )
 
 internal data class CommonSnapshot(

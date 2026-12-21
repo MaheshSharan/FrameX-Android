@@ -64,7 +64,8 @@ fun FrameXTopBar(
     modifier: Modifier = Modifier,
     applyStatusBarsPadding: Boolean = true,
     navigationIcon: ImageVector = Icons.Default.ArrowBackIosNew,
-    navigationContentDescription: String = stringResource(R.string.action_back)
+    navigationContentDescription: String = stringResource(R.string.action_back),
+    actions: (@Composable () -> Unit)? = null
 ) {
     Row(
         modifier = modifier
@@ -95,7 +96,7 @@ fun FrameXTopBar(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        // 48dp optical balance spacer matching the back button touch target
-        Spacer(modifier = Modifier.width(48.dp))
+        // One 48dp action, or a spacer of the same width so the title stays centred.
+        if (actions != null) actions() else Spacer(modifier = Modifier.width(48.dp))
     }
 }

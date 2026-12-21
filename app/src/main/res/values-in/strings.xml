@@ -713,7 +713,6 @@
     <string name="session_logs_copy">Salin</string>
     <string name="session_logs_share_chooser">Bagikan log sesi</string>
     <string name="recent_sessions_toggle_title">Rekam sesi terbaru</string>
-    <string name="recent_sessions_toggle_desc">Nonaktif secara default. Menyimpan rata-rata FPS, suhu tertinggi, dan penurunan baterai setelah tiap sesi Mode Gaming. Saat aktif, nilai ini dibaca selama Mode Gaming.</string>
     <string name="session_stat_fps">Rata-rata FPS</string>
     <string name="session_stat_temp">Suhu puncak</string>
     <string name="session_stat_battery">Baterai</string>
@@ -732,4 +731,21 @@
     <plurals name="perf_launcher_count">
         <item quantity="other">%1$d game</item>
     </plurals>
+    <string name="metric_fps">FPS &amp; stabilitas</string>
+    <string name="metric_frame_time">Waktu frame</string>
+    <string name="metric_temperatures">Suhu</string>
+    <string name="metric_cpu_usage">Penggunaan CPU</string>
+    <string name="metric_cpu_frequency">Frekuensi CPU</string>
+    <string name="metric_power">Daya &amp; baterai</string>
+    <string name="metric_ram">Penggunaan RAM</string>
+    <string name="recent_sessions_metrics_hint">Pilih yang direkam tiap sesi. Pembacaan CPU paling banyak memakai baterai.</string>
+    <string name="recent_sessions_toggle_desc_v2">Nonaktif secara default. Menyimpan linimasa tiap sesi Mode Gaming. Hanya metrik pilihan Anda yang dibaca saat bermain.</string>
+    <string name="session_day_today">Hari ini</string>
+    <string name="session_day_yesterday">Kemarin</string>
+    <string name="session_detail_no_timeline">Tidak ada linimasa yang direkam untuk sesi ini.</string>
+    <string name="session_detail_share">Bagikan data sesi</string>
+    <string name="session_fact_duration">Durasi</string>
+    <string name="session_fact_battery_used">Baterai terpakai</string>
+    <string name="thermal_duration_sec">%1$d dtk</string>
+    <string name="thermal_duration_min_sec">%1$d mnt %2$02d dtk</string>
 </resources>

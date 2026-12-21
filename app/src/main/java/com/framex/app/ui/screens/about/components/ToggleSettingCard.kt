@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about.components
 
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -44,7 +45,8 @@ fun ToggleSettingCard(
     icon: ImageVector,
     enabled: Boolean,
     onToggle: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit = {}
 ) {
     val accent = MaterialTheme.colorScheme.primary
     val interactionSource = remember { MutableInteractionSource() }
@@ -78,6 +80,7 @@ fun ToggleSettingCard(
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
             modifier = Modifier.fillMaxWidth()
         ) {
+            Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -118,6 +121,8 @@ fun ToggleSettingCard(
                         uncheckedBorderColor = Color.Transparent
                     )
                 )
+            }
+            content()
             }
         }
     }

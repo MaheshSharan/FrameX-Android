@@ -1,5 +1,7 @@
 package com.framex.app.metrics
 
+import com.framex.app.R
+import androidx.annotation.StringRes
 import android.content.Context
 import android.os.Build
 import androidx.compose.runtime.Immutable
@@ -34,19 +36,25 @@ import javax.inject.Singleton
  */
 enum class RecordableMetric(
     val id: String,
-    val label: String,
+    @StringRes val labelRes: Int,
     val engineModules: Set<String>
 ) {
-    FPS("fps", "FPS & Stability", setOf(MODULE_FPS)),
-    FRAME_TIME("frame_time", "Frame Time (ms)", setOf(MODULE_FPS)),
-    TEMPERATURES("temperatures", "Temperatures (°C)", setOf(MODULE_THERMAL, MODULE_TEMP)),
-    CPU_USAGE("cpu_usage", "CPU Usage (%)", setOf(MODULE_CPU, MODULE_CPU_CLUSTER)),
-    CPU_FREQUENCY("cpu_frequency", "CPU Frequency (MHz)", setOf(MODULE_CPU, MODULE_CPU_CLUSTER)),
-    POWER("power", "Power (W) & Battery %", setOf(MODULE_POWER, MODULE_BATTERY_LEVEL, MODULE_TEMP)),
-    RAM("ram", "RAM Usage (GB)", setOf(MODULE_RAM));
+    FPS("fps", R.string.metric_fps, setOf(MODULE_FPS)),
+    FRAME_TIME("frame_time", R.string.metric_frame_time, setOf(MODULE_FPS)),
+    TEMPERATURES("temperatures", R.string.metric_temperatures, setOf(MODULE_THERMAL, MODULE_TEMP)),
+    CPU_USAGE("cpu_usage", R.string.metric_cpu_usage, setOf(MODULE_CPU, MODULE_CPU_CLUSTER)),
+    CPU_FREQUENCY("cpu_frequency", R.string.metric_cpu_frequency, setOf(MODULE_CPU, MODULE_CPU_CLUSTER)),
+    POWER("power", R.string.metric_power, setOf(MODULE_POWER, MODULE_BATTERY_LEVEL, MODULE_TEMP)),
+    RAM("ram", R.string.metric_ram, setOf(MODULE_RAM));
 
     companion object {
         val DEFAULT_SET: Set<RecordableMetric> = entries.toSet()
+
+        /** What a Gaming Mode session can record: everything the session charts can draw. */
+        val SESSION_OPTIONS: List<RecordableMetric> = listOf(FPS, FRAME_TIME, TEMPERATURES, POWER, CPU_USAGE, CPU_FREQUENCY)
+
+        /** Picked by default: the readings the overlay already takes, so recording costs little. */
+        val SESSION_DEFAULT_IDS: Set<String> = setOf(FPS.id, FRAME_TIME.id, TEMPERATURES.id, POWER.id)
     }
 }
 

@@ -21,6 +21,7 @@ data class AboutUiState(
     val seasonalEffectsEnabled: Boolean = true,
     val startOnBootEnabled: Boolean = false,
     val recentSessionsEnabled: Boolean = false,
+    val recentSessionMetrics: Set<String> = emptySet(),
     val isCheckingUpdate: Boolean = false,
     val statusMessage: UiText? = null,
     val updateInfoState: AppUpdateInfo? = null,
@@ -50,6 +51,7 @@ sealed interface AboutUiEvent {
     data class SetSeasonalEffects(val enabled: Boolean) : AboutUiEvent
     data class SetStartOnBoot(val enabled: Boolean) : AboutUiEvent
     data class SetRecentSessions(val enabled: Boolean) : AboutUiEvent
+    data class SetRecentSessionMetric(val metricId: String, val enabled: Boolean) : AboutUiEvent
     data object CheckForUpdates : AboutUiEvent
     data class SelectExecutionCenterTab(val tab: ExecutionCenterTab) : AboutUiEvent
     data class SetDisableThermalThrottling(val enabled: Boolean) : AboutUiEvent
