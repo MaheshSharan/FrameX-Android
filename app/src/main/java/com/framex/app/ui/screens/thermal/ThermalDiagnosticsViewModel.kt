@@ -5,6 +5,14 @@ import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.device.DeviceDiagnosticManager
+import com.framex.app.metrics.MODULE_BATTERY_LEVEL
+import com.framex.app.metrics.MODULE_CPU
+import com.framex.app.metrics.MODULE_CPU_CLUSTER
+import com.framex.app.metrics.MODULE_FPS
+import com.framex.app.metrics.MODULE_POWER
+import com.framex.app.metrics.MODULE_TEMP
+import com.framex.app.metrics.MODULE_THERMAL
+import com.framex.app.metrics.MODULE_TOP_PROCESS
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.metrics.MetricsState
 import com.framex.app.metrics.RecordableMetric
@@ -85,11 +93,15 @@ class ThermalDiagnosticsViewModel @Inject constructor(
     }
 
     init {
-        metricsEngine.setScreenOverrideModules(
-            setOf("fps", "thermal", "temp", "cpu", "cpu_cluster", "power", "battery_level", "top_process"),
-            requesterKey = "thermal_diagnostics_screen"
-        )
         observeLauncherGames()
+    }
+
+    /** Polls only while the screen is on display; a running recording keeps its own request. */
+    fun setScreenPolling(active: Boolean) {
+        metricsEngine.setScreenOverrideModules(
+            if (active) SCREEN_MODULES else emptySet(),
+            requesterKey = POLLING_REQUESTER
+        )
     }
 
     private fun observeLauncherGames() {
@@ -114,11 +126,6 @@ class ThermalDiagnosticsViewModel @Inject constructor(
                 _installedApps.value = options
             }
             .launchIn(viewModelScope)
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        metricsEngine.setScreenOverrideModules(emptySet(), requesterKey = "thermal_diagnostics_screen")
     }
 
     fun selectTargetApp(option: TargetAppOption) {
@@ -175,5 +182,13 @@ class ThermalDiagnosticsViewModel @Inject constructor(
                 onReady(file)
             }
         }
+    }
+
+    private companion object {
+        const val POLLING_REQUESTER = "thermal_diagnostics_screen"
+        val SCREEN_MODULES = setOf(
+            MODULE_FPS, MODULE_THERMAL, MODULE_TEMP, MODULE_CPU, MODULE_CPU_CLUSTER,
+            MODULE_POWER, MODULE_BATTERY_LEVEL, MODULE_TOP_PROCESS
+        )
     }
 }

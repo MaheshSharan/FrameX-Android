@@ -12,6 +12,9 @@ import com.framex.app.gaming.GamingServiceController
 import com.framex.app.gaming.ProtectionRole
 import com.framex.app.gaming.SuspendedAppsRecovery
 import com.framex.app.gaming.ledger.ExecutionLedger
+import com.framex.app.metrics.MODULE_CPU
+import com.framex.app.metrics.MODULE_FPS
+import com.framex.app.metrics.MODULE_RAM
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.permissions.PermissionsManager
 import com.framex.app.repository.SettingsRepository
@@ -233,12 +236,14 @@ class PerformanceViewModel @Inject constructor(
     init {
         loadUserApps()
         observeSessionEnd()
-        metricsEngine.setScreenOverrideModules(setOf("cpu", "ram", "fps"), requesterKey = "performance_screen")
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        metricsEngine.setScreenOverrideModules(emptySet(), requesterKey = "performance_screen")
+    /** Polls only while the screen is on display, so a backgrounded app costs no shell calls. */
+    fun setScreenPolling(active: Boolean) {
+        metricsEngine.setScreenOverrideModules(
+            if (active) setOf(MODULE_CPU, MODULE_RAM, MODULE_FPS) else emptySet(),
+            requesterKey = POLLING_REQUESTER
+        )
     }
 
     fun onEvent(event: PerformanceUiEvent) {
@@ -455,4 +460,8 @@ class PerformanceViewModel @Inject constructor(
 
     suspend fun resetToDeviceDefaults() =
         gamingDeviceReset.resetToDeviceDefaults(forceReset = true)
+
+    private companion object {
+        const val POLLING_REQUESTER = "performance_screen"
+    }
 }

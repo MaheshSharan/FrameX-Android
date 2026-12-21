@@ -2,6 +2,7 @@ package com.framex.app.ui.screens.dashboard
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.framex.app.metrics.MODULE_FPS
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.overlay.OverlayService
 import com.framex.app.overlay.OverlayServiceController
@@ -25,13 +26,12 @@ class DashboardViewModel @Inject constructor(
     private val metricsEngine: MetricsEngine
 ) : ViewModel() {
 
-    init {
-        metricsEngine.setScreenOverrideModules(setOf("fps"), requesterKey = "dashboard_screen")
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        metricsEngine.setScreenOverrideModules(emptySet(), requesterKey = "dashboard_screen")
+    /** Polls only while the screen is on display, so a backgrounded app costs no shell calls. */
+    fun setScreenPolling(active: Boolean) {
+        metricsEngine.setScreenOverrideModules(
+            if (active) setOf(MODULE_FPS) else emptySet(),
+            requesterKey = POLLING_REQUESTER
+        )
     }
 
     val uiState: StateFlow<DashboardUiState> = combine(
@@ -64,5 +64,9 @@ class DashboardViewModel @Inject constructor(
             DashboardUiEvent.StartOverlay -> overlayServiceController.startOverlayService()
             DashboardUiEvent.StopOverlay -> overlayServiceController.stopOverlayService()
         }
+    }
+
+    private companion object {
+        const val POLLING_REQUESTER = "dashboard_screen"
     }
 }

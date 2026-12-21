@@ -26,17 +26,17 @@ import java.util.Locale
  * must never change once shipped, or existing users' saved configuration breaks.
  */
 enum class MetricModuleId(val storageKey: String) {
-    FPS("fps"),
-    CPU_FREQUENCY("cpu"),
-    CPU_CLUSTERS("cpu_cluster"),
-    RAM_USAGE("ram"),
-    BATTERY_TEMPERATURE("temp"),
-    THERMAL_MONITOR("thermal"),
-    BATTERY_LEVEL("battery_level"),
+    FPS(MODULE_FPS),
+    CPU_FREQUENCY(MODULE_CPU),
+    CPU_CLUSTERS(MODULE_CPU_CLUSTER),
+    RAM_USAGE(MODULE_RAM),
+    BATTERY_TEMPERATURE(MODULE_TEMP),
+    THERMAL_MONITOR(MODULE_THERMAL),
+    BATTERY_LEVEL(MODULE_BATTERY_LEVEL),
     CLOCK("clock"),
     SESSION_TIMER("session_timer"),
-    NETWORK_SPEED("net"),
-    PING("ping");
+    NETWORK_SPEED(MODULE_NET),
+    PING(MODULE_PING);
 
     companion object {
         fun fromStorageKey(storageKey: String): MetricModuleId? =
