@@ -136,6 +136,13 @@ class GamingSettingsRepository @Inject constructor(
         store.putBoolean(KEY_ACTIVE, active)
     }
 
+    /** The interruption filter that was active before the session; null when none is saved. */
+    fun getDndBaseline(): Int? = store.getInt(KEY_DND_BASELINE, NO_DND_BASELINE).takeIf { it != NO_DND_BASELINE }
+
+    fun setDndBaseline(filter: Int?) {
+        if (filter == null) store.remove(KEY_DND_BASELINE) else store.putInt(KEY_DND_BASELINE, filter)
+    }
+
     /** Backend that applied the current Gaming Mode session; recovery must undo through the same one. */
     fun getAppliedVia(): com.framex.app.privilege.PrivilegeMode? =
         com.framex.app.privilege.PrivilegeMode.entries.firstOrNull { it.key == store.getString(KEY_APPLIED_VIA, null) }
@@ -236,10 +243,13 @@ class GamingSettingsRepository @Inject constructor(
         private const val KEY_AUTO_GAME_MODE = "auto_game_mode_enabled"
         private const val BASELINE_SEPARATOR = '\u0001'
         private const val NO_UID = -1
+        private const val KEY_DND_BASELINE = "gaming_dnd_baseline"
+        private const val NO_DND_BASELINE = -1
 
         /** The keys a session needs on disk before it changes anything on the device. */
         private val RECOVERY_KEYS = arrayOf(
-            KEY_ACTIVE, KEY_APPLIED_VIA, KEY_AFFECTED_PACKAGES, KEY_THERMAL_RECOVERY, KEY_GAMING_BASELINES
+            KEY_ACTIVE, KEY_APPLIED_VIA, KEY_AFFECTED_PACKAGES, KEY_THERMAL_RECOVERY,
+            KEY_GAMING_BASELINES, KEY_DND_BASELINE
         )
     }
 }

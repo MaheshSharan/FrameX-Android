@@ -81,6 +81,8 @@ class SettingsRepository @Inject constructor(
     fun setGamingModeActive(active: Boolean) = gaming.setGamingModeActive(active)
     fun getGamingAppliedVia() = gaming.getAppliedVia()
     fun setGamingAppliedVia(mode: com.framex.app.privilege.PrivilegeMode?) = gaming.setAppliedVia(mode)
+    fun getGamingDndBaseline(): Int? = gaming.getDndBaseline()
+    fun setGamingDndBaseline(filter: Int?) = gaming.setDndBaseline(filter)
     fun getGamingAffectedPackages(): Set<String> = gaming.getGamingAffectedPackages()
     fun setGamingAffectedPackages(packages: Set<String>) = gaming.setGamingAffectedPackages(packages)
     fun getGamingBaselines(): Map<String, String> = gaming.getGamingBaselines()

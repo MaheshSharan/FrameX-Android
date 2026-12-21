@@ -246,7 +246,7 @@ class GamingModeEngine @Inject constructor(
 
         enabling(0.45f, R.string.gaming_status_suspending_bg, "Suspending Background Apps…")
         suspendBackgroundApps(whitelist)
-        GamingDnd.enable(context)
+        GamingDnd.enable(context, settingsRepository)
 
         _isSessionActive.value = true
         _isActive.value = true
@@ -356,6 +356,8 @@ class GamingModeEngine @Inject constructor(
     )
 
     private fun reportDeactivationUnavailable() {
+        // Do Not Disturb needs no privileged access, so it is put back even now.
+        GamingDnd.restore(context, settingsRepository)
         _state.value = GamingModeState.Error(deactivationUnavailableMessage())
         GamingNotificationHelper.showRecoveryNotification(context)
     }
@@ -377,7 +379,7 @@ class GamingModeEngine @Inject constructor(
         timer.log("catalog restore ranAtAll=${restoreOutcome.ranAtAll} allReverted=${restoreOutcome.allReverted}", t)
 
         t = System.nanoTime()
-        GamingDnd.restore(context)
+        GamingDnd.restore(context, settingsRepository)
         timer.log("dnd restore", t)
 
         // Only a true infrastructure failure (the restore batch could not run at all) or apps
@@ -460,7 +462,6 @@ class GamingModeEngine @Inject constructor(
         private const val TAG = "GamingModeEngine"
         private const val READY_WAIT_MS = 8_000L
         private const val ACTIVATION_BUDGET_MS = 5_000L
-        const val RECOVERY_NOTIFICATION_ID = GamingNotificationHelper.RECOVERY_NOTIFICATION_ID
 
         private val _isActive = MutableStateFlow(false)
         val isActive: StateFlow<Boolean> = _isActive.asStateFlow()

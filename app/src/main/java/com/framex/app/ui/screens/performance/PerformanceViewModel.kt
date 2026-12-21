@@ -10,6 +10,7 @@ import com.framex.app.gaming.GamingModeEngine
 import com.framex.app.gaming.GamingModeState
 import com.framex.app.gaming.GamingServiceController
 import com.framex.app.gaming.ProtectionRole
+import com.framex.app.gaming.RamBooster
 import com.framex.app.gaming.SuspendedAppsRecovery
 import com.framex.app.gaming.ledger.ExecutionLedger
 import com.framex.app.metrics.MODULE_CPU
@@ -46,7 +47,8 @@ class PerformanceViewModel @Inject constructor(
     private val executionLedger: ExecutionLedger,
     private val gamingServiceController: GamingServiceController,
     private val gamingDeviceReset: GamingDeviceReset,
-    private val suspendedAppsRecovery: SuspendedAppsRecovery
+    private val suspendedAppsRecovery: SuspendedAppsRecovery,
+    private val ramBooster: RamBooster
 ) : ViewModel() {
 
     private val _effectChannel = Channel<PerformanceUiEffect>(Channel.BUFFERED)
@@ -385,9 +387,7 @@ class PerformanceViewModel @Inject constructor(
             var freedMb = 0L
             if (shouldBoostRam) {
                 val currentWhitelist = settingsRepository.gamingModeWhitelist.value
-                val (freed, _) = manualBoostRam(currentWhitelist + packageName)
-                // Critical Fix: manualBoostRam already returns freed in MB, do not divide by 1024*1024 again!
-                freedMb = freed.coerceAtLeast(0L)
+                freedMb = ramBooster.boost(currentWhitelist + packageName).freedMb
             }
 
             val launched = gamingServiceController.launchApp(packageName)
@@ -401,19 +401,17 @@ class PerformanceViewModel @Inject constructor(
         }
     }
 
-    suspend fun manualBoostRam(whitelist: Set<String>): Pair<Long, Int> =
-        PerformanceUtils.manualBoostRam(whitelist, deviceDiagnosticManager, privilegeManager, gamingModeEngine)
-
     fun getGameConfigBoostRam(pkg: String): Boolean = settingsRepository.getGameConfigBoostRam(pkg)
     fun setGameConfigBoostRam(pkg: String, enabled: Boolean) = settingsRepository.setGameConfigBoostRam(pkg, enabled)
 
     private fun boostRamAction() {
         viewModelScope.launch {
             _isBoostingRam.value = true
-            val (freed, stopped) = manualBoostRam(settingsRepository.gamingModeWhitelist.value)
+            val keep = settingsRepository.gamingModeWhitelist.value + listOfNotNull(gamingModeEngine.activeGamePackage.value)
+            val (freed, closed) = ramBooster.boost(keep)
             _isBoostingRam.value = false
             _showRamResult.value = true
-            _bannerMessage.value = "Boosted! Freed $freed MB, stopped $stopped apps"
+            _bannerMessage.value = "Boosted! Freed $freed MB, closed $closed apps"
             delay(2500)
             _showRamResult.value = false
             delay(300)

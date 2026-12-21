@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Notification Listener Service that intercepts and cancels incoming
- * notifications while Gaming Mode is active.
+ * notifications while Gaming Mode is active, except those [keepNotificationDuringGaming] keeps.
  *
  * OriginOS sometimes bypasses system DND for internal alerts.
  * This listener acts as an independent suppression layer.
@@ -69,7 +69,7 @@ class GamingNotificationListener : NotificationListenerService() {
     }
 
     /**
-     * Walks active notifications and cancels third-party notifications.
+     * Walks active notifications and cancels the ones [keepNotificationDuringGaming] does not keep.
      */
     private fun purgeExistingNotifications() {
         try {
@@ -90,14 +90,13 @@ class GamingNotificationListener : NotificationListenerService() {
         return !isProtectedNotification(sbn)
     }
 
-    /**
-     * Prevents self-cancellation of FrameX foreground or recovery alerts.
-     */
-    private fun isProtectedNotification(sbn: StatusBarNotification): Boolean {
-        if (sbn.packageName != packageName) return false
-        return sbn.id == GamingModeService.NOTIFICATION_ID ||
-               sbn.id == GamingModeEngine.RECOVERY_NOTIFICATION_ID
-    }
+    private fun isProtectedNotification(sbn: StatusBarNotification): Boolean =
+        keepNotificationDuringGaming(
+            packageName = sbn.packageName,
+            ownPackage = packageName,
+            category = sbn.notification?.category,
+            flags = sbn.notification?.flags ?: 0
+        )
 
     private fun dismissNotificationSafely(key: String) {
         try {
