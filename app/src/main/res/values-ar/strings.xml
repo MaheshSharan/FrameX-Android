@@ -570,4 +570,13 @@
     <string name="perf_launcher_add_first">أضف لعبتك الأولى</string>
     <string name="perf_launcher_configure">تهيئة &gt;</string>
     <string name="perf_launcher_remove_cd">إزالة %1$s</string>
+    <string name="perf_suspended_title">التطبيقات المعلّقة</string>
+    <string name="perf_suspended_body">التطبيقات المعلّقة: %1$d. تعيد الاستعادة التطبيقات التي علّقها FrameX أو ADB.</string>
+    <string name="perf_suspended_action">استعادة التطبيقات المعلّقة</string>
+    <string name="perf_suspended_confirm_title">استعادة التطبيقات المعلّقة؟</string>
+    <string name="perf_suspended_confirm_body">سيؤدي هذا إلى إلغاء تعليق كل تطبيق علّقه FrameX أو ADB لمستخدمك. تبقى التطبيقات التي علّقها الرفاه الرقمي أو تطبيق آخر كما هي.</string>
+    <string name="perf_suspended_confirm_yes">استعادة</string>
+    <string name="perf_suspended_confirm_cancel">إلغاء</string>
+    <string name="perf_suspended_result">تمت الاستعادة: %1$d. لم تتم الاستعادة: %2$d.</string>
+    <string name="perf_suspended_unavailable">تعذّرت استعادة التطبيقات الآن.</string>
 </resources>

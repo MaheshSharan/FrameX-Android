@@ -570,4 +570,13 @@
     <string name="perf_launcher_add_first">Adicione seu primeiro jogo</string>
     <string name="perf_launcher_configure">Configurar &gt;</string>
     <string name="perf_launcher_remove_cd">Remover %1$s</string>
+    <string name="perf_suspended_title">Apps suspensos</string>
+    <string name="perf_suspended_body">Apps suspensos: %1$d. Restaurar traz de volta os apps que o FrameX ou o ADB suspendeu.</string>
+    <string name="perf_suspended_action">Restaurar apps suspensos</string>
+    <string name="perf_suspended_confirm_title">Restaurar apps suspensos?</string>
+    <string name="perf_suspended_confirm_body">Isso reativa todos os apps que o FrameX ou o ADB suspendeu para o seu usuário. Apps suspensos pelo Bem-estar digital ou por outro app permanecem como estão.</string>
+    <string name="perf_suspended_confirm_yes">Restaurar</string>
+    <string name="perf_suspended_confirm_cancel">Cancelar</string>
+    <string name="perf_suspended_result">Restaurados: %1$d. Não restaurados: %2$d.</string>
+    <string name="perf_suspended_unavailable">Não foi possível restaurar os apps agora.</string>
 </resources>

@@ -64,6 +64,10 @@ data class PerformanceUiState(
     val showResetResult: Boolean = false,
     val activeLatencyDiagnostic: Int? = null,
 
+    /** Apps Android reports as suspended; offered for restore when no session runs. */
+    val suspendedAppsCount: Int = 0,
+    val isRestoringSuspended: Boolean = false,
+
     // Dialog & Modal visibility states
     val showAddGameSheet: Boolean = false,
     val configGamePkg: String? = null,
@@ -116,6 +120,7 @@ sealed interface PerformanceUiEvent {
     data object BoostRam : PerformanceUiEvent
     data object CheckPing : PerformanceUiEvent
     data object ResetDefaults : PerformanceUiEvent
+    data object RestoreSuspendedApps : PerformanceUiEvent
 
     data object RefreshInstalledApps : PerformanceUiEvent
     data class SetAddGameSheetVisible(val visible: Boolean) : PerformanceUiEvent
@@ -182,6 +187,12 @@ data class ActionStateGroup(
 )
 
 @Immutable
+data class RecoveryStateGroup(
+    val suspendedAppsCount: Int,
+    val isRestoring: Boolean
+)
+
+@Immutable
 data class IntermediateUiState(
     val userApps: List<AppInfo>,
     val systemApps: List<AppInfo>,
@@ -189,5 +200,6 @@ data class IntermediateUiState(
     val bannerMessage: String?,
     val actions: ActionStateGroup,
     val dialogs: DialogStateGroup,
-    val permissions: Map<AppPermission, Boolean>
+    val permissions: Map<AppPermission, Boolean>,
+    val recovery: RecoveryStateGroup
 )

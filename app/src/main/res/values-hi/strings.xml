@@ -570,4 +570,13 @@
     <string name="perf_launcher_add_first">अपना पहला गेम जोड़ें</string>
     <string name="perf_launcher_configure">कॉन्फ़िगर करें &gt;</string>
     <string name="perf_launcher_remove_cd">%1$s हटाएँ</string>
+    <string name="perf_suspended_title">निलंबित ऐप्स</string>
+    <string name="perf_suspended_body">निलंबित ऐप्स: %1$d। रिस्टोर उन ऐप्स को वापस लाता है जिन्हें FrameX या ADB ने निलंबित किया था।</string>
+    <string name="perf_suspended_action">निलंबित ऐप्स रिस्टोर करें</string>
+    <string name="perf_suspended_confirm_title">निलंबित ऐप्स रिस्टोर करें?</string>
+    <string name="perf_suspended_confirm_body">इससे वे सभी ऐप्स फिर चालू हो जाएँगे जिन्हें FrameX या ADB ने आपके उपयोगकर्ता के लिए निलंबित किया था। डिजिटल वेलबीइंग या किसी अन्य ऐप द्वारा निलंबित ऐप्स जैसे हैं वैसे रहेंगे।</string>
+    <string name="perf_suspended_confirm_yes">रिस्टोर करें</string>
+    <string name="perf_suspended_confirm_cancel">रद्द करें</string>
+    <string name="perf_suspended_result">रिस्टोर हुए: %1$d। रिस्टोर नहीं हुए: %2$d।</string>
+    <string name="perf_suspended_unavailable">अभी ऐप्स रिस्टोर नहीं हो सकते।</string>
 </resources>

@@ -41,6 +41,7 @@ import com.framex.app.ui.screens.performance.dialogs.GameConfigModal
 import com.framex.app.ui.screens.performance.dialogs.RamSuccessBanner
 import com.framex.app.ui.screens.performance.sections.AppWhitelistSection
 import com.framex.app.ui.screens.performance.sections.GameLauncherSection
+import com.framex.app.ui.screens.performance.sections.SuspendedAppsSection
 import com.framex.app.ui.screens.performance.sections.SystemAppsSection
 import com.framex.app.ui.screens.performance.sections.HeroGamingCard
 import com.framex.app.ui.screens.performance.sections.RequirementsSection
@@ -193,6 +194,14 @@ fun PerformanceScreen(
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }
+
+            // Recovery for apps left suspended outside a session
+            SuspendedAppsSection(
+                suspendedCount = uiState.suspendedAppsCount,
+                isRestoring = uiState.isRestoringSuspended,
+                sessionBusy = uiState.gamingState !is GamingModeState.Idle,
+                onRestore = { onEvent(PerformanceUiEvent.RestoreSuspendedApps) }
+            )
 
             // App Whitelist
             AppWhitelistSection(

@@ -570,4 +570,13 @@
     <string name="perf_launcher_add_first">Tambahkan Game Pertama Anda</string>
     <string name="perf_launcher_configure">Konfigurasi &gt;</string>
     <string name="perf_launcher_remove_cd">Hapus %1$s</string>
+    <string name="perf_suspended_title">Aplikasi ditangguhkan</string>
+    <string name="perf_suspended_body">Aplikasi ditangguhkan: %1$d. Pulihkan mengembalikan aplikasi yang ditangguhkan oleh FrameX atau ADB.</string>
+    <string name="perf_suspended_action">Pulihkan aplikasi yang ditangguhkan</string>
+    <string name="perf_suspended_confirm_title">Pulihkan aplikasi yang ditangguhkan?</string>
+    <string name="perf_suspended_confirm_body">Ini mengaktifkan kembali semua aplikasi yang ditangguhkan FrameX atau ADB untuk pengguna Anda. Aplikasi yang ditangguhkan oleh Kesejahteraan Digital atau aplikasi lain tidak berubah.</string>
+    <string name="perf_suspended_confirm_yes">Pulihkan</string>
+    <string name="perf_suspended_confirm_cancel">Batal</string>
+    <string name="perf_suspended_result">Dipulihkan: %1$d. Tidak dipulihkan: %2$d.</string>
+    <string name="perf_suspended_unavailable">Aplikasi tidak dapat dipulihkan saat ini.</string>
 </resources>

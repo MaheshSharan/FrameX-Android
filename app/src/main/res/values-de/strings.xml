@@ -570,4 +570,13 @@
     <string name="perf_launcher_add_first">Erstes Spiel hinzufügen</string>
     <string name="perf_launcher_configure">Konfigurieren &gt;</string>
     <string name="perf_launcher_remove_cd">%1$s entfernen</string>
+    <string name="perf_suspended_title">Angehaltene Apps</string>
+    <string name="perf_suspended_body">Angehaltene Apps: %1$d. Wiederherstellen holt die Apps zurück, die FrameX oder ADB angehalten hat.</string>
+    <string name="perf_suspended_action">Angehaltene Apps wiederherstellen</string>
+    <string name="perf_suspended_confirm_title">Angehaltene Apps wiederherstellen?</string>
+    <string name="perf_suspended_confirm_body">Dadurch werden alle Apps fortgesetzt, die FrameX oder ADB für Ihr Konto angehalten hat. Apps, die von Digital Wellbeing oder einer anderen App angehalten wurden, bleiben unverändert.</string>
+    <string name="perf_suspended_confirm_yes">Wiederherstellen</string>
+    <string name="perf_suspended_confirm_cancel">Abbrechen</string>
+    <string name="perf_suspended_result">Wiederhergestellt: %1$d. Nicht wiederhergestellt: %2$d.</string>
+    <string name="perf_suspended_unavailable">Apps können gerade nicht wiederhergestellt werden.</string>
 </resources>

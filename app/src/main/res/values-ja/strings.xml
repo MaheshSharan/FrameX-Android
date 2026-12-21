@@ -570,4 +570,13 @@
     <string name="perf_launcher_add_first">最初のゲームを追加</string>
     <string name="perf_launcher_configure">設定 &gt;</string>
     <string name="perf_launcher_remove_cd">%1$s を削除</string>
+    <string name="perf_suspended_title">停止中のアプリ</string>
+    <string name="perf_suspended_body">停止中のアプリ: %1$d。復元すると、FrameX または ADB が停止したアプリが元に戻ります。</string>
+    <string name="perf_suspended_action">停止中のアプリを復元</string>
+    <string name="perf_suspended_confirm_title">停止中のアプリを復元しますか？</string>
+    <string name="perf_suspended_confirm_body">FrameX または ADB がこのユーザーに対して停止したアプリをすべて再開します。デジタルウェルビーイングなど他のアプリによる停止は変わりません。</string>
+    <string name="perf_suspended_confirm_yes">復元</string>
+    <string name="perf_suspended_confirm_cancel">キャンセル</string>
+    <string name="perf_suspended_result">復元済み: %1$d。復元できなかった: %2$d。</string>
+    <string name="perf_suspended_unavailable">現在アプリを復元できません。</string>
 </resources>

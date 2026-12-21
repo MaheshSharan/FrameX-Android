@@ -10,6 +10,7 @@ import com.framex.app.gaming.GamingModeEngine
 import com.framex.app.gaming.GamingModeState
 import com.framex.app.gaming.GamingServiceController
 import com.framex.app.gaming.ProtectionRole
+import com.framex.app.gaming.SuspendedAppsRecovery
 import com.framex.app.gaming.ledger.ExecutionLedger
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.permissions.PermissionsManager
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -40,7 +42,8 @@ class PerformanceViewModel @Inject constructor(
     private val permissionsManager: PermissionsManager,
     private val executionLedger: ExecutionLedger,
     private val gamingServiceController: GamingServiceController,
-    private val gamingDeviceReset: GamingDeviceReset
+    private val gamingDeviceReset: GamingDeviceReset,
+    private val suspendedAppsRecovery: SuspendedAppsRecovery
 ) : ViewModel() {
 
     private val _effectChannel = Channel<PerformanceUiEffect>(Channel.BUFFERED)
@@ -66,6 +69,9 @@ class PerformanceViewModel @Inject constructor(
     private val _isResettingDefaults = MutableStateFlow(false)
     private val _showResetResult = MutableStateFlow(false)
     private val _activeLatencyDiagnostic = MutableStateFlow<Int?>(null)
+
+    private val _suspendedAppsCount = MutableStateFlow(0)
+    private val _isRestoringSuspended = MutableStateFlow(false)
 
     // Dialog & Modal visibility states
     private val _showAddGameSheet = MutableStateFlow(false)
@@ -134,6 +140,10 @@ class PerformanceViewModel @Inject constructor(
         DialogStateGroup(addGame, configPkg, deployingPkg)
     }
 
+    private val recoveryStream = combine(_suspendedAppsCount, _isRestoringSuspended) { count, restoring ->
+        RecoveryStateGroup(count, restoring)
+    }
+
     val uiState: StateFlow<PerformanceUiState> = combine(
         shizukuAndGamingStream,
         systemSettingsStream,
@@ -144,11 +154,11 @@ class PerformanceViewModel @Inject constructor(
             _systemApps,
             activeGamingSession,
             _bannerMessage,
-            combine(dialogStateStream, permissionsManager.status, actionStateStream) { dialogs, access, actions ->
-                Triple(dialogs, access, actions)
+            combine(dialogStateStream, permissionsManager.status, actionStateStream, recoveryStream) {
+                dialogs, access, actions, recovery -> Tuple4(dialogs, access, actions, recovery)
             }
-        ) { user, google, session, banner, (dialogs, access, actions) ->
-            IntermediateUiState(user, google, session, banner, actions, dialogs, access)
+        ) { user, google, session, banner, (dialogs, access, actions, recovery) ->
+            IntermediateUiState(user, google, session, banner, actions, dialogs, access, recovery)
         }
     ) { sg, sys, metrics, live, inter ->
         PerformanceUiState(
@@ -178,6 +188,8 @@ class PerformanceViewModel @Inject constructor(
             isResettingDefaults = inter.actions.isResettingDefaults,
             showResetResult = inter.actions.showResetResult,
             activeLatencyDiagnostic = inter.actions.activeLatencyDiagnostic,
+            suspendedAppsCount = inter.recovery.suspendedAppsCount,
+            isRestoringSuspended = inter.recovery.isRestoring,
             showAddGameSheet = inter.dialogs.showAddGameSheet,
             configGamePkg = inter.dialogs.configGamePkg,
             activeDeployingGamePkg = inter.dialogs.activeDeployingGamePkg
@@ -220,6 +232,7 @@ class PerformanceViewModel @Inject constructor(
 
     init {
         loadUserApps()
+        observeSessionEnd()
         metricsEngine.setScreenOverrideModules(setOf("cpu", "ram", "fps"), requesterKey = "performance_screen")
     }
 
@@ -242,11 +255,47 @@ class PerformanceViewModel @Inject constructor(
             PerformanceUiEvent.BoostRam -> boostRamAction()
             PerformanceUiEvent.CheckPing -> checkPingAction()
             PerformanceUiEvent.ResetDefaults -> resetDefaultsAction()
+            PerformanceUiEvent.RestoreSuspendedApps -> restoreSuspendedApps()
             PerformanceUiEvent.RefreshInstalledApps -> loadUserApps()
             is PerformanceUiEvent.SetAddGameSheetVisible -> _showAddGameSheet.value = event.visible
             is PerformanceUiEvent.SetConfigGamePkg -> _configGamePkg.value = event.packageName
             is PerformanceUiEvent.SetDeployingGamePkg -> _activeDeployingGamePkg.value = event.packageName
             is PerformanceUiEvent.SetGameConfigBoostRam -> settingsRepository.setGameConfigBoostRam(event.packageName, event.enabled)
+        }
+    }
+
+    /** A session that ends can leave apps suspended, so the count is read again each time. */
+    private fun observeSessionEnd() {
+        viewModelScope.launch {
+            // The first value is the current state, which loadUserApps already covers.
+            gamingModeEngine.state.drop(1).collect { state ->
+                if (state is GamingModeState.Idle) refreshSuspendedCount()
+            }
+        }
+    }
+
+    private suspend fun refreshSuspendedCount() {
+        _suspendedAppsCount.value = suspendedAppsRecovery.suspendedCount() ?: 0
+    }
+
+    private fun restoreSuspendedApps() {
+        if (_isRestoringSuspended.value) return
+        viewModelScope.launch {
+            _isRestoringSuspended.value = true
+            val result = try {
+                suspendedAppsRecovery.restoreAll().also { refreshSuspendedCount() }
+            } finally {
+                _isRestoringSuspended.value = false
+            }
+            val effect = if (result == null) {
+                PerformanceUiEffect.ShowToast(R.string.perf_suspended_unavailable)
+            } else {
+                PerformanceUiEffect.ShowToast(
+                    R.string.perf_suspended_result,
+                    listOf(result.restored, result.remaining)
+                )
+            }
+            _effectChannel.trySend(effect)
         }
     }
 
@@ -259,6 +308,7 @@ class PerformanceViewModel @Inject constructor(
             _protectedRoles.value = withContext(Dispatchers.IO) { gamingModeEngine.getProtectedRoles() }
             _userApps.value = installedUser
             _systemApps.value = installedSystem
+            refreshSuspendedCount()
 
             val installedPkgs = installedUser.map { it.packageName }.toSet()
             if (installedPkgs.isNotEmpty()) {

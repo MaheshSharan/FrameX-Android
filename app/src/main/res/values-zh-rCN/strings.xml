@@ -570,4 +570,13 @@
     <string name="perf_launcher_add_first">添加您的第一款游戏</string>
     <string name="perf_launcher_configure">配置 &gt;</string>
     <string name="perf_launcher_remove_cd">移除 %1$s</string>
+    <string name="perf_suspended_title">已暂停的应用</string>
+    <string name="perf_suspended_body">已暂停的应用：%1$d。恢复会还原由 FrameX 或 ADB 暂停的应用。</string>
+    <string name="perf_suspended_action">恢复已暂停的应用</string>
+    <string name="perf_suspended_confirm_title">恢复已暂停的应用？</string>
+    <string name="perf_suspended_confirm_body">这会恢复 FrameX 或 ADB 为你的用户暂停的所有应用。由数字健康或其他应用暂停的应用保持不变。</string>
+    <string name="perf_suspended_confirm_yes">恢复</string>
+    <string name="perf_suspended_confirm_cancel">取消</string>
+    <string name="perf_suspended_result">已恢复：%1$d。未能恢复：%2$d。</string>
+    <string name="perf_suspended_unavailable">目前无法恢复应用。</string>
 </resources>

@@ -570,4 +570,13 @@
     <string name="perf_launcher_add_first">Ajouter votre premier jeu</string>
     <string name="perf_launcher_configure">Configurer &gt;</string>
     <string name="perf_launcher_remove_cd">Supprimer %1$s</string>
+    <string name="perf_suspended_title">Applications suspendues</string>
+    <string name="perf_suspended_body">Applications suspendues : %1$d. La restauration réactive celles que FrameX ou ADB a suspendues.</string>
+    <string name="perf_suspended_action">Restaurer les applications suspendues</string>
+    <string name="perf_suspended_confirm_title">Restaurer les applications suspendues ?</string>
+    <string name="perf_suspended_confirm_body">Cette action réactive toutes les applications que FrameX ou ADB a suspendues pour votre utilisateur. Celles suspendues par Bien-être numérique ou une autre application restent inchangées.</string>
+    <string name="perf_suspended_confirm_yes">Restaurer</string>
+    <string name="perf_suspended_confirm_cancel">Annuler</string>
+    <string name="perf_suspended_result">Restaurées : %1$d. Non restaurées : %2$d.</string>
+    <string name="perf_suspended_unavailable">Impossible de restaurer les applications pour le moment.</string>
 </resources>
