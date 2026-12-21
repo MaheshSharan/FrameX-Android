@@ -566,11 +566,8 @@
     <string name="perf_launcher_empty_title">لم تتم إضافة ألعاب إلى المشغل</string>
     <string name="perf_launcher_empty_desc">أضف ألعابًا لتخصيص الأداء وتعزيز RAM لكل لعبة.</string>
     <string name="perf_launcher_add_first">أضف لعبتك الأولى</string>
-    <string name="perf_launcher_configure">تهيئة &gt;</string>
     <string name="perf_launcher_remove_cd">إزالة %1$s</string>
     <string name="perf_suspended_title">التطبيقات المعلّقة</string>
-    <string name="perf_suspended_body">التطبيقات المعلّقة: %1$d. تعيد الاستعادة التطبيقات التي علّقها FrameX أو ADB.</string>
-    <string name="perf_suspended_action">استعادة التطبيقات المعلّقة</string>
     <string name="perf_suspended_confirm_title">استعادة التطبيقات المعلّقة؟</string>
     <string name="perf_suspended_confirm_body">سيؤدي هذا إلى إلغاء تعليق كل تطبيق علّقه FrameX أو ADB لمستخدمك. تبقى التطبيقات التي علّقها الرفاه الرقمي أو تطبيق آخر كما هي.</string>
     <string name="perf_suspended_confirm_yes">استعادة</string>
@@ -721,4 +718,8 @@
         <item quantity="other">تم التعزيز! تحرّر %1$d م.ب وأُغلق %2$d تطبيق</item>
     </plurals>
     <string name="perf_op_failed_short">فشل</string>
+    <string name="perf_suspended_hint">تبقّت من جلسة سابقة. تعيد الاستعادة التطبيقات التي علّقها FrameX أو ADB.</string>
+    <string name="startup_section_title">بدء التشغيل</string>
+    <string name="startup_toggle_title">تشغيل العرض بعد إعادة التشغيل</string>
+    <string name="startup_toggle_desc">متوقف افتراضيًا. عند التفعيل يعيد FrameX العرض بعد إعادة تشغيل الهاتف إذا كان يعمل قبلها.</string>
 </resources>

@@ -106,7 +106,8 @@ class SessionLogsViewModel @Inject constructor(
         }
 
         val total = logs.size
-        val rate = SessionLogsUtils.calculateSuccessRate(total, successCount)
+        // Info rows record plans and state, not outcomes, so only results count towards the rate.
+        val rate = SessionLogsUtils.calculateSuccessRate(successCount + failedCount, successCount)
 
         return SessionLogsUiState(
             isLoggingEnabled = isLoggingEnabled,

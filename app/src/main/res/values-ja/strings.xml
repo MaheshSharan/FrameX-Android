@@ -566,11 +566,8 @@
     <string name="perf_launcher_empty_title">ランチャーにゲームが追加されていません</string>
     <string name="perf_launcher_empty_desc">ゲームを追加して、ゲームごとのパフォーマンスや RAM ブーストをカスタマイズします。</string>
     <string name="perf_launcher_add_first">最初のゲームを追加</string>
-    <string name="perf_launcher_configure">設定 &gt;</string>
     <string name="perf_launcher_remove_cd">%1$s を削除</string>
     <string name="perf_suspended_title">停止中のアプリ</string>
-    <string name="perf_suspended_body">停止中のアプリ: %1$d。復元すると、FrameX または ADB が停止したアプリが元に戻ります。</string>
-    <string name="perf_suspended_action">停止中のアプリを復元</string>
     <string name="perf_suspended_confirm_title">停止中のアプリを復元しますか？</string>
     <string name="perf_suspended_confirm_body">FrameX または ADB がこのユーザーに対して停止したアプリをすべて再開します。デジタルウェルビーイングなど他のアプリによる停止は変わりません。</string>
     <string name="perf_suspended_confirm_yes">復元</string>
@@ -711,4 +708,8 @@
         <item quantity="other">ブースト完了！%1$d MB を解放、%2$d 個のアプリを終了</item>
     </plurals>
     <string name="perf_op_failed_short">失敗</string>
+    <string name="perf_suspended_hint">前回のセッションから停止されたままです。復元すると、FrameX または ADB が停止したアプリが戻ります。</string>
+    <string name="startup_section_title">起動</string>
+    <string name="startup_toggle_title">再起動後にオーバーレイを開始</string>
+    <string name="startup_toggle_desc">既定ではオフ。オンにすると、再起動前にオーバーレイが動作していた場合、再起動後に FrameX が再開します。</string>
 </resources>

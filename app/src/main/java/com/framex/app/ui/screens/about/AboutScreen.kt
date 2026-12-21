@@ -33,6 +33,7 @@ import com.framex.app.ui.screens.about.components.LegalInfoDialog
 import com.framex.app.ui.screens.about.components.LegalListCard
 import com.framex.app.ui.screens.about.components.PrivacyCommitmentCard
 import com.framex.app.ui.screens.about.components.SeasonalEffectsCard
+import com.framex.app.ui.screens.about.components.StartOnBootCard
 import com.framex.app.ui.seasonal.SeasonalConfig
 import com.framex.app.ui.theme.FrameXSpacing
 
@@ -102,6 +103,12 @@ fun AboutScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 LanguageCard()
+
+                Spacer(modifier = Modifier.height(24.dp))
+                StartOnBootCard(
+                    enabled = state.startOnBootEnabled,
+                    onToggle = { onEvent(AboutUiEvent.SetStartOnBoot(it)) }
+                )
 
                 if (SeasonalConfig.isChristmasSeason()) {
                     Spacer(modifier = Modifier.height(24.dp))

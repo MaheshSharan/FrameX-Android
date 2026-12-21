@@ -566,11 +566,8 @@
     <string name="perf_launcher_empty_title">लॉन्चर में कोई गेम नहीं जोड़ा गया</string>
     <string name="perf_launcher_empty_desc">प्रति-गेम प्रदर्शन और RAM बूस्ट कस्टमाइज़ करने के लिए गेम जोड़ें।</string>
     <string name="perf_launcher_add_first">अपना पहला गेम जोड़ें</string>
-    <string name="perf_launcher_configure">कॉन्फ़िगर करें &gt;</string>
     <string name="perf_launcher_remove_cd">%1$s हटाएँ</string>
     <string name="perf_suspended_title">निलंबित ऐप्स</string>
-    <string name="perf_suspended_body">निलंबित ऐप्स: %1$d। रिस्टोर उन ऐप्स को वापस लाता है जिन्हें FrameX या ADB ने निलंबित किया था।</string>
-    <string name="perf_suspended_action">निलंबित ऐप्स रिस्टोर करें</string>
     <string name="perf_suspended_confirm_title">निलंबित ऐप्स रिस्टोर करें?</string>
     <string name="perf_suspended_confirm_body">इससे वे सभी ऐप्स फिर चालू हो जाएँगे जिन्हें FrameX या ADB ने आपके उपयोगकर्ता के लिए निलंबित किया था। डिजिटल वेलबीइंग या किसी अन्य ऐप द्वारा निलंबित ऐप्स जैसे हैं वैसे रहेंगे।</string>
     <string name="perf_suspended_confirm_yes">रिस्टोर करें</string>
@@ -713,4 +710,8 @@
         <item quantity="other">बूस्ट हुआ! %1$d MB खाली, %2$d ऐप्स बंद</item>
     </plurals>
     <string name="perf_op_failed_short">विफल</string>
+    <string name="perf_suspended_hint">पिछले सत्र से निलंबित रह गए। रिस्टोर करने पर FrameX या ADB द्वारा निलंबित ऐप्स वापस आ जाते हैं।</string>
+    <string name="startup_section_title">स्टार्टअप</string>
+    <string name="startup_toggle_title">रीबूट के बाद ओवरले शुरू करें</string>
+    <string name="startup_toggle_desc">डिफ़ॉल्ट रूप से बंद। चालू होने पर, फ़ोन रीस्टार्ट के बाद FrameX ओवरले को वापस शुरू करता है, अगर वह पहले चल रहा था।</string>
 </resources>

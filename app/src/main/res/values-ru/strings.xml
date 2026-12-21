@@ -566,11 +566,8 @@
     <string name="perf_launcher_empty_title">В лаунчере нет игр</string>
     <string name="perf_launcher_empty_desc">Добавьте игры для настройки производительности и ускорения ОЗУ для каждой игры.</string>
     <string name="perf_launcher_add_first">Добавить первую игру</string>
-    <string name="perf_launcher_configure">Настроить &gt;</string>
     <string name="perf_launcher_remove_cd">Удалить %1$s</string>
     <string name="perf_suspended_title">Приостановленные приложения</string>
-    <string name="perf_suspended_body">Приостановлено приложений: %1$d. Восстановление возвращает приложения, которые приостановил FrameX или ADB.</string>
-    <string name="perf_suspended_action">Восстановить приложения</string>
     <string name="perf_suspended_confirm_title">Восстановить приостановленные приложения?</string>
     <string name="perf_suspended_confirm_body">Будут возобновлены все приложения, которые FrameX или ADB приостановил для вашего пользователя. Приложения, приостановленные «Цифровым благополучием» или другим приложением, не изменятся.</string>
     <string name="perf_suspended_confirm_yes">Восстановить</string>
@@ -717,4 +714,8 @@
         <item quantity="other">Готово! Освобождено %1$d МБ, закрыто приложений: %2$d</item>
     </plurals>
     <string name="perf_op_failed_short">Ошибка</string>
+    <string name="perf_suspended_hint">Остались приостановленными с прошлой сессии. «Восстановить» вернёт приложения, приостановленные FrameX или ADB.</string>
+    <string name="startup_section_title">ЗАПУСК</string>
+    <string name="startup_toggle_title">Запускать наложение после перезагрузки</string>
+    <string name="startup_toggle_desc">По умолчанию выключено. Если включить, FrameX вернёт наложение после перезагрузки телефона, если оно работало до этого.</string>
 </resources>

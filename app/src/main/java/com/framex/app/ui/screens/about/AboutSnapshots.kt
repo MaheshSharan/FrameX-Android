@@ -8,7 +8,8 @@ import java.io.File
 /** Intermediate groups the About view model combines into one [AboutUiState]. */
 internal data class SettingsSnapshot(
     val autoUpdate: Boolean,
-    val seasonalEffects: Boolean
+    val seasonalEffects: Boolean,
+    val startOnBoot: Boolean
 )
 
 internal data class CommonSnapshot(

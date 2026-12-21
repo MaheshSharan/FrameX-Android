@@ -26,6 +26,12 @@ class AppPreferencesRepository @Inject constructor(
     )
     val seasonalEffectsEnabled: StateFlow<Boolean> = _seasonalEffectsEnabled.asStateFlow()
 
+    // Off by default so a reboot starts from a clean slate; people who want the overlay back opt in.
+    private val _startOnBootEnabled = MutableStateFlow(
+        store.getBoolean("start_on_boot_enabled", false)
+    )
+    val startOnBootEnabled: StateFlow<Boolean> = _startOnBootEnabled.asStateFlow()
+
     init {
         store.observeKey("app_preferences") { prefs ->
             prefs[booleanPreferencesKey("onboarding_completed")]?.let {
@@ -36,6 +42,9 @@ class AppPreferencesRepository @Inject constructor(
             }
             prefs[booleanPreferencesKey("seasonal_effects_enabled")]?.let {
                 _seasonalEffectsEnabled.value = it
+            }
+            prefs[booleanPreferencesKey("start_on_boot_enabled")]?.let {
+                _startOnBootEnabled.value = it
             }
         }
     }
@@ -53,6 +62,11 @@ class AppPreferencesRepository @Inject constructor(
     fun setSeasonalEffectsEnabled(enabled: Boolean) {
         _seasonalEffectsEnabled.value = enabled
         store.putBoolean("seasonal_effects_enabled", enabled)
+    }
+
+    fun setStartOnBootEnabled(enabled: Boolean) {
+        _startOnBootEnabled.value = enabled
+        store.putBoolean("start_on_boot_enabled", enabled)
     }
 
     fun isFeatureDiscoveryGloballyDismissed(): Boolean {

@@ -565,11 +565,8 @@
     <string name="perf_launcher_empty_title">No Games Added to Launcher</string>
     <string name="perf_launcher_empty_desc">Add games to customize per-game performance and RAM boosts.</string>
     <string name="perf_launcher_add_first">Add Your First Game</string>
-    <string name="perf_launcher_configure">Configure &gt;</string>
     <string name="perf_launcher_remove_cd">Remove %1$s</string>
     <string name="perf_suspended_title">Suspended apps</string>
-    <string name="perf_suspended_body">Suspended apps: %1$d. Restore brings back the apps that FrameX or ADB suspended.</string>
-    <string name="perf_suspended_action">Restore suspended apps</string>
     <string name="perf_suspended_confirm_title">Restore suspended apps?</string>
     <string name="perf_suspended_confirm_body">This unsuspends every app that FrameX or ADB suspended for your user. Apps suspended by Digital Wellbeing or another app stay as they are.</string>
     <string name="perf_suspended_confirm_yes">Restore</string>
@@ -712,4 +709,8 @@
         <item quantity="other">Boosted! Freed %1$d MB, closed %2$d apps</item>
     </plurals>
     <string name="perf_op_failed_short">Failed</string>
+    <string name="perf_suspended_hint">Left over from an earlier session. Restore brings back apps that FrameX or ADB suspended.</string>
+    <string name="startup_section_title">STARTUP</string>
+    <string name="startup_toggle_title">Start overlay after reboot</string>
+    <string name="startup_toggle_desc">Off by default. When on, FrameX brings the overlay back after the phone restarts if it was running before.</string>
 </resources>

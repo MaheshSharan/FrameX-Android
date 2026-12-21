@@ -124,10 +124,12 @@ class SettingsRepository @Inject constructor(
     val isOnboardingCompleted: StateFlow<Boolean> get() = appPrefs.isOnboardingCompleted
     val autoUpdateCheckEnabled: StateFlow<Boolean> get() = appPrefs.autoUpdateCheckEnabled
     val seasonalEffectsEnabled: StateFlow<Boolean> get() = appPrefs.seasonalEffectsEnabled
+    val startOnBootEnabled: StateFlow<Boolean> get() = appPrefs.startOnBootEnabled
 
     fun setOnboardingCompleted(completed: Boolean) = appPrefs.setOnboardingCompleted(completed)
     fun setAutoUpdateCheckEnabled(enabled: Boolean) = appPrefs.setAutoUpdateCheckEnabled(enabled)
     fun setSeasonalEffectsEnabled(enabled: Boolean) = appPrefs.setSeasonalEffectsEnabled(enabled)
+    fun setStartOnBootEnabled(enabled: Boolean) = appPrefs.setStartOnBootEnabled(enabled)
 
     val autoGameModeEnabled: StateFlow<Boolean> get() = gaming.autoGameModeEnabled
 

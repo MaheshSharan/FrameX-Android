@@ -566,11 +566,8 @@
     <string name="perf_launcher_empty_title">Aucun jeu ajouté au lanceur</string>
     <string name="perf_launcher_empty_desc">Ajoutez des jeux pour personnaliser les performances et les boosts RAM par jeu.</string>
     <string name="perf_launcher_add_first">Ajouter votre premier jeu</string>
-    <string name="perf_launcher_configure">Configurer &gt;</string>
     <string name="perf_launcher_remove_cd">Supprimer %1$s</string>
     <string name="perf_suspended_title">Applications suspendues</string>
-    <string name="perf_suspended_body">Applications suspendues : %1$d. La restauration réactive celles que FrameX ou ADB a suspendues.</string>
-    <string name="perf_suspended_action">Restaurer les applications suspendues</string>
     <string name="perf_suspended_confirm_title">Restaurer les applications suspendues ?</string>
     <string name="perf_suspended_confirm_body">Cette action réactive toutes les applications que FrameX ou ADB a suspendues pour votre utilisateur. Celles suspendues par Bien-être numérique ou une autre application restent inchangées.</string>
     <string name="perf_suspended_confirm_yes">Restaurer</string>
@@ -715,4 +712,8 @@
         <item quantity="other">Boost terminé ! %1$d Mo libérés, %2$d applications fermées</item>
     </plurals>
     <string name="perf_op_failed_short">Échec</string>
+    <string name="perf_suspended_hint">Restées suspendues depuis une session précédente. Restaurer réactive les applications suspendues par FrameX ou ADB.</string>
+    <string name="startup_section_title">DÉMARRAGE</string>
+    <string name="startup_toggle_title">Lancer la surcouche après redémarrage</string>
+    <string name="startup_toggle_desc">Désactivé par défaut. Si activé, FrameX relance la surcouche après un redémarrage si elle était active avant.</string>
 </resources>

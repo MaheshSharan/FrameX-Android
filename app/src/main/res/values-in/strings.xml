@@ -566,11 +566,8 @@
     <string name="perf_launcher_empty_title">Belum Ada Game di Peluncur</string>
     <string name="perf_launcher_empty_desc">Tambahkan game untuk menyesuaikan performa per game dan peningkatan RAM.</string>
     <string name="perf_launcher_add_first">Tambahkan Game Pertama Anda</string>
-    <string name="perf_launcher_configure">Konfigurasi &gt;</string>
     <string name="perf_launcher_remove_cd">Hapus %1$s</string>
     <string name="perf_suspended_title">Aplikasi ditangguhkan</string>
-    <string name="perf_suspended_body">Aplikasi ditangguhkan: %1$d. Pulihkan mengembalikan aplikasi yang ditangguhkan oleh FrameX atau ADB.</string>
-    <string name="perf_suspended_action">Pulihkan aplikasi yang ditangguhkan</string>
     <string name="perf_suspended_confirm_title">Pulihkan aplikasi yang ditangguhkan?</string>
     <string name="perf_suspended_confirm_body">Ini mengaktifkan kembali semua aplikasi yang ditangguhkan FrameX atau ADB untuk pengguna Anda. Aplikasi yang ditangguhkan oleh Kesejahteraan Digital atau aplikasi lain tidak berubah.</string>
     <string name="perf_suspended_confirm_yes">Pulihkan</string>
@@ -711,4 +708,8 @@
         <item quantity="other">Berhasil! %1$d MB dibebaskan, %2$d aplikasi ditutup</item>
     </plurals>
     <string name="perf_op_failed_short">Gagal</string>
+    <string name="perf_suspended_hint">Masih ditangguhkan dari sesi sebelumnya. Pulihkan akan mengembalikan aplikasi yang ditangguhkan FrameX atau ADB.</string>
+    <string name="startup_section_title">STARTUP</string>
+    <string name="startup_toggle_title">Mulai overlay setelah reboot</string>
+    <string name="startup_toggle_desc">Nonaktif secara default. Jika aktif, FrameX memulihkan overlay setelah ponsel restart bila sebelumnya berjalan.</string>
 </resources>

@@ -566,11 +566,8 @@
     <string name="perf_launcher_empty_title">Sin juegos en el lanzador</string>
     <string name="perf_launcher_empty_desc">Añade juegos para personalizar el rendimiento por juego y las mejoras de RAM.</string>
     <string name="perf_launcher_add_first">Añadir tu primer juego</string>
-    <string name="perf_launcher_configure">Configurar &gt;</string>
     <string name="perf_launcher_remove_cd">Quitar %1$s</string>
     <string name="perf_suspended_title">Apps suspendidas</string>
-    <string name="perf_suspended_body">Apps suspendidas: %1$d. Restaurar recupera las apps que FrameX o ADB suspendió.</string>
-    <string name="perf_suspended_action">Restaurar apps suspendidas</string>
     <string name="perf_suspended_confirm_title">¿Restaurar apps suspendidas?</string>
     <string name="perf_suspended_confirm_body">Esto reactiva todas las apps que FrameX o ADB suspendió para tu usuario. Las apps suspendidas por Bienestar digital u otra app no cambian.</string>
     <string name="perf_suspended_confirm_yes">Restaurar</string>
@@ -715,4 +712,8 @@
         <item quantity="other">¡Optimizado! %1$d MB liberados, %2$d apps cerradas</item>
     </plurals>
     <string name="perf_op_failed_short">Fallido</string>
+    <string name="perf_suspended_hint">Quedaron suspendidas de una sesión anterior. Restaurar devuelve las apps que suspendieron FrameX o ADB.</string>
+    <string name="startup_section_title">INICIO</string>
+    <string name="startup_toggle_title">Iniciar la superposición tras reiniciar</string>
+    <string name="startup_toggle_desc">Desactivado por defecto. Si se activa, FrameX recupera la superposición tras reiniciar el teléfono si estaba en marcha.</string>
 </resources>

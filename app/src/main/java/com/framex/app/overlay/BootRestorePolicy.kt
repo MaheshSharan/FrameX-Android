@@ -11,9 +11,14 @@ import android.content.Intent
 internal fun shouldRestoreOverlay(
     action: String?,
     wasRunning: Boolean,
-    canDrawOverlays: Boolean
+    canDrawOverlays: Boolean,
+    startOnBoot: Boolean
 ): Boolean {
-    val isRestoreTrigger = action == Intent.ACTION_BOOT_COMPLETED ||
-        action == Intent.ACTION_MY_PACKAGE_REPLACED
-    return isRestoreTrigger && wasRunning && canDrawOverlays
+    val isTrigger = when (action) {
+        // A reboot only brings the overlay back for people who opted in.
+        Intent.ACTION_BOOT_COMPLETED -> startOnBoot
+        Intent.ACTION_MY_PACKAGE_REPLACED -> true
+        else -> false
+    }
+    return isTrigger && wasRunning && canDrawOverlays
 }
