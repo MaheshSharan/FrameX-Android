@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.6.2
+
+### Fixed
+- **Automatic Gaming Mode stopped while you were still playing.** Switching to the keyboard, a notification shade or another window no longer ends the session; it stops only once the game has actually left the screen. Closes #160.
+- **FPS reading on devices without a usable frame-timing source.** The ring-buffer fallback is hardened: it latches after repeated misses, ignores stale entries and handles midnight rollover. Refs #153.
+- **Suspended apps that stayed suspended.** Unsuspending is now checked against Android's own state, and the recovery record is saved before any change is made. Refs #156, #159.
+- **Do Not Disturb, calls and running apps.** Your previous Do Not Disturb setting is restored, call notifications stay allowed, and Boost RAM only closes apps that are running and not protected.
+- **Metrics overwriting each other.** FPS, thermal and CPU collectors no longer clobber each other's values, and polling runs only while a screen that shows it is open.
+- **Privilege connection.** Shizuku and Root detection no longer restart each other, and the in-app ping is tried first.
+- **Software update.** Install failures are shown instead of being silent, a partly downloaded file is never offered, and the same install flow is used from Splash and About.
+- **Session log export** no longer touches the log being recorded, and the device name shows consistently.
+- **Untranslated text.** Dialogs, Performance screen text, update messages, capability badges and the setup guide now follow your language in all 11 supported languages.
+
+### Added
+- **Suspended apps recovery.** The Performance screen lists apps FrameX suspended and offers a single button to restore them all, also after a crash or restart.
+
+### Changed
+- **Boost RAM** closes more running apps and compacts memory on rooted devices, while keeping your keyboard, phone, SMS, launcher and the active game.
+- **Usage Access permission removed.** FrameX no longer asks for it or declares it.
+- **Privacy and permission documentation** now lists every permission FrameX actually uses.
+
 ## 1.6.1
 
 ### Fixed

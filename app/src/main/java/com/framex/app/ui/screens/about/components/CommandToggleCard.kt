@@ -105,53 +105,6 @@ fun CommandToggleCard(
 }
 
 @Composable
-fun ChildCommandToggleRow(
-    title: String,
-    commandSummary: String,
-    isChecked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(Color(0xFF0D0D15), RoundedCornerShape(10.dp))
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
-            Text(
-                text = title,
-                color = if (enabled) Color.White else Color.White.copy(alpha = 0.4f),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 12.5.sp
-            )
-            Text(
-                text = commandSummary,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
-                color = if (enabled) Color.White.copy(alpha = 0.5f) else Color.White.copy(alpha = 0.25f),
-                lineHeight = 14.sp
-            )
-        }
-
-        Switch(
-            checked = isChecked,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
-                checkedTrackColor = MaterialTheme.colorScheme.primary,
-                uncheckedThumbColor = Color.Gray,
-                uncheckedTrackColor = Color(0xFF20202A)
-            )
-        )
-    }
-}
-
-@Composable
 fun ExperimentalSectionDivider(
     modifier: Modifier = Modifier,
     description: String = stringResource(R.string.experimental_desc)

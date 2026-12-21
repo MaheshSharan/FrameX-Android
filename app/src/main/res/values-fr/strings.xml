@@ -133,8 +133,6 @@
     <string name="perm_required_section">AUTORISATIONS</string>
     <string name="perm_overlay_title">Autorisation de superposition</string>
     <string name="perm_overlay_desc">Requise pour la superposition du compteur FPS</string>
-    <string name="perm_usage_title">Accès aux données d\'utilisation</string>
-    <string name="perm_usage_desc">Permet à FrameX de voir quelle application est au premier plan</string>
     <string name="perm_battery_title">Optimisation de la batterie</string>
     <string name="perm_battery_desc">Empêche le système d\'arrêter la superposition</string>
     <string name="perm_battery_disable">Désactiver</string>

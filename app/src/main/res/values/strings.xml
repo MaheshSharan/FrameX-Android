@@ -132,8 +132,6 @@
     <string name="perm_required_section">PERMISSIONS</string>
     <string name="perm_overlay_title">Overlay Permission</string>
     <string name="perm_overlay_desc">Required for the FPS counter overlay</string>
-    <string name="perm_usage_title">Usage Access</string>
-    <string name="perm_usage_desc">Lets FrameX see which app is in the foreground</string>
     <string name="perm_battery_title">Battery Optimization</string>
     <string name="perm_battery_desc">Prevents OS from killing overlay</string>
     <string name="perm_battery_disable">Disable</string>

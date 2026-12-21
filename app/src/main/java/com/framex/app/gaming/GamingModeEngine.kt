@@ -164,11 +164,6 @@ class GamingModeEngine @Inject constructor(
         return applied
     }
 
-    fun setSessionActiveForTesting(active: Boolean) {
-        _isSessionActive.value = active
-        _isActive.value = active
-    }
-
     /**
      * Triggered by [GamingModeService.onTaskRemoved] on [recoveryScope] so swipe-from-recents
      * restores all suspended apps and system settings before stopping the service (Plan 6.2).
@@ -465,9 +460,5 @@ class GamingModeEngine @Inject constructor(
 
         private val _isActive = MutableStateFlow(false)
         val isActive: StateFlow<Boolean> = _isActive.asStateFlow()
-
-        fun resetSessionStateForTesting() {
-            _isActive.value = false
-        }
     }
 }

@@ -2,7 +2,6 @@ package com.framex.app.ui.screens.permissions
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessibilityNew
-import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.BatteryFull
 import androidx.compose.material.icons.filled.DoNotDisturbOn
 import androidx.compose.material.icons.filled.Layers
@@ -20,9 +19,6 @@ fun AppPermission.toItem(isGranted: Boolean): PermissionItem = when (this) {
     AppPermission.NOTIFICATIONS -> PermissionItem(
         this, R.string.perm_notifications_title, R.string.perm_notifications_desc,
         Icons.Default.Notifications, isGranted
-    )
-    AppPermission.USAGE_STATS -> PermissionItem(
-        this, R.string.perm_usage_title, R.string.perm_usage_desc, Icons.Default.BarChart, isGranted
     )
     AppPermission.BATTERY_OPT -> PermissionItem(
         this, R.string.perm_battery_title, R.string.perm_battery_desc, Icons.Default.BatteryFull, isGranted,

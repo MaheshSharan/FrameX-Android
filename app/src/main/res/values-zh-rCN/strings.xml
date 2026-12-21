@@ -133,8 +133,6 @@
     <string name="perm_required_section">权限列表</string>
     <string name="perm_overlay_title">悬浮窗权限</string>
     <string name="perm_overlay_desc">显示 FPS 计数悬浮窗所需</string>
-    <string name="perm_usage_title">使用情况访问权限</string>
-    <string name="perm_usage_desc">让 FrameX 识别当前前台运行的应用</string>
     <string name="perm_battery_title">电池优化</string>
     <string name="perm_battery_desc">防止系统在后台杀掉悬浮窗</string>
     <string name="perm_battery_disable">关闭优化</string>

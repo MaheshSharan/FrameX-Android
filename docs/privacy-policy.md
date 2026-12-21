@@ -45,11 +45,12 @@ All user preferences (overlay position, appearance settings, enabled metrics, an
 | Draw over other apps | Display the performance overlay on top of games and apps |
 | Foreground service | Keep the overlay running while the screen is on |
 | Wake lock | Prevent CPU sleep during an active monitoring session |
-| Package usage stats | Identify which app is currently in the foreground |
 | Request ignore battery optimizations | Survive aggressive OEM background-kill policies |
 | Receive boot completed | Optionally restart the overlay after device reboot |
-| Internet | Used **only** to measure network latency (ping to `8.8.8.8`, Google Public DNS). No personal data or browsing data is transmitted. |
-| Kill background processes | Used to purge cached background processes during Gaming Mode activation. |
+| Internet | Used to measure network latency (ping to `8.8.8.8`, Google Public DNS) and to check GitHub for new FrameX releases and download the update file you choose to install. No personal data or browsing data is transmitted. |
+| Modify system settings | Apply and restore the per-game display and sound overrides you configure. |
+| Install and delete packages | Hand a downloaded FrameX update to the system installer, and uninstall a debug build that conflicts with the release signature. |
+| Query all packages | List installed apps and games so you can choose what to protect or suspend. |
 | Access notification policy | Required to toggle Do Not Disturb mode during Gaming sessions. |
 | Foreground service (Special Use) | Ensures Gaming Mode stays active on Android 14+ devices. |
 

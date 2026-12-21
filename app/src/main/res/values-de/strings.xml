@@ -133,8 +133,6 @@
     <string name="perm_required_section">BERECHTIGUNGEN</string>
     <string name="perm_overlay_title">Overlay-Berechtigung</string>
     <string name="perm_overlay_desc">Erforderlich für das FPS-Zähler-Overlay</string>
-    <string name="perm_usage_title">Nutzungszugriff</string>
-    <string name="perm_usage_desc">Ermöglicht FrameX zu erkennen, welche App im Vordergrund läuft</string>
     <string name="perm_battery_title">Akkuoptimierung</string>
     <string name="perm_battery_desc">Verhindert, dass das System das Overlay beendet</string>
     <string name="perm_battery_disable">Deaktivieren</string>

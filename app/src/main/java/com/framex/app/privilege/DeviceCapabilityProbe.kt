@@ -8,7 +8,6 @@ import com.framex.app.gaming.catalog.GamingCommandCatalog
 import com.framex.app.gaming.catalog.ParallelShell
 import com.framex.app.repository.SettingsRepository
 import com.framex.app.utils.FrameXLog
-import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -26,8 +25,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 data class CapabilityResult(
     val exists: Boolean,
     val writable: Boolean,
-    val risky: Boolean = false,
-    val probedAt: Instant = Instant.now()
+    val risky: Boolean = false
 )
 
 /**

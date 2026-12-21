@@ -1,4 +1,3 @@
-file ui/screens/performance/PerformanceViewModel.kt
 fun hardware/CpuTuningController.kt probeCpuClusters
 fun metrics/CpuTopologyParser.kt buildSnapshot
 fun metrics/CpuTopologyParser.kt parseTelemetryPayload

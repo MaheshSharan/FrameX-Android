@@ -11,11 +11,9 @@ import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.framex.app.metrics.MetricCapability
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.metrics.MetricReadStatus
 import com.framex.app.metrics.MetricsState
-import com.framex.app.metrics.toCapability
 import java.util.Locale
 
 fun getThermalDisplayValue(value: Float, present: Boolean, readStatus: MetricReadStatus): String = when (readStatus) {

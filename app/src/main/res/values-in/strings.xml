@@ -133,8 +133,6 @@
     <string name="perm_required_section">IZIN</string>
     <string name="perm_overlay_title">Izin Overlay</string>
     <string name="perm_overlay_desc">Diperlukan untuk overlay penghitung FPS</string>
-    <string name="perm_usage_title">Akses Penggunaan</string>
-    <string name="perm_usage_desc">Memungkinkan FrameX melihat aplikasi yang berada di latar depan</string>
     <string name="perm_battery_title">Optimasi Baterai</string>
     <string name="perm_battery_desc">Mencegah OS mematikan overlay</string>
     <string name="perm_battery_disable">Nonaktifkan</string>

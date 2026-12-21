@@ -80,7 +80,7 @@ Privacy First
 FrameX does not collect personal data.
 No accounts. No analytics. No background tracking.
 
-Internet permission is used only for optional ping measurement.
+Internet permission is used for optional ping measurement and for checking for FrameX updates.
 
 ────────────────────────────
 

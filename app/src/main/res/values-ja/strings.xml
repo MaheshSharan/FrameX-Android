@@ -133,8 +133,6 @@
     <string name="perm_required_section">権限</string>
     <string name="perm_overlay_title">オーバーレイ権限</string>
     <string name="perm_overlay_desc">FPS カウンターオーバーレイに必要です</string>
-    <string name="perm_usage_title">使用状況へのアクセス</string>
-    <string name="perm_usage_desc">FrameX がフォアグラウンドのアプリを認識できるようにします</string>
     <string name="perm_battery_title">バッテリー最適化</string>
     <string name="perm_battery_desc">OS によるオーバーレイの強制終了を防ぎます</string>
     <string name="perm_battery_disable">無効化</string>

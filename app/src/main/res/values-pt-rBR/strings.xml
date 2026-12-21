@@ -133,8 +133,6 @@
     <string name="perm_required_section">PERMISSÕES</string>
     <string name="perm_overlay_title">Permissão de sobreposição</string>
     <string name="perm_overlay_desc">Necessária para a sobreposição do contador de FPS</string>
-    <string name="perm_usage_title">Acesso de uso</string>
-    <string name="perm_usage_desc">Permite ao FrameX ver qual app está em primeiro plano</string>
     <string name="perm_battery_title">Otimização de bateria</string>
     <string name="perm_battery_desc">Impede que o sistema encerre a sobreposição</string>
     <string name="perm_battery_disable">Desativar</string>

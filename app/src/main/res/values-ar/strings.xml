@@ -133,8 +133,6 @@
     <string name="perm_required_section">الأذونات</string>
     <string name="perm_overlay_title">إذن التراكب</string>
     <string name="perm_overlay_desc">مطلوب لتراكب عداد FPS</string>
-    <string name="perm_usage_title">الوصول إلى الاستخدام</string>
-    <string name="perm_usage_desc">يتيح لـ FrameX معرفة التطبيق الموجود في المقدمة</string>
     <string name="perm_battery_title">تحسين البطارية</string>
     <string name="perm_battery_desc">يمنع النظام من إيقاف التراكب</string>
     <string name="perm_battery_disable">تعطيل</string>

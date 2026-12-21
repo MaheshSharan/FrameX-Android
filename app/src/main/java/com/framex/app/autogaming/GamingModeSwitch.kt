@@ -9,15 +9,6 @@ import com.framex.app.utils.FrameXLog
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private const val DEACTIVATION_MARKER = "Deactivation"
-
-/**
- * True when the engine reports that undoing a session failed part-way. The session is still on
- * then, so the right retry is to turn it off again, not to turn it on.
- */
-fun GamingModeState.isDeactivationError(): Boolean =
-    this is GamingModeState.Error && message.contains(DEACTIVATION_MARKER, ignoreCase = true)
-
 /**
  * Coordinates starting and stopping Gaming Mode across the engine and foreground service.
  */

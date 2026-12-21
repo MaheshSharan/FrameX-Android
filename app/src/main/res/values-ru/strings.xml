@@ -133,8 +133,6 @@
     <string name="perm_required_section">РАЗРЕШЕНИЯ</string>
     <string name="perm_overlay_title">Поверх других окон</string>
     <string name="perm_overlay_desc">Необходимо для отображения счётчика FPS</string>
-    <string name="perm_usage_title">Доступ к данным об использовании</string>
-    <string name="perm_usage_desc">Позволяет FrameX определять активное приложение</string>
     <string name="perm_battery_title">Оптимизация батареи</string>
     <string name="perm_battery_desc">Не даёт системе закрыть оверлей</string>
     <string name="perm_battery_disable">Отключить</string>

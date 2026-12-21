@@ -151,9 +151,6 @@ class GamingActivationBannerOverlay @Inject constructor(
 
     private companion object {
         const val TOP_OFFSET_DP = 36
-        const val HOLD_MS = 1_000L
-        const val ENTER_MS = 260
-        const val EXIT_MS = 240
         const val TOTAL_LIFETIME_MS = 2_500L
     }
 }

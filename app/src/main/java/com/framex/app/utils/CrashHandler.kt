@@ -3,7 +3,6 @@ package com.framex.app.utils
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import androidx.core.content.FileProvider
 import com.framex.app.BuildConfig
 import java.io.File
 import java.io.PrintWriter

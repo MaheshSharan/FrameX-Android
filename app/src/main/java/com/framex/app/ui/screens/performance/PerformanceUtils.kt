@@ -2,8 +2,6 @@ package com.framex.app.ui.screens.performance
 
 import com.framex.app.privilege.PrivilegeManager
 import com.framex.app.utils.FrameXLog
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /**
  * Network latency probe for the Performance screen.

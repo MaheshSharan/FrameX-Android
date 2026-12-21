@@ -1,13 +1,11 @@
 package com.framex.app.permissions
 
 import android.Manifest
-import android.app.AppOpsManager
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.PowerManager
-import android.os.Process
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -58,7 +56,6 @@ class PermissionsManager @Inject constructor(
     fun isGranted(permission: AppPermission): Boolean = when (permission) {
         AppPermission.OVERLAY -> Settings.canDrawOverlays(context)
         AppPermission.NOTIFICATIONS -> hasNotificationPermission()
-        AppPermission.USAGE_STATS -> hasUsageStatsAccess()
         AppPermission.BATTERY_OPT -> context.getSystemService(PowerManager::class.java)
             ?.isIgnoringBatteryOptimizations(context.packageName) == true
         AppPermission.WRITE_SETTINGS -> Settings.System.canWrite(context)
@@ -74,17 +71,6 @@ class PermissionsManager @Inject constructor(
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
             PackageManager.PERMISSION_GRANTED
-
-    private fun hasUsageStatsAccess(): Boolean {
-        val appOps = context.getSystemService(AppOpsManager::class.java) ?: return false
-        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            appOps.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
-        } else {
-            @Suppress("DEPRECATION")
-            appOps.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
-        }
-        return mode == AppOpsManager.MODE_ALLOWED
-    }
 }
 
 /** The one readiness rule shared by the Dashboard, System Status and onboarding. */

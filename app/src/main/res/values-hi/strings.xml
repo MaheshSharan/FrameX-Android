@@ -133,8 +133,6 @@
     <string name="perm_required_section">अनुमतियां</string>
     <string name="perm_overlay_title">ओवरले अनुमति</string>
     <string name="perm_overlay_desc">FPS काउंटर ओवरले के लिए आवश्यक</string>
-    <string name="perm_usage_title">उपयोग एक्सेस</string>
-    <string name="perm_usage_desc">FrameX को यह देखने देता है कि कौन सा ऐप फ़ोरग्राउंड में है</string>
     <string name="perm_battery_title">बैटरी अनुकूलन</string>
     <string name="perm_battery_desc">OS को ओवरले बंद करने से रोकता है</string>
     <string name="perm_battery_disable">अक्षम करें</string>
