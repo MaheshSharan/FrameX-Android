@@ -37,13 +37,13 @@ enum class RecordableMetric(
     val label: String,
     val engineModules: Set<String>
 ) {
-    FPS("fps", "FPS & Stability", setOf("fps")),
-    FRAME_TIME("frame_time", "Frame Time (ms)", setOf("fps")),
-    TEMPERATURES("temperatures", "Temperatures (°C)", setOf("thermal", "temp")),
-    CPU_USAGE("cpu_usage", "CPU Usage (%)", setOf("cpu", "cpu_cluster")),
-    CPU_FREQUENCY("cpu_frequency", "CPU Frequency (MHz)", setOf("cpu", "cpu_cluster")),
-    POWER("power", "Power (W) & Battery %", setOf("power", "battery_level", "temp")),
-    RAM("ram", "RAM Usage (GB)", setOf("ram"));
+    FPS("fps", "FPS & Stability", setOf(MODULE_FPS)),
+    FRAME_TIME("frame_time", "Frame Time (ms)", setOf(MODULE_FPS)),
+    TEMPERATURES("temperatures", "Temperatures (°C)", setOf(MODULE_THERMAL, MODULE_TEMP)),
+    CPU_USAGE("cpu_usage", "CPU Usage (%)", setOf(MODULE_CPU, MODULE_CPU_CLUSTER)),
+    CPU_FREQUENCY("cpu_frequency", "CPU Frequency (MHz)", setOf(MODULE_CPU, MODULE_CPU_CLUSTER)),
+    POWER("power", "Power (W) & Battery %", setOf(MODULE_POWER, MODULE_BATTERY_LEVEL, MODULE_TEMP)),
+    RAM("ram", "RAM Usage (GB)", setOf(MODULE_RAM));
 
     companion object {
         val DEFAULT_SET: Set<RecordableMetric> = entries.toSet()
@@ -112,7 +112,7 @@ class SessionLogger @Inject constructor(
     fun updateConfig(newConfig: SessionRecordingConfig) {
         _config.value = newConfig
         if (_isRecording.value) {
-            val requiredModules = newConfig.selectedMetrics.flatMap { it.engineModules }.toSet() + "top_process"
+            val requiredModules = newConfig.selectedMetrics.flatMap { it.engineModules }.toSet() + MODULE_TOP_PROCESS
             metricsEngine.setScreenOverrideModules(requiredModules, requesterKey = REQUESTER_KEY)
         }
     }
@@ -134,7 +134,7 @@ class SessionLogger @Inject constructor(
 
         val requiredModules = customConfig.selectedMetrics
             .flatMap { it.engineModules }
-            .toSet() + "top_process"
+            .toSet() + MODULE_TOP_PROCESS
         metricsEngine.setScreenOverrideModules(requiredModules, requesterKey = REQUESTER_KEY)
 
         val dir = File(context.filesDir, "session_logs").apply { mkdirs() }
