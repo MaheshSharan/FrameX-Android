@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -109,6 +111,7 @@ private fun ParentStageRow(
     onToggleExpand: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val stageLabel = stringResource(stageSummary.stage.labelRes)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -116,7 +119,7 @@ private fun ParentStageRow(
             .clip(RowClipShape)
             .clickable(
                 role = Role.Button,
-                onClickLabel = if (isExpanded) "Collapse ${stageSummary.stage.label}" else "Expand ${stageSummary.stage.label}"
+                onClickLabel = if (isExpanded) stringResource(R.string.perf_stage_collapse, stageLabel) else stringResource(R.string.perf_stage_expand, stageLabel)
             ) { onToggleExpand() }
             .padding(vertical = 6.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -126,7 +129,7 @@ private fun ParentStageRow(
         Spacer(modifier = Modifier.width(8.dp))
 
         Text(
-            text = stageSummary.stage.label.uppercase(),
+            text = stageLabel.uppercase(),
             color = Color.Gray,
             fontSize = 10.sp,
             fontWeight = FontWeight.SemiBold,
@@ -146,7 +149,7 @@ private fun ParentStageRow(
 
         Icon(
             imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-            contentDescription = if (isExpanded) "Collapse" else "Expand",
+            contentDescription = if (isExpanded) stringResource(R.string.perf_collapse) else stringResource(R.string.perf_expand),
             tint = Color.Gray,
             modifier = Modifier.size(16.dp)
         )
@@ -159,10 +162,10 @@ private fun ParentStatusBox(
     modifier: Modifier = Modifier
 ) {
     val contentDesc = when (status) {
-        StageStatus.ACTIVE -> "Stage active"
-        StageStatus.PARTIAL -> "Stage partial"
-        StageStatus.FAILED -> "Stage failed"
-        StageStatus.SKIPPED -> "Stage skipped"
+        StageStatus.ACTIVE -> stringResource(R.string.perf_stage_active)
+        StageStatus.PARTIAL -> stringResource(R.string.perf_stage_partial)
+        StageStatus.FAILED -> stringResource(R.string.perf_stage_failed)
+        StageStatus.SKIPPED -> stringResource(R.string.perf_stage_skipped)
     }
     val boxModifier = when (status) {
         StageStatus.ACTIVE -> Modifier.clip(StatusBoxShape).background(ActiveGreen)
@@ -288,14 +291,14 @@ private fun DetailMoreToggle(
             .clip(RowClipShape)
             .clickable(
                 role = Role.Button,
-                onClickLabel = if (isExpanded) "Hide details" else "Show details",
+                onClickLabel = if (isExpanded) stringResource(R.string.perf_hide_details) else stringResource(R.string.perf_show_details),
                 onClick = onToggle
             )
             .padding(horizontal = 4.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = if (isExpanded) "▴ Hide $count more" else "▾ +$count more",
+            text = if (isExpanded) stringResource(R.string.perf_hide_more, count) else stringResource(R.string.perf_show_more, count),
             color = ActiveGreen,
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium
@@ -318,7 +321,7 @@ private fun ChildOpRow(
             .clip(RowClipShape)
             .clickable(
                 role = Role.Button,
-                onClickLabel = if (showRawCommand) "Hide raw command" else "Show raw command"
+                onClickLabel = if (showRawCommand) stringResource(R.string.perf_hide_raw) else stringResource(R.string.perf_show_raw)
             ) {
                 showRawCommand = !showRawCommand
             }
@@ -369,9 +372,9 @@ private fun ChildStatusBox(
     modifier: Modifier = Modifier
 ) {
     val contentDesc = when (status) {
-        OpStatus.APPLIED -> "Applied"
-        OpStatus.FAILED -> "Failed"
-        OpStatus.SKIPPED -> "Skipped"
+        OpStatus.APPLIED -> stringResource(R.string.perf_op_applied)
+        OpStatus.FAILED -> stringResource(R.string.perf_op_failed)
+        OpStatus.SKIPPED -> stringResource(R.string.perf_op_skipped)
     }
     val boxModifier = when (status) {
         OpStatus.APPLIED -> Modifier.border(1.dp, ActiveGreen, StatusBoxShape)

@@ -109,6 +109,7 @@ fun TypographyCard(
                                 label = "sizeTabBg"
                             )
 
+                            val sizeDescription = stringResource(R.string.a11y_text_size, optionLabel)
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
@@ -118,7 +119,7 @@ fun TypographyCard(
                                     .semantics {
                                         role = Role.RadioButton
                                         selected = isSelected
-                                        contentDescription = "$optionLabel text size"
+                                        contentDescription = sizeDescription
                                     }
                                     .clickable { onTextSizeSelect(index) },
                                 contentAlignment = Alignment.Center
@@ -135,6 +136,7 @@ fun TypographyCard(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
+                    val scaleDescription = stringResource(R.string.a11y_text_scale, percentText)
                     Slider(
                         value = scale,
                         onValueChange = onScaleChange,
@@ -142,7 +144,7 @@ fun TypographyCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .semantics {
-                                contentDescription = "Overlay text scale $percentText"
+                                contentDescription = scaleDescription
                             },
                         colors = SliderDefaults.colors(
                             thumbColor = Color.White,

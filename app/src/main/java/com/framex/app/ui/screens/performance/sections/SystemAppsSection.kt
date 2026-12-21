@@ -76,10 +76,10 @@ private fun SystemAppsContent(
 ) {
     val keepRunning = remember(systemApps, switchState) { switchState.keepRunning(systemApps) }
     val statusText = when {
-        !deepFreezeEnabled -> "Safe Mode (Off)"
+        !deepFreezeEnabled -> stringResource(R.string.perf_system_apps_safe_off)
         switchState.sessionActive ->
             stringResource(R.string.perf_whitelist_suspended_count, switchState.suspendedCount(systemApps))
-        else -> "${systemApps.count { it.packageName in switchState.whitelist }} protected"
+        else -> stringResource(R.string.perf_protected_count, systemApps.count { it.packageName in switchState.whitelist })
     }
 
     Column(modifier = modifier.padding(horizontal = FrameXSpacing.XLarge)) {
@@ -89,7 +89,7 @@ private fun SystemAppsContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "DEEP FREEZE & SYSTEM APPS",
+                text = stringResource(R.string.perf_system_apps_title),
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = Color.Gray,
                 modifier = Modifier.padding(start = 4.dp)
@@ -107,7 +107,7 @@ private fun SystemAppsContent(
             text = if (switchState.sessionActive && deepFreezeEnabled) {
                 stringResource(R.string.perf_system_apps_hint_live)
             } else {
-                "When enabled, Gaming Mode also suspends the system apps you can open from your launcher."
+                stringResource(R.string.perf_system_apps_hint_off)
             },
             color = Color.Gray,
             fontSize = 12.sp,
@@ -169,7 +169,7 @@ private fun DeepFreezeToggleCard(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Deep Freeze (System apps)",
+                            text = stringResource(R.string.perf_deep_freeze_title),
                             style = MaterialTheme.typography.titleSmall,
                             color = Color.White,
                             fontWeight = FontWeight.Bold
@@ -178,9 +178,9 @@ private fun DeepFreezeToggleCard(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = if (deepFreezeEnabled) {
-                            "Active: system apps with a launcher icon are suspended during Gaming Mode unless switched on below."
+                            stringResource(R.string.perf_deep_freeze_on)
                         } else {
-                            "Safe Mode: system apps are not touched during Gaming Mode."
+                            stringResource(R.string.perf_deep_freeze_off)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.Gray,

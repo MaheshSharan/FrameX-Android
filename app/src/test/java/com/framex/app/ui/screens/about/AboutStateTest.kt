@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about
 
+import com.framex.app.ui.components.UiText
 import com.framex.app.update.AppUpdateInfo
 import com.framex.app.update.DownloadState
 import org.junit.Assert.assertEquals
@@ -55,7 +56,7 @@ class AboutStateTest {
             versionCode = 15L,
             autoUpdateEnabled = true,
             isCheckingUpdate = true,
-            statusMessage = "Update available",
+            statusMessage = UiText.Raw("Update available"),
             updateInfoState = mockUpdate,
             selectedExecutionTab = ExecutionCenterTab.GENERIC,
             disableThermalThrottling = true,
@@ -70,7 +71,7 @@ class AboutStateTest {
         assertEquals(15L, updated.versionCode)
         assertTrue(updated.autoUpdateEnabled)
         assertTrue(updated.isCheckingUpdate)
-        assertEquals("Update available", updated.statusMessage)
+        assertEquals(UiText.Raw("Update available"), updated.statusMessage)
         assertEquals(mockUpdate, updated.updateInfoState)
         assertEquals(ExecutionCenterTab.GENERIC, updated.selectedExecutionTab)
         assertTrue(updated.disableThermalThrottling)

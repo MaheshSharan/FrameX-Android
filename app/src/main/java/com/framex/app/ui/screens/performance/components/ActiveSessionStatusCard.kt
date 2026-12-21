@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.components.asString
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -95,7 +96,7 @@ fun ActiveSessionStatusCard(
             verticalArrangement = Arrangement.spacedBy(FrameXSpacing.Small)
         ) {
             ActiveSessionHeaderRow(
-                title = session?.title ?: stringResource(R.string.perf_session_sync),
+                title = session?.title?.asString() ?: stringResource(R.string.perf_session_sync),
                 hasStages = stages.isNotEmpty(),
                 allExpanded = allExpanded,
                 onToggleExpandAll = {
@@ -153,7 +154,7 @@ private fun ActiveSessionStagesList(
 ) {
     if (stages.isEmpty()) {
         Text(
-            text = "No active subsystem telemetry for this session",
+            text = stringResource(R.string.perf_session_no_telemetry),
             color = Color.Gray,
             fontSize = 12.sp,
             modifier = modifier.padding(vertical = 4.dp)
@@ -206,7 +207,7 @@ private fun ActiveSessionHeaderRow(
 
         if (hasStages) {
             Text(
-                text = if (allExpanded) "Collapse all" else "Expand all",
+                text = if (allExpanded) stringResource(R.string.perf_session_collapse_all) else stringResource(R.string.perf_session_expand_all),
                 color = Color.Gray,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,

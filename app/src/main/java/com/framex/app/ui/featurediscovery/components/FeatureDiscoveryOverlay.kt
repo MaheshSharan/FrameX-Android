@@ -1,5 +1,7 @@
 package com.framex.app.ui.featurediscovery.components
 
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -71,13 +73,16 @@ fun FeatureDiscoveryOverlay(
     onCompletionDismiss: () -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    // Resolved while composing, because the effect below is not a composable context.
+    val completionText = completionEvent?.let { stringResource(it.messageRes) }.orEmpty()
+    val actionText = completionEvent?.actionLabelRes?.let { stringResource(it) }
 
     LaunchedEffect(completionEvent) {
         val event = completionEvent ?: return@LaunchedEffect
         val result = snackbarHostState.showSnackbar(
-            message = event.message,
-            actionLabel = event.actionLabel,
-            withDismissAction = event.actionLabel == null,
+            message = completionText,
+            actionLabel = actionText,
+            withDismissAction = event.actionLabelRes == null,
             duration = SnackbarDuration.Short
         )
         if (result == SnackbarResult.ActionPerformed || result == SnackbarResult.Dismissed) {
@@ -172,16 +177,16 @@ private fun SetupGuideModal(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = guide.title,
+                                text = stringResource(guide.titleRes),
                                 color = Color.White,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 lineHeight = 22.sp
                             )
-                            if (guide.subtitle.isNotEmpty()) {
+                            if (guide.subtitleRes != 0) {
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = guide.subtitle,
+                                    text = stringResource(guide.subtitleRes),
                                     color = Color.White.copy(alpha = 0.7f),
                                     fontSize = 13.sp,
                                     lineHeight = 17.sp
@@ -197,7 +202,7 @@ private fun SetupGuideModal(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Dismiss",
+                                contentDescription = stringResource(R.string.common_dismiss),
                                 tint = Color.White.copy(alpha = 0.8f),
                                 modifier = Modifier.size(18.dp)
                             )
@@ -223,7 +228,7 @@ private fun SetupGuideModal(
                         ) {
                             Image(
                                 painter = painterResource(guide.imageResId),
-                                contentDescription = guide.title,
+                                contentDescription = stringResource(guide.titleRes),
                                 contentScale = ContentScale.Fit,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -234,10 +239,10 @@ private fun SetupGuideModal(
                     }
 
                     // Steps List
-                    if (guide.steps.isNotEmpty()) {
-                        guide.steps.forEachIndexed { index, step ->
-                            SetupStepRow(index = index + 1, text = step)
-                            if (index < guide.steps.size - 1) {
+                    if (guide.stepRes.isNotEmpty()) {
+                        guide.stepRes.forEachIndexed { index, step ->
+                            SetupStepRow(index = index + 1, text = stringResource(step))
+                            if (index < guide.stepRes.size - 1) {
                                 Spacer(modifier = Modifier.height(8.dp))
                             }
                         }
@@ -261,7 +266,7 @@ private fun SetupGuideModal(
                             )
                         ) {
                             Text(
-                                text = action.label,
+                                text = stringResource(action.labelRes),
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.SemiBold
                             )

@@ -47,8 +47,8 @@ fun SwipeToActivate(
     isBusy: Boolean,
     modifier: Modifier = Modifier,
     showResult: Boolean = false,
-    busyText: String = "OPTIMIZING…",
-    resultText: String = "DONE",
+    busyText: String = stringResource(R.string.perf_swipe_optimizing),
+    resultText: String = stringResource(R.string.perf_swipe_done),
     onActivated: () -> Unit
 ) {
     val reduceMotion = FrameXMotion.rememberReduceMotion()

@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -152,7 +154,7 @@ fun ChildCommandToggleRow(
 @Composable
 fun ExperimentalSectionDivider(
     modifier: Modifier = Modifier,
-    description: String = "Experimental optimizations. Experiment if encountering specific display arbitration or process constraints."
+    description: String = stringResource(R.string.experimental_desc)
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         HorizontalDivider(
@@ -169,7 +171,7 @@ fun ExperimentalSectionDivider(
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = "EXPERIMENTAL SETTINGS",
+                text = stringResource(R.string.experimental_header),
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,

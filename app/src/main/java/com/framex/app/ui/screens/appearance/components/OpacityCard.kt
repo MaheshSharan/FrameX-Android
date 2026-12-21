@@ -73,6 +73,7 @@ fun OpacityCard(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                val opacityDescription = stringResource(R.string.a11y_overlay_opacity, percentText)
                 Slider(
                     value = opacity,
                     onValueChange = onOpacityChange,
@@ -80,7 +81,7 @@ fun OpacityCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .semantics {
-                            contentDescription = "Overlay opacity $percentText"
+                            contentDescription = opacityDescription
                         },
                     colors = SliderDefaults.colors(
                         thumbColor = Color.White,

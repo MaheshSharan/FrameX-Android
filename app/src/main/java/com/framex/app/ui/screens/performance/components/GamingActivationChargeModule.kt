@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -65,8 +67,8 @@ fun GamingActivationChargeModule(
     val percent = (animatedProgress * 100).toInt().coerceIn(0, 100)
     val statusText = when (val s = gamingState) {
         is GamingModeState.Enabling -> s.statusText
-        is GamingModeState.Disabling -> "Restoring system state…"
-        else -> "Calibrating…"
+        is GamingModeState.Disabling -> stringResource(R.string.perf_charge_restoring)
+        else -> stringResource(R.string.perf_charge_calibrating)
     }
 
     Column(

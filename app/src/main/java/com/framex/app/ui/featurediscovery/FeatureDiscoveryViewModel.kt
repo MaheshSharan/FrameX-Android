@@ -1,5 +1,6 @@
 package com.framex.app.ui.featurediscovery
 
+import com.framex.app.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.utils.FrameXLog
@@ -48,8 +49,8 @@ class FeatureDiscoveryViewModel @Inject constructor(
         _guideState.value = DiscoveryGuideState.Hidden
         _completionEvent.value = DiscoveryCompletionEvent(
             screenId = state.screenId,
-            message = FeatureDiscoveryCatalog.completionMessage(state.screenId),
-            actionLabel = "Got it"
+            messageRes = FeatureDiscoveryCatalog.completionMessage(state.screenId),
+            actionLabelRes = R.string.discovery_done_action
         )
         FrameXLog.i("Discovery completed for ${state.screenId.name}", tag = TAG)
     }
@@ -60,7 +61,7 @@ class FeatureDiscoveryViewModel @Inject constructor(
         _guideState.value = DiscoveryGuideState.Hidden
         _completionEvent.value = DiscoveryCompletionEvent(
             screenId = state?.screenId ?: DiscoveryScreenId.PERMISSIONS,
-            message = "Setup guide dismissed"
+            messageRes = R.string.discovery_skipped_message
         )
         FrameXLog.i("Discovery globally dismissed by user", tag = TAG)
     }

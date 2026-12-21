@@ -198,7 +198,7 @@ private fun HeroBrandingContent(
             contentAlignment = Alignment.Center
         ) {
             FrameXLogo(
-                contentDescription = "FrameX Logo",
+                contentDescription = stringResource(R.string.a11y_app_logo),
                 vectorScale = 1.70f,
                 modifier = Modifier.fillMaxSize()
             )

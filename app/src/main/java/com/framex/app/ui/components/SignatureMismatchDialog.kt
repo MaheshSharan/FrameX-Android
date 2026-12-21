@@ -1,5 +1,7 @@
 package com.framex.app.ui.components
 
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -51,7 +53,7 @@ fun SignatureMismatchDialog(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "Signature Conflict",
+                        text = stringResource(R.string.signature_title),
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
@@ -61,7 +63,7 @@ fun SignatureMismatchDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    text = "Explanation & Next Steps",
+                    text = stringResource(R.string.signature_heading),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color.Gray
@@ -80,14 +82,14 @@ fun SignatureMismatchDialog(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             text = errorMessage.ifBlank {
-                                "You are running a Debug build of FrameX. Official updates are signed with our Production certificate."
+                                stringResource(R.string.signature_body_build)
                             },
                             fontSize = 12.sp,
                             color = Color.White.copy(0.9f),
                             lineHeight = 17.sp
                         )
                         Text(
-                            text = "Android security requires a one-time uninstall of the Debug build. Tapping below will save the Release APK to your Downloads folder and trigger uninstall.",
+                            text = stringResource(R.string.signature_body_steps),
                             fontSize = 12.sp,
                             color = warningColor.copy(0.9f),
                             lineHeight = 17.sp,
@@ -114,7 +116,7 @@ fun SignatureMismatchDialog(
                             contentColor = Color.Black
                         )
                     ) {
-                        Text("Uninstall Debug & Save APK", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        Text(stringResource(R.string.signature_action), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     }
 
                     OutlinedButton(
@@ -125,7 +127,7 @@ fun SignatureMismatchDialog(
                         shape = RoundedCornerShape(14.dp),
                         border = BorderStroke(1.dp, Color.White.copy(0.12f))
                     ) {
-                        Text("Cancel", color = Color.White.copy(0.8f), fontSize = 13.sp)
+                        Text(stringResource(R.string.common_cancel), color = Color.White.copy(0.8f), fontSize = 13.sp)
                     }
                 }
             }

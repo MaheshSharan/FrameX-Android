@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.dialogs
 
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -55,13 +57,13 @@ fun AddGameModal(
         ) {
             Column(modifier = Modifier.padding(24.dp)) {
                 Text(
-                    "Add Games",
+                    stringResource(R.string.perf_add_games_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = Color.White
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    "Select the apps you want to display in the game launcher.",
+                    stringResource(R.string.perf_add_games_hint),
                     color = Color.Gray,
                     fontSize = 12.sp
                 )
@@ -146,7 +148,7 @@ fun AddGameModal(
                         .fillMaxWidth()
                         .height(48.dp)
                 ) {
-                    Text("Done", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.common_done), fontWeight = FontWeight.Bold)
                 }
             }
         }

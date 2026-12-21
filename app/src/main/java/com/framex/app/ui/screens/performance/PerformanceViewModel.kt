@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance
 
+import com.framex.app.ui.components.UiText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.R
@@ -64,7 +65,7 @@ class PerformanceViewModel @Inject constructor(
     private val _protectedRoles = MutableStateFlow<Map<String, ProtectionRole>>(emptyMap())
 
     // Banner message state
-    private val _bannerMessage = MutableStateFlow<String?>(null)
+    private val _bannerMessage = MutableStateFlow<UiText?>(null)
 
     // Optimization Sliders state
     private val _isBoostingRam = MutableStateFlow(false)
@@ -94,7 +95,7 @@ class PerformanceViewModel @Inject constructor(
             null
         } else {
             ActiveGamingSession(
-                title = "Gaming Mode Active",
+                title = UiText.Res(R.string.perf_session_active_title),
                 activeGamePackage = activePkg,
                 suspendedAppsCount = suspendedCount,
                 summary = executionLedger.getSummary()
@@ -204,7 +205,7 @@ class PerformanceViewModel @Inject constructor(
     private fun createInitialUiState(): PerformanceUiState {
         val activeSession = if (gamingModeEngine.state.value is GamingModeState.Active) {
             ActiveGamingSession(
-                title = "Gaming Mode Active",
+                title = UiText.Res(R.string.perf_session_active_title),
                 activeGamePackage = gamingModeEngine.activeGamePackage.value,
                 suspendedAppsCount = gamingModeEngine.suspendedPackagesCount.value,
                 summary = executionLedger.getSummary()
@@ -411,7 +412,7 @@ class PerformanceViewModel @Inject constructor(
             val (freed, closed) = ramBooster.boost(keep)
             _isBoostingRam.value = false
             _showRamResult.value = true
-            _bannerMessage.value = "Boosted! Freed $freed MB, closed $closed apps"
+            _bannerMessage.value = UiText.Res(R.string.perf_banner_boosted, listOf(freed, closed))
             delay(2500)
             _showRamResult.value = false
             delay(300)
@@ -426,7 +427,11 @@ class PerformanceViewModel @Inject constructor(
             _isOptimizingNet.value = false
             _showPingResult.value = true
             _activeLatencyDiagnostic.value = pingRes ?: 0
-            _bannerMessage.value = if (pingRes != null) "Latency check complete: $pingRes ms" else "Latency check failed: network unreachable"
+            _bannerMessage.value = if (pingRes != null) {
+                UiText.Res(R.string.perf_banner_latency_ok, listOf(pingRes))
+            } else {
+                UiText.Res(R.string.perf_banner_latency_failed)
+            }
             delay(2500)
             _showPingResult.value = false
             delay(300)
@@ -442,9 +447,9 @@ class PerformanceViewModel @Inject constructor(
             _showResetResult.value = true
             _bannerMessage.value = when {
                 outcome.usedLegacyFallback ->
-                    "Original values could not be restored precisely; a generic reset was applied instead"
-                outcome.success -> "Device settings reset to their values before the session"
-                else -> "Device reset partially completed"
+                    UiText.Res(R.string.perf_banner_reset_generic)
+                outcome.success -> UiText.Res(R.string.perf_banner_reset_ok)
+                else -> UiText.Res(R.string.perf_banner_reset_partial)
             }
             delay(2500)
             _showResetResult.value = false

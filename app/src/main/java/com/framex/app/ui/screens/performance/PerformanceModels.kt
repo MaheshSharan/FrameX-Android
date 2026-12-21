@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance
 
+import com.framex.app.ui.components.UiText
 import androidx.compose.runtime.Immutable
 import com.framex.app.gaming.AppInfo
 import com.framex.app.gaming.GamingModeState
@@ -14,7 +15,7 @@ import com.framex.app.permissions.AppPermission
  */
 @Immutable
 data class ActiveGamingSession(
-    val title: String,
+    val title: UiText,
     val activeGamePackage: String?,
     val suspendedAppsCount: Int,
     val summary: LedgerSummary
@@ -53,7 +54,7 @@ data class PerformanceUiState(
     val permissions: Map<AppPermission, Boolean> = emptyMap(),
 
     // Banner message
-    val bannerMessage: String? = null,
+    val bannerMessage: UiText? = null,
 
     // Optimization Sliders state
     val isBoostingRam: Boolean = false,
@@ -197,7 +198,7 @@ data class IntermediateUiState(
     val userApps: List<AppInfo>,
     val systemApps: List<AppInfo>,
     val activeSession: ActiveGamingSession?,
-    val bannerMessage: String?,
+    val bannerMessage: UiText?,
     val actions: ActionStateGroup,
     val dialogs: DialogStateGroup,
     val permissions: Map<AppPermission, Boolean>,

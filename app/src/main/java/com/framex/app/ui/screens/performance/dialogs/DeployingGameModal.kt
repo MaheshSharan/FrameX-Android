@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.dialogs
 
+import com.framex.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,24 +24,27 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.delay
 
+private val DEPLOY_PHASES = listOf(
+    R.string.perf_deploying_mute to 0.15f,
+    R.string.perf_deploying_caches to 0.45f,
+    R.string.perf_deploying_ram to 0.7f,
+    R.string.perf_deploying_settings to 0.85f,
+    R.string.perf_deploying_launch to 1.0f
+)
+
 @Composable
 fun DeployingGameModal(
     pkg: String,
     onAnimationComplete: (String) -> Unit
 ) {
     var progress by remember { mutableFloatStateOf(0f) }
-    var currentPhrase by remember { mutableStateOf("Initializing system...") }
+    // Phases hold string ids so the text follows a language change mid-animation.
+    var phaseIndex by remember { mutableIntStateOf(-1) }
+    val currentPhrase = stringResource(DEPLOY_PHASES.getOrNull(phaseIndex)?.first ?: R.string.perf_deploying_init)
 
     LaunchedEffect(pkg) {
-        val phases = listOf(
-            "Muting system alerts..." to 0.15f,
-            "Clearing redundant caches..." to 0.45f,
-            "Freeing active RAM..." to 0.7f,
-            "Applying settings overrides..." to 0.85f,
-            "Launching game sandbox..." to 1.0f
-        )
-        for (p in phases) {
-            currentPhrase = p.first
+        for ((index, p) in DEPLOY_PHASES.withIndex()) {
+            phaseIndex = index
             while (progress < p.second) {
                 progress += 0.05f
                 delay(40)
@@ -89,7 +94,7 @@ fun DeployingGameModal(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    "DEPLOYING OPTIMIZATIONS",
+                    stringResource(R.string.perf_deploying_title),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 2.sp
@@ -121,7 +126,7 @@ fun DeployingGameModal(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    "System resources are being reallocated for peak gaming stability and performance.",
+                    stringResource(R.string.perf_deploying_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray,
                     textAlign = TextAlign.Center

@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about
 
+import com.framex.app.R
+import com.framex.app.ui.components.UiText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.BuildConfig
@@ -72,7 +74,7 @@ private data class Tuple6(
 
 private data class UpdateActionSnapshot(
     val isChecking: Boolean,
-    val statusMsg: String?,
+    val statusMsg: UiText?,
     val updateInfo: AppUpdateInfo?,
     val signatureError: String?,
     val hasCrashLog: Boolean,
@@ -101,7 +103,7 @@ class AboutViewModel @Inject constructor(
 
     private val _selectedExecutionTab = MutableStateFlow(ExecutionCenterTab.COMMON)
     private val _isCheckingUpdate = MutableStateFlow(false)
-    private val _statusMessage = MutableStateFlow<String?>(null)
+    private val _statusMessage = MutableStateFlow<UiText?>(null)
     private val _updateInfoState = MutableStateFlow<AppUpdateInfo?>(null)
     private val _hasCrashLog = MutableStateFlow(false)
     private val _capableCommandIds = MutableStateFlow<Set<String>>(emptySet())
@@ -327,19 +329,19 @@ class AboutViewModel @Inject constructor(
 
     private fun performUpdateCheck() {
         _isCheckingUpdate.value = true
-        _statusMessage.value = "Checking GitHub..."
+        _statusMessage.value = UiText.Res(R.string.about_update_checking)
         viewModelScope.launch {
             val result = updateRepository.checkForUpdates()
             _isCheckingUpdate.value = false
             result.onSuccess { info ->
                 if (info.isUpdateAvailable) {
                     _updateInfoState.value = info
-                    _statusMessage.value = "Update available: v${info.versionName}"
+                    _statusMessage.value = UiText.Res(R.string.about_update_available, listOf(info.versionName))
                 } else {
-                    _statusMessage.value = "FrameX is up to date (v${_versionName.value})"
+                    _statusMessage.value = UiText.Res(R.string.about_up_to_date, listOf(_versionName.value))
                 }
             }.onFailure { err ->
-                _statusMessage.value = err.localizedMessage ?: "Check failed"
+                _statusMessage.value = err.localizedMessage?.let { UiText.Raw(it) } ?: UiText.Res(R.string.about_check_failed)
             }
         }
     }

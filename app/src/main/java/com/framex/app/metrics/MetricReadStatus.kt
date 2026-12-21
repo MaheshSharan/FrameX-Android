@@ -1,5 +1,7 @@
 package com.framex.app.metrics
 
+import com.framex.app.R
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 
 /**
@@ -42,8 +44,8 @@ enum class MetricReadStatus {
 data class MetricCapability(
     val isAvailable: Boolean,
     val status: MetricReadStatus,
-    val shortBadge: String,
-    val userExplanation: String
+    @StringRes val shortBadgeRes: Int,
+    @StringRes val explanationRes: Int
 )
 
 fun MetricReadStatus.toCapability(requiresShizuku: Boolean = false): MetricCapability = when (this) {
@@ -51,30 +53,26 @@ fun MetricReadStatus.toCapability(requiresShizuku: Boolean = false): MetricCapab
     MetricReadStatus.Stale -> MetricCapability(
         isAvailable = true,
         status = this,
-        shortBadge = "Active",
-        userExplanation = "Live hardware telemetry active."
+        shortBadgeRes = R.string.cap_badge_active,
+        explanationRes = R.string.cap_expl_active
     )
     MetricReadStatus.Loading -> MetricCapability(
         isAvailable = true,
         status = this,
-        shortBadge = "Initializing",
-        userExplanation = "Waiting for initial sensor sample…"
+        shortBadgeRes = R.string.cap_badge_initializing,
+        explanationRes = R.string.cap_expl_initializing
     )
     MetricReadStatus.NoShizuku -> MetricCapability(
         isAvailable = false,
         status = this,
-        shortBadge = "Requires Shizuku",
-        userExplanation = "Connect and authorize Shizuku to read privileged system telemetry."
+        shortBadgeRes = R.string.cap_badge_requires_shizuku,
+        explanationRes = R.string.cap_expl_needs_shizuku
     )
     MetricReadStatus.PermissionDenied -> MetricCapability(
         isAvailable = false,
         status = this,
-        shortBadge = if (requiresShizuku) "Requires Shizuku" else "SELinux Restricted",
-        userExplanation = if (requiresShizuku) {
-            "Restricted by Android SELinux policy. Enable Shizuku for privileged access."
-        } else {
-            "Blocked by device kernel SELinux policy on non-root firmware."
-        }
+        shortBadgeRes = if (requiresShizuku) R.string.cap_badge_requires_shizuku else R.string.cap_badge_selinux,
+        explanationRes = if (requiresShizuku) R.string.cap_expl_selinux_shizuku else R.string.cap_expl_selinux
     )
     MetricReadStatus.HardwareUnsupported,
     MetricReadStatus.EmptyOutput,
@@ -82,7 +80,7 @@ fun MetricReadStatus.toCapability(requiresShizuku: Boolean = false): MetricCapab
     MetricReadStatus.NoData -> MetricCapability(
         isAvailable = false,
         status = this,
-        shortBadge = "Unsupported on Device",
-        userExplanation = "This sensor is not exposed by your device's vendor HAL or kernel."
+        shortBadgeRes = R.string.cap_badge_unsupported,
+        explanationRes = R.string.cap_expl_unsupported
     )
 }

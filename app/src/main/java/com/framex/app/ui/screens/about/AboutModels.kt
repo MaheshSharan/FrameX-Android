@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about
 
+import com.framex.app.ui.components.UiText
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import com.framex.app.R
@@ -19,7 +20,7 @@ data class AboutUiState(
     val autoUpdateEnabled: Boolean = false,
     val seasonalEffectsEnabled: Boolean = true,
     val isCheckingUpdate: Boolean = false,
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
     val updateInfoState: AppUpdateInfo? = null,
     val signatureErrorMessage: String? = null,
     val downloadState: DownloadState = DownloadState.Idle,

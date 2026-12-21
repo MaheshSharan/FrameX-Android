@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -159,7 +160,7 @@ private fun ExpandToggle(isExpanded: Boolean, total: Int, accent: Color, onClick
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = if (isExpanded) "Show Less" else "Show All ($total apps)",
+            text = if (isExpanded) stringResource(R.string.perf_show_less) else stringResource(R.string.perf_show_all, total),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold, color = accent)
         )
         Spacer(modifier = Modifier.width(4.dp))
