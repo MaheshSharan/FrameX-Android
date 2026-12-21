@@ -66,7 +66,7 @@
     <string name="dashboard_recent_sessions">最近会话</string>
     <string name="dashboard_view_all">查看全部</string>
     <string name="dashboard_no_recent_sessions">暂无最近会话</string>
-    <string name="dashboard_no_recent_sessions_desc">已记录的游戏会话和性能指标将显示在此处</string>
+    <string name="dashboard_no_recent_sessions_desc">玩过的游戏会显示在这里</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">会话日志</string>
@@ -713,9 +713,6 @@
     <string name="session_logs_copy">复制</string>
     <string name="session_logs_share_chooser">分享会话日志</string>
     <string name="recent_sessions_toggle_title">记录最近的会话</string>
-    <string name="session_stat_fps">平均 FPS</string>
-    <string name="session_stat_temp">峰值温度</string>
-    <string name="session_stat_battery">电量</string>
     <string name="session_duration_minutes">%1$d 分钟</string>
     <string name="session_game_fallback">游戏会话</string>
     <string name="session_history_title">会话历史</string>
@@ -744,8 +741,23 @@
     <string name="session_day_yesterday">昨天</string>
     <string name="session_detail_no_timeline">此会话未记录时间线。</string>
     <string name="session_detail_share">分享会话数据</string>
-    <string name="session_fact_duration">时长</string>
     <string name="session_fact_battery_used">耗电</string>
     <string name="thermal_duration_sec">%1$d秒</string>
     <string name="thermal_duration_min_sec">%1$d分%2$02d秒</string>
+    <string name="session_avg_fps">平均 FPS</string>
+    <string name="session_verdict_near">接近 %1$d FPS</string>
+    <string name="session_verdict_below">低于 %1$d FPS</string>
+    <string name="session_verdict_low">帧率偏低</string>
+    <string name="session_hero_detail">最低 FPS %1$s。SoC 峰值 %2$s°C。</string>
+    <string name="session_card_performance">性能</string>
+    <string name="session_card_thermal">温度与功耗</string>
+    <string name="session_kpi_max">最高</string>
+    <string name="session_kpi_min">最低</string>
+    <string name="session_kpi_low" formatted="false">1% 低帧</string>
+    <string name="session_kpi_jitter">抖动</string>
+    <string name="session_kpi_soc_avg">SoC 平均</string>
+    <string name="session_kpi_battery_max">电池最高</string>
+    <string name="session_kpi_power_avg">平均功耗</string>
+    <string name="recent_sessions_metrics_title">记录的指标</string>
+    <string name="recent_sessions_metrics_count">%1$d / %2$d</string>
 </resources>

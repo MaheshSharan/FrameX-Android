@@ -66,7 +66,7 @@
     <string name="dashboard_recent_sessions">हाल के सत्र</string>
     <string name="dashboard_view_all">सभी देखें</string>
     <string name="dashboard_no_recent_sessions">कोई हालिया सत्र नहीं</string>
-    <string name="dashboard_no_recent_sessions_desc">रिकॉर्ड किए गए गेमप्ले सत्र और प्रदर्शन मेट्रिक्स यहां दिखाई देंगे</string>
+    <string name="dashboard_no_recent_sessions_desc">खेले गए गेम यहाँ दिखेंगे</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">सत्र लॉग</string>
@@ -715,9 +715,6 @@
     <string name="session_logs_copy">कॉपी</string>
     <string name="session_logs_share_chooser">सत्र लॉग साझा करें</string>
     <string name="recent_sessions_toggle_title">हाल के सत्र रिकॉर्ड करें</string>
-    <string name="session_stat_fps">औसत FPS</string>
-    <string name="session_stat_temp">अधिकतम तापमान</string>
-    <string name="session_stat_battery">बैटरी</string>
     <string name="session_duration_minutes">%1$d मिनट</string>
     <string name="session_game_fallback">गेमिंग सत्र</string>
     <string name="session_history_title">सत्र इतिहास</string>
@@ -747,8 +744,23 @@
     <string name="session_day_yesterday">कल</string>
     <string name="session_detail_no_timeline">इस सत्र के लिए कोई टाइमलाइन रिकॉर्ड नहीं हुई।</string>
     <string name="session_detail_share">सत्र डेटा साझा करें</string>
-    <string name="session_fact_duration">अवधि</string>
     <string name="session_fact_battery_used">उपयोग हुई बैटरी</string>
     <string name="thermal_duration_sec">%1$d से</string>
     <string name="thermal_duration_min_sec">%1$d मि %2$02d से</string>
+    <string name="session_avg_fps">औसत FPS</string>
+    <string name="session_verdict_near">%1$d FPS के क़रीब</string>
+    <string name="session_verdict_below">%1$d FPS से कम</string>
+    <string name="session_verdict_low">कम फ़्रेम रेट</string>
+    <string name="session_hero_detail">न्यूनतम FPS %1$s। SoC अधिकतम %2$s°C तक गया।</string>
+    <string name="session_card_performance">प्रदर्शन</string>
+    <string name="session_card_thermal">थर्मल और पावर</string>
+    <string name="session_kpi_max">अधिकतम</string>
+    <string name="session_kpi_min">न्यूनतम</string>
+    <string name="session_kpi_low" formatted="false">1% लो</string>
+    <string name="session_kpi_jitter">जिटर</string>
+    <string name="session_kpi_soc_avg">औसत SoC</string>
+    <string name="session_kpi_battery_max">बैटरी अधिकतम</string>
+    <string name="session_kpi_power_avg">औसत पावर</string>
+    <string name="recent_sessions_metrics_title">रिकॉर्ड किए जाने वाले मेट्रिक</string>
+    <string name="recent_sessions_metrics_count">%2$d में से %1$d</string>
 </resources>

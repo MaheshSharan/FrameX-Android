@@ -24,7 +24,10 @@ class SessionHistoryRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val store: FrameXPreferenceStore
 ) {
-    private val _sessions = MutableStateFlow(SessionSummaryJson.decode(store.getString(KEY, null)))
+    // Earlier builds also kept sessions without a game; those are not shown any more.
+    private val _sessions = MutableStateFlow(
+        SessionSummaryJson.decode(store.getString(KEY, null)).filter { it.packageName.isNotEmpty() }
+    )
     val sessions: StateFlow<List<GameSessionSummary>> = _sessions.asStateFlow()
 
     private val timelineDir: File get() = File(context.filesDir, TIMELINE_DIR)

@@ -66,7 +66,7 @@
     <string name="dashboard_recent_sessions">НЕДАВНИЕ СЕССИИ</string>
     <string name="dashboard_view_all">Показать все</string>
     <string name="dashboard_no_recent_sessions">Нет недавних сессий</string>
-    <string name="dashboard_no_recent_sessions_desc">Записанные игровые сессии и показатели производительности появятся здесь</string>
+    <string name="dashboard_no_recent_sessions_desc">Здесь появятся ваши игры</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Журналы сессий</string>
@@ -719,9 +719,6 @@
     <string name="session_logs_copy">Копировать</string>
     <string name="session_logs_share_chooser">Поделиться журналом сессии</string>
     <string name="recent_sessions_toggle_title">Записывать недавние сессии</string>
-    <string name="session_stat_fps">Средн. FPS</string>
-    <string name="session_stat_temp">Макс. темп.</string>
-    <string name="session_stat_battery">Батарея</string>
     <string name="session_duration_minutes">%1$d мин</string>
     <string name="session_game_fallback">Игровая сессия</string>
     <string name="session_history_title">История сессий</string>
@@ -753,8 +750,23 @@
     <string name="session_day_yesterday">Вчера</string>
     <string name="session_detail_no_timeline">Для этой сессии хронология не записана.</string>
     <string name="session_detail_share">Поделиться данными сессии</string>
-    <string name="session_fact_duration">Длительность</string>
     <string name="session_fact_battery_used">Израсходовано</string>
     <string name="thermal_duration_sec">%1$d с</string>
     <string name="thermal_duration_min_sec">%1$d мин %2$02d с</string>
+    <string name="session_avg_fps">средн. FPS</string>
+    <string name="session_verdict_near">Около %1$d FPS</string>
+    <string name="session_verdict_below">Ниже %1$d FPS</string>
+    <string name="session_verdict_low">Низкая частота кадров</string>
+    <string name="session_hero_detail">Мин. FPS %1$s. Пик SoC %2$s °C.</string>
+    <string name="session_card_performance">ПРОИЗВОДИТЕЛЬНОСТЬ</string>
+    <string name="session_card_thermal">ТЕМПЕРАТУРА И ПИТАНИЕ</string>
+    <string name="session_kpi_max">Макс.</string>
+    <string name="session_kpi_min">Мин.</string>
+    <string name="session_kpi_low" formatted="false">1% мин.</string>
+    <string name="session_kpi_jitter">Джиттер</string>
+    <string name="session_kpi_soc_avg">Средн. SoC</string>
+    <string name="session_kpi_battery_max">Макс. батарея</string>
+    <string name="session_kpi_power_avg">Средн. мощность</string>
+    <string name="recent_sessions_metrics_title">Записываемые показатели</string>
+    <string name="recent_sessions_metrics_count">%1$d из %2$d</string>
 </resources>

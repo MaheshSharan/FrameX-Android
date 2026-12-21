@@ -13,5 +13,7 @@ data class SessionDetailUiState(
     val timeline: List<MetricsEngine.MetricsSnapshot> = emptyList(),
     val kpi: SessionKpiSummary = SessionKpiSummary(),
     val metrics: Set<RecordableMetric> = emptySet(),
-    val maxRefreshRateHz: Int = 60
+    val maxRefreshRateHz: Int = 60,
+    /** "V2426 · Android 16": the session was recorded on this phone. */
+    val deviceLine: String = ""
 )

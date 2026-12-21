@@ -14,6 +14,24 @@ internal fun formatSessionStart(startedAtMs: Long, locale: Locale): String =
         .withLocale(locale)
         .format(Instant.ofEpochMilli(startedAtMs).atZone(ZoneId.systemDefault()))
 
+/** "Today, 9:25 PM", "Yesterday, 8:10 PM" or "Dec 18, 7:42 PM": short enough for one card line. */
+internal fun formatSessionWhen(
+    startedAtMs: Long,
+    today: String,
+    yesterday: String,
+    locale: Locale,
+    zone: ZoneId = ZoneId.systemDefault()
+): String {
+    val day = sessionDay(startedAtMs, zone)
+    val now = LocalDate.now(zone)
+    val dayText = when (day) {
+        now -> today
+        now.minusDays(1) -> yesterday
+        else -> DateTimeFormatter.ofPattern(if (day.year == now.year) "MMM d" else "MMM d, yyyy", locale).format(day)
+    }
+    return "$dayText, ${formatSessionTime(startedAtMs, locale)}"
+}
+
 /** Only the clock time, used under a day heading. */
 internal fun formatSessionTime(startedAtMs: Long, locale: Locale): String =
     DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)

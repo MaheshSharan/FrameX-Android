@@ -47,17 +47,24 @@ fun SynchronizedMetricCharts(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        TimelineWindowChips(selected = window, onSelect = { windowIndex = it.ordinal })
+        // A saved session is shown whole; the window chips only make sense for live telemetry.
+        if (!elapsedAxis) TimelineWindowChips(selected = window, onSelect = { windowIndex = it.ordinal })
 
         if (RecordableMetric.FPS in selectedMetrics || RecordableMetric.TEMPERATURES in selectedMetrics) {
-            val fpsTempSeries = remember(maxFpsScale) {
-                listOf(
+            // CPU load is only drawn when it was recorded; otherwise it would read as a flat zero.
+            val showCpu = RecordableMetric.CPU_USAGE in selectedMetrics
+            val fpsTempSeries = remember(maxFpsScale, showCpu) {
+                listOfNotNull(
                     TelemetryLineSeries("FPS", PrimaryRed, maxFpsScale, fillArea = true) { it.state.fps.toFloat() },
                     TelemetryLineSeries("TEMP(°C)", Color(0xFFF59E0B), 100f) {
                         it.state.socOrBatteryC().orNoReading()
                     },
-                    TelemetryLineSeries("CPU(%)", Color(0xFFA78BFA), 100f) {
-                        (it.state.cpuPercentage ?: 0).toFloat()
+                    if (showCpu) {
+                        TelemetryLineSeries("CPU(%)", Color(0xFFA78BFA), 100f) {
+                            (it.state.cpuPercentage ?: 0).toFloat()
+                        }
+                    } else {
+                        null
                     }
                 )
             }
@@ -98,7 +105,8 @@ fun SynchronizedMetricCharts(
             val ftSeries = remember(maxFtScale) {
                 listOf(
                     TelemetryLineSeries("Frame Time(ms)", Color(0xFF22D3EE), maxFtScale, fillArea = true) {
-                        it.state.frameTimeMs.toFloat()
+                        // Long stalls are pinned to the top so they cannot draw outside the chart.
+                        it.state.frameTimeMs.toFloat().coerceAtMost(maxFtScale)
                     }
                 )
             }

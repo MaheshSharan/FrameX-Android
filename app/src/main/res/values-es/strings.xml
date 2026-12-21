@@ -66,7 +66,7 @@
     <string name="dashboard_recent_sessions">SESIONES RECIENTES</string>
     <string name="dashboard_view_all">Ver todo</string>
     <string name="dashboard_no_recent_sessions">Sin sesiones recientes</string>
-    <string name="dashboard_no_recent_sessions_desc">Las sesiones de juego grabadas y las métricas de rendimiento aparecerán aquí</string>
+    <string name="dashboard_no_recent_sessions_desc">Tus partidas aparecen aquí</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Registros de sesión</string>
@@ -717,9 +717,6 @@
     <string name="session_logs_copy">Copiar</string>
     <string name="session_logs_share_chooser">Compartir registro de sesión</string>
     <string name="recent_sessions_toggle_title">Guardar sesiones recientes</string>
-    <string name="session_stat_fps">FPS medio</string>
-    <string name="session_stat_temp">Temp. máx.</string>
-    <string name="session_stat_battery">Batería</string>
     <string name="session_duration_minutes">%1$d min</string>
     <string name="session_game_fallback">Sesión de juego</string>
     <string name="session_history_title">Historial de sesiones</string>
@@ -750,8 +747,23 @@
     <string name="session_day_yesterday">Ayer</string>
     <string name="session_detail_no_timeline">No se registró una línea de tiempo para esta sesión.</string>
     <string name="session_detail_share">Compartir datos de la sesión</string>
-    <string name="session_fact_duration">Duración</string>
     <string name="session_fact_battery_used">Batería usada</string>
     <string name="thermal_duration_sec">%1$d s</string>
     <string name="thermal_duration_min_sec">%1$d min %2$02d s</string>
+    <string name="session_avg_fps">FPS medio</string>
+    <string name="session_verdict_near">Cerca de %1$d FPS</string>
+    <string name="session_verdict_below">Por debajo de %1$d FPS</string>
+    <string name="session_verdict_low">Tasa de fotogramas baja</string>
+    <string name="session_hero_detail">FPS mínimo %1$s. SoC alcanzó %2$s °C.</string>
+    <string name="session_card_performance">RENDIMIENTO</string>
+    <string name="session_card_thermal">TÉRMICA Y ENERGÍA</string>
+    <string name="session_kpi_max">Máx.</string>
+    <string name="session_kpi_min">Mín.</string>
+    <string name="session_kpi_low" formatted="false">1 % bajo</string>
+    <string name="session_kpi_jitter">Variación</string>
+    <string name="session_kpi_soc_avg">SoC medio</string>
+    <string name="session_kpi_battery_max">Batería máx.</string>
+    <string name="session_kpi_power_avg">Potencia media</string>
+    <string name="recent_sessions_metrics_title">Métricas registradas</string>
+    <string name="recent_sessions_metrics_count">%1$d de %2$d</string>
 </resources>

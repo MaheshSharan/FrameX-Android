@@ -70,7 +70,8 @@ class GameSessionRecorder @Inject constructor(
             withContext(NonCancellable) {
                 metricsEngine.setScreenOverrideModules(emptySet(), REQUESTER_KEY)
                 val seconds = ((SystemClock.elapsedRealtime() - startedElapsed) / 1000L).toInt()
-                if (seconds >= MIN_SESSION_SEC && totals.sampleCount >= MIN_SAMPLES) {
+                // Only a session tied to a game is kept; Gaming Mode on its own is not a session.
+                if (packageName.isNotEmpty() && seconds >= MIN_SESSION_SEC && totals.sampleCount >= MIN_SAMPLES) {
                     val summary = totals.build(startedAtMs, seconds, packageName, labelOf(packageName), metricIds)
                     history.add(summary, timeline)
                 }

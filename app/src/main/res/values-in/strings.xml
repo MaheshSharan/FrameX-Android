@@ -66,7 +66,7 @@
     <string name="dashboard_recent_sessions">SESI TERBARU</string>
     <string name="dashboard_view_all">Lihat semua</string>
     <string name="dashboard_no_recent_sessions">Tidak Ada Sesi Terbaru</string>
-    <string name="dashboard_no_recent_sessions_desc">Sesi bermain dan metrik performa yang tercatat akan muncul di sini</string>
+    <string name="dashboard_no_recent_sessions_desc">Game yang dimainkan muncul di sini</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Log Sesi</string>
@@ -713,9 +713,6 @@
     <string name="session_logs_copy">Salin</string>
     <string name="session_logs_share_chooser">Bagikan log sesi</string>
     <string name="recent_sessions_toggle_title">Rekam sesi terbaru</string>
-    <string name="session_stat_fps">Rata-rata FPS</string>
-    <string name="session_stat_temp">Suhu puncak</string>
-    <string name="session_stat_battery">Baterai</string>
     <string name="session_duration_minutes">%1$d mnt</string>
     <string name="session_game_fallback">Sesi gaming</string>
     <string name="session_history_title">Riwayat sesi</string>
@@ -744,8 +741,23 @@
     <string name="session_day_yesterday">Kemarin</string>
     <string name="session_detail_no_timeline">Tidak ada linimasa yang direkam untuk sesi ini.</string>
     <string name="session_detail_share">Bagikan data sesi</string>
-    <string name="session_fact_duration">Durasi</string>
     <string name="session_fact_battery_used">Baterai terpakai</string>
     <string name="thermal_duration_sec">%1$d dtk</string>
     <string name="thermal_duration_min_sec">%1$d mnt %2$02d dtk</string>
+    <string name="session_avg_fps">rata-rata FPS</string>
+    <string name="session_verdict_near">Mendekati %1$d FPS</string>
+    <string name="session_verdict_below">Di bawah %1$d FPS</string>
+    <string name="session_verdict_low">Frame rate rendah</string>
+    <string name="session_hero_detail">FPS terendah %1$s. SoC memuncak %2$s°C.</string>
+    <string name="session_card_performance">PERFORMA</string>
+    <string name="session_card_thermal">TERMAL &amp; DAYA</string>
+    <string name="session_kpi_max">Maks</string>
+    <string name="session_kpi_min">Min</string>
+    <string name="session_kpi_low" formatted="false">1% rendah</string>
+    <string name="session_kpi_jitter">Jitter</string>
+    <string name="session_kpi_soc_avg">Rata-rata SoC</string>
+    <string name="session_kpi_battery_max">Baterai maks</string>
+    <string name="session_kpi_power_avg">Rata-rata daya</string>
+    <string name="recent_sessions_metrics_title">Metrik yang direkam</string>
+    <string name="recent_sessions_metrics_count">%1$d dari %2$d</string>
 </resources>

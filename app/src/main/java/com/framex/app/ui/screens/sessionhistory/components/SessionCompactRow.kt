@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -30,10 +29,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -48,19 +48,19 @@ private val IconShape = RoundedCornerShape(10.dp)
 private val RowBackground = Color(0xFF0F1015)
 private val RowStroke = Color(0xFF1E2028)
 private val Muted = Color(0xFF9E9E9E)
+private const val NO_VALUE = "\u2014"
 
 /**
- * The Dashboard's session card shape: a 40dp icon, a title and one line of detail. Used for a
- * saved session and, with [SessionEmptyRow], for the empty state, so both have the same height.
+ * The Dashboard's session card shape: a 40dp icon, a title and one muted line, with an optional
+ * right-aligned value column. Saved sessions and the empty state share it, so both have one height.
  */
 @Composable
 private fun SessionCardShell(
-    onClick: (() -> Unit)?,
     leading: @Composable () -> Unit,
     title: String,
-    trailingTitle: String?,
     detail: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null
 ) {
     Row(
         modifier = modifier
@@ -68,28 +68,20 @@ private fun SessionCardShell(
             .clip(RowShape)
             .background(RowBackground)
             .border(1.dp, RowStroke, RowShape)
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         leading()
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false)
-                )
-                if (trailingTitle != null) {
-                    Spacer(modifier = Modifier.weight(1f))
-                    Text(text = trailingTitle, fontSize = 11.sp, color = Muted, maxLines = 1)
-                }
-            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = detail,
@@ -100,38 +92,54 @@ private fun SessionCardShell(
                 overflow = TextOverflow.Ellipsis
             )
         }
-        if (onClick != null) {
-            Spacer(modifier = Modifier.width(6.dp))
-            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Muted, modifier = Modifier.size(18.dp))
+        if (trailing != null) {
+            Spacer(modifier = Modifier.width(12.dp))
+            trailing()
         }
     }
 }
 
-/** One saved session; [timeText] is the start time shown at the end of the title line. */
+/**
+ * One saved session: game and when it ran on the left, average FPS with peak temperature and
+ * battery used right-aligned, so every row lines up the same way.
+ */
 @Composable
 fun SessionCompactRow(
     session: GameSessionSummary,
-    timeText: String,
+    whenText: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val name = session.label.ifEmpty { stringResource(R.string.session_game_fallback) }
+    val name = session.label.ifEmpty { session.packageName }
     val minutes = stringResource(R.string.session_duration_minutes, sessionMinutes(session.durationSec))
-    val detail = remember(session, minutes) {
+    val description = stringResource(R.string.session_row_cd, name, session.avgFps, session.peakTempC)
+    val secondary = remember(session) {
         listOfNotNull(
-            session.avgFps.takeIf { it > 0 }?.let { "$it FPS" },
             session.peakTempC.takeIf { it > 0 }?.let { "$it\u00B0C" },
-            session.batteryDropPercent?.let { "\u2212$it%" },
-            minutes
-        ).joinToString("  \u00B7  ")
+            session.batteryDropPercent?.let { "\u2212$it%" }
+        ).joinToString(" \u00B7 ").ifEmpty { NO_VALUE }
     }
     SessionCardShell(
-        onClick = onClick,
         leading = { GameIcon(session.packageName) },
         title = name,
-        trailingTitle = timeText,
-        detail = detail,
+        detail = "$whenText \u00B7 $minutes",
         modifier = modifier
+            .clip(RowShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = description },
+        trailing = {
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = session.avgFps.takeIf { it > 0 }?.let { "$it FPS" } ?: NO_VALUE,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    maxLines = 1
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(text = secondary, fontSize = 11.sp, color = Muted, maxLines = 1)
+            }
+        }
     )
 }
 
@@ -139,10 +147,8 @@ fun SessionCompactRow(
 @Composable
 fun SessionEmptyRow(modifier: Modifier = Modifier) {
     SessionCardShell(
-        onClick = null,
-        leading = { IconTile(Icons.Default.SportsEsports) },
+        leading = { IconTile() },
         title = stringResource(R.string.dashboard_no_recent_sessions),
-        trailingTitle = null,
         detail = stringResource(R.string.dashboard_no_recent_sessions_desc),
         modifier = modifier
     )
@@ -160,16 +166,16 @@ internal fun GameIcon(packageName: String, size: Int = 40) {
     if (bitmap != null) {
         Image(bitmap = bitmap, contentDescription = null, modifier = Modifier.size(size.dp).clip(IconShape))
     } else {
-        IconTile(Icons.Default.SportsEsports, size)
+        IconTile(size)
     }
 }
 
 @Composable
-private fun IconTile(icon: ImageVector, size: Int = 40) {
+private fun IconTile(size: Int = 40) {
     Box(
         modifier = Modifier.size(size.dp).clip(IconShape).background(RowStroke),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = null, tint = Muted, modifier = Modifier.size((size * 0.55f).dp))
+        Icon(Icons.Default.SportsEsports, contentDescription = null, tint = Muted, modifier = Modifier.size((size * 0.55f).dp))
     }
 }

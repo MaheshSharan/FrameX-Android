@@ -29,7 +29,7 @@ import com.framex.app.R
 import com.framex.app.sessions.GameSessionSummary
 import com.framex.app.ui.screens.sessionhistory.components.SessionCompactRow
 import com.framex.app.ui.screens.sessionhistory.components.SessionEmptyRow
-import com.framex.app.ui.screens.sessionhistory.formatSessionStart
+import com.framex.app.ui.screens.sessionhistory.formatSessionWhen
 import java.util.Locale
 
 private val ViewAllShape = RoundedCornerShape(6.dp)
@@ -69,11 +69,13 @@ fun RecentSessionsSection(
             SessionEmptyRow()
         } else {
             val locale = Locale.getDefault()
+            val today = stringResource(R.string.session_day_today)
+            val yesterday = stringResource(R.string.session_day_yesterday)
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 sessions.forEach { session ->
                     SessionCompactRow(
                         session = session,
-                        timeText = formatSessionStart(session.startedAtMs, locale),
+                        whenText = formatSessionWhen(session.startedAtMs, today, yesterday, locale),
                         onClick = { onOpenSession(session.startedAtMs) }
                     )
                 }

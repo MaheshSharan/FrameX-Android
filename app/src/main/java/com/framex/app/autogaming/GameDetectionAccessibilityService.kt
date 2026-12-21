@@ -58,11 +58,10 @@ class GameDetectionAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString()?.takeIf { it.isNotEmpty() } ?: return
         if (isTransientSystemWindow(pkg)) return
         val isSelectedGame = pkg in settingsRepository.launcherGames.value
-        // Overlays and popups of other apps (HyperOS barrage, security center, FrameX's own
-        // banner) are not full screen and must not read as the game leaving the foreground.
-        // Trade-off: leaving for a floating or split-screen window is only noticed at the next
-        // full-screen event.
-        if (!isSelectedGame && !event.isFullScreen) return
+        // Every other window counts as the game leaving, overlays included. Some skins (vivo
+        // OriginOS) mark even launchers and full apps as not full screen, so that flag cannot
+        // be trusted; a popup over the game is caught by the controller, which asks the system
+        // whether the game is still the resumed activity before it stops anything.
         _foregroundGame.value = if (isSelectedGame) pkg else null
     }
 

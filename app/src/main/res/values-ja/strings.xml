@@ -66,7 +66,7 @@
     <string name="dashboard_recent_sessions">最近のセッション</string>
     <string name="dashboard_view_all">すべて表示</string>
     <string name="dashboard_no_recent_sessions">最近のセッションはありません</string>
-    <string name="dashboard_no_recent_sessions_desc">記録されたゲームプレイセッションとパフォーマンス指標がここに表示されます</string>
+    <string name="dashboard_no_recent_sessions_desc">プレイしたゲームがここに表示</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">セッションログ</string>
@@ -713,9 +713,6 @@
     <string name="session_logs_copy">コピー</string>
     <string name="session_logs_share_chooser">セッションログを共有</string>
     <string name="recent_sessions_toggle_title">最近のセッションを記録</string>
-    <string name="session_stat_fps">平均 FPS</string>
-    <string name="session_stat_temp">最高温度</string>
-    <string name="session_stat_battery">バッテリー</string>
     <string name="session_duration_minutes">%1$d 分</string>
     <string name="session_game_fallback">ゲームセッション</string>
     <string name="session_history_title">セッション履歴</string>
@@ -744,8 +741,23 @@
     <string name="session_day_yesterday">昨日</string>
     <string name="session_detail_no_timeline">このセッションのタイムラインは記録されていません。</string>
     <string name="session_detail_share">セッションデータを共有</string>
-    <string name="session_fact_duration">時間</string>
     <string name="session_fact_battery_used">バッテリー消費</string>
     <string name="thermal_duration_sec">%1$d秒</string>
     <string name="thermal_duration_min_sec">%1$d分%2$02d秒</string>
+    <string name="session_avg_fps">平均 FPS</string>
+    <string name="session_verdict_near">%1$d FPS 近く</string>
+    <string name="session_verdict_below">%1$d FPS 未満</string>
+    <string name="session_verdict_low">フレームレートが低い</string>
+    <string name="session_hero_detail">最低 FPS %1$s。SoC の最高温度 %2$s°C。</string>
+    <string name="session_card_performance">パフォーマンス</string>
+    <string name="session_card_thermal">温度と電力</string>
+    <string name="session_kpi_max">最大</string>
+    <string name="session_kpi_min">最小</string>
+    <string name="session_kpi_low" formatted="false">1% Low</string>
+    <string name="session_kpi_jitter">ジッター</string>
+    <string name="session_kpi_soc_avg">SoC 平均</string>
+    <string name="session_kpi_battery_max">バッテリー最高</string>
+    <string name="session_kpi_power_avg">平均電力</string>
+    <string name="recent_sessions_metrics_title">記録する項目</string>
+    <string name="recent_sessions_metrics_count">%2$d 件中 %1$d 件</string>
 </resources>

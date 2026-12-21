@@ -61,7 +61,11 @@ class AutoGamingController @Inject constructor(
                     evaluate(game, engineState is GamingModeState.Active)
                 }
         } finally {
-            state = AutoModeState()
+            // Android can rebind the accessibility service at any time. A session this
+            // controller started must still be its own afterwards, or it would never be
+            // stopped; only the memory about a session that already ended is dropped.
+            val owned = state.ownedGame
+            state = if (owned != null && GamingModeEngine.isActive.value) AutoModeState(ownedGame = owned) else AutoModeState()
         }
     }
 
@@ -71,6 +75,7 @@ class AutoGamingController @Inject constructor(
         while (true) {
             val owned = state.ownedGame
             val step = decideAutoMode(state, AutoModeInput(game, sessionActive, System.currentTimeMillis()))
+            FrameXLog.d("decide game=$game active=$sessionActive state=$state -> ${step.action}", tag = TAG)
             // Window events can come from overlays, so a Stop needs the system to agree first.
             val veto = step.action == AutoAction.Stop && owned != null && isStillInFront(owned)
             vetoes = if (veto) vetoes + 1 else 0

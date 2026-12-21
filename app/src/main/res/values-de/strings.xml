@@ -66,7 +66,7 @@
     <string name="dashboard_recent_sessions">LETZTE SITZUNGEN</string>
     <string name="dashboard_view_all">Alle ansehen</string>
     <string name="dashboard_no_recent_sessions">Keine letzten Sitzungen</string>
-    <string name="dashboard_no_recent_sessions_desc">Aufgezeichnete Spielsitzungen und Leistungsmetriken erscheinen hier</string>
+    <string name="dashboard_no_recent_sessions_desc">Gespielte Spiele erscheinen hier</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Sitzungsprotokolle</string>
@@ -715,9 +715,6 @@
     <string name="session_logs_copy">Kopieren</string>
     <string name="session_logs_share_chooser">Sitzungsprotokoll teilen</string>
     <string name="recent_sessions_toggle_title">Letzte Sitzungen aufzeichnen</string>
-    <string name="session_stat_fps">Ø FPS</string>
-    <string name="session_stat_temp">Max. Temp.</string>
-    <string name="session_stat_battery">Akku</string>
     <string name="session_duration_minutes">%1$d Min.</string>
     <string name="session_game_fallback">Spielsitzung</string>
     <string name="session_history_title">Sitzungsverlauf</string>
@@ -747,8 +744,23 @@
     <string name="session_day_yesterday">Gestern</string>
     <string name="session_detail_no_timeline">Für diese Sitzung wurde kein Verlauf aufgezeichnet.</string>
     <string name="session_detail_share">Sitzungsdaten teilen</string>
-    <string name="session_fact_duration">Dauer</string>
     <string name="session_fact_battery_used">Akkuverbrauch</string>
     <string name="thermal_duration_sec">%1$d s</string>
     <string name="thermal_duration_min_sec">%1$d min %2$02d s</string>
+    <string name="session_avg_fps">Ø FPS</string>
+    <string name="session_verdict_near">Nahe %1$d FPS</string>
+    <string name="session_verdict_below">Unter %1$d FPS</string>
+    <string name="session_verdict_low">Niedrige Bildrate</string>
+    <string name="session_hero_detail">Niedrigste FPS %1$s. SoC-Spitze %2$s °C.</string>
+    <string name="session_card_performance">LEISTUNG</string>
+    <string name="session_card_thermal">TEMPERATUR &amp; ENERGIE</string>
+    <string name="session_kpi_max">Max</string>
+    <string name="session_kpi_min">Min</string>
+    <string name="session_kpi_low" formatted="false">1 % Tief</string>
+    <string name="session_kpi_jitter">Jitter</string>
+    <string name="session_kpi_soc_avg">Ø SoC</string>
+    <string name="session_kpi_battery_max">Akku max.</string>
+    <string name="session_kpi_power_avg">Ø Leistung</string>
+    <string name="recent_sessions_metrics_title">Aufgezeichnete Werte</string>
+    <string name="recent_sessions_metrics_count">%1$d von %2$d</string>
 </resources>

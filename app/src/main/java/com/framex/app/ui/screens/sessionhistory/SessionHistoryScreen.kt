@@ -82,7 +82,7 @@ fun SessionHistoryScreen(
                 items(items = daySessions, key = { it.startedAtMs }) { session ->
                     SessionCompactRow(
                         session = session,
-                        timeText = formatSessionTime(session.startedAtMs, Locale.getDefault()),
+                        whenText = formatSessionTime(session.startedAtMs, Locale.getDefault()),
                         onClick = { onOpenSession(session.startedAtMs) }
                     )
                 }

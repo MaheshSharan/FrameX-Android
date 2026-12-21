@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.sessiondetail
 
+import android.os.Build
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -42,7 +43,8 @@ class SessionDetailViewModel @Inject constructor(
                 timeline = timeline,
                 kpi = kpi,
                 metrics = RecordableMetric.entries.filter { it.id in summary?.metricIds.orEmpty() }.toSet(),
-                maxRefreshRateHz = maxRefreshRateHz
+                maxRefreshRateHz = maxRefreshRateHz,
+                deviceLine = "${Build.MODEL} \u00B7 Android ${Build.VERSION.RELEASE}"
             )
         }
     }

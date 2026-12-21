@@ -66,7 +66,7 @@
     <string name="dashboard_recent_sessions">الجلسات الأخيرة</string>
     <string name="dashboard_view_all">عرض الكل</string>
     <string name="dashboard_no_recent_sessions">لا توجد جلسات حديثة</string>
-    <string name="dashboard_no_recent_sessions_desc">ستظهر جلسات اللعب المسجلة ومقاييس الأداء هنا</string>
+    <string name="dashboard_no_recent_sessions_desc">تظهر ألعابك هنا</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">سجلات الجلسة</string>
@@ -723,9 +723,6 @@
     <string name="session_logs_copy">نسخ</string>
     <string name="session_logs_share_chooser">مشاركة سجل الجلسة</string>
     <string name="recent_sessions_toggle_title">تسجيل الجلسات الأخيرة</string>
-    <string name="session_stat_fps">متوسط FPS</string>
-    <string name="session_stat_temp">أعلى حرارة</string>
-    <string name="session_stat_battery">البطارية</string>
     <string name="session_duration_minutes">%1$d د</string>
     <string name="session_game_fallback">جلسة ألعاب</string>
     <string name="session_history_title">سجل الجلسات</string>
@@ -759,8 +756,23 @@
     <string name="session_day_yesterday">أمس</string>
     <string name="session_detail_no_timeline">لم يُسجَّل خط زمني لهذه الجلسة.</string>
     <string name="session_detail_share">مشاركة بيانات الجلسة</string>
-    <string name="session_fact_duration">المدة</string>
     <string name="session_fact_battery_used">البطارية المستهلكة</string>
     <string name="thermal_duration_sec">%1$d ث</string>
     <string name="thermal_duration_min_sec">%1$d د %2$02d ث</string>
+    <string name="session_avg_fps">متوسط FPS</string>
+    <string name="session_verdict_near">قريب من %1$d FPS</string>
+    <string name="session_verdict_below">أقل من %1$d FPS</string>
+    <string name="session_verdict_low">معدل إطارات منخفض</string>
+    <string name="session_hero_detail">أدنى FPS ‏%1$s. بلغت حرارة المعالج %2$s°C.</string>
+    <string name="session_card_performance">الأداء</string>
+    <string name="session_card_thermal">الحرارة والطاقة</string>
+    <string name="session_kpi_max">الأقصى</string>
+    <string name="session_kpi_min">الأدنى</string>
+    <string name="session_kpi_low" formatted="false">أدنى 1%</string>
+    <string name="session_kpi_jitter">التذبذب</string>
+    <string name="session_kpi_soc_avg">متوسط SoC</string>
+    <string name="session_kpi_battery_max">أقصى حرارة بطارية</string>
+    <string name="session_kpi_power_avg">متوسط الطاقة</string>
+    <string name="recent_sessions_metrics_title">المقاييس المسجلة</string>
+    <string name="recent_sessions_metrics_count">%1$d من %2$d</string>
 </resources>
