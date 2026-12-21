@@ -716,7 +716,6 @@
     <string name="session_logs_share_chooser">Sitzungsprotokoll teilen</string>
     <string name="recent_sessions_toggle_title">Letzte Sitzungen aufzeichnen</string>
     <string name="session_duration_minutes">%1$d Min.</string>
-    <string name="session_game_fallback">Spielsitzung</string>
     <string name="session_history_title">Sitzungsverlauf</string>
     <string name="session_history_clear">Löschen</string>
     <string name="session_history_clear_title">Sitzungsverlauf löschen?</string>

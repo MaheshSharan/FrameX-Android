@@ -1,5 +1,8 @@
 package com.framex.app.sessions
 
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.Mutex
+import androidx.datastore.preferences.core.stringPreferencesKey
 import android.content.Context
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.repository.FrameXPreferenceStore
@@ -24,11 +27,16 @@ class SessionHistoryRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val store: FrameXPreferenceStore
 ) {
-    // Earlier builds also kept sessions without a game; those are not shown any more.
-    private val _sessions = MutableStateFlow(
-        SessionSummaryJson.decode(store.getString(KEY, null)).filter { it.packageName.isNotEmpty() }
-    )
+    private val _sessions = MutableStateFlow(decode(store.getString(KEY, null)))
     val sessions: StateFlow<List<GameSessionSummary>> = _sessions.asStateFlow()
+
+    /** add and clear read the list and write it back; one at a time keeps both steps together. */
+    private val writeLock = Mutex()
+
+    init {
+        // The store may not have loaded when this is built; the list follows it once it has.
+        store.observeKey(KEY) { prefs -> _sessions.value = decode(prefs[stringPreferencesKey(KEY)]) }
+    }
 
     private val timelineDir: File get() = File(context.filesDir, TIMELINE_DIR)
 
@@ -37,7 +45,9 @@ class SessionHistoryRepository @Inject constructor(
     /** File of the session's timeline; it may not exist for sessions saved without one. */
     fun timelineFile(startedAtMs: Long): File = File(timelineDir, "$startedAtMs.csv")
 
-    suspend fun add(summary: GameSessionSummary, timeline: List<MetricsEngine.MetricsSnapshot>) {
+    suspend fun add(summary: GameSessionSummary, timeline: List<MetricsEngine.MetricsSnapshot>) = writeLock.withLock {
+        // Never write before the saved list is known, or an early save would replace it.
+        store.awaitLoaded()
         withContext(Dispatchers.IO) {
             runCatching {
                 timelineDir.mkdirs()
@@ -58,10 +68,15 @@ class SessionHistoryRepository @Inject constructor(
             .getOrDefault(emptyList())
     }
 
-    suspend fun clear() {
+    suspend fun clear() = writeLock.withLock {
+        store.awaitLoaded()
         save(emptyList())
         withContext(Dispatchers.IO) { timelineDir.deleteRecursively() }
     }
+
+    // Earlier builds also kept sessions without a game; those are not shown any more.
+    private fun decode(json: String?): List<GameSessionSummary> =
+        SessionSummaryJson.decode(json).filter { it.packageName.isNotEmpty() }
 
     private fun save(list: List<GameSessionSummary>) {
         _sessions.value = list

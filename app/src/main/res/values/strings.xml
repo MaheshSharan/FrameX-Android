@@ -715,7 +715,6 @@
     <string name="session_logs_share_chooser">Share session log</string>
     <string name="recent_sessions_toggle_title">Record recent sessions</string>
     <string name="session_duration_minutes">%1$d min</string>
-    <string name="session_game_fallback">Gaming session</string>
     <string name="session_history_title">Session history</string>
     <string name="session_history_clear">Clear</string>
     <string name="session_history_clear_title">Clear session history?</string>

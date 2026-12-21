@@ -714,7 +714,6 @@
     <string name="session_logs_share_chooser">分享会话日志</string>
     <string name="recent_sessions_toggle_title">记录最近的会话</string>
     <string name="session_duration_minutes">%1$d 分钟</string>
-    <string name="session_game_fallback">游戏会话</string>
     <string name="session_history_title">会话历史</string>
     <string name="session_history_clear">清除</string>
     <string name="session_history_clear_title">清除会话历史？</string>

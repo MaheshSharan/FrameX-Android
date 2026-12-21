@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.dashboard.components
 
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -89,6 +90,7 @@ private fun ViewAllButton(onClick: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
+            .minimumInteractiveComponentSize()
             .clip(ViewAllShape)
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 2.dp)

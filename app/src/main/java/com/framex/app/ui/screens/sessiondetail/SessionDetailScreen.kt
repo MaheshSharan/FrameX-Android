@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.sessiondetail
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -78,6 +79,8 @@ fun SessionDetailScreen(
                 CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
             summary != null -> SessionDetailContent(uiState, summary, hasTimeline, Modifier.weight(1f))
+            // Cleared or unknown session: there is nothing to show, so go back once loading ends.
+            else -> LaunchedEffect(Unit) { onNavigateBack() }
         }
     }
 }

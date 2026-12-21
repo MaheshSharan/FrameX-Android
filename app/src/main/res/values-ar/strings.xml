@@ -724,7 +724,6 @@
     <string name="session_logs_share_chooser">مشاركة سجل الجلسة</string>
     <string name="recent_sessions_toggle_title">تسجيل الجلسات الأخيرة</string>
     <string name="session_duration_minutes">%1$d د</string>
-    <string name="session_game_fallback">جلسة ألعاب</string>
     <string name="session_history_title">سجل الجلسات</string>
     <string name="session_history_clear">مسح</string>
     <string name="session_history_clear_title">مسح سجل الجلسات؟</string>

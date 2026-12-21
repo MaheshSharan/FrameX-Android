@@ -720,7 +720,6 @@
     <string name="session_logs_share_chooser">Поделиться журналом сессии</string>
     <string name="recent_sessions_toggle_title">Записывать недавние сессии</string>
     <string name="session_duration_minutes">%1$d мин</string>
-    <string name="session_game_fallback">Игровая сессия</string>
     <string name="session_history_title">История сессий</string>
     <string name="session_history_clear">Очистить</string>
     <string name="session_history_clear_title">Очистить историю сессий?</string>

@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.sessiondetail
 
+import com.framex.app.ui.screens.sessiondetail.downsampleForChart
 import android.os.Build
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -36,11 +37,13 @@ class SessionDetailViewModel @Inject constructor(
         viewModelScope.launch {
             val summary = history.find(startedAtMs)
             val timeline = history.timeline(startedAtMs)
-            val kpi = withContext(Dispatchers.Default) { computeSessionKpiSummary(timeline) }
+            val (kpi, chartTimeline) = withContext(Dispatchers.Default) {
+                computeSessionKpiSummary(timeline) to downsampleForChart(timeline)
+            }
             _uiState.value = SessionDetailUiState(
                 isLoading = false,
                 summary = summary,
-                timeline = timeline,
+                timeline = chartTimeline,
                 kpi = kpi,
                 metrics = RecordableMetric.entries.filter { it.id in summary?.metricIds.orEmpty() }.toSet(),
                 maxRefreshRateHz = maxRefreshRateHz,

@@ -29,7 +29,8 @@ internal object SessionTimelineCodec {
             append(s.cpuPercentage ?: "").append(',')
             append(s.cpuMhz).append(',')
             s.cpuClusters.joinTo(this, separator = ";") { c ->
-                "${c.policyId}|${c.label}|${c.currentMhz}|${c.maxMhz}|${c.usagePercent ?: ""}"
+                // Labels such as "CPU 0,2,4" would split the row, so separators become spaces.
+                "${c.policyId}|${c.label.replace(SEPARATORS, " ")}|${c.currentMhz}|${c.maxMhz}|${c.usagePercent ?: ""}"
             }
             append('\n')
         }
@@ -74,6 +75,8 @@ internal object SessionTimelineCodec {
             )
         }
     }
+
+    private val SEPARATORS = Regex("[,;|]")
 
     private fun oneDecimal(value: Float) = String.format(Locale.US, "%.1f", value)
 }

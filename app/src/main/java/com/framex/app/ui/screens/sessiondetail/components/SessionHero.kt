@@ -48,13 +48,16 @@ fun SessionHero(
     peakTemp: String,
     modifier: Modifier = Modifier
 ) {
+    val hasFps = avgFps > 0f
     val ratio = if (refreshRateHz > 0) (avgFps / refreshRateHz).coerceIn(0f, 1f) else 0f
     val tint = when {
+        !hasFps -> Color(0xFF9E9E9E)
         ratio >= NEAR_RATIO -> StatusEmerald
         ratio >= PLAYABLE_RATIO -> Amber
         else -> Red
     }
     val verdict = when {
+        !hasFps -> "\u2014"
         ratio >= NEAR_RATIO -> stringResource(R.string.session_verdict_near, refreshRateHz)
         ratio >= PLAYABLE_RATIO -> stringResource(R.string.session_verdict_below, refreshRateHz)
         else -> stringResource(R.string.session_verdict_low)

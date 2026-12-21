@@ -718,7 +718,6 @@
     <string name="session_logs_share_chooser">Compartir registro de sesión</string>
     <string name="recent_sessions_toggle_title">Guardar sesiones recientes</string>
     <string name="session_duration_minutes">%1$d min</string>
-    <string name="session_game_fallback">Sesión de juego</string>
     <string name="session_history_title">Historial de sesiones</string>
     <string name="session_history_clear">Borrar</string>
     <string name="session_history_clear_title">¿Borrar el historial de sesiones?</string>

@@ -19,7 +19,7 @@
 - **Session log success rate** counts only succeeded and failed entries.
 
 ### Added
-- **Suspended apps recovery.** The Performance screen lists apps FrameX suspended and offers a single button to restore them all, also after a crash or restart.
+- **Suspended apps recovery.** The Performance screen shows apps that are still suspended and restores them with one button, also after a crash or restart.
 - **Recent sessions.** Optional and off by default (About > Recent sessions). Each game session keeps a timeline of the metrics you choose; the Dashboard shows the latest three, and each opens a detail screen with average FPS, performance and thermal figures and synchronized charts that can be shared as CSV.
 - **Share the session log as a file**, next to copying it.
 

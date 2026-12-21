@@ -1,5 +1,6 @@
 package com.framex.app.sessions
 
+import com.framex.app.metrics.MetricsState
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.SystemClock
@@ -39,13 +40,10 @@ class GameSessionRecorder @Inject constructor(
 ) {
     /** Follows [scope] for as long as it lives; the foreground Gaming Mode service owns it. */
     fun attach(scope: CoroutineScope): Job = scope.launch {
-        combine(
-            settings.recentSessionsEnabled,
-            settings.isGamingModeActiveFlow,
-            settings.recentSessionMetrics
-        ) { enabled, active, metricIds -> if (enabled && active) metricIds else null }
+        combine(settings.recentSessionsEnabled, settings.isGamingModeActiveFlow) { enabled, active -> enabled && active }
             .distinctUntilChanged()
-            .collectLatest { metricIds -> if (metricIds != null) record(metricIds) }
+            // The metric choice is read once, so changing it mid-game does not split the session.
+            .collectLatest { recording -> if (recording) record(settings.recentSessionMetrics.value) }
     }
 
     private suspend fun record(metricIds: Set<String>) {
@@ -63,7 +61,7 @@ class GameSessionRecorder @Inject constructor(
                 engine.activeGamePackage.value?.let { packageName = it }
                 val state = metricsEngine.metricsState.value
                 totals.add(state.fps, state.thermalCpuC.takeIf { it > 0f } ?: state.batteryTempC, state.batteryLevel)
-                if (timeline.size < MAX_SAMPLES) timeline.add(MetricsEngine.MetricsSnapshot(System.currentTimeMillis(), state))
+                if (timeline.size < MAX_SAMPLES) timeline.add(MetricsEngine.MetricsSnapshot(System.currentTimeMillis(), state.forTimeline()))
             }
         } finally {
             // Runs on cancellation too, which is how a session end reaches this block.
@@ -78,6 +76,19 @@ class GameSessionRecorder @Inject constructor(
             }
         }
     }
+
+    /** Only what the timeline file keeps, so a long session does not hold whole engine states. */
+    private fun MetricsState.forTimeline() = MetricsState(
+        fps = fps,
+        frameTimeMs = frameTimeMs,
+        thermalCpuC = thermalCpuC,
+        batteryTempC = batteryTempC,
+        batteryLevel = batteryLevel,
+        powerWatts = powerWatts,
+        cpuPercentage = cpuPercentage,
+        cpuMhz = cpuMhz,
+        cpuClusters = cpuClusters
+    )
 
     private fun labelOf(packageName: String): String {
         if (packageName.isEmpty()) return ""

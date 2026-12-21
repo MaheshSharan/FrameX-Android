@@ -1,5 +1,6 @@
 package com.framex.app.repository
 
+import com.framex.app.utils.FrameXLog
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -80,7 +81,10 @@ class GamingSettingsRepository @Inject constructor(
 
     fun addUnsuspendablePackages(packages: Set<String>) {
         val merged = getUnsuspendablePackages() + packages
-        if (merged.size > MAX_UNSUSPENDABLE) return
+        if (merged.size > MAX_UNSUSPENDABLE) {
+            FrameXLog.w("Unsuspendable list full ($MAX_UNSUSPENDABLE); not adding ${packages.size} more", tag = "GamingSettings")
+            return
+        }
         store.putStringSet(KEY_UNSUSPENDABLE, merged)
     }
 

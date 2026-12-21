@@ -714,7 +714,6 @@
     <string name="session_logs_share_chooser">Bagikan log sesi</string>
     <string name="recent_sessions_toggle_title">Rekam sesi terbaru</string>
     <string name="session_duration_minutes">%1$d mnt</string>
-    <string name="session_game_fallback">Sesi gaming</string>
     <string name="session_history_title">Riwayat sesi</string>
     <string name="session_history_clear">Hapus</string>
     <string name="session_history_clear_title">Hapus riwayat sesi?</string>

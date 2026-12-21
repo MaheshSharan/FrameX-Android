@@ -714,7 +714,6 @@
     <string name="session_logs_share_chooser">セッションログを共有</string>
     <string name="recent_sessions_toggle_title">最近のセッションを記録</string>
     <string name="session_duration_minutes">%1$d 分</string>
-    <string name="session_game_fallback">ゲームセッション</string>
     <string name="session_history_title">セッション履歴</string>
     <string name="session_history_clear">消去</string>
     <string name="session_history_clear_title">セッション履歴を消去しますか？</string>

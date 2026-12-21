@@ -716,7 +716,6 @@
     <string name="session_logs_share_chooser">सत्र लॉग साझा करें</string>
     <string name="recent_sessions_toggle_title">हाल के सत्र रिकॉर्ड करें</string>
     <string name="session_duration_minutes">%1$d मिनट</string>
-    <string name="session_game_fallback">गेमिंग सत्र</string>
     <string name="session_history_title">सत्र इतिहास</string>
     <string name="session_history_clear">साफ़ करें</string>
     <string name="session_history_clear_title">सत्र इतिहास साफ़ करें?</string>
