@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.screens.thermal.targetDisplayLabel
 import androidx.compose.ui.res.stringResource
 import com.framex.app.R
 import androidx.compose.animation.AnimatedVisibility
@@ -118,7 +119,7 @@ fun CollapsibleRecorderCard(
                         Column {
                             Text(
                                 text = if (isRecording) {
-                                    stringResource(R.string.thermal_recorder_recording, config.targetAppLabel)
+                                    stringResource(R.string.thermal_recorder_recording, targetDisplayLabel(config.targetAppLabel))
                                 } else {
                                     stringResource(R.string.thermal_recorder_studio)
                                 },
@@ -131,7 +132,7 @@ fun CollapsibleRecorderCard(
                             Text(
                                 text = stringResource(
                                     R.string.thermal_recorder_summary,
-                                    config.targetAppLabel,
+                                    targetDisplayLabel(config.targetAppLabel),
                                     config.selectedMetrics.size,
                                     formatDurationMinSec(sampleCount)
                                 ),
@@ -160,7 +161,7 @@ fun CollapsibleRecorderCard(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = if (isRecording) "Stop" else "Start",
+                                text = stringResource(if (isRecording) R.string.thermal_recorder_stop else R.string.thermal_recorder_start),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -171,7 +172,7 @@ fun CollapsibleRecorderCard(
                         ) {
                             Icon(
                                 imageVector = if (isExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                                contentDescription = if (isExpanded) "Collapse Studio" else "Expand Studio",
+                                contentDescription = stringResource(if (isExpanded) R.string.thermal_studio_collapse else R.string.thermal_studio_expand),
                                 tint = Color.Gray
                             )
                         }

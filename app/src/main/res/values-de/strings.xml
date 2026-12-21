@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">Alle ansehen</string>
     <string name="dashboard_no_recent_sessions">Keine letzten Sitzungen</string>
     <string name="dashboard_no_recent_sessions_desc">Aufgezeichnete Spielsitzungen und Leistungsmetriken erscheinen hier</string>
-    <string name="coming_soon">Demnächst verfügbar</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Sitzungsprotokolle</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">Alle aufgezeichneten System-Audit-Ereignisse dieser Sitzung löschen?</string>
     <string name="session_logs_clear_action">Alle löschen</string>
     <string name="session_logs_cancel_action">Abbrechen</string>
-    <string name="session_logs_copy_all">Exportieren</string>
     <string name="session_logs_copy_entry">Protokolldetails kopieren</string>
     <string name="session_logs_copied_toast">Sitzungs-Audit-Protokolle in die Zwischenablage kopiert</string>
     <string name="session_logs_entry_copied_toast">Protokolleintrag in die Zwischenablage kopiert</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">Frame-Zeit</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Spiel-Launcher</string>
-    <string name="perf_launcher_count">%1$d Spiele</string>
     <string name="perf_launcher_add">Spiel hinzufügen</string>
     <string name="perf_launcher_empty_title">Keine Spiele zum Launcher hinzugefügt</string>
     <string name="perf_launcher_empty_desc">Füge Spiele hinzu, um Leistung und RAM-Boosts pro Spiel anzupassen.</string>
@@ -714,4 +711,28 @@
     <string name="startup_section_title">START</string>
     <string name="startup_toggle_title">Overlay nach Neustart starten</string>
     <string name="startup_toggle_desc">Standardmäßig aus. Wenn aktiv, startet FrameX das Overlay nach einem Neustart wieder, falls es zuvor lief.</string>
+    <string name="session_logs_export">Exportieren</string>
+    <string name="session_logs_copy">Kopieren</string>
+    <string name="session_logs_share_chooser">Sitzungsprotokoll teilen</string>
+    <string name="recent_sessions_toggle_title">Letzte Sitzungen aufzeichnen</string>
+    <string name="recent_sessions_toggle_desc">Standardmäßig aus. Speichert nach jeder Spielmodus-Sitzung durchschnittliche FPS, Höchsttemperatur und Akkuverbrauch. Solange aktiv, werden diese Werte im Spielmodus gelesen.</string>
+    <string name="session_stat_fps">Ø FPS</string>
+    <string name="session_stat_temp">Max. Temp.</string>
+    <string name="session_stat_battery">Akku</string>
+    <string name="session_duration_minutes">%1$d Min.</string>
+    <string name="session_game_fallback">Spielsitzung</string>
+    <string name="session_history_title">Sitzungsverlauf</string>
+    <string name="session_history_clear">Löschen</string>
+    <string name="session_history_clear_title">Sitzungsverlauf löschen?</string>
+    <string name="session_history_clear_body">Dadurch werden alle gespeicherten Sitzungszusammenfassungen entfernt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="session_row_cd">%1$s, durchschnittlich %2$d FPS, Höchsttemperatur %3$d Grad</string>
+    <string name="thermal_target_system_wide">Systemweit</string>
+    <string name="thermal_recorder_start">Starten</string>
+    <string name="thermal_recorder_stop">Stoppen</string>
+    <string name="thermal_studio_collapse">Studio einklappen</string>
+    <string name="thermal_studio_expand">Studio ausklappen</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="one">%1$d Spiel</item>
+        <item quantity="other">%1$d Spiele</item>
+    </plurals>
 </resources>

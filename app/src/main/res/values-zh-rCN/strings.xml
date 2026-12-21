@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">查看全部</string>
     <string name="dashboard_no_recent_sessions">暂无最近会话</string>
     <string name="dashboard_no_recent_sessions_desc">已记录的游戏会话和性能指标将显示在此处</string>
-    <string name="coming_soon">即将推出</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">会话日志</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">确定要清除本次会话记录的所有系统审计事件吗？</string>
     <string name="session_logs_clear_action">全部清除</string>
     <string name="session_logs_cancel_action">取消</string>
-    <string name="session_logs_copy_all">导出</string>
     <string name="session_logs_copy_entry">复制日志详情</string>
     <string name="session_logs_copied_toast">会话审计日志已复制到剪贴板</string>
     <string name="session_logs_entry_copied_toast">日志条目已复制到剪贴板</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">帧时间</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">游戏启动器</string>
-    <string name="perf_launcher_count">%1$d 款游戏</string>
     <string name="perf_launcher_add">添加游戏</string>
     <string name="perf_launcher_empty_title">启动器中暂无游戏</string>
     <string name="perf_launcher_empty_desc">添加游戏以自定义单游戏性能配置与 RAM 加速。</string>
@@ -712,4 +709,27 @@
     <string name="startup_section_title">启动</string>
     <string name="startup_toggle_title">重启后启动悬浮窗</string>
     <string name="startup_toggle_desc">默认关闭。开启后，如果重启前悬浮窗在运行，FrameX 会在手机重启后恢复它。</string>
+    <string name="session_logs_export">导出</string>
+    <string name="session_logs_copy">复制</string>
+    <string name="session_logs_share_chooser">分享会话日志</string>
+    <string name="recent_sessions_toggle_title">记录最近的会话</string>
+    <string name="recent_sessions_toggle_desc">默认关闭。每次游戏模式会话结束后，保存平均 FPS、峰值温度和电量下降。开启后，游戏模式期间会读取这些数值。</string>
+    <string name="session_stat_fps">平均 FPS</string>
+    <string name="session_stat_temp">峰值温度</string>
+    <string name="session_stat_battery">电量</string>
+    <string name="session_duration_minutes">%1$d 分钟</string>
+    <string name="session_game_fallback">游戏会话</string>
+    <string name="session_history_title">会话历史</string>
+    <string name="session_history_clear">清除</string>
+    <string name="session_history_clear_title">清除会话历史？</string>
+    <string name="session_history_clear_body">将删除所有已保存的会话摘要，且无法撤销。</string>
+    <string name="session_row_cd">%1$s，平均 %2$d FPS，峰值温度 %3$d 度</string>
+    <string name="thermal_target_system_wide">全系统</string>
+    <string name="thermal_recorder_start">开始</string>
+    <string name="thermal_recorder_stop">停止</string>
+    <string name="thermal_studio_collapse">收起工作室</string>
+    <string name="thermal_studio_expand">展开工作室</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="other">%1$d 个游戏</item>
+    </plurals>
 </resources>

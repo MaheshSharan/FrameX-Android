@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.sessionlogs.components
 
+import androidx.compose.material.icons.outlined.IosShare
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -33,6 +34,7 @@ import com.framex.app.ui.theme.StatusRed
  */
 @Composable
 fun SessionLogsActionRow(
+    onExport: () -> Unit,
     onCopyAll: () -> Unit,
     onClearClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -42,8 +44,15 @@ fun SessionLogsActionRow(
         horizontalArrangement = Arrangement.spacedBy(FrameXSpacing.Medium)
     ) {
         LogActionButton(
+            icon = Icons.Outlined.IosShare,
+            label = stringResource(R.string.session_logs_export),
+            tint = MaterialTheme.colorScheme.primary,
+            onClick = onExport,
+            modifier = Modifier.weight(1f)
+        )
+        LogActionButton(
             icon = Icons.Outlined.ContentCopy,
-            label = stringResource(R.string.session_logs_copy_all),
+            label = stringResource(R.string.session_logs_copy),
             tint = MaterialTheme.colorScheme.primary,
             onClick = onCopyAll,
             modifier = Modifier.weight(1f)

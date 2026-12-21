@@ -66,7 +66,6 @@
     <string name="dashboard_view_all">View all</string>
     <string name="dashboard_no_recent_sessions">No Recent Sessions</string>
     <string name="dashboard_no_recent_sessions_desc">Recorded gameplay sessions and performance metrics will appear here</string>
-    <string name="coming_soon">Coming soon</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Session Logs</string>
@@ -81,7 +80,6 @@
     <string name="session_logs_clear_confirm_desc">Clear all recorded system audit events for this session?</string>
     <string name="session_logs_clear_action">Clear All</string>
     <string name="session_logs_cancel_action">Cancel</string>
-    <string name="session_logs_copy_all">Export</string>
     <string name="session_logs_copy_entry">Copy log details</string>
     <string name="session_logs_copied_toast">Session audit logs copied to clipboard</string>
     <string name="session_logs_entry_copied_toast">Log entry copied to clipboard</string>
@@ -560,7 +558,6 @@
     <string name="perf_frame_time_title">Frame Time</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Game Launcher</string>
-    <string name="perf_launcher_count">%1$d games</string>
     <string name="perf_launcher_add">Add Game</string>
     <string name="perf_launcher_empty_title">No Games Added to Launcher</string>
     <string name="perf_launcher_empty_desc">Add games to customize per-game performance and RAM boosts.</string>
@@ -713,4 +710,28 @@
     <string name="startup_section_title">STARTUP</string>
     <string name="startup_toggle_title">Start overlay after reboot</string>
     <string name="startup_toggle_desc">Off by default. When on, FrameX brings the overlay back after the phone restarts if it was running before.</string>
+    <string name="session_logs_export">Export</string>
+    <string name="session_logs_copy">Copy</string>
+    <string name="session_logs_share_chooser">Share session log</string>
+    <string name="recent_sessions_toggle_title">Record recent sessions</string>
+    <string name="recent_sessions_toggle_desc">Off by default. Saves average FPS, peak temperature and battery drop after each Gaming Mode session. While on, these values are read during Gaming Mode.</string>
+    <string name="session_stat_fps">Avg FPS</string>
+    <string name="session_stat_temp">Peak temp</string>
+    <string name="session_stat_battery">Battery</string>
+    <string name="session_duration_minutes">%1$d min</string>
+    <string name="session_game_fallback">Gaming session</string>
+    <string name="session_history_title">Session history</string>
+    <string name="session_history_clear">Clear</string>
+    <string name="session_history_clear_title">Clear session history?</string>
+    <string name="session_history_clear_body">This removes every saved session summary. It cannot be undone.</string>
+    <string name="session_row_cd">%1$s, average %2$d FPS, peak temperature %3$d degrees</string>
+    <string name="thermal_target_system_wide">System-wide</string>
+    <string name="thermal_recorder_start">Start</string>
+    <string name="thermal_recorder_stop">Stop</string>
+    <string name="thermal_studio_collapse">Collapse Studio</string>
+    <string name="thermal_studio_expand">Expand Studio</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="one">%1$d game</item>
+        <item quantity="other">%1$d games</item>
+    </plurals>
 </resources>

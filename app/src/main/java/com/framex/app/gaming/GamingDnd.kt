@@ -19,16 +19,22 @@ internal object GamingDnd {
     /** True for a filter that can be set again; UNKNOWN and unlisted values cannot. */
     internal fun isRestorable(filter: Int): Boolean = filter in VALID_FILTERS
 
+    /**
+     * Only a filter that lets everything through is tightened. Priority-only, alarms-only and
+     * total silence are already as quiet or quieter, and a session must never loosen them.
+     */
+    internal fun shouldTighten(current: Int): Boolean = current == NotificationManager.INTERRUPTION_FILTER_ALL
+
     /** The filter to set when the session ends, or null when it must not be touched. */
     internal fun restoreTarget(saved: Int?, current: Int): Int? =
         saved?.takeIf { isRestorable(it) && current == PRIORITY }
 
-    /** Saves the current filter once, then allows priority interruptions only. */
+    /** Saves the current filter once, then allows priority interruptions only if it was wide open. */
     suspend fun enable(context: Context, settings: SettingsRepository) {
         val manager = manager(context) ?: return
         if (settings.getGamingDndBaseline() == null) {
             val current = manager.currentInterruptionFilter
-            if (!isRestorable(current)) return
+            if (!isRestorable(current) || !shouldTighten(current)) return
             settings.setGamingDndBaseline(current)
             if (!settings.flushRecoveryWrites()) {
                 FrameXLog.w("DND baseline not durable; leaving Do Not Disturb unchanged", tag = TAG)

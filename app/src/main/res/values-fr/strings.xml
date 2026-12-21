@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">Tout voir</string>
     <string name="dashboard_no_recent_sessions">Aucune session récente</string>
     <string name="dashboard_no_recent_sessions_desc">Les sessions de jeu enregistrées et les métriques de performance apparaîtront ici</string>
-    <string name="coming_soon">Bientôt disponible</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Journaux de session</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">Effacer tous les événements d\'audit système enregistrés pour cette session ?</string>
     <string name="session_logs_clear_action">Tout effacer</string>
     <string name="session_logs_cancel_action">Annuler</string>
-    <string name="session_logs_copy_all">Exporter</string>
     <string name="session_logs_copy_entry">Copier les détails du journal</string>
     <string name="session_logs_copied_toast">Journaux d\'audit de session copiés dans le presse-papiers</string>
     <string name="session_logs_entry_copied_toast">Entrée du journal copiée dans le presse-papiers</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">Temps d\'image</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Lanceur de jeux</string>
-    <string name="perf_launcher_count">%1$d jeux</string>
     <string name="perf_launcher_add">Ajouter un jeu</string>
     <string name="perf_launcher_empty_title">Aucun jeu ajouté au lanceur</string>
     <string name="perf_launcher_empty_desc">Ajoutez des jeux pour personnaliser les performances et les boosts RAM par jeu.</string>
@@ -716,4 +713,29 @@
     <string name="startup_section_title">DÉMARRAGE</string>
     <string name="startup_toggle_title">Lancer la surcouche après redémarrage</string>
     <string name="startup_toggle_desc">Désactivé par défaut. Si activé, FrameX relance la surcouche après un redémarrage si elle était active avant.</string>
+    <string name="session_logs_export">Exporter</string>
+    <string name="session_logs_copy">Copier</string>
+    <string name="session_logs_share_chooser">Partager le journal de session</string>
+    <string name="recent_sessions_toggle_title">Enregistrer les sessions récentes</string>
+    <string name="recent_sessions_toggle_desc">Désactivé par défaut. Enregistre les FPS moyens, la température maximale et la batterie consommée après chaque session du Mode Jeu. Une fois activé, ces valeurs sont lues pendant le Mode Jeu.</string>
+    <string name="session_stat_fps">FPS moy.</string>
+    <string name="session_stat_temp">Temp. max</string>
+    <string name="session_stat_battery">Batterie</string>
+    <string name="session_duration_minutes">%1$d min</string>
+    <string name="session_game_fallback">Session de jeu</string>
+    <string name="session_history_title">Historique des sessions</string>
+    <string name="session_history_clear">Effacer</string>
+    <string name="session_history_clear_title">Effacer l\'historique des sessions ?</string>
+    <string name="session_history_clear_body">Cela supprime tous les résumés de session enregistrés. Action irréversible.</string>
+    <string name="session_row_cd">%1$s, %2$d FPS en moyenne, température maximale %3$d degrés</string>
+    <string name="thermal_target_system_wide">Tout le système</string>
+    <string name="thermal_recorder_start">Démarrer</string>
+    <string name="thermal_recorder_stop">Arrêter</string>
+    <string name="thermal_studio_collapse">Réduire le studio</string>
+    <string name="thermal_studio_expand">Développer le studio</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="one">%1$d jeu</item>
+        <item quantity="many">%1$d jeux</item>
+        <item quantity="other">%1$d jeux</item>
+    </plurals>
 </resources>

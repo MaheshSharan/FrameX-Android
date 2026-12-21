@@ -152,8 +152,7 @@ fun PerformanceScreen(
                     cpuPercentage = uiState.metricsState.cpuPercentage?.toFloat(),
                     ramUsedGb = uiState.metricsState.ramUsedGb,
                     ramTotalGb = uiState.metricsState.ramTotalGb,
-                    fps = uiState.metricsState.fps,
-                    maxRefreshRate = uiState.maxRefreshRate
+                    fps = uiState.metricsState.fps
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }

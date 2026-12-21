@@ -69,7 +69,8 @@ class SuspendCandidateResolver @Inject constructor(
         launcherGames: Set<String>,
         roleOverrides: Set<String>,
         includeSystemApps: Boolean,
-        frameXSuspended: Set<String>
+        frameXSuspended: Set<String>,
+        unsuspendable: Set<String> = emptySet()
     ): SuspendPlan {
         val installed = installedApps(context) ?: return SuspendPlan(emptyList(), emptyMap())
         val launchable = launchablePackages(context)
@@ -85,7 +86,8 @@ class SuspendCandidateResolver @Inject constructor(
                 continue
             }
             val reasons = keepReasons[pkg].orEmpty() +
-                if (isOutsideFrameX(app, frameXSuspended)) listOf("disabled or suspended outside FrameX") else emptyList()
+                (if (isOutsideFrameX(app, frameXSuspended)) listOf("disabled or suspended outside FrameX") else emptyList()) +
+                (if (pkg in unsuspendable) listOf("Android refused to suspend it on this device") else emptyList())
             if (reasons.isEmpty()) {
                 candidates.add(pkg)
                 FrameXLog.i("SUSPEND $pkg (${kind.name.lowercase()})", tag = TAG)

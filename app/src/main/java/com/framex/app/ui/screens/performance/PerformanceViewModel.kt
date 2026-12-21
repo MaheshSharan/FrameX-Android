@@ -4,7 +4,6 @@ import com.framex.app.ui.components.UiText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.R
-import com.framex.app.device.DeviceDiagnosticManager
 import com.framex.app.gaming.AppInfo
 import com.framex.app.gaming.GamingDeviceReset
 import com.framex.app.gaming.GamingModeEngine
@@ -42,7 +41,6 @@ class PerformanceViewModel @Inject constructor(
     private val privilegeManager: PrivilegeManager,
     private val settingsRepository: SettingsRepository,
     private val metricsEngine: MetricsEngine,
-    private val deviceDiagnosticManager: DeviceDiagnosticManager,
     private val permissionsManager: PermissionsManager,
     private val executionLedger: ExecutionLedger,
     private val gamingServiceController: GamingServiceController,
@@ -54,7 +52,6 @@ class PerformanceViewModel @Inject constructor(
     private val _effectChannel = Channel<PerformanceUiEffect>(Channel.BUFFERED)
     val effect = _effectChannel.receiveAsFlow()
 
-    val maxRefreshRate: Int = deviceDiagnosticManager.getMaxHardwareRefreshRate().toInt().coerceAtLeast(60)
 
     // Dynamic state streams
     private val _userApps = MutableStateFlow<List<AppInfo>>(emptyList())
@@ -183,7 +180,6 @@ class PerformanceViewModel @Inject constructor(
             deepFreezeEnabled = sys.deepFreezeEnabled,
             hasSeenDeepFreezeNotice = sys.hasSeenDeepFreezeNotice,
             activeGamingSession = inter.activeSession,
-            maxRefreshRate = maxRefreshRate,
             permissions = inter.permissions,
             bannerMessage = inter.bannerMessage,
             isBoostingRam = inter.actions.isBoostingRam,
@@ -226,7 +222,6 @@ class PerformanceViewModel @Inject constructor(
             deepFreezeEnabled = settingsRepository.deepFreezeEnabled.value,
             hasSeenDeepFreezeNotice = settingsRepository.hasSeenDeepFreezeNotice.value,
             activeGamingSession = activeSession,
-            maxRefreshRate = maxRefreshRate,
             permissions = permissionsManager.status.value,
             bannerMessage = null,
             showAddGameSheet = false,

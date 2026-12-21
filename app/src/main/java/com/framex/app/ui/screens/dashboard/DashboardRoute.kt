@@ -21,6 +21,7 @@ fun DashboardRoute(
     onNavigateToThermalDiagnostics: () -> Unit,
     onNavigateToSessionLogs: () -> Unit,
     onNavigateToHardwareTuning: () -> Unit = {},
+    onNavigateToSessionHistory: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = hiltViewModel()
 ) {
@@ -43,6 +44,7 @@ fun DashboardRoute(
         onNavigateToThermalDiagnostics = onNavigateToThermalDiagnostics,
         onNavigateToSessionLogs = onNavigateToSessionLogs,
         onNavigateToHardwareTuning = onNavigateToHardwareTuning,
+        onNavigateToSessionHistory = onNavigateToSessionHistory,
         modifier = modifier
     )
 }

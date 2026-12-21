@@ -42,7 +42,8 @@ class BackgroundAppSuspender @Inject constructor(
             launcherGames = settings.launcherGames.value,
             roleOverrides = settings.roleOverrides.value,
             includeSystemApps = settings.deepFreezeEnabled.value,
-            frameXSuspended = settings.getGamingAffectedPackages()
+            frameXSuspended = settings.getGamingAffectedPackages(),
+            unsuspendable = settings.getUnsuspendablePackages()
         )
         val candidates = plan.candidates
         auditLog.logSuspendPlan(plan)
@@ -70,6 +71,9 @@ class BackgroundAppSuspender @Inject constructor(
         } else {
             reported
         }
+        // Vendor system apps often reject suspension outright; remembering them keeps later
+        // sessions from asking again, and an app that did get suspended is never listed.
+        if (result != null) settings.addUnsuspendablePackages(failed - held)
         auditLog.logSuspendFailures(result)
         FrameXLog.i(
             "Suspend finished: requested=${candidates.size} ok=${result?.successCount ?: 0} failed=${failed.size}",

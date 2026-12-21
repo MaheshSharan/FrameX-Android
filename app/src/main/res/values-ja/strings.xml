@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">すべて表示</string>
     <string name="dashboard_no_recent_sessions">最近のセッションはありません</string>
     <string name="dashboard_no_recent_sessions_desc">記録されたゲームプレイセッションとパフォーマンス指標がここに表示されます</string>
-    <string name="coming_soon">近日公開</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">セッションログ</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">このセッションで記録されたすべてのシステム監査イベントを消去しますか？</string>
     <string name="session_logs_clear_action">すべて消去</string>
     <string name="session_logs_cancel_action">キャンセル</string>
-    <string name="session_logs_copy_all">エクスポート</string>
     <string name="session_logs_copy_entry">ログ詳細をコピー</string>
     <string name="session_logs_copied_toast">セッション監査ログをクリップボードにコピーしました</string>
     <string name="session_logs_entry_copied_toast">ログエントリをクリップボードにコピーしました</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">フレームタイム</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">ゲームランチャー</string>
-    <string name="perf_launcher_count">%1$d 本のゲーム</string>
     <string name="perf_launcher_add">ゲームを追加</string>
     <string name="perf_launcher_empty_title">ランチャーにゲームが追加されていません</string>
     <string name="perf_launcher_empty_desc">ゲームを追加して、ゲームごとのパフォーマンスや RAM ブーストをカスタマイズします。</string>
@@ -712,4 +709,27 @@
     <string name="startup_section_title">起動</string>
     <string name="startup_toggle_title">再起動後にオーバーレイを開始</string>
     <string name="startup_toggle_desc">既定ではオフ。オンにすると、再起動前にオーバーレイが動作していた場合、再起動後に FrameX が再開します。</string>
+    <string name="session_logs_export">エクスポート</string>
+    <string name="session_logs_copy">コピー</string>
+    <string name="session_logs_share_chooser">セッションログを共有</string>
+    <string name="recent_sessions_toggle_title">最近のセッションを記録</string>
+    <string name="recent_sessions_toggle_desc">既定ではオフ。ゲームモードのセッションごとに、平均 FPS、最高温度、バッテリー消費を保存します。オン中は、ゲームモード中にこれらの値を読み取ります。</string>
+    <string name="session_stat_fps">平均 FPS</string>
+    <string name="session_stat_temp">最高温度</string>
+    <string name="session_stat_battery">バッテリー</string>
+    <string name="session_duration_minutes">%1$d 分</string>
+    <string name="session_game_fallback">ゲームセッション</string>
+    <string name="session_history_title">セッション履歴</string>
+    <string name="session_history_clear">消去</string>
+    <string name="session_history_clear_title">セッション履歴を消去しますか？</string>
+    <string name="session_history_clear_body">保存済みのセッション概要をすべて削除します。元に戻せません。</string>
+    <string name="session_row_cd">%1$s、平均 %2$d FPS、最高温度 %3$d 度</string>
+    <string name="thermal_target_system_wide">システム全体</string>
+    <string name="thermal_recorder_start">開始</string>
+    <string name="thermal_recorder_stop">停止</string>
+    <string name="thermal_studio_collapse">スタジオを折りたたむ</string>
+    <string name="thermal_studio_expand">スタジオを展開</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="other">%1$d 本のゲーム</item>
+    </plurals>
 </resources>

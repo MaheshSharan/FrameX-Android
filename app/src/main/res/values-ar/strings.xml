@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">عرض الكل</string>
     <string name="dashboard_no_recent_sessions">لا توجد جلسات حديثة</string>
     <string name="dashboard_no_recent_sessions_desc">ستظهر جلسات اللعب المسجلة ومقاييس الأداء هنا</string>
-    <string name="coming_soon">قريباً</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">سجلات الجلسة</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">هل تريد مسح جميع أحداث تدقيق النظام المسجلة لهذه الجلسة؟</string>
     <string name="session_logs_clear_action">مسح الكل</string>
     <string name="session_logs_cancel_action">إلغاء</string>
-    <string name="session_logs_copy_all">تصدير</string>
     <string name="session_logs_copy_entry">نسخ تفاصيل السجل</string>
     <string name="session_logs_copied_toast">تم نسخ سجلات تدقيق الجلسة إلى الحافظة</string>
     <string name="session_logs_entry_copied_toast">تم نسخ إدخال السجل إلى الحافظة</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">زمن الإطار</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">مشغل الألعاب</string>
-    <string name="perf_launcher_count">%1$d ألعاب</string>
     <string name="perf_launcher_add">إضافة لعبة</string>
     <string name="perf_launcher_empty_title">لم تتم إضافة ألعاب إلى المشغل</string>
     <string name="perf_launcher_empty_desc">أضف ألعابًا لتخصيص الأداء وتعزيز RAM لكل لعبة.</string>
@@ -722,4 +719,32 @@
     <string name="startup_section_title">بدء التشغيل</string>
     <string name="startup_toggle_title">تشغيل العرض بعد إعادة التشغيل</string>
     <string name="startup_toggle_desc">متوقف افتراضيًا. عند التفعيل يعيد FrameX العرض بعد إعادة تشغيل الهاتف إذا كان يعمل قبلها.</string>
+    <string name="session_logs_export">تصدير</string>
+    <string name="session_logs_copy">نسخ</string>
+    <string name="session_logs_share_chooser">مشاركة سجل الجلسة</string>
+    <string name="recent_sessions_toggle_title">تسجيل الجلسات الأخيرة</string>
+    <string name="recent_sessions_toggle_desc">متوقف افتراضيًا. يحفظ متوسط FPS وأعلى حرارة ونسبة انخفاض البطارية بعد كل جلسة لوضع الألعاب. عند التفعيل تُقرأ هذه القيم أثناء وضع الألعاب.</string>
+    <string name="session_stat_fps">متوسط FPS</string>
+    <string name="session_stat_temp">أعلى حرارة</string>
+    <string name="session_stat_battery">البطارية</string>
+    <string name="session_duration_minutes">%1$d د</string>
+    <string name="session_game_fallback">جلسة ألعاب</string>
+    <string name="session_history_title">سجل الجلسات</string>
+    <string name="session_history_clear">مسح</string>
+    <string name="session_history_clear_title">مسح سجل الجلسات؟</string>
+    <string name="session_history_clear_body">يؤدي هذا إلى حذف كل ملخصات الجلسات المحفوظة. لا يمكن التراجع.</string>
+    <string name="session_row_cd">%1$s، متوسط %2$d FPS، أعلى حرارة %3$d درجة</string>
+    <string name="thermal_target_system_wide">على مستوى النظام</string>
+    <string name="thermal_recorder_start">ابدأ</string>
+    <string name="thermal_recorder_stop">إيقاف</string>
+    <string name="thermal_studio_collapse">طي الاستوديو</string>
+    <string name="thermal_studio_expand">توسيع الاستوديو</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="zero">%1$d ألعاب</item>
+        <item quantity="one">لعبة واحدة</item>
+        <item quantity="two">لعبتان</item>
+        <item quantity="few">%1$d ألعاب</item>
+        <item quantity="many">%1$d لعبة</item>
+        <item quantity="other">%1$d لعبة</item>
+    </plurals>
 </resources>

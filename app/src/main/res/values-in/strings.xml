@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">Lihat semua</string>
     <string name="dashboard_no_recent_sessions">Tidak Ada Sesi Terbaru</string>
     <string name="dashboard_no_recent_sessions_desc">Sesi bermain dan metrik performa yang tercatat akan muncul di sini</string>
-    <string name="coming_soon">Segera hadir</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Log Sesi</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">Bersihkan semua peristiwa audit sistem yang tercatat untuk sesi ini?</string>
     <string name="session_logs_clear_action">Bersihkan Semua</string>
     <string name="session_logs_cancel_action">Batal</string>
-    <string name="session_logs_copy_all">Ekspor</string>
     <string name="session_logs_copy_entry">Salin detail log</string>
     <string name="session_logs_copied_toast">Log audit sesi disalin ke papan klip</string>
     <string name="session_logs_entry_copied_toast">Entri log disalin ke papan klip</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">Waktu Frame</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Peluncur Game</string>
-    <string name="perf_launcher_count">%1$d game</string>
     <string name="perf_launcher_add">Tambah Game</string>
     <string name="perf_launcher_empty_title">Belum Ada Game di Peluncur</string>
     <string name="perf_launcher_empty_desc">Tambahkan game untuk menyesuaikan performa per game dan peningkatan RAM.</string>
@@ -712,4 +709,27 @@
     <string name="startup_section_title">STARTUP</string>
     <string name="startup_toggle_title">Mulai overlay setelah reboot</string>
     <string name="startup_toggle_desc">Nonaktif secara default. Jika aktif, FrameX memulihkan overlay setelah ponsel restart bila sebelumnya berjalan.</string>
+    <string name="session_logs_export">Ekspor</string>
+    <string name="session_logs_copy">Salin</string>
+    <string name="session_logs_share_chooser">Bagikan log sesi</string>
+    <string name="recent_sessions_toggle_title">Rekam sesi terbaru</string>
+    <string name="recent_sessions_toggle_desc">Nonaktif secara default. Menyimpan rata-rata FPS, suhu tertinggi, dan penurunan baterai setelah tiap sesi Mode Gaming. Saat aktif, nilai ini dibaca selama Mode Gaming.</string>
+    <string name="session_stat_fps">Rata-rata FPS</string>
+    <string name="session_stat_temp">Suhu puncak</string>
+    <string name="session_stat_battery">Baterai</string>
+    <string name="session_duration_minutes">%1$d mnt</string>
+    <string name="session_game_fallback">Sesi gaming</string>
+    <string name="session_history_title">Riwayat sesi</string>
+    <string name="session_history_clear">Hapus</string>
+    <string name="session_history_clear_title">Hapus riwayat sesi?</string>
+    <string name="session_history_clear_body">Ini menghapus semua ringkasan sesi yang tersimpan. Tidak dapat dibatalkan.</string>
+    <string name="session_row_cd">%1$s, rata-rata %2$d FPS, suhu puncak %3$d derajat</string>
+    <string name="thermal_target_system_wide">Seluruh sistem</string>
+    <string name="thermal_recorder_start">Mulai</string>
+    <string name="thermal_recorder_stop">Berhenti</string>
+    <string name="thermal_studio_collapse">Ciutkan studio</string>
+    <string name="thermal_studio_expand">Luaskan studio</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="other">%1$d game</item>
+    </plurals>
 </resources>

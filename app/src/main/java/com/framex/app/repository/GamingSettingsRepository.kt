@@ -75,6 +75,15 @@ class GamingSettingsRepository @Inject constructor(
         store.putStringSet("gaming_mode_whitelist", copy)
     }
 
+    /** Apps Android refused to suspend on this device, so later sessions skip them. */
+    fun getUnsuspendablePackages(): Set<String> = store.getStringSet(KEY_UNSUSPENDABLE, emptySet())
+
+    fun addUnsuspendablePackages(packages: Set<String>) {
+        val merged = getUnsuspendablePackages() + packages
+        if (merged.size > MAX_UNSUSPENDABLE) return
+        store.putStringSet(KEY_UNSUSPENDABLE, merged)
+    }
+
     fun setRoleOverride(packageName: String, allowSuspend: Boolean) {
         val current = _roleOverrides.value.toMutableSet()
         if (allowSuspend) current.add(packageName) else current.remove(packageName)
@@ -232,6 +241,8 @@ class GamingSettingsRepository @Inject constructor(
     }
 
     companion object {
+        private const val KEY_UNSUSPENDABLE = "gaming_unsuspendable"
+        private const val MAX_UNSUSPENDABLE = 200
         private const val KEY_ACTIVE = "is_gaming_mode_active"
         private const val KEY_APPLIED_VIA = "gaming_applied_via"
         private const val KEY_AFFECTED_PACKAGES = "gaming_affected_packages"

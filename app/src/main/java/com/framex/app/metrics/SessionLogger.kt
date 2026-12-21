@@ -53,7 +53,7 @@ enum class RecordableMetric(
 @Immutable
 data class SessionRecordingConfig(
     val targetPackageName: String? = null,
-    val targetAppLabel: String = "System-Wide",
+    val targetAppLabel: String = "System-Wide", // Matches SYSTEM_WIDE_TARGET; kept stable for exported CSV.
     val targetAppVersion: String = "",
     val selectedMetrics: Set<RecordableMetric> = RecordableMetric.DEFAULT_SET
 )

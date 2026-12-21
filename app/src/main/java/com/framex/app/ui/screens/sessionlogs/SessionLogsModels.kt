@@ -38,6 +38,7 @@ sealed interface SessionLogsUiEvent {
     data class SelectFilter(val filter: SessionLogFilter) : SessionLogsUiEvent
     data object CopyAllLogs : SessionLogsUiEvent
     data class CopySingleLog(val log: SystemAuditLog) : SessionLogsUiEvent
+    data object ShareAllLogs : SessionLogsUiEvent
 }
 
 /**
@@ -46,4 +47,5 @@ sealed interface SessionLogsUiEvent {
 sealed interface SessionLogsUiEffect {
     data class ShowToast(val message: String) : SessionLogsUiEffect
     data class CopyToClipboard(val text: String, val label: String) : SessionLogsUiEffect
+    data class ShareAsFile(val text: String) : SessionLogsUiEffect
 }

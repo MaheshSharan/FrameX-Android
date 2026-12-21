@@ -29,6 +29,14 @@ class GamingPoliciesTest {
     }
 
     @Test
+    fun dnd_onlyTightensAFilterThatLetsEverythingThrough() {
+        assertTrue(GamingDnd.shouldTighten(NotificationManager.INTERRUPTION_FILTER_ALL))
+        assertFalse(GamingDnd.shouldTighten(priority))
+        assertFalse(GamingDnd.shouldTighten(NotificationManager.INTERRUPTION_FILTER_ALARMS))
+        assertFalse(GamingDnd.shouldTighten(none))
+    }
+
+    @Test
     fun dnd_rejectsAnUnknownFilter() {
         assertFalse(GamingDnd.isRestorable(NotificationManager.INTERRUPTION_FILTER_UNKNOWN))
         assertNull(GamingDnd.restoreTarget(saved = NotificationManager.INTERRUPTION_FILTER_UNKNOWN, current = priority))

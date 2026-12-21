@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">Показать все</string>
     <string name="dashboard_no_recent_sessions">Нет недавних сессий</string>
     <string name="dashboard_no_recent_sessions_desc">Записанные игровые сессии и показатели производительности появятся здесь</string>
-    <string name="coming_soon">Скоро</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Журналы сессий</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">Очистить все записанные события системного аудита для этой сессии?</string>
     <string name="session_logs_clear_action">Очистить все</string>
     <string name="session_logs_cancel_action">Отмена</string>
-    <string name="session_logs_copy_all">Экспорт</string>
     <string name="session_logs_copy_entry">Копировать детали записи</string>
     <string name="session_logs_copied_toast">Журналы аудита сессии скопированы в буфер обмена</string>
     <string name="session_logs_entry_copied_toast">Запись журнала скопирована в буфер обмена</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">Время кадра</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Игровой лаунчер</string>
-    <string name="perf_launcher_count">%1$d игр</string>
     <string name="perf_launcher_add">Добавить игру</string>
     <string name="perf_launcher_empty_title">В лаунчере нет игр</string>
     <string name="perf_launcher_empty_desc">Добавьте игры для настройки производительности и ускорения ОЗУ для каждой игры.</string>
@@ -718,4 +715,30 @@
     <string name="startup_section_title">ЗАПУСК</string>
     <string name="startup_toggle_title">Запускать наложение после перезагрузки</string>
     <string name="startup_toggle_desc">По умолчанию выключено. Если включить, FrameX вернёт наложение после перезагрузки телефона, если оно работало до этого.</string>
+    <string name="session_logs_export">Экспорт</string>
+    <string name="session_logs_copy">Копировать</string>
+    <string name="session_logs_share_chooser">Поделиться журналом сессии</string>
+    <string name="recent_sessions_toggle_title">Записывать недавние сессии</string>
+    <string name="recent_sessions_toggle_desc">По умолчанию выключено. Сохраняет средний FPS, максимальную температуру и расход батареи после каждой сессии игрового режима. Пока включено, эти значения считываются во время игрового режима.</string>
+    <string name="session_stat_fps">Средн. FPS</string>
+    <string name="session_stat_temp">Макс. темп.</string>
+    <string name="session_stat_battery">Батарея</string>
+    <string name="session_duration_minutes">%1$d мин</string>
+    <string name="session_game_fallback">Игровая сессия</string>
+    <string name="session_history_title">История сессий</string>
+    <string name="session_history_clear">Очистить</string>
+    <string name="session_history_clear_title">Очистить историю сессий?</string>
+    <string name="session_history_clear_body">Будут удалены все сохранённые сводки сессий. Это нельзя отменить.</string>
+    <string name="session_row_cd">%1$s, средний FPS %2$d, максимальная температура %3$d градусов</string>
+    <string name="thermal_target_system_wide">Вся система</string>
+    <string name="thermal_recorder_start">Старт</string>
+    <string name="thermal_recorder_stop">Стоп</string>
+    <string name="thermal_studio_collapse">Свернуть студию</string>
+    <string name="thermal_studio_expand">Развернуть студию</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="one">%1$d игра</item>
+        <item quantity="few">%1$d игры</item>
+        <item quantity="many">%1$d игр</item>
+        <item quantity="other">%1$d игры</item>
+    </plurals>
 </resources>

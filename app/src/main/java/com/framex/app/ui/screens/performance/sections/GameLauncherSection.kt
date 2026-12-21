@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.sections
 
+import com.framex.app.ui.components.asString
+import com.framex.app.ui.components.UiText
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -93,7 +95,7 @@ fun GameLauncherSection(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.perf_launcher_count, installedLauncherGames.size),
+                    text = UiText.Plural(R.plurals.perf_launcher_count, installedLauncherGames.size, listOf(installedLauncherGames.size)).asString(),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp

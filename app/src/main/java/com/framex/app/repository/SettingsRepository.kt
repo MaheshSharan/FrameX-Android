@@ -70,6 +70,8 @@ class SettingsRepository @Inject constructor(
 
     fun setGamingWhitelistApp(packageName: String, whitelisted: Boolean) =
         gaming.setGamingWhitelistApp(packageName, whitelisted)
+    fun getUnsuspendablePackages(): Set<String> = gaming.getUnsuspendablePackages()
+    fun addUnsuspendablePackages(packages: Set<String>) = gaming.addUnsuspendablePackages(packages)
     fun setRoleOverride(packageName: String, allowSuspend: Boolean) =
         gaming.setRoleOverride(packageName, allowSuspend)
     fun setRememberLiveAppChoices(remember: Boolean) = gaming.setRememberLiveAppChoices(remember)
@@ -125,11 +127,13 @@ class SettingsRepository @Inject constructor(
     val autoUpdateCheckEnabled: StateFlow<Boolean> get() = appPrefs.autoUpdateCheckEnabled
     val seasonalEffectsEnabled: StateFlow<Boolean> get() = appPrefs.seasonalEffectsEnabled
     val startOnBootEnabled: StateFlow<Boolean> get() = appPrefs.startOnBootEnabled
+    val recentSessionsEnabled: StateFlow<Boolean> get() = appPrefs.recentSessionsEnabled
 
     fun setOnboardingCompleted(completed: Boolean) = appPrefs.setOnboardingCompleted(completed)
     fun setAutoUpdateCheckEnabled(enabled: Boolean) = appPrefs.setAutoUpdateCheckEnabled(enabled)
     fun setSeasonalEffectsEnabled(enabled: Boolean) = appPrefs.setSeasonalEffectsEnabled(enabled)
     fun setStartOnBootEnabled(enabled: Boolean) = appPrefs.setStartOnBootEnabled(enabled)
+    fun setRecentSessionsEnabled(enabled: Boolean) = appPrefs.setRecentSessionsEnabled(enabled)
 
     val autoGameModeEnabled: StateFlow<Boolean> get() = gaming.autoGameModeEnabled
 

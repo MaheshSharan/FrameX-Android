@@ -72,7 +72,7 @@ class ThermalDiagnosticsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     private val _installedApps = MutableStateFlow<List<TargetAppOption>>(
-        listOf(TargetAppOption(packageName = null, label = "System-Wide", versionName = ""))
+        listOf(TargetAppOption(packageName = null, label = SYSTEM_WIDE_TARGET, versionName = ""))
     )
     val installedApps: StateFlow<List<TargetAppOption>> = _installedApps.asStateFlow()
 
@@ -125,7 +125,7 @@ class ThermalDiagnosticsViewModel @Inject constructor(
                             )
                         }.getOrNull()
                     }.sortedBy { it.label.lowercase() }
-                    listOf(TargetAppOption(null, "System-Wide", "")) + gameOptions
+                    listOf(TargetAppOption(null, SYSTEM_WIDE_TARGET, "")) + gameOptions
                 }
                 _installedApps.value = options
             }

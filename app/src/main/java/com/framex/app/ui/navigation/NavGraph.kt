@@ -1,5 +1,6 @@
 package com.framex.app.ui.navigation
 
+import com.framex.app.ui.screens.sessionhistory.SessionHistoryRoute
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -31,6 +32,7 @@ sealed class Screen(val route: String) {
     object ThermalDiagnostics : Screen("thermal_diagnostics")
     object SessionLogs : Screen("session_logs")
     object HardwareTuning : Screen("hardware_tuning")
+    object SessionHistory : Screen("session_history")
 }
 
 @Composable
@@ -71,7 +73,8 @@ fun FrameXNavGraph(
                 onNavigateToPerformance = { navController.navigate(Screen.Performance.route) },
                 onNavigateToThermalDiagnostics = { navController.navigate(Screen.ThermalDiagnostics.route) },
                 onNavigateToSessionLogs = { navController.navigate(Screen.SessionLogs.route) },
-                onNavigateToHardwareTuning = { navController.navigate(Screen.HardwareTuning.route) }
+                onNavigateToHardwareTuning = { navController.navigate(Screen.HardwareTuning.route) },
+                onNavigateToSessionHistory = { navController.navigate(Screen.SessionHistory.route) }
             )
         }
         composable(Screen.Appearance.route) {
@@ -97,6 +100,9 @@ fun FrameXNavGraph(
         }
         composable(Screen.SessionLogs.route) {
             SessionLogsRoute(onNavigateBack = { navController.safePopBackStack() })
+        }
+        composable(Screen.SessionHistory.route) {
+            SessionHistoryRoute(onNavigateBack = { navController.safePopBackStack() })
         }
         composable(Screen.HardwareTuning.route) {
             com.framex.app.ui.screens.hardware.HardwareTuningScreen(onNavigateBack = { navController.safePopBackStack() })

@@ -32,6 +32,7 @@ fun SessionLogsRoute(
                 is SessionLogsUiEffect.ShowToast -> {
                     Toast.makeText(context, effect.message, Toast.LENGTH_SHORT).show()
                 }
+                is SessionLogsUiEffect.ShareAsFile -> shareLogFile(context, effect.text)
                 is SessionLogsUiEffect.CopyToClipboard -> {
                     clipboardManager.setText(AnnotatedString(effect.text))
                     val toastMsg = if (effect.label == "Session Logs") {

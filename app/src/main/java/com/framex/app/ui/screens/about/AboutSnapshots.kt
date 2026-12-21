@@ -9,7 +9,8 @@ import java.io.File
 internal data class SettingsSnapshot(
     val autoUpdate: Boolean,
     val seasonalEffects: Boolean,
-    val startOnBoot: Boolean
+    val startOnBoot: Boolean,
+    val recentSessions: Boolean
 )
 
 internal data class CommonSnapshot(

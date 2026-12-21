@@ -53,6 +53,7 @@ fun DashboardScreen(
     onNavigateToThermalDiagnostics: () -> Unit,
     onNavigateToSessionLogs: () -> Unit,
     onNavigateToHardwareTuning: () -> Unit = {},
+    onNavigateToSessionHistory: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val reduceMotion = FrameXMotion.rememberReduceMotion()
@@ -147,8 +148,10 @@ fun DashboardScreen(
                     }
 
                     // 5. Recent Sessions Section
-                    item(key = "recent_sessions_section") {
-                        RecentSessionsSection()
+                    uiState.recentSessions?.let { sessions ->
+                        item(key = "recent_sessions_section") {
+                            RecentSessionsSection(sessions = sessions, onViewAll = onNavigateToSessionHistory)
+                        }
                     }
                 }
             }

@@ -46,6 +46,9 @@ import com.framex.app.ui.theme.StatusRed
 import java.util.Locale
 import kotlin.math.roundToInt
 
+private const val IDLE_FPS_CEILING = 5
+private const val NO_READING = "\u2014"
+
 /**
  * Live Performance executive telemetry dashboard.
  * Displays CPU and RAM with oscilloscope wave curves and circular progress rings,
@@ -58,16 +61,17 @@ fun SystemHealthGaugesSection(
     ramUsedGb: Float,
     ramTotalGb: Float,
     fps: Int = 0,
-    maxRefreshRate: Int = 60,
     modifier: Modifier = Modifier
 ) {
     val cpuVal = (cpuPercentage ?: 0f).coerceIn(0f, 100f)
-    val displayFps = if (fps > 0) fps else maxRefreshRate.coerceAtLeast(60)
-    val frameTimeMs = 1000f / displayFps.toFloat()
-    val frameTimeText = if (frameTimeMs < 10f) {
-        String.format(Locale.US, "%.1f ms", frameTimeMs)
-    } else {
-        "${frameTimeMs.roundToInt()} ms"
+    // A screen that hardly redraws, FrameX's own for one, reports a few frames per second. That is
+    // not the frame time of anything being played, so no reading is shown for it.
+    val hasFrameReading = fps > IDLE_FPS_CEILING
+    val frameTimeMs = if (hasFrameReading) 1000f / fps.toFloat() else 0f
+    val frameTimeText = when {
+        !hasFrameReading -> NO_READING
+        frameTimeMs < 10f -> String.format(Locale.US, "%.1f ms", frameTimeMs)
+        else -> "${frameTimeMs.roundToInt()} ms"
     }
 
     Column(modifier = modifier.padding(horizontal = FrameXSpacing.XLarge)) {
@@ -232,7 +236,7 @@ fun SystemHealthGaugesSection(
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = stringResource(R.string.perf_approx_fps, displayFps),
+                            text = if (hasFrameReading) stringResource(R.string.perf_approx_fps, fps) else NO_READING,
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                             color = Color.Gray
                         )

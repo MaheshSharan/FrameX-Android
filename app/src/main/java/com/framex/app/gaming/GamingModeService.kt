@@ -1,5 +1,10 @@
 package com.framex.app.gaming
 
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
+import com.framex.app.sessions.GameSessionRecorder
 import android.app.Notification
 import android.app.PendingIntent
 import android.app.Service
@@ -29,11 +34,23 @@ class GamingModeService : Service() {
     @Inject
     lateinit var gamingModeEngine: GamingModeEngine
 
+    @Inject
+    lateinit var sessionRecorder: GameSessionRecorder
+
+    // Owns the session recorder; cancelling it in onDestroy lets the recorder save what it has.
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
+        sessionRecorder.attach(serviceScope)
+    }
+
+    override fun onDestroy() {
+        serviceScope.cancel()
+        super.onDestroy()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

@@ -2,6 +2,9 @@ package com.framex.app.ui.screens.thermal
 
 import androidx.compose.runtime.Immutable
 
+/** Stored name of the "no single app" recording target; shown through [targetDisplayLabel]. */
+const val SYSTEM_WIDE_TARGET = "System-Wide"
+
 /**
  * Target app option for per-app session profiling.
  * Populated strictly from System-Wide + games added in Performance -> Game Launcher.

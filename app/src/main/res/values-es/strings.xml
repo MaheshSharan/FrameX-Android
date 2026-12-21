@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">Ver todo</string>
     <string name="dashboard_no_recent_sessions">Sin sesiones recientes</string>
     <string name="dashboard_no_recent_sessions_desc">Las sesiones de juego grabadas y las métricas de rendimiento aparecerán aquí</string>
-    <string name="coming_soon">Próximamente</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">Registros de sesión</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">¿Limpiar todos los eventos de auditoría del sistema grabados en esta sesión?</string>
     <string name="session_logs_clear_action">Limpiar todo</string>
     <string name="session_logs_cancel_action">Cancelar</string>
-    <string name="session_logs_copy_all">Exportar</string>
     <string name="session_logs_copy_entry">Copiar detalles del registro</string>
     <string name="session_logs_copied_toast">Registros de auditoría de sesión copiados al portapapeles</string>
     <string name="session_logs_entry_copied_toast">Entrada de registro copiada al portapapeles</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">Tiempo de fotograma</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Lanzador de juegos</string>
-    <string name="perf_launcher_count">%1$d juegos</string>
     <string name="perf_launcher_add">Añadir juego</string>
     <string name="perf_launcher_empty_title">Sin juegos en el lanzador</string>
     <string name="perf_launcher_empty_desc">Añade juegos para personalizar el rendimiento por juego y las mejoras de RAM.</string>
@@ -716,4 +713,29 @@
     <string name="startup_section_title">INICIO</string>
     <string name="startup_toggle_title">Iniciar la superposición tras reiniciar</string>
     <string name="startup_toggle_desc">Desactivado por defecto. Si se activa, FrameX recupera la superposición tras reiniciar el teléfono si estaba en marcha.</string>
+    <string name="session_logs_export">Exportar</string>
+    <string name="session_logs_copy">Copiar</string>
+    <string name="session_logs_share_chooser">Compartir registro de sesión</string>
+    <string name="recent_sessions_toggle_title">Guardar sesiones recientes</string>
+    <string name="recent_sessions_toggle_desc">Desactivado por defecto. Guarda FPS medios, temperatura máxima y batería consumida tras cada sesión del Modo Juego. Mientras está activo, estos valores se leen durante el Modo Juego.</string>
+    <string name="session_stat_fps">FPS medio</string>
+    <string name="session_stat_temp">Temp. máx.</string>
+    <string name="session_stat_battery">Batería</string>
+    <string name="session_duration_minutes">%1$d min</string>
+    <string name="session_game_fallback">Sesión de juego</string>
+    <string name="session_history_title">Historial de sesiones</string>
+    <string name="session_history_clear">Borrar</string>
+    <string name="session_history_clear_title">¿Borrar el historial de sesiones?</string>
+    <string name="session_history_clear_body">Se eliminarán todos los resúmenes de sesión guardados. No se puede deshacer.</string>
+    <string name="session_row_cd">%1$s, FPS medio %2$d, temperatura máxima %3$d grados</string>
+    <string name="thermal_target_system_wide">En todo el sistema</string>
+    <string name="thermal_recorder_start">Iniciar</string>
+    <string name="thermal_recorder_stop">Detener</string>
+    <string name="thermal_studio_collapse">Contraer estudio</string>
+    <string name="thermal_studio_expand">Expandir estudio</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="one">%1$d juego</item>
+        <item quantity="many">%1$d juegos</item>
+        <item quantity="other">%1$d juegos</item>
+    </plurals>
 </resources>

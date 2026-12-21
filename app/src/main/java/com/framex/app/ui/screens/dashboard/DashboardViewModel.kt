@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.dashboard
 
+import com.framex.app.sessions.SessionHistoryRepository
+import com.framex.app.repository.SettingsRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.metrics.MODULE_FPS
@@ -23,7 +25,9 @@ class DashboardViewModel @Inject constructor(
     private val overlayServiceController: OverlayServiceController,
     private val permissionsManager: PermissionsManager,
     private val privilegeManager: PrivilegeManager,
-    private val metricsEngine: MetricsEngine
+    private val metricsEngine: MetricsEngine,
+    settingsRepository: SettingsRepository,
+    sessionHistory: SessionHistoryRepository
 ) : ViewModel() {
 
     /** Polls only while the screen is on display, so a backgrounded app costs no shell calls. */
@@ -49,6 +53,11 @@ class DashboardViewModel @Inject constructor(
         )
     }
     .flowOn(Dispatchers.Default)
+    .combine(
+        combine(settingsRepository.recentSessionsEnabled, sessionHistory.sessions) { enabled, sessions ->
+            if (enabled) sessions.take(RECENT_SESSIONS_SHOWN) else null
+        }
+    ) { state, recent -> state.copy(recentSessions = recent) }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -68,5 +77,6 @@ class DashboardViewModel @Inject constructor(
 
     private companion object {
         const val POLLING_REQUESTER = "dashboard_screen"
+        const val RECENT_SESSIONS_SHOWN = 3
     }
 }

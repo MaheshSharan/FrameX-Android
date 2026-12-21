@@ -48,7 +48,6 @@ data class PerformanceUiState(
     val deepFreezeEnabled: Boolean = false,
     val hasSeenDeepFreezeNotice: Boolean = false,
     val activeGamingSession: ActiveGamingSession? = null,
-    val maxRefreshRate: Int = 60,
 
     /** Read-only copy of the central permission state; granting happens on System Status. */
     val permissions: Map<AppPermission, Boolean> = emptyMap(),

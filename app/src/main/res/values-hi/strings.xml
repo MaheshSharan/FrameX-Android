@@ -67,7 +67,6 @@
     <string name="dashboard_view_all">सभी देखें</string>
     <string name="dashboard_no_recent_sessions">कोई हालिया सत्र नहीं</string>
     <string name="dashboard_no_recent_sessions_desc">रिकॉर्ड किए गए गेमप्ले सत्र और प्रदर्शन मेट्रिक्स यहां दिखाई देंगे</string>
-    <string name="coming_soon">जल्द आ रहा है</string>
 
     <!-- Session Logs Screen -->
     <string name="session_logs_title">सत्र लॉग</string>
@@ -82,7 +81,6 @@
     <string name="session_logs_clear_confirm_desc">इस सत्र के सभी रिकॉर्ड किए गए सिस्टम ऑडिट ईवेंट साफ़ करें?</string>
     <string name="session_logs_clear_action">सभी साफ़ करें</string>
     <string name="session_logs_cancel_action">रद्द करें</string>
-    <string name="session_logs_copy_all">निर्यात करें</string>
     <string name="session_logs_copy_entry">लॉग विवरण कॉपी करें</string>
     <string name="session_logs_copied_toast">सत्र ऑडिट लॉग क्लिपबोर्ड पर कॉपी किए गए</string>
     <string name="session_logs_entry_copied_toast">लॉग प्रविष्टि क्लिपबोर्ड पर कॉपी की गई</string>
@@ -561,7 +559,6 @@
     <string name="perf_frame_time_title">फ़्रेम टाइम</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">गेम लॉन्चर</string>
-    <string name="perf_launcher_count">%1$d गेम्स</string>
     <string name="perf_launcher_add">गेम जोड़ें</string>
     <string name="perf_launcher_empty_title">लॉन्चर में कोई गेम नहीं जोड़ा गया</string>
     <string name="perf_launcher_empty_desc">प्रति-गेम प्रदर्शन और RAM बूस्ट कस्टमाइज़ करने के लिए गेम जोड़ें।</string>
@@ -714,4 +711,28 @@
     <string name="startup_section_title">स्टार्टअप</string>
     <string name="startup_toggle_title">रीबूट के बाद ओवरले शुरू करें</string>
     <string name="startup_toggle_desc">डिफ़ॉल्ट रूप से बंद। चालू होने पर, फ़ोन रीस्टार्ट के बाद FrameX ओवरले को वापस शुरू करता है, अगर वह पहले चल रहा था।</string>
+    <string name="session_logs_export">एक्सपोर्ट</string>
+    <string name="session_logs_copy">कॉपी</string>
+    <string name="session_logs_share_chooser">सत्र लॉग साझा करें</string>
+    <string name="recent_sessions_toggle_title">हाल के सत्र रिकॉर्ड करें</string>
+    <string name="recent_sessions_toggle_desc">डिफ़ॉल्ट रूप से बंद। हर गेमिंग मोड सत्र के बाद औसत FPS, अधिकतम तापमान और बैटरी में गिरावट सहेजता है। चालू रहने पर गेमिंग मोड के दौरान ये मान पढ़े जाते हैं।</string>
+    <string name="session_stat_fps">औसत FPS</string>
+    <string name="session_stat_temp">अधिकतम तापमान</string>
+    <string name="session_stat_battery">बैटरी</string>
+    <string name="session_duration_minutes">%1$d मिनट</string>
+    <string name="session_game_fallback">गेमिंग सत्र</string>
+    <string name="session_history_title">सत्र इतिहास</string>
+    <string name="session_history_clear">साफ़ करें</string>
+    <string name="session_history_clear_title">सत्र इतिहास साफ़ करें?</string>
+    <string name="session_history_clear_body">इससे सहेजे गए सभी सत्र सारांश हट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="session_row_cd">%1$s, औसत %2$d FPS, अधिकतम तापमान %3$d डिग्री</string>
+    <string name="thermal_target_system_wide">पूरा सिस्टम</string>
+    <string name="thermal_recorder_start">शुरू करें</string>
+    <string name="thermal_recorder_stop">रोकें</string>
+    <string name="thermal_studio_collapse">स्टूडियो समेटें</string>
+    <string name="thermal_studio_expand">स्टूडियो फैलाएँ</string>
+    <plurals name="perf_launcher_count">
+        <item quantity="one">%1$d गेम</item>
+        <item quantity="other">%1$d गेम</item>
+    </plurals>
 </resources>

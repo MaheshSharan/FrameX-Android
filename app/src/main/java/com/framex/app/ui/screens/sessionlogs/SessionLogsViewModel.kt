@@ -60,6 +60,7 @@ class SessionLogsViewModel @Inject constructor(
             SessionLogsUiEvent.CopyAllLogs -> {
                 copyAllLogsToClipboard()
             }
+            SessionLogsUiEvent.ShareAllLogs -> shareAllLogs()
             is SessionLogsUiEvent.CopySingleLog -> {
                 copySingleLogToClipboard(event.log)
             }
@@ -73,6 +74,13 @@ class SessionLogsViewModel @Inject constructor(
         viewModelScope.launch {
             _uiEffect.emit(SessionLogsUiEffect.CopyToClipboard(exportText, "Session Logs"))
         }
+    }
+
+    private fun shareAllLogs() {
+        val currentLogs = uiState.value.filteredLogs
+        if (currentLogs.isEmpty()) return
+        val exportText = SessionLogsUtils.formatAllLogs(currentLogs)
+        viewModelScope.launch { _uiEffect.emit(SessionLogsUiEffect.ShareAsFile(exportText)) }
     }
 
     private fun copySingleLogToClipboard(log: SystemAuditLog) {
