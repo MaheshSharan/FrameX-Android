@@ -132,7 +132,7 @@ class SettingsRepository @Inject constructor(
     fun setAutoGameModeEnabled(enabled: Boolean) = gaming.setAutoGameModeEnabled(enabled)
 
     suspend fun awaitSettingsLoaded() = appPrefs.awaitLoaded()
-    suspend fun flushRecoveryWrites() = gaming.flushWrites()
+    suspend fun flushRecoveryWrites(): Boolean = gaming.flushWrites()
 
     companion object {
         /** Settings backed only by memory, for JVM unit tests that have no DataStore. */

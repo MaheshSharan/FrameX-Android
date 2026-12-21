@@ -20,7 +20,8 @@ class GamingCommandRestorer @Inject constructor(
     /**
      * Reads the current value of every entry that has no recorded baseline yet and stores them.
      * Returns false, with nothing written to the device, only on a genuine infrastructure
-     * failure (the shell invocation itself did not come back successfully). An entry whose
+     * failure: the shell invocation did not come back successfully, or the baselines did not
+     * reach disk. An entry whose
      * capture line is simply missing from the output — because the key does not exist on this
      * device (#118) — is captured as absent (`null`), not treated as a failure of the batch.
      */
@@ -78,7 +79,10 @@ class GamingCommandRestorer @Inject constructor(
             }
         }
 
-        store.save(captured)
+        if (!store.save(captured)) {
+            FrameXLog.w("capture(): baselines did not reach disk; nothing was changed", tag = TAG)
+            return false
+        }
         FrameXLog.i("capture(): saved ${captured.size} baselines: $captured", tag = TAG)
         return true
     }

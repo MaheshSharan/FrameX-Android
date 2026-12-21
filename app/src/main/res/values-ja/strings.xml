@@ -579,4 +579,6 @@
     <string name="perf_suspended_confirm_cancel">キャンセル</string>
     <string name="perf_suspended_result">復元済み: %1$d。復元できなかった: %2$d。</string>
     <string name="perf_suspended_unavailable">現在アプリを復元できません。</string>
+    <string name="gaming_err_record_failed">復元データを保存できませんでした。何も変更していません。</string>
+    <string name="gaming_err_deactivate_failed">無効化が予期せず失敗しました。タップして再試行してください。</string>
 </resources>

@@ -14,10 +14,11 @@ class TuningBaselineRepository @Inject constructor(
 ) {
     data class Baseline(val maxFreqKHz: Long, val governor: String)
 
-    suspend fun captureCpuIfAbsent(policyId: Int, maxFreqKHz: Long, governor: String) =
+    /** True when a baseline exists on disk afterwards; false means nothing may be changed. */
+    suspend fun captureCpuIfAbsent(policyId: Int, maxFreqKHz: Long, governor: String): Boolean =
         captureIfAbsent("cpu_$policyId", maxFreqKHz, governor)
 
-    suspend fun captureGpuIfAbsent(maxFreqKHz: Long, governor: String) =
+    suspend fun captureGpuIfAbsent(maxFreqKHz: Long, governor: String): Boolean =
         captureIfAbsent("gpu", maxFreqKHz, governor)
 
     fun cpuBaseline(policyId: Int): Baseline? = read("cpu_$policyId")
@@ -31,12 +32,15 @@ class TuningBaselineRepository @Inject constructor(
     fun hasAnyBaseline(policyIds: List<Int>): Boolean =
         read("gpu") != null || policyIds.any { read("cpu_$it") != null }
 
-    private suspend fun captureIfAbsent(id: String, maxFreqKHz: Long, governor: String) {
+    private suspend fun captureIfAbsent(id: String, maxFreqKHz: Long, governor: String): Boolean {
         store.awaitLoaded()
-        if (store.contains("tuning_orig_max_$id")) return
+        if (store.contains("tuning_orig_max_$id")) return true
         store.putLong("tuning_orig_max_$id", maxFreqKHz)
         store.putString("tuning_orig_gov_$id", governor)
-        store.flush()
+        if (store.flush("tuning_orig_max_$id", "tuning_orig_gov_$id")) return true
+        // Without this the cache would read as captured and the next apply would skip the record.
+        clear(id)
+        return false
     }
 
     private fun read(id: String): Baseline? {

@@ -74,6 +74,9 @@ class FrameXPreferenceStore @Inject constructor(
     private val listeners = ConcurrentHashMap<String, (Preferences) -> Unit>()
     private val writeQueue = Channel<WriteRequest>(Channel.UNLIMITED)
     private val pendingWrites = AtomicInteger(0)
+
+    /** Keys whose latest write failed; a later successful write of the same key clears it. */
+    private val failedKeys: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val loaded = CompletableDeferred<Unit>()
 
     @Volatile
@@ -94,13 +97,16 @@ class FrameXPreferenceStore @Inject constructor(
     /**
      * Suspends until every write issued so far has been committed to disk. Call this
      * between writing a recovery record and the system mutation that depends on it.
+     * Returns false when the latest write of any of [keys] failed (any key when none are
+     * given), so the caller must not go on to change the system without its record.
      */
-    suspend fun flush() {
-        if (dataStore == null) return
+    suspend fun flush(vararg keys: String): Boolean {
+        if (dataStore == null) return true
         val marker = CompletableDeferred<Unit>()
         pendingWrites.incrementAndGet()
-        writeQueue.trySend(WriteRequest(null, marker))
+        writeQueue.trySend(WriteRequest(emptySet(), null, marker))
         marker.await()
+        return if (keys.isEmpty()) failedKeys.isEmpty() else keys.none { it in failedKeys }
     }
 
     /**
@@ -134,38 +140,38 @@ class FrameXPreferenceStore @Inject constructor(
 
     fun putBoolean(key: String, value: Boolean) {
         cache[key] = value
-        editDataStore { it[booleanPreferencesKey(key)] = value }
+        editDataStore(setOf(key)) { it[booleanPreferencesKey(key)] = value }
     }
 
     fun putInt(key: String, value: Int) {
         cache[key] = value
-        editDataStore { it[intPreferencesKey(key)] = value }
+        editDataStore(setOf(key)) { it[intPreferencesKey(key)] = value }
     }
 
     fun putLong(key: String, value: Long) {
         cache[key] = value
-        editDataStore { it[longPreferencesKey(key)] = value }
+        editDataStore(setOf(key)) { it[longPreferencesKey(key)] = value }
     }
 
     fun putFloat(key: String, value: Float) {
         cache[key] = value
-        editDataStore { it[floatPreferencesKey(key)] = value }
+        editDataStore(setOf(key)) { it[floatPreferencesKey(key)] = value }
     }
 
     fun putString(key: String, value: String) {
         cache[key] = value
-        editDataStore { it[stringPreferencesKey(key)] = value }
+        editDataStore(setOf(key)) { it[stringPreferencesKey(key)] = value }
     }
 
     fun putStringSet(key: String, value: Set<String>) {
         val copy = value.toSet()
         cache[key] = copy
-        editDataStore { it[stringSetPreferencesKey(key)] = copy }
+        editDataStore(setOf(key)) { it[stringSetPreferencesKey(key)] = copy }
     }
 
     fun remove(key: String) {
         cache.remove(key)
-        editDataStore { prefs ->
+        editDataStore(setOf(key)) { prefs ->
             prefs.remove(stringPreferencesKey(key))
             prefs.remove(booleanPreferencesKey(key))
             prefs.remove(intPreferencesKey(key))
@@ -176,7 +182,7 @@ class FrameXPreferenceStore @Inject constructor(
     }
 
     /** Applies several related writes in one DataStore transaction. */
-    fun batchUpdate(dataStoreBlock: (MutablePreferences) -> Unit) = editDataStore(dataStoreBlock)
+    fun batchUpdate(dataStoreBlock: (MutablePreferences) -> Unit) = editDataStore(emptySet(), dataStoreBlock)
 
     /** Mirrors a value already written through [batchUpdate] into the read cache. */
     fun updateMemoryCache(key: String, value: Any) {
@@ -209,19 +215,21 @@ class FrameXPreferenceStore @Inject constructor(
     }
 
     /** Writes are applied strictly in submission order so a later value never loses to an older one. */
-    private fun editDataStore(block: (MutablePreferences) -> Unit) {
+    private fun editDataStore(keys: Set<String>, block: (MutablePreferences) -> Unit) {
         if (dataStore == null) return
         pendingWrites.incrementAndGet()
-        writeQueue.trySend(WriteRequest(block, CompletableDeferred()))
+        writeQueue.trySend(WriteRequest(keys, block, CompletableDeferred()))
     }
 
     private suspend fun drainWrites(store: DataStore<Preferences>) {
         for (request in writeQueue) {
             try {
                 request.block?.let { store.edit(it) }
+                failedKeys.removeAll(request.keys)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                failedKeys.addAll(request.keys)
                 FrameXLog.e("DataStore write failed", e)
             } finally {
                 pendingWrites.decrementAndGet()
@@ -231,6 +239,7 @@ class FrameXPreferenceStore @Inject constructor(
     }
 
     private class WriteRequest(
+        val keys: Set<String>,
         val block: ((MutablePreferences) -> Unit)?,
         val done: CompletableDeferred<Unit>
     )

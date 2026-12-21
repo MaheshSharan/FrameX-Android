@@ -579,4 +579,6 @@
     <string name="perf_suspended_confirm_cancel">Batal</string>
     <string name="perf_suspended_result">Dipulihkan: %1$d. Tidak dipulihkan: %2$d.</string>
     <string name="perf_suspended_unavailable">Aplikasi tidak dapat dipulihkan saat ini.</string>
+    <string name="gaming_err_record_failed">Data pemulihan tidak dapat disimpan. Tidak ada yang diubah.</string>
+    <string name="gaming_err_deactivate_failed">Penonaktifan gagal secara tak terduga. Ketuk untuk mencoba lagi.</string>
 </resources>

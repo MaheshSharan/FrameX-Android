@@ -1,0 +1,85 @@
+package com.framex.app.gaming
+
+import android.content.Context
+import com.framex.app.privilege.PrivilegeManager
+import com.framex.app.repository.SettingsRepository
+import com.framex.app.utils.FrameXLog
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** What the activation-time suspend step did, so the engine can report it. */
+internal sealed interface SuspendStep {
+    /** Every installed app is protected or already suspended. */
+    data object NothingToSuspend : SuspendStep
+
+    /** The recovery record did not reach disk, so no app was touched. */
+    data object RecordNotSaved : SuspendStep
+
+    /** [held] is what the recovery record now lists as suspended by this session. */
+    data class Done(val held: Set<String>) : SuspendStep
+}
+
+/**
+ * Suspends the background apps when Gaming Mode activates. The candidate set is saved first, so
+ * a crash during or after the suspend can still restore every app.
+ */
+@Singleton
+class BackgroundAppSuspender @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val candidateResolver: SuspendCandidateResolver,
+    private val privilegeManager: PrivilegeManager,
+    private val settings: SettingsRepository,
+    private val suspendedApps: SuspendedAppsScanner,
+    private val auditLog: SystemAuditLogRepository
+) {
+
+    /** Runs the step; [onCandidates] is told how many apps are about to be suspended. */
+    internal suspend fun suspend(whitelist: Set<String>, onCandidates: (Int) -> Unit): SuspendStep {
+        val plan = candidateResolver.resolve(
+            context = context,
+            whitelist = whitelist,
+            launcherGames = settings.launcherGames.value,
+            roleOverrides = settings.roleOverrides.value,
+            includeSystemApps = settings.deepFreezeEnabled.value,
+            frameXSuspended = settings.getGamingAffectedPackages()
+        )
+        val candidates = plan.candidates
+        auditLog.logSuspendPlan(plan)
+        if (candidates.isEmpty()) {
+            FrameXLog.i("No apps to suspend: every installed app is protected or already suspended", tag = TAG)
+            return SuspendStep.NothingToSuspend
+        }
+        onCandidates(candidates.size)
+        val previous = settings.getGamingAffectedPackages()
+        settings.setGamingAffectedPackages(previous + candidates)
+        if (!settings.flushRecoveryWrites()) {
+            FrameXLog.w("Recovery record not durable; background apps left running", tag = TAG)
+            settings.setGamingAffectedPackages(previous)
+            auditLog.addLog("APPS: Suspend skipped", "Recovery record could not be saved", LogStatus.FAILED)
+            return SuspendStep.RecordNotSaved
+        }
+
+        val result = privilegeManager.suspendPackages(candidates, suspended = true)
+        val failed = result?.failedPackages?.toSet().orEmpty()
+        val reported = if (result != null) candidates.filter { it !in failed }.toSet() else emptySet()
+        // A lost or failed report line must not drop an app that Android now holds suspended,
+        // or nothing would ever restore it. A fully reported batch needs no second look.
+        val held = if (result == null || failed.isNotEmpty()) {
+            reported + suspendedApps.suspendedPackages().orEmpty().intersect(candidates.toSet())
+        } else {
+            reported
+        }
+        auditLog.logSuspendFailures(result)
+        FrameXLog.i(
+            "Suspend finished: requested=${candidates.size} ok=${result?.successCount ?: 0} failed=${failed.size}",
+            tag = TAG
+        )
+        settings.setGamingAffectedPackages(held)
+        return SuspendStep.Done(held)
+    }
+
+    private companion object {
+        const val TAG = "BackgroundAppSuspender"
+    }
+}

@@ -578,4 +578,6 @@
     <string name="perf_suspended_confirm_cancel">Cancel</string>
     <string name="perf_suspended_result">Restored: %1$d. Not restored: %2$d.</string>
     <string name="perf_suspended_unavailable">Could not restore apps right now.</string>
+    <string name="gaming_err_record_failed">Could not save recovery data. Nothing was changed.</string>
+    <string name="gaming_err_deactivate_failed">Deactivation failed unexpectedly. Tap to retry.</string>
 </resources>

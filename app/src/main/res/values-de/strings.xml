@@ -579,4 +579,6 @@
     <string name="perf_suspended_confirm_cancel">Abbrechen</string>
     <string name="perf_suspended_result">Wiederhergestellt: %1$d. Nicht wiederhergestellt: %2$d.</string>
     <string name="perf_suspended_unavailable">Apps können gerade nicht wiederhergestellt werden.</string>
+    <string name="gaming_err_record_failed">Wiederherstellungsdaten konnten nicht gespeichert werden. Es wurde nichts geändert.</string>
+    <string name="gaming_err_deactivate_failed">Deaktivierung unerwartet fehlgeschlagen. Zum Wiederholen tippen.</string>
 </resources>

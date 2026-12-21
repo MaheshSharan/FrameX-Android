@@ -579,4 +579,6 @@
     <string name="perf_suspended_confirm_cancel">Отмена</string>
     <string name="perf_suspended_result">Восстановлено: %1$d. Не восстановлено: %2$d.</string>
     <string name="perf_suspended_unavailable">Сейчас не удаётся восстановить приложения.</string>
+    <string name="gaming_err_record_failed">Не удалось сохранить данные восстановления. Ничего не изменено.</string>
+    <string name="gaming_err_deactivate_failed">Деактивация неожиданно не удалась. Нажмите, чтобы повторить.</string>
 </resources>

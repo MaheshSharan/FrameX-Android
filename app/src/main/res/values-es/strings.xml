@@ -579,4 +579,6 @@
     <string name="perf_suspended_confirm_cancel">Cancelar</string>
     <string name="perf_suspended_result">Restauradas: %1$d. No restauradas: %2$d.</string>
     <string name="perf_suspended_unavailable">No se pueden restaurar las apps ahora.</string>
+    <string name="gaming_err_record_failed">No se pudieron guardar los datos de recuperación. No se cambió nada.</string>
+    <string name="gaming_err_deactivate_failed">La desactivación falló de forma inesperada. Toca para reintentar.</string>
 </resources>

@@ -579,4 +579,6 @@
     <string name="perf_suspended_confirm_cancel">إلغاء</string>
     <string name="perf_suspended_result">تمت الاستعادة: %1$d. لم تتم الاستعادة: %2$d.</string>
     <string name="perf_suspended_unavailable">تعذّرت استعادة التطبيقات الآن.</string>
+    <string name="gaming_err_record_failed">تعذّر حفظ بيانات الاسترداد. لم يتم تغيير أي شيء.</string>
+    <string name="gaming_err_deactivate_failed">فشل إيقاف التفعيل بشكل غير متوقع. اضغط لإعادة المحاولة.</string>
 </resources>
