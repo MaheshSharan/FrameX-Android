@@ -581,4 +581,5 @@
     <string name="perf_suspended_unavailable">Impossible de restaurer les applications pour le moment.</string>
     <string name="gaming_err_record_failed">Impossible d\'enregistrer les données de récupération. Rien n\'a été modifié.</string>
     <string name="gaming_err_deactivate_failed">La désactivation a échoué de façon inattendue. Touchez pour réessayer.</string>
+    <string name="update_install_failed">La mise à jour n\'a pas pu être installée : %1$s</string>
 </resources>

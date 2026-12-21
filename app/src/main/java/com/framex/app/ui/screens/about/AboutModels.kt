@@ -59,7 +59,7 @@ sealed interface AboutUiEvent {
     data object ShareCrashLog : AboutUiEvent
     data object ClearCrashLog : AboutUiEvent
     data class SetUpdateInfo(val info: AppUpdateInfo?) : AboutUiEvent
-    data class SetSignatureError(val message: String?) : AboutUiEvent
+    data object DismissSignatureError : AboutUiEvent
     data class InstallDownloadedApk(val apkFile: File) : AboutUiEvent
     data object ResumeOrDownloadUpdate : AboutUiEvent
     data object CancelOrResetDownload : AboutUiEvent
@@ -70,5 +70,6 @@ sealed interface AboutUiEvent {
 sealed interface AboutUiEffect {
     data class ShowToast(val message: String) : AboutUiEffect
     data object OpenUnknownSourcesSettings : AboutUiEffect
+    data class InstallFailed(val reason: String) : AboutUiEffect
     data class OpenBrowser(val url: String) : AboutUiEffect
 }

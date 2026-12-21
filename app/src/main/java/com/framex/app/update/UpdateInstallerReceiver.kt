@@ -27,7 +27,6 @@ class UpdateInstallerReceiver : BroadcastReceiver() {
                 UpdateInstallerBus.postResult(InstallResult.Success)
             }
             PackageInstaller.STATUS_FAILURE_CONFLICT,
-            PackageInstaller.STATUS_FAILURE_STORAGE,
             PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> {
                 UpdateInstallerBus.postResult(
                     InstallResult.SignatureMismatch(
@@ -47,6 +46,7 @@ class UpdateInstallerReceiver : BroadcastReceiver() {
                     context.startActivity(confirmIntent)
                 }
             }
+            PackageInstaller.STATUS_FAILURE_ABORTED -> UpdateInstallerBus.postResult(InstallResult.Aborted)
             else -> {
                 UpdateInstallerBus.postResult(
                     InstallResult.Failed(statusMessage ?: "Installation failed (status $status)")

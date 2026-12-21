@@ -14,6 +14,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.framex.app.R
 import com.framex.app.ui.screens.gamefeatures.GameFeaturesRoute
 import com.framex.app.update.DownloadState
 
@@ -37,6 +38,11 @@ fun AboutRoute(
                 is AboutUiEffect.OpenUnknownSourcesSettings -> {
                     viewModel.openUnknownAppSourcesSettings()
                 }
+                is AboutUiEffect.InstallFailed -> Toast.makeText(
+                    context,
+                    context.getString(R.string.update_install_failed, effect.reason),
+                    Toast.LENGTH_LONG
+                ).show()
                 is AboutUiEffect.OpenBrowser -> {
                     runCatching {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(effect.url)).apply {

@@ -10,8 +10,9 @@ import com.framex.app.privilege.DeviceCapabilityProbe
 import com.framex.app.repository.CrashLogRepository
 import com.framex.app.repository.SettingsRepository
 import com.framex.app.update.AppUpdateInfo
-import com.framex.app.update.InstallResult
-import com.framex.app.update.UpdateInstaller
+import com.framex.app.update.DownloadState
+import com.framex.app.update.UpdateCoordinator
+import com.framex.app.update.UpdateInstallEffect
 import com.framex.app.update.UpdateRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -20,11 +21,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
 
@@ -85,7 +86,7 @@ class AboutViewModel @Inject constructor(
     private val crashLogRepository: CrashLogRepository,
     private val deviceDiagnosticManager: DeviceDiagnosticManager,
     private val updateRepository: UpdateRepository,
-    private val updateInstaller: UpdateInstaller,
+    private val updateCoordinator: UpdateCoordinator,
     private val gamingModeEngine: GamingModeEngine,
     private val capabilityProbe: DeviceCapabilityProbe
 ) : ViewModel() {
@@ -93,8 +94,7 @@ class AboutViewModel @Inject constructor(
     private val _effectChannel = Channel<AboutUiEffect>(Channel.BUFFERED)
     val effect = _effectChannel.receiveAsFlow()
 
-    fun canInstallPackages(): Boolean = updateInstaller.canInstallPackages()
-    fun openUnknownAppSourcesSettings() = updateInstaller.openUnknownAppSourcesSettings()
+    fun openUnknownAppSourcesSettings() = updateCoordinator.openUnknownAppSourcesSettings()
 
     private val _versionName = MutableStateFlow(BuildConfig.VERSION_NAME)
     private val _versionCode = MutableStateFlow(BuildConfig.VERSION_CODE.toLong())
@@ -103,10 +103,7 @@ class AboutViewModel @Inject constructor(
     private val _isCheckingUpdate = MutableStateFlow(false)
     private val _statusMessage = MutableStateFlow<String?>(null)
     private val _updateInfoState = MutableStateFlow<AppUpdateInfo?>(null)
-    private val _signatureErrorMessage = MutableStateFlow<String?>(null)
     private val _hasCrashLog = MutableStateFlow(false)
-    private val _pendingInstallApk = MutableStateFlow<File?>(null)
-    private val _waitingForInstallPermission = MutableStateFlow(false)
     private val _capableCommandIds = MutableStateFlow<Set<String>>(emptySet())
     private val _isRescanningDevice = MutableStateFlow(false)
 
@@ -153,18 +150,18 @@ class AboutViewModel @Inject constructor(
 
     private val updateActionStream = combine(
         combine(_isCheckingUpdate, _statusMessage) { c, m -> Pair(c, m) },
-        combine(_updateInfoState, _signatureErrorMessage) { u, s -> Pair(u, s) },
+        _updateInfoState,
         _hasCrashLog,
-        combine(_pendingInstallApk, _waitingForInstallPermission) { p, w -> Pair(p, w) }
-    ) { (isChecking, statusMsg), (updateInfo, sigError), crashLog, (pendingApk, waitingInstall) ->
+        updateCoordinator.state
+    ) { (isChecking, statusMsg), updateInfo, crashLog, install ->
         UpdateActionSnapshot(
             isChecking = isChecking,
             statusMsg = statusMsg,
             updateInfo = updateInfo,
-            signatureError = sigError,
+            signatureError = install.signatureError,
             hasCrashLog = crashLog,
-            pendingApk = pendingApk,
-            waitingForInstall = waitingInstall
+            pendingApk = install.pendingApk,
+            waitingForInstall = install.waitingForPermission
         )
     }
 
@@ -211,7 +208,42 @@ class AboutViewModel @Inject constructor(
     init {
         loadPackageAndCrashInfo()
         observeToastEvents()
+        observeInstallEffects()
+        observeSignatureError()
         refreshCapableCommandIds()
+    }
+
+    /** A finished download is installed again directly; its state would not change to re-trigger. */
+    private fun resumeOrDownloadUpdate() {
+        val info = _updateInfoState.value ?: return
+        val done = updateRepository.downloadState.value as? DownloadState.Completed
+        if (done != null) {
+            viewModelScope.launch { updateCoordinator.install(done.apkFile) }
+        } else {
+            updateRepository.requestDownloadOrResume(info)
+        }
+    }
+
+    /** A rejected install replaces the update prompt, so the prompt must not stay underneath. */
+    private fun observeSignatureError() {
+        viewModelScope.launch {
+            updateCoordinator.state.map { it.signatureError }.filterNotNull().collect {
+                _updateInfoState.value = null
+            }
+        }
+    }
+
+    private fun observeInstallEffects() {
+        viewModelScope.launch {
+            updateCoordinator.effects.collect { effect ->
+                _effectChannel.send(
+                    when (effect) {
+                        UpdateInstallEffect.OpenUnknownSources -> AboutUiEffect.OpenUnknownSourcesSettings
+                        is UpdateInstallEffect.Failed -> AboutUiEffect.InstallFailed(effect.reason)
+                    }
+                )
+            }
+        }
     }
 
     private fun observeToastEvents() {
@@ -253,18 +285,18 @@ class AboutViewModel @Inject constructor(
             AboutUiEvent.RescanDevice -> rescanDevice()
             AboutUiEvent.CheckForUpdates -> performUpdateCheck()
             is AboutUiEvent.SetUpdateInfo -> _updateInfoState.value = event.info
-            is AboutUiEvent.SetSignatureError -> _signatureErrorMessage.value = event.message
-            is AboutUiEvent.InstallDownloadedApk -> installDownloadedApk(event.apkFile)
-            AboutUiEvent.ResumeOrDownloadUpdate -> {
-                val info = _updateInfoState.value
-                if (info != null) {
-                    updateRepository.requestDownloadOrResume(info)
-                }
+            AboutUiEvent.DismissSignatureError -> updateCoordinator.dismissSignatureError()
+            is AboutUiEvent.InstallDownloadedApk -> viewModelScope.launch { updateCoordinator.install(event.apkFile) }
+            AboutUiEvent.ResumeOrDownloadUpdate -> resumeOrDownloadUpdate()
+            AboutUiEvent.CancelOrResetDownload -> {
+                updateRepository.resetDownloadState()
+                updateCoordinator.reset()
             }
-            AboutUiEvent.CancelOrResetDownload -> updateRepository.resetDownloadState()
-            AboutUiEvent.HandleSignatureMismatchUninstall -> handleSignatureMismatch()
+            AboutUiEvent.HandleSignatureMismatchUninstall -> viewModelScope.launch {
+                updateCoordinator.uninstallToFixSignature(_updateInfoState.value) { _updateInfoState.value = null }
+            }
             AboutUiEvent.OnResumeCheckInstallPermission -> {
-                checkPendingInstallOnResume()
+                viewModelScope.launch { updateCoordinator.onScreenResumed() }
                 checkCrashLog()
             }
             AboutUiEvent.ShareCrashLog -> crashLogRepository.shareCrashLog()
@@ -308,44 +340,6 @@ class AboutViewModel @Inject constructor(
                 }
             }.onFailure { err ->
                 _statusMessage.value = err.localizedMessage ?: "Check failed"
-            }
-        }
-    }
-
-    private fun installDownloadedApk(apkFile: File) {
-        _pendingInstallApk.value = apkFile
-        viewModelScope.launch {
-            updateInstaller.installApk(apkFile) { installResult ->
-                when (installResult) {
-                    is InstallResult.PermissionRequired -> {
-                        _waitingForInstallPermission.value = true
-                        _effectChannel.trySend(AboutUiEffect.OpenUnknownSourcesSettings)
-                    }
-                    is InstallResult.SignatureMismatch -> {
-                        _signatureErrorMessage.value = installResult.errorMessage
-                        _updateInfoState.value = null
-                    }
-                    else -> Unit
-                }
-            }
-        }
-    }
-
-    private fun checkPendingInstallOnResume() {
-        val apkFile = _pendingInstallApk.value
-        if (_waitingForInstallPermission.value && apkFile != null && updateInstaller.canInstallPackages()) {
-            _waitingForInstallPermission.value = false
-            installDownloadedApk(apkFile)
-        }
-    }
-
-    private fun handleSignatureMismatch() {
-        viewModelScope.launch {
-            val targetVer = _updateInfoState.value?.versionName ?: BuildConfig.VERSION_NAME
-            val apkFile = updateRepository.getCachedApkIfValid(targetVer, _updateInfoState.value?.sha256)
-            updateInstaller.handleSignatureMismatch(apkFile, targetVer) {
-                _signatureErrorMessage.value = null
-                _updateInfoState.value = null
             }
         }
     }

@@ -581,4 +581,5 @@
     <string name="perf_suspended_unavailable">現在アプリを復元できません。</string>
     <string name="gaming_err_record_failed">復元データを保存できませんでした。何も変更していません。</string>
     <string name="gaming_err_deactivate_failed">無効化が予期せず失敗しました。タップして再試行してください。</string>
+    <string name="update_install_failed">アップデートをインストールできませんでした: %1$s</string>
 </resources>

@@ -581,4 +581,5 @@
     <string name="perf_suspended_unavailable">अभी ऐप्स रिस्टोर नहीं हो सकते।</string>
     <string name="gaming_err_record_failed">रिकवरी डेटा सहेजा नहीं जा सका। कुछ भी नहीं बदला गया।</string>
     <string name="gaming_err_deactivate_failed">निष्क्रिय करना अप्रत्याशित रूप से विफल रहा। दोबारा कोशिश के लिए टैप करें।</string>
+    <string name="update_install_failed">अपडेट इंस्टॉल नहीं हो सका: %1$s</string>
 </resources>

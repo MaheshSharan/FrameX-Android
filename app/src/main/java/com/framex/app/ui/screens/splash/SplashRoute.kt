@@ -1,15 +1,18 @@
 package com.framex.app.ui.screens.splash
 
+import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.framex.app.R
 import com.framex.app.update.DownloadState
 
 @Composable
@@ -21,6 +24,7 @@ fun SplashRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.onEvent(SplashUiEvent.StartInitialization)
@@ -31,9 +35,12 @@ fun SplashRoute(
             when (effect) {
                 SplashUiEffect.NavigateToDashboard -> onNavigateToDashboard()
                 SplashUiEffect.NavigateToOnboarding -> onNavigateToOnboarding()
-                SplashUiEffect.OpenUnknownSourcesSettings -> {
-                    viewModel.updateInstaller.openUnknownAppSourcesSettings()
-                }
+                SplashUiEffect.OpenUnknownSourcesSettings -> viewModel.openUnknownAppSourcesSettings()
+                is SplashUiEffect.InstallFailed -> Toast.makeText(
+                    context,
+                    context.getString(R.string.update_install_failed, effect.reason),
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
     }

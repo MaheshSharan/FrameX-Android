@@ -581,4 +581,5 @@
     <string name="perf_suspended_unavailable">Aplikasi tidak dapat dipulihkan saat ini.</string>
     <string name="gaming_err_record_failed">Data pemulihan tidak dapat disimpan. Tidak ada yang diubah.</string>
     <string name="gaming_err_deactivate_failed">Penonaktifan gagal secara tak terduga. Ketuk untuk mencoba lagi.</string>
+    <string name="update_install_failed">Pembaruan tidak dapat dipasang: %1$s</string>
 </resources>

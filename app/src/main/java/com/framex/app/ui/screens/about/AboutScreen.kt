@@ -185,7 +185,7 @@ private fun AboutScreenDialogs(
                 onEvent(AboutUiEvent.HandleSignatureMismatchUninstall)
             },
             onDismiss = {
-                onEvent(AboutUiEvent.SetSignatureError(null))
+                onEvent(AboutUiEvent.DismissSignatureError)
             }
         )
     }

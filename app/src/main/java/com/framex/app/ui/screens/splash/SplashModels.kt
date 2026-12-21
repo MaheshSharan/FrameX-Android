@@ -38,4 +38,5 @@ sealed interface SplashUiEffect {
     data object NavigateToOnboarding : SplashUiEffect
     data object NavigateToDashboard : SplashUiEffect
     data object OpenUnknownSourcesSettings : SplashUiEffect
+    data class InstallFailed(val reason: String) : SplashUiEffect
 }

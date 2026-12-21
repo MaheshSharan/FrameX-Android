@@ -581,4 +581,5 @@
     <string name="perf_suspended_unavailable">Сейчас не удаётся восстановить приложения.</string>
     <string name="gaming_err_record_failed">Не удалось сохранить данные восстановления. Ничего не изменено.</string>
     <string name="gaming_err_deactivate_failed">Деактивация неожиданно не удалась. Нажмите, чтобы повторить.</string>
+    <string name="update_install_failed">Не удалось установить обновление: %1$s</string>
 </resources>

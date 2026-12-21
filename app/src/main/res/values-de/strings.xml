@@ -581,4 +581,5 @@
     <string name="perf_suspended_unavailable">Apps können gerade nicht wiederhergestellt werden.</string>
     <string name="gaming_err_record_failed">Wiederherstellungsdaten konnten nicht gespeichert werden. Es wurde nichts geändert.</string>
     <string name="gaming_err_deactivate_failed">Deaktivierung unerwartet fehlgeschlagen. Zum Wiederholen tippen.</string>
+    <string name="update_install_failed">Das Update konnte nicht installiert werden: %1$s</string>
 </resources>

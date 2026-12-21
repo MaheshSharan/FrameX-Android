@@ -580,4 +580,5 @@
     <string name="perf_suspended_unavailable">Could not restore apps right now.</string>
     <string name="gaming_err_record_failed">Could not save recovery data. Nothing was changed.</string>
     <string name="gaming_err_deactivate_failed">Deactivation failed unexpectedly. Tap to retry.</string>
+    <string name="update_install_failed">Update could not be installed: %1$s</string>
 </resources>
