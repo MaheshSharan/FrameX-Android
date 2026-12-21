@@ -4,6 +4,7 @@
 
 ### Fixed
 - **Automatic Gaming Mode stopped while you were still playing.** Switching to the keyboard, a notification shade or another window no longer ends the session; it stops only once the game has actually left the screen. Closes #160.
+- **Automatic Gaming Mode sometimes never turned off.** It kept running after you left the game when Android reconnected the detection service, and on vivo OriginOS it missed leaving the game altogether. It now ends 10 seconds after the game leaves the screen.
 - **FPS reading on devices without a usable frame-timing source.** The ring-buffer fallback is hardened: it latches after repeated misses, ignores stale entries and handles midnight rollover. Refs #153.
 - **Suspended apps that stayed suspended.** Unsuspending is now checked against Android's own state, and the recovery record is saved before any change is made. Refs #156, #159.
 - **Do Not Disturb, calls and running apps.** Your previous Do Not Disturb setting is restored, call notifications stay allowed, and Boost RAM only closes apps that are running and not protected.
@@ -11,14 +12,22 @@
 - **Privilege connection.** Shizuku and Root detection no longer restart each other, and the in-app ping is tried first.
 - **Software update.** Install failures are shown instead of being silent, a partly downloaded file is never offered, and the same install flow is used from Splash and About.
 - **Session log export** no longer touches the log being recorded, and the device name shows consistently.
-- **Untranslated text.** Dialogs, Performance screen text, update messages, capability badges and the setup guide now follow your language in all 11 supported languages.
+- **Untranslated text.** Dialogs, Performance screen text, Session Studio labels, durations, update messages, capability badges and the setup guide now follow your language in all 11 supported languages.
+- **Frame Time with no game running** shows no reading instead of a misleading value from a still screen.
+- **Do Not Disturb is never loosened.** If yours is already stricter than priority-only, Gaming Mode leaves it as it is.
+- **Apps Android refuses to suspend** (some vivo system apps) are remembered and skipped in later sessions.
+- **Session log success rate** counts only succeeded and failed entries.
 
 ### Added
 - **Suspended apps recovery.** The Performance screen lists apps FrameX suspended and offers a single button to restore them all, also after a crash or restart.
+- **Recent sessions.** Optional and off by default (About > Recent sessions). Each game session keeps a timeline of the metrics you choose; the Dashboard shows the latest three, and each opens a detail screen with average FPS, performance and thermal figures and synchronized charts that can be shared as CSV.
+- **Share the session log as a file**, next to copying it.
 
 ### Changed
 - **Boost RAM** closes more running apps and compacts memory on rooted devices, while keeping your keyboard, phone, SMS, launcher and the active game.
 - **Usage Access permission removed.** FrameX no longer asks for it or declares it.
+- **The overlay no longer starts by itself after a reboot.** Turn on About > Startup > Start overlay after reboot to get the old behaviour.
+- **Game Launcher cards** show only the game; tap to configure.
 - **Privacy and permission documentation** now lists every permission FrameX actually uses.
 
 ## 1.6.1
