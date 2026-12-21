@@ -22,7 +22,8 @@ data class ResetOutcome(val success: Boolean, val usedLegacyFallback: Boolean)
 class GamingDeviceReset @Inject constructor(
     private val privilegeManager: PrivilegeManager,
     private val settingsRepository: SettingsRepository,
-    private val restorer: GamingCommandRestorer
+    private val restorer: GamingCommandRestorer,
+    private val suspendPipeline: GamingSuspendPipeline
 ) {
 
     suspend fun recoverThermalOverrideIfNeeded(): Boolean {
@@ -90,13 +91,12 @@ class GamingDeviceReset @Inject constructor(
         return ResetOutcome(success = success, usedLegacyFallback = !hasBaseline)
     }
 
+    /** Restores tracked apps and keeps any that are still suspended so a retry can find them. */
     private suspend fun unsuspendAllTrackedPackages() {
         val packages = settingsRepository.getGamingAffectedPackages()
-        if (packages.isNotEmpty()) {
-            FrameXLog.i("Resetting suspended packages: ${packages.size} apps", tag = TAG)
-            privilegeManager.suspendPackages(packages.toList(), false)
-            settingsRepository.setGamingAffectedPackages(emptySet())
-        }
+        if (packages.isEmpty()) return
+        FrameXLog.i("Resetting suspended packages: ${packages.size} apps", tag = TAG)
+        settingsRepository.setGamingAffectedPackages(suspendPipeline.unsuspend(packages))
     }
 
     private suspend fun executeCommandList(commands: List<String>): Boolean {

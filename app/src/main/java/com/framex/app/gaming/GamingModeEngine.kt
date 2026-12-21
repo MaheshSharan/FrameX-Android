@@ -63,6 +63,8 @@ class GamingModeEngine @Inject constructor(
     private val gamingDeviceReset: GamingDeviceReset,
     private val settingsRepository: SettingsRepository,
     private val candidateResolver: SuspendCandidateResolver,
+    private val suspendPipeline: GamingSuspendPipeline,
+    private val suspendedApps: SuspendedAppsScanner,
     private val executionLedger: ExecutionLedger,
     private val ledgerExecutor: LedgerExecutor,
     private val auditLog: SystemAuditLogRepository
@@ -103,6 +105,9 @@ class GamingModeEngine @Inject constructor(
         }.getOrNull()?.takeIf { it.isNotEmpty() } ?: fallback
     }
 
+    /** Runs [block] while no activation or deactivation is in progress. */
+    suspend fun <T> runExclusive(block: suspend () -> T): T = engineMutex.withLock { block() }
+
     fun getInstalledUserApps(): List<AppInfo> = candidateResolver.userApps(context)
 
     /** User-facing system apps, the group the OEM (Deep Freeze) toggle controls. */
@@ -137,7 +142,7 @@ class GamingModeEngine @Inject constructor(
             val result = privilegeManager.suspendPackages(listOf(pkg), suspended = true)
             result != null && pkg !in result.failedPackages
         } else {
-            GamingSuspendPipeline.unsuspend(privilegeManager, setOf(pkg)).isEmpty()
+            suspendPipeline.unsuspend(setOf(pkg)).isEmpty()
         }
         // The app is suspended afterwards after a successful suspend or a failed restore, and
         // only then does it stay in the recovery record.
@@ -315,7 +320,14 @@ class GamingModeEngine @Inject constructor(
 
         val result = privilegeManager.suspendPackages(candidates, suspended = true)
         val failed = result?.failedPackages?.toSet() ?: emptySet()
-        val verified = if (result != null) candidates.filter { it !in failed }.toSet() else emptySet()
+        val reported = if (result != null) candidates.filter { it !in failed }.toSet() else emptySet()
+        // A lost or failed report line must not drop an app that Android now holds suspended,
+        // or nothing would ever restore it. A fully reported batch needs no second look.
+        val held = if (result == null || failed.isNotEmpty()) {
+            reported + suspendedApps.suspendedPackages().orEmpty().intersect(candidates.toSet())
+        } else {
+            reported
+        }
         if (result == null) {
             FrameXLog.w("Suspend returned no result: backend not connected or call dropped", tag = TAG)
             auditLog.addLog("APPS: Suspend failed", "Backend not connected or call dropped", LogStatus.FAILED)
@@ -326,9 +338,9 @@ class GamingModeEngine @Inject constructor(
             "Suspend finished: requested=${candidates.size} ok=${result?.successCount ?: 0} failed=${failed.size}",
             tag = TAG
         )
-        settingsRepository.setGamingAffectedPackages(verified)
-        _suspendedPackages.value = verified
-        recordSuspendedLedger(verified.size)
+        settingsRepository.setGamingAffectedPackages(held)
+        _suspendedPackages.value = held
+        recordSuspendedLedger(held.size)
     }
 
     /** One audit entry naming every eligible app that stays running and why. */
@@ -434,7 +446,7 @@ class GamingModeEngine @Inject constructor(
         var remaining = emptySet<String>()
         if (toUnsuspend.isNotEmpty()) {
             val t = System.nanoTime()
-            remaining = GamingSuspendPipeline.unsuspend(privilegeManager, toUnsuspend)
+            remaining = suspendPipeline.unsuspend(toUnsuspend)
             timer.log("unsuspend ${toUnsuspend.size} pkgs", t)
             settingsRepository.setGamingAffectedPackages(remaining)
         }
