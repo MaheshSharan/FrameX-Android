@@ -30,6 +30,7 @@ class GamingCommandExecutor @Inject constructor(
      * single optimization failing must never take down the whole gaming-mode session).
      */
     suspend fun activate(context: ResolveContext): ActivationOutcome {
+        capabilities.awaitFirstProbe()
         val plan = plan()
         FrameXLog.i(
             "activate(): enabled=${plan.enabled.map { it.id }} disabled=${
@@ -132,7 +133,8 @@ class GamingCommandExecutor @Inject constructor(
 }
 
 /**
- * [baselinesCaptured] false means an infrastructure failure (baselines could not be read) —
+ * [baselinesCaptured] false means an infrastructure failure (baselines could not be read or
+ * saved) —
  * nothing was written and the session must not proceed. When true, the session proceeds
  * regardless of [allCommandsApplied]; a command failing to apply is reported, not fatal, so one
  * broken optimization never blocks every other one or the whole gaming-mode session.

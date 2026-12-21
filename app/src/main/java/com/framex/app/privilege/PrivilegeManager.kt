@@ -6,11 +6,17 @@ import com.framex.app.utils.FrameXLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -75,7 +81,7 @@ class PrivilegeManager internal constructor(
     fun start() {
         scope.launch {
             settings.awaitSettingsLoaded()
-            activate(settings.appPrefs.getPrivilegeMode())
+            switchLock.withLock { activate(settings.appPrefs.getPrivilegeMode()) }
         }
     }
 
@@ -140,7 +146,6 @@ class PrivilegeManager internal constructor(
 
     suspend fun requestAccess() {
         backendFor(_currentMode.value).requestAccess()
-        if (isReady.value) probeCapabilities()
     }
 
     suspend fun exec(command: String, timeoutMs: Long = PrivilegeBackend.DEFAULT_TIMEOUT_MS): PrivilegedOutcome {
@@ -181,12 +186,22 @@ class PrivilegeManager internal constructor(
     suspend fun setAppOpMode(packages: List<String>, opCode: Int, mode: Int): Int =
         backendFor(_currentMode.value).setAppOpMode(packages, opCode, mode)
 
-    private suspend fun probeCapabilities() {
-        val backend = backendFor(_currentMode.value)
-        _capabilities.value = runCatching { CapabilityProbe.run(backend) }
-            .onFailure { FrameXLog.w("Capability probe failed: ${it.message}") }
-            .getOrNull()
+    /** Probes [backend]; a probe that was cancelled by a mode change never writes its result. */
+    private suspend fun probeCapabilities(backend: PrivilegeBackend) {
+        val result = try {
+            CapabilityProbe.run(backend)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            FrameXLog.w("Capability probe failed: ${e.message}", e)
+            null
+        }
+        currentCoroutineContext().ensureActive()
+        _capabilities.value = result
     }
+
+    @Volatile
+    private var probeJob: Job? = null
 
     private fun activate(target: PrivilegeMode) {
         val previous = backendFor(_currentMode.value)
@@ -195,8 +210,12 @@ class PrivilegeManager internal constructor(
         _capabilities.value = null
         _currentMode.value = target
         next.start()
-        scope.launch {
-            next.state.collect { if (it is BackendState.Connected) { probeCapabilities(); return@collect } }
+        // One watcher at a time: it probes on every fresh connection of the active backend and
+        // is replaced when the mode changes, so old watchers never pile up.
+        probeJob?.cancel()
+        probeJob = scope.launch {
+            next.state.map { it is BackendState.Connected }.distinctUntilChanged().filter { it }
+                .collect { probeCapabilities(next) }
         }
     }
 

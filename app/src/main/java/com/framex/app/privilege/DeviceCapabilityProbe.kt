@@ -6,11 +6,13 @@ import com.framex.app.gaming.catalog.CommandEntry
 import com.framex.app.gaming.catalog.CommandTarget
 import com.framex.app.gaming.catalog.GamingCommandCatalog
 import com.framex.app.gaming.catalog.ParallelShell
+import com.framex.app.repository.SettingsRepository
 import com.framex.app.utils.FrameXLog
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,6 +20,7 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Whether a catalog entry's key/path/service exists on this device, and whether it is writable. */
 data class CapabilityResult(
@@ -38,18 +41,30 @@ data class CapabilityResult(
  */
 @Singleton
 class DeviceCapabilityProbe @Inject constructor(
-    private val privilegeManager: PrivilegeManager
+    private val privilegeManager: PrivilegeManager,
+    private val settings: SettingsRepository
 ) : CapableLookup {
 
     private val cache = ConcurrentHashMap<String, CapabilityResult>()
     private val probeLock = Mutex()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val firstProbe = CompletableDeferred<Unit>()
 
     init {
         scope.launch {
             privilegeManager.isReady
                 .filter { it }
                 .collect { runProbe() }
+        }
+    }
+
+    /**
+     * Waits for the first probe pass to end. Until then every command reads as unsupported, so
+     * a session that starts right after the backend connects would skip all of them.
+     */
+    suspend fun awaitFirstProbe(timeoutMs: Long = FIRST_PROBE_WAIT_MS) {
+        if (withTimeoutOrNull(timeoutMs) { firstProbe.await() } == null) {
+            FrameXLog.w("First capability probe did not finish within ${timeoutMs}ms", tag = TAG)
         }
     }
 
@@ -63,9 +78,24 @@ class DeviceCapabilityProbe @Inject constructor(
 
     /** Re-scans every catalog entry. Call once per connect, or from a manual "Rescan Device" action. */
     suspend fun runProbe() = probeLock.withLock {
+        val ready = privilegeManager.isReady.value
+        try {
+            probeCatalog()
+        } finally {
+            if (ready) firstProbe.complete(Unit)
+        }
+    }
+
+    private suspend fun probeCatalog() {
         if (!privilegeManager.isReady.value) {
             FrameXLog.w("runProbe(): privilegeManager not ready, skipping", tag = TAG)
-            return@withLock
+            return
+        }
+        // The dry runs include `cmd thermalservice reset`, which would undo a live override. The
+        // persisted flag is set before a session changes anything, so it also covers activation.
+        if (settings.isGamingModeActive()) {
+            FrameXLog.w("runProbe(): Gaming Mode is active, keeping the cached result", tag = TAG)
+            return
         }
         val entries = GamingCommandCatalog.entries
         val probes = entries.map { oneLinerFor(it) }
@@ -83,7 +113,7 @@ class DeviceCapabilityProbe @Inject constructor(
                     "exit=${outcome.exitCode} output=${outcome.output.take(500)}; cache left unchanged (was ${cache.size} entries)",
                 tag = TAG
             )
-            return@withLock
+            return
         }
         val parsed = parseResults(outcome.output)
         FrameXLog.i("runProbe(): parsed ${parsed.size} of ${entries.size} results", tag = TAG)
@@ -160,6 +190,7 @@ class DeviceCapabilityProbe @Inject constructor(
         const val TAG = "DeviceCapabilityProbe"
         const val RESULT_PREFIX = "FXP|"
         const val PROBE_TIMEOUT_MS = 20_000L
+        const val FIRST_PROBE_WAIT_MS = PROBE_TIMEOUT_MS + 5_000L
 
         /** Read-only or idempotent-safe dry run per [CommandTarget.ServiceCommand.stableId]. */
         val DRY_RUN_COMMANDS: Map<String, String> = mapOf(
