@@ -372,7 +372,7 @@ private fun ChildStatusBox(
 ) {
     val contentDesc = when (status) {
         OpStatus.APPLIED -> stringResource(R.string.perf_op_applied)
-        OpStatus.FAILED -> stringResource(R.string.perf_op_failed)
+        OpStatus.FAILED -> stringResource(R.string.perf_op_failed_short)
         OpStatus.SKIPPED -> stringResource(R.string.perf_op_skipped)
     }
     val boxModifier = when (status) {

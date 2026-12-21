@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">Restauration de l\'état du système…</string>
     <string name="perf_charge_calibrating">Calibrage…</string>
     <string name="perf_show_less">Afficher moins</string>
-    <string name="perf_show_all">Tout afficher (%1$d applications)</string>
     <string name="perf_session_no_telemetry">Aucune télémétrie de sous-système active pour cette session</string>
     <string name="perf_session_collapse_all">Tout réduire</string>
     <string name="perf_session_expand_all">Tout développer</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">FrameX est à jour (v%1$s)</string>
     <string name="about_check_failed">Échec de la vérification</string>
     <string name="perf_session_active_title">Mode Jeu actif</string>
-    <string name="perf_banner_boosted">Boost terminé ! %1$d Mo libérés, %2$d applications fermées</string>
     <string name="perf_banner_latency_ok">Test de latence terminé : %1$d ms</string>
     <string name="perf_banner_latency_failed">Échec du test de latence : réseau inaccessible</string>
     <string name="perf_banner_reset_generic">Les valeurs d\'origine n\'ont pas pu être restaurées précisément ; une réinitialisation générique a été appliquée</string>
@@ -706,4 +704,15 @@
     <string name="cap_expl_selinux_shizuku">Restreint par la politique SELinux d\'Android. Activez Shizuku pour un accès privilégié.</string>
     <string name="cap_expl_selinux">Bloqué par la politique SELinux du noyau sur un firmware non rooté.</string>
     <string name="cap_expl_unsupported">Ce capteur n\'est pas exposé par le HAL constructeur ou le noyau de votre appareil.</string>
+    <plurals name="perf_show_all">
+        <item quantity="one">Tout afficher (%1$d application)</item>
+        <item quantity="many">Tout afficher (%1$d applications)</item>
+        <item quantity="other">Tout afficher (%1$d applications)</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="one">Boost terminé ! %1$d Mo libérés, %2$d application fermée</item>
+        <item quantity="many">Boost terminé ! %1$d Mo libérés, %2$d applications fermées</item>
+        <item quantity="other">Boost terminé ! %1$d Mo libérés, %2$d applications fermées</item>
+    </plurals>
+    <string name="perf_op_failed_short">Échec</string>
 </resources>

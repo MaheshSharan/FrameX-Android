@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">正在恢复系统状态…</string>
     <string name="perf_charge_calibrating">校准中…</string>
     <string name="perf_show_less">收起</string>
-    <string name="perf_show_all">显示全部（%1$d 个应用）</string>
     <string name="perf_session_no_telemetry">本次会话没有活动的子系统遥测</string>
     <string name="perf_session_collapse_all">全部收起</string>
     <string name="perf_session_expand_all">全部展开</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">FrameX 已是最新版本（v%1$s）</string>
     <string name="about_check_failed">检查失败</string>
     <string name="perf_session_active_title">游戏模式已启用</string>
-    <string name="perf_banner_boosted">已加速！释放 %1$d MB，关闭 %2$d 个应用</string>
     <string name="perf_banner_latency_ok">延迟检测完成：%1$d ms</string>
     <string name="perf_banner_latency_failed">延迟检测失败：网络不可达</string>
     <string name="perf_banner_reset_generic">无法精确恢复原始值，已改为应用通用重置</string>
@@ -706,4 +704,11 @@
     <string name="cap_expl_selinux_shizuku">受 Android SELinux 策略限制。请启用 Shizuku 以获得特权访问。</string>
     <string name="cap_expl_selinux">在未 root 的固件上被内核 SELinux 策略阻止。</string>
     <string name="cap_expl_unsupported">你的设备厂商 HAL 或内核未提供此传感器。</string>
+    <plurals name="perf_show_all">
+        <item quantity="other">显示全部（%1$d 个应用）</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="other">已加速！释放 %1$d MB，关闭 %2$d 个应用</item>
+    </plurals>
+    <string name="perf_op_failed_short">失败</string>
 </resources>

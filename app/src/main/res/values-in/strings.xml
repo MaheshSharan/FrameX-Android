@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">Memulihkan keadaan sistem…</string>
     <string name="perf_charge_calibrating">Mengkalibrasi…</string>
     <string name="perf_show_less">Tampilkan lebih sedikit</string>
-    <string name="perf_show_all">Tampilkan semua (%1$d aplikasi)</string>
     <string name="perf_session_no_telemetry">Tidak ada telemetri subsistem aktif untuk sesi ini</string>
     <string name="perf_session_collapse_all">Ciutkan semua</string>
     <string name="perf_session_expand_all">Luaskan semua</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">FrameX sudah terbaru (v%1$s)</string>
     <string name="about_check_failed">Pemeriksaan gagal</string>
     <string name="perf_session_active_title">Mode Gaming aktif</string>
-    <string name="perf_banner_boosted">Berhasil! %1$d MB dibebaskan, %2$d aplikasi ditutup</string>
     <string name="perf_banner_latency_ok">Pemeriksaan latensi selesai: %1$d ms</string>
     <string name="perf_banner_latency_failed">Pemeriksaan latensi gagal: jaringan tidak terjangkau</string>
     <string name="perf_banner_reset_generic">Nilai asli tidak dapat dipulihkan dengan tepat; reset umum diterapkan</string>
@@ -706,4 +704,11 @@
     <string name="cap_expl_selinux_shizuku">Dibatasi kebijakan SELinux Android. Aktifkan Shizuku untuk akses istimewa.</string>
     <string name="cap_expl_selinux">Diblokir kebijakan SELinux kernel pada firmware tanpa root.</string>
     <string name="cap_expl_unsupported">Sensor ini tidak diekspos oleh HAL vendor atau kernel perangkat Anda.</string>
+    <plurals name="perf_show_all">
+        <item quantity="other">Tampilkan semua (%1$d aplikasi)</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="other">Berhasil! %1$d MB dibebaskan, %2$d aplikasi ditutup</item>
+    </plurals>
+    <string name="perf_op_failed_short">Gagal</string>
 </resources>

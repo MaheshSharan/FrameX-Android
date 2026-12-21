@@ -1,5 +1,6 @@
 package com.framex.app.shizuku
 
+import com.framex.app.utils.FrameXLog
 import android.content.pm.PackageManager
 import com.framex.app.BuildConfig
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -298,60 +299,60 @@ class ShizukuManager @Inject constructor(
         // the binder death signal never arrives, leaving _isShizukuAvailable=true with a dead binder.
         // pingBinder() is the only reliable way to catch this case before we attempt binding.
         if (!runCatching { Shizuku.pingBinder() }.getOrDefault(false)) {
-            com.framex.app.utils.FrameXLog.w("Shizuku daemon dead (OS-level kill detected via pingBinder). Halting reconnect.")
+            FrameXLog.w("Shizuku daemon dead (OS-level kill detected via pingBinder). Halting reconnect.")
             _isShizukuAvailable.value = false
             _hasPermission.value = false
-            commandRunner = null
-            isConnecting = false
-            pendingConnection?.complete(null)
-            pendingConnection = null
+            abandonConnection()
             return
         }
 
         isConnecting = true
-        val deferred = CompletableDeferred<ICommandRunner?>()
-        pendingConnection = deferred
+        pendingConnection = CompletableDeferred()
+        FrameXLog.w("connectUserService: attempting bindUserService")
 
-        com.framex.app.utils.FrameXLog.w("connectUserService: attempting bindUserService")
-
-        val args = userServiceArgs()
-
-        val connection = object : android.content.ServiceConnection {
-            override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
-                if (userServiceConnection !== this) return
-                com.framex.app.utils.FrameXLog.w("connectUserService: onServiceConnected")
-                runCatching {
-                    service?.linkToDeath({
-                        com.framex.app.utils.FrameXLog.w("CommandRunner IBinder died via DeathRecipient")
-                        commandRunner = null
-                        isConnecting = false
-                        refreshState()
-                    }, 0)
-                }
-                val runner = ICommandRunner.Stub.asInterface(service)
-                commandRunner = runner
-                isConnecting = false
-                pendingConnection?.complete(runner)
-                pendingConnection = null
-            }
-            override fun onServiceDisconnected(name: ComponentName?) {
-                if (userServiceConnection !== this) return
-                com.framex.app.utils.FrameXLog.w("connectUserService: onServiceDisconnected")
-                commandRunner = null
-                isConnecting = false
-                pendingConnection?.complete(null)
-                pendingConnection = null
-            }
-        }
+        val connection = newRunnerConnection()
         userServiceConnection = connection
         try {
-            Shizuku.bindUserService(args, connection)
+            Shizuku.bindUserService(userServiceArgs(), connection)
         } catch (e: Exception) {
-            com.framex.app.utils.FrameXLog.e("bindUserService failed", e)
-            isConnecting = false
+            FrameXLog.e("bindUserService failed", e)
             _isShizukuAvailable.value = false
-            pendingConnection?.complete(null)
+            abandonConnection()
+        }
+    }
+
+    /** Drops the runner and resolves anyone waiting on the connection with no runner. */
+    private fun abandonConnection() {
+        commandRunner = null
+        isConnecting = false
+        pendingConnection?.complete(null)
+        pendingConnection = null
+    }
+
+    /** A connection whose callbacks are ignored once a newer one has replaced it. */
+    private fun newRunnerConnection() = object : android.content.ServiceConnection {
+        override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
+            if (userServiceConnection !== this) return
+            FrameXLog.w("connectUserService: onServiceConnected")
+            runCatching {
+                service?.linkToDeath({
+                    FrameXLog.w("CommandRunner IBinder died via DeathRecipient")
+                    commandRunner = null
+                    isConnecting = false
+                    refreshState()
+                }, 0)
+            }
+            val runner = ICommandRunner.Stub.asInterface(service)
+            commandRunner = runner
+            isConnecting = false
+            pendingConnection?.complete(runner)
             pendingConnection = null
+        }
+
+        override fun onServiceDisconnected(name: ComponentName?) {
+            if (userServiceConnection !== this) return
+            FrameXLog.w("connectUserService: onServiceDisconnected")
+            abandonConnection()
         }
     }
 

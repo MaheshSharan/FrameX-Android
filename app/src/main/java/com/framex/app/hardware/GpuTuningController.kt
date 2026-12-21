@@ -13,6 +13,7 @@ class GpuTuningController @Inject constructor(
     private val privilegeManager: PrivilegeManager
 ) {
     companion object {
+        private const val HZ_PER_KHZ = 1000L
         private val GOVERNOR_NAME = Regex("[A-Za-z0-9_.-]{1,32}")
         private const val BATCH_GPU_SCRIPT =
             "if [ -d /sys/class/kgsl/kgsl-3d0 ]; then " +
@@ -69,82 +70,37 @@ class GpuTuningController @Inject constructor(
         }
     }
 
-    private fun parseKgsl(lines: List<String>): GpuTuningState {
-        var curFreq = 0L
-        var maxFreq = 0L
-        var minFreq = 0L
-        var availFreqs = emptyList<Long>()
-        var curGov = ""
-        var availGovs = emptyList<String>()
+    /** Adreno reports the minimum in MHz, unlike the other frequencies, which are in Hz. */
+    private fun parseKgsl(lines: List<String>): GpuTuningState =
+        parseGpuState(lines, model = "Qualcomm Adreno", readModelLine = false) { it * 1000 }
 
-        for (line in lines) {
-            when {
-                line.startsWith("cur:") -> curFreq = (line.substringAfter("cur:").trim().toLongOrNull() ?: 0L) / 1000
-                line.startsWith("max:") -> maxFreq = (line.substringAfter("max:").trim().toLongOrNull() ?: 0L) / 1000
-                line.startsWith("min:") -> minFreq = (line.substringAfter("min:").trim().toLongOrNull() ?: 0L) * 1000
-                line.startsWith("avail_freq:") -> {
-                    availFreqs = line.substringAfter("avail_freq:").trim()
-                        .split(" ", "\t").mapNotNull { it.trim().toLongOrNull() }.map { it / 1000 }.sorted()
-                }
-                line.startsWith("gov:") -> curGov = line.substringAfter("gov:").trim()
-                line.startsWith("avail_gov:") -> {
-                    availGovs = line.substringAfter("avail_gov:").trim()
-                        .split(" ", "\t").map { it.trim() }.filter { it.isNotBlank() }
-                }
-            }
-        }
+    private fun parseMali(lines: List<String>): GpuTuningState =
+        parseGpuState(lines, model = "ARM Mali GPU", readModelLine = true) { it / 1000 }
 
+    /**
+     * Both drivers print the same `key:value` rows. Frequencies arrive in Hz and are exposed in
+     * kHz; [minToKHz] converts the minimum, whose unit differs per driver.
+     */
+    private fun parseGpuState(
+        lines: List<String>,
+        model: String,
+        readModelLine: Boolean,
+        minToKHz: (Long) -> Long
+    ): GpuTuningState {
+        fun value(key: String) = lines.firstOrNull { it.startsWith("$key:") }?.substringAfter(':')?.trim()
+        fun hzAsKHz(key: String) = (value(key)?.toLongOrNull() ?: 0L) / HZ_PER_KHZ
+        fun words(key: String) = value(key)?.split(" ", "\t").orEmpty().map { it.trim() }.filter { it.isNotEmpty() }
+
+        val reportedModel = if (readModelLine) value("model")?.takeIf { it.isNotEmpty() } else null
         return GpuTuningState(
-            model = "Qualcomm Adreno",
+            model = reportedModel ?: model,
             isSupported = true,
-            curFreqKHz = curFreq,
-            minFreqKHz = minFreq,
-            maxFreqKHz = maxFreq,
-            availableFrequenciesKHz = availFreqs,
-            availableGovernors = availGovs,
-            currentGovernor = curGov
-        )
-    }
-
-    private fun parseMali(lines: List<String>): GpuTuningState {
-        var model = "ARM Mali GPU"
-        var curFreq = 0L
-        var maxFreq = 0L
-        var minFreq = 0L
-        var availFreqs = emptyList<Long>()
-        var curGov = ""
-        var availGovs = emptyList<String>()
-
-        for (line in lines) {
-            when {
-                line.startsWith("model:") -> {
-                    val m = line.substringAfter("model:").trim()
-                    if (m.isNotEmpty()) model = m
-                }
-                line.startsWith("cur:") -> curFreq = (line.substringAfter("cur:").trim().toLongOrNull() ?: 0L) / 1000
-                line.startsWith("max:") -> maxFreq = (line.substringAfter("max:").trim().toLongOrNull() ?: 0L) / 1000
-                line.startsWith("min:") -> minFreq = (line.substringAfter("min:").trim().toLongOrNull() ?: 0L) / 1000
-                line.startsWith("avail_freq:") -> {
-                    availFreqs = line.substringAfter("avail_freq:").trim()
-                        .split(" ", "\t").mapNotNull { it.trim().toLongOrNull() }.map { it / 1000 }.sorted()
-                }
-                line.startsWith("gov:") -> curGov = line.substringAfter("gov:").trim()
-                line.startsWith("avail_gov:") -> {
-                    availGovs = line.substringAfter("avail_gov:").trim()
-                        .split(" ", "\t").map { it.trim() }.filter { it.isNotBlank() }
-                }
-            }
-        }
-
-        return GpuTuningState(
-            model = model,
-            isSupported = true,
-            curFreqKHz = curFreq,
-            minFreqKHz = minFreq,
-            maxFreqKHz = maxFreq,
-            availableFrequenciesKHz = availFreqs,
-            availableGovernors = availGovs,
-            currentGovernor = curGov
+            curFreqKHz = hzAsKHz("cur"),
+            minFreqKHz = minToKHz(value("min")?.toLongOrNull() ?: 0L),
+            maxFreqKHz = hzAsKHz("max"),
+            availableFrequenciesKHz = words("avail_freq").mapNotNull { it.toLongOrNull() }.map { it / HZ_PER_KHZ }.sorted(),
+            availableGovernors = words("avail_gov"),
+            currentGovernor = value("gov").orEmpty()
         )
     }
 
@@ -159,21 +115,14 @@ class GpuTuningController @Inject constructor(
         currentGovernor = ""
     )
 
-    private suspend fun writeOnce(path: String, value: String): Boolean {
-        val res = privilegeManager.exec("echo '$value' > '$path' && cat '$path'")
-        return res.isSuccess && res.output.trim() == value
-    }
-
     /**
-     * Writes and reads back. Only under Root, a rejected write is retried once after making the
-     * node writable; the shell user cannot change modes, so Shizuku never attempts it.
+     * Writes and reads back. Under Root the node is first made writable (a lock or OEM script may
+     * have set it read-only); the shell user cannot change modes, so Shizuku never attempts it.
      */
-    /** Root makes the node writable first (a lock or OEM script may have set it read-only). */
     private suspend fun writeAndVerify(path: String, value: String): Boolean {
         val root = privilegeManager.currentMode.value == PrivilegeMode.ROOT
         if (root) privilegeManager.exec("chmod 664 '$path'")
-        val ok = writeOnce(path, value)
-        if (root && !ok) privilegeManager.exec("chmod 664 '$path'")
+        val ok = privilegeManager.writeAndReadBack(path, value)
         return ok
     }
 
@@ -200,8 +149,7 @@ class GpuTuningController @Inject constructor(
         val paths = nodePaths()
         if (paths.isEmpty()) return@withContext true
         val modes = privilegeManager.exec("stat -c %a ${paths.joinToString(" ") { "'$it'" }} 2>/dev/null")
-        modes.isSuccess && modes.output.lines().map { it.trim() }.filter { it.isNotEmpty() }
-            .let { l -> l.isNotEmpty() && l.all { it.length >= 3 && (it[it.length - 3] - '0') < 6 } }
+        modes.isSuccess && allNodesReadOnly(modes.output)
     }
 
     suspend fun setGpuMaxFreq(maxFreqKHz: Long): Boolean = withContext(Dispatchers.IO) {

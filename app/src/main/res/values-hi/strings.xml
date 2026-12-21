@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">सिस्टम स्थिति बहाल हो रही है…</string>
     <string name="perf_charge_calibrating">कैलिब्रेट हो रहा है…</string>
     <string name="perf_show_less">कम दिखाएँ</string>
-    <string name="perf_show_all">सभी दिखाएँ (%1$d ऐप्स)</string>
     <string name="perf_session_no_telemetry">इस सत्र के लिए कोई सक्रिय सबसिस्टम टेलीमेट्री नहीं</string>
     <string name="perf_session_collapse_all">सब समेटें</string>
     <string name="perf_session_expand_all">सब फैलाएँ</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">FrameX अप टू डेट है (v%1$s)</string>
     <string name="about_check_failed">जाँच विफल</string>
     <string name="perf_session_active_title">गेमिंग मोड सक्रिय</string>
-    <string name="perf_banner_boosted">बूस्ट हुआ! %1$d MB खाली, %2$d ऐप्स बंद</string>
     <string name="perf_banner_latency_ok">लेटेंसी जाँच पूरी: %1$d ms</string>
     <string name="perf_banner_latency_failed">लेटेंसी जाँच विफल: नेटवर्क उपलब्ध नहीं</string>
     <string name="perf_banner_reset_generic">मूल मान सटीक रूप से बहाल नहीं हो सके; इसके बजाय सामान्य रीसेट लागू किया गया</string>
@@ -706,4 +704,13 @@
     <string name="cap_expl_selinux_shizuku">Android SELinux नीति द्वारा प्रतिबंधित। विशेषाधिकार वाली पहुँच के लिए Shizuku चालू करें।</string>
     <string name="cap_expl_selinux">बिना रूट फ़र्मवेयर पर डिवाइस कर्नेल की SELinux नीति द्वारा अवरुद्ध।</string>
     <string name="cap_expl_unsupported">यह सेंसर आपके डिवाइस के वेंडर HAL या कर्नेल द्वारा उपलब्ध नहीं कराया गया है।</string>
+    <plurals name="perf_show_all">
+        <item quantity="one">सभी दिखाएँ (%1$d ऐप)</item>
+        <item quantity="other">सभी दिखाएँ (%1$d ऐप्स)</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="one">बूस्ट हुआ! %1$d MB खाली, %2$d ऐप बंद</item>
+        <item quantity="other">बूस्ट हुआ! %1$d MB खाली, %2$d ऐप्स बंद</item>
+    </plurals>
+    <string name="perf_op_failed_short">विफल</string>
 </resources>

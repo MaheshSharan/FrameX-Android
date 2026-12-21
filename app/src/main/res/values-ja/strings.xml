@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">システム状態を復元中…</string>
     <string name="perf_charge_calibrating">調整中…</string>
     <string name="perf_show_less">表示を減らす</string>
-    <string name="perf_show_all">すべて表示（%1$d 件）</string>
     <string name="perf_session_no_telemetry">このセッションには有効なサブシステムのテレメトリがありません</string>
     <string name="perf_session_collapse_all">すべて折りたたむ</string>
     <string name="perf_session_expand_all">すべて展開</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">FrameX は最新です (v%1$s)</string>
     <string name="about_check_failed">確認に失敗しました</string>
     <string name="perf_session_active_title">ゲームモード有効</string>
-    <string name="perf_banner_boosted">ブースト完了！%1$d MB を解放、%2$d 個のアプリを終了</string>
     <string name="perf_banner_latency_ok">遅延チェック完了: %1$d ms</string>
     <string name="perf_banner_latency_failed">遅延チェック失敗: ネットワークに接続できません</string>
     <string name="perf_banner_reset_generic">元の値を正確に復元できなかったため、汎用のリセットを適用しました</string>
@@ -706,4 +704,11 @@
     <string name="cap_expl_selinux_shizuku">Android の SELinux ポリシーで制限されています。特権アクセスには Shizuku を有効にしてください。</string>
     <string name="cap_expl_selinux">非 root のファームウェアでは、カーネルの SELinux ポリシーにより遮断されています。</string>
     <string name="cap_expl_unsupported">このセンサーは、端末のベンダー HAL またはカーネルから提供されていません。</string>
+    <plurals name="perf_show_all">
+        <item quantity="other">すべて表示（%1$d 件）</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="other">ブースト完了！%1$d MB を解放、%2$d 個のアプリを終了</item>
+    </plurals>
+    <string name="perf_op_failed_short">失敗</string>
 </resources>

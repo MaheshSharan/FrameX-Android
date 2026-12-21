@@ -28,59 +28,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.io.File
 import javax.inject.Inject
-
-private data class SettingsSnapshot(
-    val autoUpdate: Boolean,
-    val seasonalEffects: Boolean
-)
-
-private data class CommonSnapshot(
-    val tab: ExecutionCenterTab,
-    val thermal: Boolean,
-    val ram: Boolean,
-    val phantom: Boolean,
-    val cpu: Boolean
-)
-
-private data class GenericSnapshot(
-    val perf: Boolean,
-    val net: Boolean,
-    val refresh: Boolean,
-    val touch: Boolean
-)
-
-private data class ExecutionCenterSnapshot(
-    val selectedTab: ExecutionCenterTab,
-    val disableThermal: Boolean,
-    val ramCachePreTrim: Boolean,
-    val disablePhantom: Boolean,
-    val cpuPriority: Boolean,
-    val fixedPerf: Boolean,
-    val networkFirewall: Boolean,
-    val refreshRateLock: Boolean,
-    val touchBoost: Boolean
-)
-
-private data class Tuple6(
-    val settings: SettingsSnapshot,
-    val exec: ExecutionCenterSnapshot,
-    val downloadState: com.framex.app.update.DownloadState,
-    val actions: UpdateActionSnapshot,
-    val versionName: String,
-    val versionCode: Long
-)
-
-private data class UpdateActionSnapshot(
-    val isChecking: Boolean,
-    val statusMsg: UiText?,
-    val updateInfo: AppUpdateInfo?,
-    val signatureError: String?,
-    val hasCrashLog: Boolean,
-    val pendingApk: File?,
-    val waitingForInstall: Boolean
-)
 
 @HiltViewModel
 class AboutViewModel @Inject constructor(

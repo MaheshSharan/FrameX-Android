@@ -32,85 +32,9 @@ class CpuTuningController @Inject constructor(
     suspend fun probeCpuClusters(): List<CpuClusterPolicy> = withContext(Dispatchers.IO) {
         val result = privilegeManager.exec(BATCH_CPU_SCRIPT, 3000L)
         if (!result.isSuccess || result.output.isBlank()) return@withContext emptyList()
-
-        val policies = mutableListOf<CpuClusterPolicy>()
-        val blocks = result.output.split("[POLICY]:").filter { it.isNotBlank() }
-
-        for (block in blocks) {
-            val lines = block.lines().map { it.trim() }.filter { it.isNotEmpty() }
-            if (lines.isEmpty()) continue
-
-            val path = lines[0]
-            val policyId = path.substringAfter("policy").toIntOrNull() ?: continue
-
-            var affected = emptyList<Int>()
-            var curFreq = 0L
-            var minFreq = 0L
-            var maxFreq = 0L
-            var hwMax = 0L
-            var availFreqs = emptyList<Long>()
-            var availGovs = emptyList<String>()
-            var curGov = ""
-
-            for (line in lines.drop(1)) {
-                when {
-                    line.startsWith("affected:") -> {
-                        affected = line.substringAfter("affected:").trim()
-                            .split(" ", "\t").mapNotNull { it.trim().toIntOrNull() }
-                    }
-                    line.startsWith("cur:") -> {
-                        curFreq = line.substringAfter("cur:").trim().toLongOrNull() ?: 0L
-                    }
-                    line.startsWith("min:") -> {
-                        minFreq = line.substringAfter("min:").trim().toLongOrNull() ?: 0L
-                    }
-                    line.startsWith("max:") -> {
-                        maxFreq = line.substringAfter("max:").trim().toLongOrNull() ?: 0L
-                    }
-                    line.startsWith("hwmax:") -> {
-                        hwMax = line.substringAfter("hwmax:").trim().toLongOrNull() ?: maxFreq
-                    }
-                    line.startsWith("avail_freq:") -> {
-                        availFreqs = line.substringAfter("avail_freq:").trim()
-                            .split(" ", "\t").mapNotNull { it.trim().toLongOrNull() }.sorted()
-                    }
-                    line.startsWith("avail_gov:") -> {
-                        availGovs = line.substringAfter("avail_gov:").trim()
-                            .split(" ", "\t").map { it.trim() }.filter { it.isNotBlank() }
-                    }
-                    line.startsWith("gov:") -> {
-                        curGov = line.substringAfter("gov:").trim()
-                    }
-                }
-            }
-
-            if (hwMax == 0L) hwMax = maxFreq
-
-            policies.add(
-                CpuClusterPolicy(
-                    policyId = policyId,
-                    affectedCpus = affected,
-                    curFreqKHz = curFreq,
-                    minFreqKHz = minFreq,
-                    maxFreqKHz = maxFreq,
-                    hardwareMaxKHz = hwMax,
-                    availableFrequenciesKHz = availFreqs,
-                    availableGovernors = availGovs,
-                    currentGovernor = curGov
-                )
-            )
-        }
-        policies.sortedBy { it.policyId }
-    }
-
-    /**
-     * Writes the value and reads it back; success means the kernel now reports exactly that
-     * value. A write that is accepted and later overridden by a system service is outside what
-     * this call can see.
-     */
-    private suspend fun writeOnce(path: String, value: String): Boolean {
-        val res = privilegeManager.exec("echo '$value' > '$path' && cat '$path'")
-        return res.isSuccess && res.output.trim() == value
+        result.output.split("[POLICY]:")
+            .mapNotNull(::parseCpuPolicyBlock)
+            .sortedBy { it.policyId }
     }
 
     /**
@@ -121,7 +45,7 @@ class CpuTuningController @Inject constructor(
     private suspend fun writeAndVerify(path: String, value: String, lock: Boolean = false): Boolean {
         val root = privilegeManager.currentMode.value == PrivilegeMode.ROOT
         if (root) privilegeManager.exec("chmod 664 '$path'")
-        val ok = writeOnce(path, value)
+        val ok = privilegeManager.writeAndReadBack(path, value)
         if (root) privilegeManager.exec(if (ok && lock) "chmod 444 '$path'" else "chmod 664 '$path'")
         return ok
     }
@@ -144,8 +68,7 @@ class CpuTuningController @Inject constructor(
     /** True when every frequency and governor node has no owner write bit. */
     suspend fun isLocked(): Boolean = withContext(Dispatchers.IO) {
         val modes = privilegeManager.exec("stat -c %a $lockTargets 2>/dev/null")
-        modes.isSuccess && modes.output.lines().map { it.trim() }.filter { it.isNotEmpty() }
-            .let { l -> l.isNotEmpty() && l.all { it.length >= 3 && (it[it.length - 3] - '0') < 6 } }
+        modes.isSuccess && allNodesReadOnly(modes.output)
     }
 
     suspend fun setClusterMaxFreq(policyId: Int, maxFreqKHz: Long, lock: Boolean = false): Boolean = withContext(Dispatchers.IO) {

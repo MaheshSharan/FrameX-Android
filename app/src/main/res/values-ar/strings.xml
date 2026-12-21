@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">جارٍ استعادة حالة النظام…</string>
     <string name="perf_charge_calibrating">جارٍ المعايرة…</string>
     <string name="perf_show_less">عرض أقل</string>
-    <string name="perf_show_all">عرض الكل (%1$d تطبيقات)</string>
     <string name="perf_session_no_telemetry">لا توجد بيانات قياس نشطة لهذه الجلسة</string>
     <string name="perf_session_collapse_all">طي الكل</string>
     <string name="perf_session_expand_all">توسيع الكل</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">FrameX محدّث (v%1$s)</string>
     <string name="about_check_failed">فشل التحقق</string>
     <string name="perf_session_active_title">وضع الألعاب نشط</string>
-    <string name="perf_banner_boosted">تم التعزيز! تحرّر %1$d م.ب وأُغلق %2$d تطبيقات</string>
     <string name="perf_banner_latency_ok">اكتمل فحص زمن الاستجابة: %1$d مللي ثانية</string>
     <string name="perf_banner_latency_failed">فشل فحص زمن الاستجابة: الشبكة غير متاحة</string>
     <string name="perf_banner_reset_generic">تعذّرت استعادة القيم الأصلية بدقة؛ تم تطبيق إعادة ضبط عامة بدلاً من ذلك</string>
@@ -706,4 +704,21 @@
     <string name="cap_expl_selinux_shizuku">مقيّد بسياسة SELinux في Android. فعّل Shizuku للحصول على صلاحية مرتفعة.</string>
     <string name="cap_expl_selinux">محجوب بسياسة SELinux لنواة الجهاز في أنظمة بلا روت.</string>
     <string name="cap_expl_unsupported">هذا المستشعر غير متاح عبر HAL الشركة المصنّعة أو نواة جهازك.</string>
+    <plurals name="perf_show_all">
+        <item quantity="zero">عرض الكل (%1$d تطبيق)</item>
+        <item quantity="one">عرض الكل (%1$d تطبيق)</item>
+        <item quantity="two">عرض الكل (%1$d تطبيقان)</item>
+        <item quantity="few">عرض الكل (%1$d تطبيقات)</item>
+        <item quantity="many">عرض الكل (%1$d تطبيقًا)</item>
+        <item quantity="other">عرض الكل (%1$d تطبيق)</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="zero">تم التعزيز! تحرّر %1$d م.ب وأُغلق %2$d تطبيق</item>
+        <item quantity="one">تم التعزيز! تحرّر %1$d م.ب وأُغلق %2$d تطبيق</item>
+        <item quantity="two">تم التعزيز! تحرّر %1$d م.ب وأُغلق %2$d تطبيقان</item>
+        <item quantity="few">تم التعزيز! تحرّر %1$d م.ب وأُغلقت %2$d تطبيقات</item>
+        <item quantity="many">تم التعزيز! تحرّر %1$d م.ب وأُغلق %2$d تطبيقًا</item>
+        <item quantity="other">تم التعزيز! تحرّر %1$d م.ب وأُغلق %2$d تطبيق</item>
+    </plurals>
+    <string name="perf_op_failed_short">فشل</string>
 </resources>

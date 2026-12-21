@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.components.asString
+import com.framex.app.ui.components.UiText
 import com.framex.app.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -160,7 +162,7 @@ private fun ExpandToggle(isExpanded: Boolean, total: Int, accent: Color, onClick
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = if (isExpanded) stringResource(R.string.perf_show_less) else stringResource(R.string.perf_show_all, total),
+            text = if (isExpanded) stringResource(R.string.perf_show_less) else UiText.Plural(R.plurals.perf_show_all, total, listOf(total)).asString(),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold, color = accent)
         )
         Spacer(modifier = Modifier.width(4.dp))

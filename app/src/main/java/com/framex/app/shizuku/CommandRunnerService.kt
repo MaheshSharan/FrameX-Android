@@ -80,7 +80,7 @@ class CommandRunnerService private constructor(
 
             val completed = proc.waitFor(timeoutMs, TimeUnit.MILLISECONDS)
             if (!completed) {
-                proc.destroyForcibly()
+                ProcessTreeKiller.kill(proc, TAG)
                 readerThread.join(200L)
                 FrameXLog.w("Command timed out after ${timeoutMs}ms: $command", tag = TAG)
                 return COMMAND_TIMED_OUT to "Error executing command: Timed out after ${timeoutMs}ms"
@@ -90,7 +90,7 @@ class CommandRunnerService private constructor(
             val exitCode = proc.exitValue()
             exitCode to outputBuilder.toString().trim()
         } catch (e: Exception) {
-            process?.destroyForcibly()
+            process?.let { ProcessTreeKiller.kill(it, TAG) }
             FrameXLog.e("Error executing command: $command", e, tag = TAG)
             COMMAND_EXECUTION_FAILED to "Error executing command: ${e.message}"
         }
@@ -123,91 +123,8 @@ class CommandRunnerService private constructor(
         }
     }
 
-    /**
-     * Single-IPC combined CPU telemetry collector.
-     * Reads /proc/stat (total + per-core lines) and /sys/devices/system/cpu/cpufreq/policy*
-     * (related_cpus, cpuinfo_max_freq, scaling_cur_freq) directly in-process via JVM File IO
-     * inside the Shizuku shell UID (2000) runner without forking any shell processes.
-     */
-    override fun readCpuTelemetry(): String {
-        val sb = StringBuilder(1024)
-        try {
-            val statFile = java.io.File("/proc/stat")
-            if (statFile.exists() && statFile.canRead()) {
-                BufferedReader(java.io.FileReader(statFile), 1024).use { reader ->
-                    var line: String? = reader.readLine()
-                    while (line != null) {
-                        if (line.startsWith("cpu")) {
-                            sb.append("STAT:").append(line.trim()).append('\n')
-                        } else if (sb.isNotEmpty()) {
-                            break
-                        }
-                        line = reader.readLine()
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            com.framex.app.utils.FrameXLog.w("readCpuTelemetry /proc/stat read failed", e)
-        }
-
-        try {
-            val cpufreqDir = java.io.File("/sys/devices/system/cpu/cpufreq")
-            val policyDirs = cpufreqDir.listFiles { file ->
-                file.isDirectory && file.name.startsWith("policy")
-            }
-            if (!policyDirs.isNullOrEmpty()) {
-                for (policyDir in policyDirs) {
-                    val policyId = policyDir.name.removePrefix("policy")
-                    val related = readFirstLineFast(java.io.File(policyDir, "related_cpus"))
-                        .ifEmpty { readFirstLineFast(java.io.File(policyDir, "affected_cpus")) }
-                        .ifEmpty { policyId }
-                    val maxFreq = readFirstLineFast(java.io.File(policyDir, "cpuinfo_max_freq"))
-                        .ifEmpty { readFirstLineFast(java.io.File(policyDir, "scaling_max_freq")) }
-                    val curFreq = readFirstLineFast(java.io.File(policyDir, "scaling_cur_freq"))
-                        .ifEmpty { readFirstLineFast(java.io.File(policyDir, "cpuinfo_cur_freq")) }
-
-                    if (maxFreq.isNotEmpty() || curFreq.isNotEmpty()) {
-                        sb.append("POLICY:")
-                            .append(policyId).append(':')
-                            .append(related).append(':')
-                            .append(maxFreq.ifEmpty { "0" }).append(':')
-                            .append(curFreq.ifEmpty { "0" }).append('\n')
-                    }
-                }
-            } else {
-                val cpuRoot = java.io.File("/sys/devices/system/cpu")
-                for (i in 0..15) {
-                    val freqDir = java.io.File(cpuRoot, "cpu$i/cpufreq")
-                    if (!freqDir.exists()) continue
-                    val maxFreq = readFirstLineFast(java.io.File(freqDir, "cpuinfo_max_freq"))
-                        .ifEmpty { readFirstLineFast(java.io.File(freqDir, "scaling_max_freq")) }
-                    val curFreq = readFirstLineFast(java.io.File(freqDir, "scaling_cur_freq"))
-                    if (maxFreq.isNotEmpty() || curFreq.isNotEmpty()) {
-                        sb.append("CORE:")
-                            .append(i).append(':')
-                            .append(maxFreq.ifEmpty { "0" }).append(':')
-                            .append(curFreq.ifEmpty { "0" }).append('\n')
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            com.framex.app.utils.FrameXLog.w("readCpuTelemetry cpufreq read failed", e)
-        }
-
-        return sb.toString()
-    }
-
-    private fun readFirstLineFast(file: java.io.File): String {
-        return try {
-            if (file.exists() && file.canRead()) {
-                BufferedReader(java.io.FileReader(file), 64).use { it.readLine()?.trim().orEmpty() }
-            } else {
-                ""
-            }
-        } catch (_: Exception) {
-            ""
-        }
-    }
+    /** Single-IPC combined CPU telemetry; see [CpuTelemetryReader] for the row format. */
+    override fun readCpuTelemetry(): String = CpuTelemetryReader.read()
 
     override fun getThermalTemperatures(): String {
         resolvedThermalStrategy?.let { cached ->
@@ -226,7 +143,7 @@ class CommandRunnerService private constructor(
             resolvedThermalStrategy = ThermalReadStrategy.DUMPSYS
             return appendThermalStatusProperty(it)
         }
-        readViaSysfs()?.let {
+        sysfsThermalReader.read()?.let {
             resolvedThermalStrategy = ThermalReadStrategy.SYSFS
             return appendThermalStatusProperty(it)
         }
@@ -264,7 +181,7 @@ class CommandRunnerService private constructor(
     private fun readUsingStrategy(strategy: ThermalReadStrategy): String? = when (strategy) {
         ThermalReadStrategy.REFLECTION -> ReflectionThermalReader.read()
         ThermalReadStrategy.DUMPSYS -> readViaDumpsys()
-        ThermalReadStrategy.SYSFS -> readViaSysfs()
+        ThermalReadStrategy.SYSFS -> sysfsThermalReader.read()
     }
 
     /**
@@ -279,110 +196,7 @@ class CommandRunnerService private constructor(
         return if (ThermalScripts.dumpHasSensorData(dump)) dump else null
     }
 
-    private data class CachedThermalPath(val typeFile: java.io.File, val tempFile: java.io.File)
-    private var cachedThermalPaths: List<CachedThermalPath>? = null
-
-    /**
-     * Reads raw zone temperatures directly from /sys/class/thermal on devices where
-     * neither the IThermalService reflection path nor dumpsys thermalservice expose any
-     * sensor data (HAL not ready / legacy Qualcomm builds).
-     *
-     * Optimizations applied:
-     * 1. Direct JVM File.readText() — eliminates shell executions and process forks completely.
-     * 2. Targeted fallback — if direct reading fails due to permissions, executes a single
-     *    targeted cat command only for the cached paths rather than scanning 80+ zones.
-     * 3. Dynamic path discovery & caching — discovers sensor paths once and caches them.
-     */
-    private fun readViaSysfs(): String? {
-        val cached = cachedThermalPaths
-        if (!cached.isNullOrEmpty()) {
-            val sb = StringBuilder()
-            var successCount = 0
-            var permissionDeniedCount = 0
-            for (item in cached) {
-                try {
-                    if (item.typeFile.canRead() && item.tempFile.canRead()) {
-                        val type = item.typeFile.readText().trim()
-                        val temp = item.tempFile.readText().trim()
-                        if (type.isNotEmpty() && temp.isNotEmpty()) {
-                            sb.append(type).append(":").append(temp).append("\n")
-                            successCount++
-                        }
-                    } else {
-                        permissionDeniedCount++
-                    }
-                } catch (e: Exception) {
-                    permissionDeniedCount++
-                }
-            }
-
-            if (successCount > 0) {
-                return sb.toString()
-            }
-
-            if (permissionDeniedCount > 0) {
-                val cmdSb = StringBuilder("sh -c '")
-                for (item in cached) {
-                    cmdSb.append("echo \"\$(cat ").append(item.typeFile.absolutePath)
-                        .append(" 2>/dev/null):\$(cat ").append(item.tempFile.absolutePath)
-                        .append(" 2>/dev/null)\"; ")
-                }
-                cmdSb.append("'")
-                val shellResult = executeCommand(cmdSb.toString())
-                if (shellResult.isNotBlank() && shellResult.lines().any { it.contains(":") }) {
-                    return shellResult
-                }
-            }
-
-            // Self-healing: if cached paths failed to yield data, reset cache to rediscover
-            cachedThermalPaths = null
-        }
-
-        // Fast-path discovery: probe /sys/class/thermal directly via JVM File inside shell UID
-        // before spawning a subshell loop.
-        val thermalDir = java.io.File("/sys/class/thermal")
-        val zoneDirs = thermalDir.listFiles { dir, name ->
-            dir.isDirectory && name.startsWith("thermal_zone")
-        }
-        if (!zoneDirs.isNullOrEmpty()) {
-            val discoveredPaths = mutableListOf<CachedThermalPath>()
-            val directSb = StringBuilder()
-            for (dir in zoneDirs) {
-                val typeFile = java.io.File(dir, "type")
-                val tempFile = java.io.File(dir, "temp")
-                if (typeFile.exists() && tempFile.exists()) {
-                    discoveredPaths.add(CachedThermalPath(typeFile, tempFile))
-                    val type = readFirstLineFast(typeFile)
-                    val temp = readFirstLineFast(tempFile)
-                    if (type.isNotEmpty() && temp.isNotEmpty()) {
-                        directSb.append(type).append(':').append(temp).append('\n')
-                    }
-                }
-            }
-            val coolingDirs = thermalDir.listFiles { dir, name ->
-                dir.isDirectory && name.startsWith("cooling_device")
-            }.orEmpty()
-            for (cDir in coolingDirs) {
-                val cType = readFirstLineFast(java.io.File(cDir, "type"))
-                val cState = readFirstLineFast(java.io.File(cDir, "cur_state"))
-                if (cType.isNotEmpty() && cState.isNotEmpty()) {
-                    directSb.append("cooling: ").append(cType).append(' ').append(cState).append('\n')
-                }
-            }
-            if (discoveredPaths.isNotEmpty()) {
-                cachedThermalPaths = discoveredPaths
-            }
-            if (directSb.isNotEmpty()) {
-                return directSb.toString()
-            }
-        }
-
-        val sysfsDump = executeCommand(ThermalScripts.SYSFS_COMMAND)
-        if (sysfsDump.isNotBlank() && ThermalScripts.sysfsHasSensorData(sysfsDump)) {
-            return sysfsDump
-        }
-        return null
-    }
+    private val sysfsThermalReader = SysfsThermalReader(::executeCommand)
 
     override fun suspendPackages(packageNames: Array<out String>?, suspended: Boolean): SuspendResult {
         val outcome = PackageCommands.applySuspend(packageNames.orEmpty().toList(), suspended) { command ->

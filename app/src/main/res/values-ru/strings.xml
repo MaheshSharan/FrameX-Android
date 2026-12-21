@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">Восстановление состояния системы…</string>
     <string name="perf_charge_calibrating">Калибровка…</string>
     <string name="perf_show_less">Свернуть</string>
-    <string name="perf_show_all">Показать все (%1$d)</string>
     <string name="perf_session_no_telemetry">Нет активной телеметрии подсистем в этой сессии</string>
     <string name="perf_session_collapse_all">Свернуть всё</string>
     <string name="perf_session_expand_all">Развернуть всё</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">FrameX обновлён (v%1$s)</string>
     <string name="about_check_failed">Не удалось проверить</string>
     <string name="perf_session_active_title">Игровой режим активен</string>
-    <string name="perf_banner_boosted">Готово! Освобождено %1$d МБ, закрыто приложений: %2$d</string>
     <string name="perf_banner_latency_ok">Проверка задержки завершена: %1$d мс</string>
     <string name="perf_banner_latency_failed">Не удалось проверить задержку: сеть недоступна</string>
     <string name="perf_banner_reset_generic">Исходные значения не удалось восстановить точно; применён общий сброс</string>
@@ -706,4 +704,17 @@
     <string name="cap_expl_selinux_shizuku">Ограничено политикой SELinux Android. Включите Shizuku для привилегированного доступа.</string>
     <string name="cap_expl_selinux">Заблокировано политикой SELinux ядра на прошивке без root.</string>
     <string name="cap_expl_unsupported">Этот датчик не предоставляется HAL производителя или ядром вашего устройства.</string>
+    <plurals name="perf_show_all">
+        <item quantity="one">Показать все (%1$d приложение)</item>
+        <item quantity="few">Показать все (%1$d приложения)</item>
+        <item quantity="many">Показать все (%1$d приложений)</item>
+        <item quantity="other">Показать все (%1$d приложения)</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="one">Готово! Освобождено %1$d МБ, закрыто приложений: %2$d</item>
+        <item quantity="few">Готово! Освобождено %1$d МБ, закрыто приложений: %2$d</item>
+        <item quantity="many">Готово! Освобождено %1$d МБ, закрыто приложений: %2$d</item>
+        <item quantity="other">Готово! Освобождено %1$d МБ, закрыто приложений: %2$d</item>
+    </plurals>
+    <string name="perf_op_failed_short">Ошибка</string>
 </resources>

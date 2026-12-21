@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">Restaurando o estado do sistema…</string>
     <string name="perf_charge_calibrating">Calibrando…</string>
     <string name="perf_show_less">Mostrar menos</string>
-    <string name="perf_show_all">Mostrar todos (%1$d apps)</string>
     <string name="perf_session_no_telemetry">Sem telemetria ativa de subsistemas nesta sessão</string>
     <string name="perf_session_collapse_all">Recolher tudo</string>
     <string name="perf_session_expand_all">Expandir tudo</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">O FrameX está atualizado (v%1$s)</string>
     <string name="about_check_failed">Falha na verificação</string>
     <string name="perf_session_active_title">Modo Jogo ativo</string>
-    <string name="perf_banner_boosted">Otimizado! %1$d MB liberados, %2$d apps fechados</string>
     <string name="perf_banner_latency_ok">Verificação de latência concluída: %1$d ms</string>
     <string name="perf_banner_latency_failed">Falha na latência: rede inacessível</string>
     <string name="perf_banner_reset_generic">Não foi possível restaurar os valores originais com precisão; foi aplicada uma redefinição genérica</string>
@@ -706,4 +704,15 @@
     <string name="cap_expl_selinux_shizuku">Restrito pela política SELinux do Android. Ative o Shizuku para acesso privilegiado.</string>
     <string name="cap_expl_selinux">Bloqueado pela política SELinux do kernel em firmware sem root.</string>
     <string name="cap_expl_unsupported">Este sensor não é exposto pelo HAL do fabricante nem pelo kernel do dispositivo.</string>
+    <plurals name="perf_show_all">
+        <item quantity="one">Mostrar todos (%1$d app)</item>
+        <item quantity="many">Mostrar todos (%1$d apps)</item>
+        <item quantity="other">Mostrar todos (%1$d apps)</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="one">Otimizado! %1$d MB liberados, %2$d app fechado</item>
+        <item quantity="many">Otimizado! %1$d MB liberados, %2$d apps fechados</item>
+        <item quantity="other">Otimizado! %1$d MB liberados, %2$d apps fechados</item>
+    </plurals>
+    <string name="perf_op_failed_short">Falhou</string>
 </resources>

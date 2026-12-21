@@ -633,7 +633,6 @@
     <string name="perf_charge_restoring">Systemzustand wird wiederhergestellt…</string>
     <string name="perf_charge_calibrating">Kalibrierung…</string>
     <string name="perf_show_less">Weniger anzeigen</string>
-    <string name="perf_show_all">Alle anzeigen (%1$d Apps)</string>
     <string name="perf_session_no_telemetry">Keine aktive Subsystem-Telemetrie in dieser Sitzung</string>
     <string name="perf_session_collapse_all">Alle einklappen</string>
     <string name="perf_session_expand_all">Alle ausklappen</string>
@@ -680,7 +679,6 @@
     <string name="about_up_to_date">FrameX ist aktuell (v%1$s)</string>
     <string name="about_check_failed">Prüfung fehlgeschlagen</string>
     <string name="perf_session_active_title">Spielmodus aktiv</string>
-    <string name="perf_banner_boosted">Geboostet! %1$d MB frei, %2$d Apps geschlossen</string>
     <string name="perf_banner_latency_ok">Latenzprüfung abgeschlossen: %1$d ms</string>
     <string name="perf_banner_latency_failed">Latenzprüfung fehlgeschlagen: Netzwerk nicht erreichbar</string>
     <string name="perf_banner_reset_generic">Die ursprünglichen Werte konnten nicht genau wiederhergestellt werden; stattdessen wurde ein allgemeines Zurücksetzen angewendet</string>
@@ -706,4 +704,13 @@
     <string name="cap_expl_selinux_shizuku">Durch die Android-SELinux-Richtlinie eingeschränkt. Aktivieren Sie Shizuku für privilegierten Zugriff.</string>
     <string name="cap_expl_selinux">Durch die Kernel-SELinux-Richtlinie auf Firmware ohne Root blockiert.</string>
     <string name="cap_expl_unsupported">Dieser Sensor wird von der Hersteller-HAL oder dem Kernel Ihres Geräts nicht bereitgestellt.</string>
+    <plurals name="perf_show_all">
+        <item quantity="one">Alle anzeigen (%1$d App)</item>
+        <item quantity="other">Alle anzeigen (%1$d Apps)</item>
+    </plurals>
+    <plurals name="perf_banner_boosted">
+        <item quantity="one">Geboostet! %1$d MB frei, %2$d App geschlossen</item>
+        <item quantity="other">Geboostet! %1$d MB frei, %2$d Apps geschlossen</item>
+    </plurals>
+    <string name="perf_op_failed_short">Fehlgeschlagen</string>
 </resources>

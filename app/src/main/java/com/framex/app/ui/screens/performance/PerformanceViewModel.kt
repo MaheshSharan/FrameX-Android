@@ -411,7 +411,7 @@ class PerformanceViewModel @Inject constructor(
             val (freed, closed) = ramBooster.boost(keep)
             _isBoostingRam.value = false
             _showRamResult.value = true
-            _bannerMessage.value = UiText.Res(R.string.perf_banner_boosted, listOf(freed, closed))
+            _bannerMessage.value = UiText.Plural(R.plurals.perf_banner_boosted, closed, listOf(freed, closed))
             delay(2500)
             _showRamResult.value = false
             delay(300)

@@ -81,145 +81,152 @@ class OverlayManager @Inject constructor(
         dragAccumulatorY = 0f
         metricsEngine.resetSessionTimer()
 
-        FrameXLog.d("Creating new ComposeView...")
-        composeView = ComposeView(context).apply {
-            setContent {
-                FrameXTheme {
-                    val mode by settingsRepository.overlayMode.collectAsStateWithLifecycle()
-                    val enabledModules by settingsRepository.enabledModules.collectAsStateWithLifecycle()
-                    val enabledModuleIcons by settingsRepository.enabledModuleIcons.collectAsStateWithLifecycle()
-                    val cpuHotWarningEnabled by settingsRepository.cpuHotWarningEnabled.collectAsStateWithLifecycle()
-                    val moduleOrder by settingsRepository.moduleOrder.collectAsStateWithLifecycle()
-                    val opacity by settingsRepository.overlayOpacity.collectAsStateWithLifecycle()
-                    val textSize by settingsRepository.overlayTextSize.collectAsStateWithLifecycle()
-                    val overlayScale by settingsRepository.overlayScale.collectAsStateWithLifecycle()
-                    val useMonospace by settingsRepository.overlayUseMonospace.collectAsStateWithLifecycle()
-                    val colorIndex by settingsRepository.overlayColorIndex.collectAsStateWithLifecycle()
-                    val bgColorIndex by settingsRepository.overlayBgColorIndex.collectAsStateWithLifecycle()
-                    val borderColorIndex by settingsRepository.overlayBorderColorIndex.collectAsStateWithLifecycle()
-                    val textColorIndex by settingsRepository.overlayTextColorIndex.collectAsStateWithLifecycle()
-                    val isCollapsed by _isOverlayCollapsed.collectAsStateWithLifecycle()
-                    val fpsHistory by metricsEngine.fpsHistory.collectAsStateWithLifecycle()
-                    val metricsState by produceState(
-                        initialValue = metricsEngine.metricsState.value,
-                        isCollapsed
-                    ) {
-                        while (true) {
-                            value = metricsEngine.metricsState.value
-                            delay(if (isCollapsed) 500L else 150L)
-                        }
-                    }
+        val view = ComposeView(context).apply { setContent { FrameXTheme { OverlayWindowContent() } } }
+        composeView = view
+        attachLifecycleOwner(view)
+        view.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+            clampToScreen(right - left, bottom - top, oldRight - oldLeft, oldBottom - oldTop)
+        }
 
-                    OverlayContent(
-                        mode = mode,
-                        enabledModules = enabledModules,
-                        enabledModuleIcons = enabledModuleIcons,
-                        cpuHotWarningEnabled = cpuHotWarningEnabled,
-                        moduleOrder = moduleOrder,
-                        opacity = opacity,
-                        textSize = textSize,
-                        overlayScale = overlayScale,
-                        useMonospace = useMonospace,
-                        colorIndex = colorIndex,
-                        bgColorIndex = bgColorIndex,
-                        borderColorIndex = borderColorIndex,
-                        textColorIndex = textColorIndex,
-                        metricsState = metricsState,
-                        fpsHistory = fpsHistory,
-                        isCollapsed = isCollapsed,
-                        onToggleCollapse = { _isOverlayCollapsed.value = !_isOverlayCollapsed.value },
-                        onDrag = { dx, dy ->
-                            windowParams?.let { p ->
-                                dragAccumulatorX += dx
-                                dragAccumulatorY += dy
+        val params = createWindowParams()
+        windowParams = params
+        try {
+            windowManager.addView(view, params)
+            _isOverlayVisible.value = true
+            metricsEngine.setOverlayActive(true)
+            auditLogRepository.addLog("Overlay: Visible", "Mode: ${settingsRepository.overlayMode.value}, modules=${settingsRepository.enabledModules.value.size}", LogStatus.SUCCESS)
+            FrameXLog.d("Overlay successfully added to WindowManager.")
+        } catch (e: Exception) {
+            auditLogRepository.addLog("Overlay: Error", e.message ?: "Failed to add overlay", LogStatus.FAILED)
+            FrameXLog.e("Failed to add overlay to WindowManager: ${e.message}", e)
+        }
+    }
 
-                                val moveX = dragAccumulatorX.toInt()
-                                val moveY = dragAccumulatorY.toInt()
-
-                                if (moveX != 0 || moveY != 0) {
-                                    p.x += moveX
-                                    p.y += moveY
-                                    dragAccumulatorX -= moveX
-                                    dragAccumulatorY -= moveY
-
-                                    val screenSize = getScreenSize()
-                                    val viewWidth = composeView?.width ?: 0
-                                    val viewHeight = composeView?.height ?: 0
-                                    p.x = p.x.coerceIn(0, (screenSize.x - viewWidth).coerceAtLeast(0))
-                                    p.y = p.y.coerceIn(0, (screenSize.y - viewHeight).coerceAtLeast(0))
-
-                                    composeView?.let { windowManager.updateViewLayout(it, p) }
-                                }
-                            }
-                        },
-                        onDragEnd = {
-                            dragAccumulatorX = 0f
-                            dragAccumulatorY = 0f
-                            windowParams?.let { p ->
-                                val currentOrientation = context.resources.configuration.orientation
-                                val isCurrentLandscape = currentOrientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
-                                settingsRepository.setOverlayPosition(isCurrentLandscape, p.x, p.y)
-                                auditLogRepository.addLog("Overlay: Position Updated", "x=${p.x}, y=${p.y} (landscape=$isCurrentLandscape)", LogStatus.INFO)
-                            }
-                        },
-                        onModeToggle = {
-                            // Long-press the overlay to cycle Compact → Minimal → Expanded → Compact
-                            // without leaving the game.
-                            val modes = listOf("Compact", "Minimal", "Expanded")
-                            val current = settingsRepository.overlayMode.value
-                            val next = modes[(modes.indexOf(current) + 1) % modes.size]
-                            settingsRepository.setOverlayMode(next)
-                            auditLogRepository.addLog("Overlay: Mode Cycled", "$current -> $next", LogStatus.INFO)
-                        }
-                    )
-                }
+    @Composable
+    private fun OverlayWindowContent() {
+        val mode by settingsRepository.overlayMode.collectAsStateWithLifecycle()
+        val enabledModules by settingsRepository.enabledModules.collectAsStateWithLifecycle()
+        val enabledModuleIcons by settingsRepository.enabledModuleIcons.collectAsStateWithLifecycle()
+        val cpuHotWarningEnabled by settingsRepository.cpuHotWarningEnabled.collectAsStateWithLifecycle()
+        val moduleOrder by settingsRepository.moduleOrder.collectAsStateWithLifecycle()
+        val opacity by settingsRepository.overlayOpacity.collectAsStateWithLifecycle()
+        val textSize by settingsRepository.overlayTextSize.collectAsStateWithLifecycle()
+        val overlayScale by settingsRepository.overlayScale.collectAsStateWithLifecycle()
+        val useMonospace by settingsRepository.overlayUseMonospace.collectAsStateWithLifecycle()
+        val colorIndex by settingsRepository.overlayColorIndex.collectAsStateWithLifecycle()
+        val bgColorIndex by settingsRepository.overlayBgColorIndex.collectAsStateWithLifecycle()
+        val borderColorIndex by settingsRepository.overlayBorderColorIndex.collectAsStateWithLifecycle()
+        val textColorIndex by settingsRepository.overlayTextColorIndex.collectAsStateWithLifecycle()
+        val isCollapsed by _isOverlayCollapsed.collectAsStateWithLifecycle()
+        val fpsHistory by metricsEngine.fpsHistory.collectAsStateWithLifecycle()
+        // Sampled on a timer instead of collected, so a 1 Hz metrics change does not recompose
+        // the overlay faster than it can be read; the collapsed pill refreshes more slowly.
+        val metricsState by produceState(
+            initialValue = metricsEngine.metricsState.value,
+            isCollapsed
+        ) {
+            while (true) {
+                value = metricsEngine.metricsState.value
+                delay(if (isCollapsed) COLLAPSED_REFRESH_MS else EXPANDED_REFRESH_MS)
             }
         }
 
-        val lifecycleOwner = OverlayLifecycleOwner()
-        overlayLifecycleOwner = lifecycleOwner
-        lifecycleOwner.performRestore(null)
-        lifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
-        composeView?.setViewTreeLifecycleOwner(lifecycleOwner)
-        composeView?.setViewTreeSavedStateRegistryOwner(lifecycleOwner)
-        composeView?.setViewTreeViewModelStoreOwner(lifecycleOwner)
+        OverlayContent(
+            mode = mode,
+            enabledModules = enabledModules,
+            enabledModuleIcons = enabledModuleIcons,
+            cpuHotWarningEnabled = cpuHotWarningEnabled,
+            moduleOrder = moduleOrder,
+            opacity = opacity,
+            textSize = textSize,
+            overlayScale = overlayScale,
+            useMonospace = useMonospace,
+            colorIndex = colorIndex,
+            bgColorIndex = bgColorIndex,
+            borderColorIndex = borderColorIndex,
+            textColorIndex = textColorIndex,
+            metricsState = metricsState,
+            fpsHistory = fpsHistory,
+            isCollapsed = isCollapsed,
+            onToggleCollapse = { _isOverlayCollapsed.value = !_isOverlayCollapsed.value },
+            onDrag = ::dragBy,
+            onDragEnd = ::persistPosition,
+            onModeToggle = ::cycleMode
+        )
+    }
+
+    /** Moves the window by whole pixels, carrying the sub-pixel remainder to the next event. */
+    private fun dragBy(dx: Float, dy: Float) {
+        val params = windowParams ?: return
+        dragAccumulatorX += dx
+        dragAccumulatorY += dy
+        val moveX = dragAccumulatorX.toInt()
+        val moveY = dragAccumulatorY.toInt()
+        if (moveX == 0 && moveY == 0) return
+        dragAccumulatorX -= moveX
+        dragAccumulatorY -= moveY
+        val screenSize = getScreenSize()
+        val viewWidth = composeView?.width ?: 0
+        val viewHeight = composeView?.height ?: 0
+        params.x = (params.x + moveX).coerceIn(0, (screenSize.x - viewWidth).coerceAtLeast(0))
+        params.y = (params.y + moveY).coerceIn(0, (screenSize.y - viewHeight).coerceAtLeast(0))
+        composeView?.let { windowManager.updateViewLayout(it, params) }
+    }
+
+    private fun persistPosition() {
+        dragAccumulatorX = 0f
+        dragAccumulatorY = 0f
+        val params = windowParams ?: return
+        val isLandscape = isLandscapeNow()
+        settingsRepository.setOverlayPosition(isLandscape, params.x, params.y)
+        auditLogRepository.addLog("Overlay: Position Updated", "x=${params.x}, y=${params.y} (landscape=$isLandscape)", LogStatus.INFO)
+    }
+
+    /** Long-press cycles Compact → Minimal → Expanded without leaving the game. */
+    private fun cycleMode() {
+        val modes = listOf("Compact", "Minimal", "Expanded")
+        val current = settingsRepository.overlayMode.value
+        val next = modes[(modes.indexOf(current) + 1) % modes.size]
+        settingsRepository.setOverlayMode(next)
+        auditLogRepository.addLog("Overlay: Mode Cycled", "$current -> $next", LogStatus.INFO)
+    }
+
+    private fun attachLifecycleOwner(view: ComposeView) {
+        val owner = OverlayLifecycleOwner()
+        overlayLifecycleOwner = owner
+        owner.performRestore(null)
+        owner.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
+        view.setViewTreeLifecycleOwner(owner)
+        view.setViewTreeSavedStateRegistryOwner(owner)
+        view.setViewTreeViewModelStoreOwner(owner)
         // Explicitly transparent so the window's RGBA_8888 pixel format can show through.
         // Without this, the View default background can block alpha compositing on some ROMs.
-        composeView?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
-        
-        composeView?.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
-            val width = right - left
-            val height = bottom - top
-            val oldWidth = oldRight - oldLeft
-            val oldHeight = oldBottom - oldTop
-            
-            if (width > 0 && height > 0 && (width != oldWidth || height != oldHeight)) {
-                val screenSize = getScreenSize()
-                windowParams?.let { params ->
-                    val clampedX = params.x.coerceIn(0, (screenSize.x - width).coerceAtLeast(0))
-                    val clampedY = params.y.coerceIn(0, (screenSize.y - height).coerceAtLeast(0))
-                    if (clampedX != params.x || clampedY != params.y) {
-                        params.x = clampedX
-                        params.y = clampedY
-                        composeView?.let { view ->
-                            try {
-                                windowManager.updateViewLayout(view, params)
-                            } catch (e: Exception) {
-                                FrameXLog.e("Failed to update window layout bounds", e)
-                            }
-                        }
-                    }
-                }
-            }
+        view.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+        owner.handleLifecycleEvent(Lifecycle.Event.ON_START)
+        owner.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    }
+
+    /** Keeps the window on screen when its own size changes, for example on a mode switch. */
+    private fun clampToScreen(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
+        if (width <= 0 || height <= 0 || (width == oldWidth && height == oldHeight)) return
+        val params = windowParams ?: return
+        val screenSize = getScreenSize()
+        val clampedX = params.x.coerceIn(0, (screenSize.x - width).coerceAtLeast(0))
+        val clampedY = params.y.coerceIn(0, (screenSize.y - height).coerceAtLeast(0))
+        if (clampedX == params.x && clampedY == params.y) return
+        params.x = clampedX
+        params.y = clampedY
+        val view = composeView ?: return
+        try {
+            windowManager.updateViewLayout(view, params)
+        } catch (e: Exception) {
+            FrameXLog.e("Failed to update window layout bounds", e)
         }
-        
-        lifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_START)
-        lifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    }
 
-        val isLandscape = context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
-        val (savedX, savedY) = settingsRepository.getOverlayPosition(isLandscape)
-
-        windowParams = WindowManager.LayoutParams(
+    private fun createWindowParams(): WindowManager.LayoutParams {
+        val (savedX, savedY) = settingsRepository.getOverlayPosition(isLandscapeNow())
+        return WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -235,21 +242,13 @@ class OverlayManager @Inject constructor(
             android.graphics.PixelFormat.RGBA_8888
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = if (savedX == -1) DEFAULT_OVERLAY_POSITION_X else savedX
-            y = if (savedY == -1) DEFAULT_OVERLAY_POSITION_Y else savedY
-        }
-
-        try {
-            windowManager.addView(composeView, windowParams)
-            _isOverlayVisible.value = true
-            metricsEngine.setOverlayActive(true)
-            auditLogRepository.addLog("Overlay: Visible", "Mode: ${settingsRepository.overlayMode.value}, modules=${settingsRepository.enabledModules.value.size}", LogStatus.SUCCESS)
-            FrameXLog.d("Overlay successfully added to WindowManager.")
-        } catch (e: Exception) {
-            auditLogRepository.addLog("Overlay: Error", e.message ?: "Failed to add overlay", LogStatus.FAILED)
-            FrameXLog.e("Failed to add overlay to WindowManager: ${e.message}", e)
+            x = savedX
+            y = savedY
         }
     }
+
+    private fun isLandscapeNow(): Boolean =
+        context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
 
     /**
      * Temporarily removes only the WindowManager view while keeping service, metrics, and wake
@@ -313,16 +312,8 @@ class OverlayManager @Inject constructor(
 
         if (viewWidth > 0 && viewHeight > 0) {
             val (savedX, savedY) = settingsRepository.getOverlayPosition(isLandscape)
-            var targetX = savedX
-            var targetY = savedY
-
-            if (targetX == -1 || targetY == -1) {
-                targetX = (screenSize.x - viewWidth) / 2
-                targetY = (screenSize.y - viewHeight) / 2
-            } else {
-                targetX = targetX.coerceIn(0, (screenSize.x - viewWidth).coerceAtLeast(0))
-                targetY = targetY.coerceIn(0, (screenSize.y - viewHeight).coerceAtLeast(0))
-            }
+            val targetX = savedX.coerceIn(0, (screenSize.x - viewWidth).coerceAtLeast(0))
+            val targetY = savedY.coerceIn(0, (screenSize.y - viewHeight).coerceAtLeast(0))
 
             windowParams?.let { params ->
                 params.x = targetX
@@ -343,8 +334,8 @@ class OverlayManager @Inject constructor(
     private fun getScreenSize(): android.graphics.Point = windowManager.screenSize()
 
     companion object {
-        private const val DEFAULT_OVERLAY_POSITION_X = 100
-        private const val DEFAULT_OVERLAY_POSITION_Y = 100
+        private const val EXPANDED_REFRESH_MS = 150L
+        private const val COLLAPSED_REFRESH_MS = 500L
     }
 }
 
