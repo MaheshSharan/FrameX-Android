@@ -21,8 +21,9 @@ import javax.inject.Singleton
 
 /**
  * Turns Gaming Mode on when one of the user's games comes to the front and off again after it
- * has been out of view for [AUTO_STOP_GRACE_MS]. It only ever stops a session it started itself,
- * so a session the user began by hand is never touched.
+ * has been out of view for [AUTO_STOP_GRACE_MS] and the system confirms it is no longer the
+ * resumed activity. It only ever stops a session it started itself, so a session the user
+ * began by hand is never touched.
  */
 @Singleton
 class AutoGamingController @Inject constructor(
@@ -66,15 +67,39 @@ class AutoGamingController @Inject constructor(
 
     /** Decides, acts, and re-decides when a grace period is counting down. */
     private suspend fun evaluate(game: String?, sessionActive: Boolean) {
+        var vetoes = 0
         while (true) {
+            val owned = state.ownedGame
             val step = decideAutoMode(state, AutoModeInput(game, sessionActive, System.currentTimeMillis()))
-            state = step.state
+            // Window events can come from overlays, so a Stop needs the system to agree first.
+            val veto = step.action == AutoAction.Stop && owned != null && isStillInFront(owned)
+            vetoes = if (veto) vetoes + 1 else 0
+            // Assigned after the check so a cancellation during it leaves the previous state intact.
+            state = if (veto) {
+                FrameXLog.i("Auto stop vetoed: $owned is still the resumed activity", tag = TAG)
+                step.state.copy(ownedGame = owned, leftAtMs = System.currentTimeMillis())
+            } else {
+                step.state
+            }
             // A started or stopped session must finish; cancelling it half way would leave the
             // device in a mixed state.
-            withContext(NonCancellable) { perform(step.action) }
-            val wait = graceRemainingMs(state, System.currentTimeMillis()) ?: return
+            withContext(NonCancellable) { perform(if (veto) AutoAction.None else step.action) }
+            val wait = if (veto) {
+                vetoBackoffMs(vetoes)
+            } else {
+                graceRemainingMs(state, System.currentTimeMillis()) ?: return
+            }
             delay(wait)
         }
+    }
+
+    /**
+     * Asks the system who is on top. Any failure answers false, so a session that cannot be
+     * checked is stopped as before and never kept alive forever.
+     */
+    private suspend fun isStillInFront(game: String): Boolean {
+        val output = privilegeManager.execText(TopActivityParser.COMMAND, TOP_CHECK_TIMEOUT_MS)
+        return game in TopActivityParser.parseAll(output)
     }
 
     private suspend fun perform(action: AutoAction) {
@@ -145,6 +170,8 @@ class AutoGamingController @Inject constructor(
         auditLog.addLog(action, details, status)
 
     private companion object {
+        const val TAG = "AutoGaming"
         const val SETUP_WAIT_MS = 10_000L
+        const val TOP_CHECK_TIMEOUT_MS = 4_000L
     }
 }
