@@ -6,7 +6,7 @@ description: Privacy policy for the FrameX Android application
 
 # Privacy Policy — FrameX
 
-**Effective date:** April 29, 2026  
+**Effective date:** December 22, 2026  
 **App:** FrameX – FPS Meter & Performance Overlay  
 **Developer:** MaheshSharan  
 **Contact:** [Open a GitHub issue](https://github.com/MaheshSharan/FrameX-Android/issues)
@@ -34,7 +34,7 @@ FrameX **does not** collect:
 
 ## Data Storage
 
-All user preferences (overlay position, appearance settings, enabled metrics, and gaming mode whitelist) are stored **locally on your device** using Android's `SharedPreferences`. This data never leaves your device.
+All user preferences (overlay position, appearance settings, enabled metrics, and gaming mode whitelist) are stored **locally on your device**. If you turn on Recent sessions, FrameX also stores the game name and performance readings of each session on your device, keeping at most 50. Nothing leaves your device unless you share it yourself.
 
 ---
 
@@ -46,7 +46,9 @@ All user preferences (overlay position, appearance settings, enabled metrics, an
 | Foreground service | Keep the overlay running while the screen is on |
 | Wake lock | Prevent CPU sleep during an active monitoring session |
 | Request ignore battery optimizations | Survive aggressive OEM background-kill policies |
-| Receive boot completed | Optionally restart the overlay after device reboot |
+| Receive boot completed | Restart the overlay after a reboot if you enable it, or after an app update |
+| Accessibility service (optional) | Detects which app window is in front so Automatic Gaming Mode can start and stop. It cannot read screen content, and nothing is stored or sent |
+| Notification access (optional) | Dismisses non-essential notifications during Gaming Mode. Notification content is not stored or sent |
 | Internet | Used to measure network latency (ping to `8.8.8.8`, Google Public DNS) and to check GitHub for new FrameX releases and download the update file you choose to install. No personal data or browsing data is transmitted. |
 | Modify system settings | Apply and restore the per-game display and sound overrides you configure. |
 | Install and delete packages | Hand a downloaded FrameX update to the system installer, and uninstall a debug build that conflicts with the release signature. |

@@ -36,14 +36,16 @@ FrameX displays a fully customizable, low-overhead overlay on top of any applica
 | Category | Telemetry & Features |
 | :--- | :--- |
 | **Real-Time Telemetry** | **FPS** · **CPU Frequencies** · **Thermals** *(CPU/GPU/Skin/NPU/Battery)* · **RAM Usage** · **Network Speed** · **Ping** |
-| **System Optimization** | • **Crash-Safe Snapshots:** Automatic pre-game setting capture & auto-revert on exit<br>• **Process Management:** Background app suspension & Doze CPU whitelisting<br>• **Emergency Safety:** One-swipe reset slider to purge overrides back to stock OS defaults |
+| **System Optimization** | • **Crash-Safe Snapshots:** Automatic pre-game setting capture & auto-revert on exit<br>• **Process Management:** Background app suspension & Doze CPU whitelisting<br>• **Emergency Safety:** One-swipe reset slider to purge overrides back to stock OS defaults<br>• **Recovery:** One button to restore apps left suspended<br>• **Automatic Gaming Mode:** Optional, turns on with your game and off after you leave |
+| **Session History** | Optional per-game FPS, temperature and power timelines with charts and CSV export (off by default) |
+| **Languages** | English plus 10 others, switchable in the app |
 
 ---
 
 ## Requirements
 
 - Android 8.0 (API 26) or higher
-- Either [Shizuku](https://github.com/RikkaApps/Shizuku) installed and running, or a rooted device (Magisk, KernelSU). Pick the mode in Permissions. CPU and GPU tuning needs root.
+- Either [Shizuku](https://github.com/RikkaApps/Shizuku) installed and running, or a rooted device (Magisk, KernelSU). Pick the mode in System Status. CPU and GPU tuning needs root.
 - Activate via Wireless Debugging (no PC needed on Android 11+) or ADB
 - Works with the Sui module on rooted devices
 
@@ -98,7 +100,9 @@ cd FrameX-Android
 | Foreground service | Keep the overlay alive while the screen is on |
 | Wake lock | Prevent CPU sleep during an active session |
 | REQUEST_IGNORE_BATTERY_OPTIMIZATIONS | Survive aggressive OEM background-kill policies |
-| Receive boot completed | Auto-restart overlay after reboot if it was active |
+| Receive boot completed | Restart the overlay after a reboot (off by default) or after an app update |
+| Accessibility service (optional) | Detects when a selected game opens or closes, for Automatic Gaming Mode. It cannot read screen content |
+| Notification access (optional) | Clears non-essential notifications during Gaming Mode |
 | Internet | Ping measurement to `8.8.8.8` (Google Public DNS), and checking GitHub for FrameX updates |
 | Install and delete packages | Install a downloaded FrameX update and remove a conflicting debug build |
 | Access notification policy | Required to toggle Do Not Disturb mode automatically |

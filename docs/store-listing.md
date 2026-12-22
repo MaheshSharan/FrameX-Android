@@ -41,6 +41,8 @@ Key Features
 • Network speed and ping measurement
 • Customizable overlay appearance
 • Multiple layout modes (Minimal, Compact, Expanded)
+• Optional per-game session history with charts
+• Available in 11 languages
 
 ────────────────────────────
 
@@ -185,6 +187,5 @@ Do **not** incentivise reviews. Against Play policy.
 
 ## Versioning
 
-- `v1.4.0` — quality, privacy, release, and metric accuracy fixes (current)
-- Plan next minor release — Diagnostics panel and additional metrics
+- `v1.6.2` — Gaming Mode stability, recovery, session history, languages (current)
 - Tag every release: `git tag -a v1.x.x -m "description" && git push --tags`

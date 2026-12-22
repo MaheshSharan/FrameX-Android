@@ -14,7 +14,7 @@ body:
     id: framex-version
     attributes:
       label: FrameX version
-      placeholder: "1.5.25"
+      placeholder: "1.6.2"
     validations:
       required: true
 

@@ -16,7 +16,7 @@ body:
     attributes:
       label: FrameX version
       description: Use the version shown in FrameX > About, or the APK/release version.
-      placeholder: "1.5.25"
+      placeholder: "1.6.2"
     validations:
       required: true
 
