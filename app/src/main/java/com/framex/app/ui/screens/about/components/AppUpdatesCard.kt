@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.ui.components.asString
+import com.framex.app.ui.components.UiText
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,7 +20,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -56,7 +58,7 @@ private val CardBackground = Color(0xFF0F1015)
 fun AppUpdatesCard(
     autoUpdateEnabled: Boolean,
     isCheckingUpdate: Boolean,
-    statusMessage: String?,
+    statusMessage: UiText?,
     versionName: String,
     versionCode: Long = 0L,
     onAutoUpdateToggled: (Boolean) -> Unit,
@@ -79,7 +81,7 @@ fun AppUpdatesCard(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "APPLICATION UPDATES",
+                text = stringResource(R.string.app_updates_header),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
@@ -182,7 +184,7 @@ fun AppUpdatesCard(
 @Composable
 private fun VersionCheckRow(
     isCheckingUpdate: Boolean,
-    statusMessage: String?,
+    statusMessage: UiText?,
     versionName: String,
     versionCode: Long,
     onCheckForUpdates: () -> Unit,
@@ -204,7 +206,7 @@ private fun VersionCheckRow(
             )
             if (statusMessage != null) {
                 Text(
-                    text = statusMessage,
+                    text = statusMessage.asString(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Medium
@@ -230,7 +232,7 @@ private fun VersionCheckRow(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Default.Refresh,
+                    imageVector = Icons.Rounded.Sync,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp)
                 )

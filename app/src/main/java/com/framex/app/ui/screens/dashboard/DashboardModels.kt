@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.dashboard
 
+import com.framex.app.sessions.GameSessionSummary
 import androidx.compose.runtime.Immutable
 
 @Immutable
@@ -24,7 +25,9 @@ data class DashboardUiState(
     val fpsHistory: List<Int> = emptyList(),
     val fpsStats: FpsStatsSummary = FpsStatsSummary(),
     /** True only under Root; write-locking sysfs nodes needs Root, Shizuku support is partial. */
-    val canShowHardwareTuning: Boolean = false
+    val canShowHardwareTuning: Boolean = false,
+    /** The newest few saved sessions; null while recording sessions is switched off. */
+    val recentSessions: List<GameSessionSummary>? = null
 )
 
 sealed interface DashboardUiEvent {

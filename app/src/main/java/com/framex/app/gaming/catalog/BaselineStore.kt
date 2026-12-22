@@ -12,8 +12,8 @@ interface BaselineStore {
 
     fun baselineOf(id: String): String?
 
-    /** Records all baselines atomically, before the first mutation. */
-    suspend fun save(baselines: Map<String, String?>)
+    /** Records all baselines before the first mutation; false when they did not reach disk. */
+    suspend fun save(baselines: Map<String, String?>): Boolean
 
     suspend fun clear(ids: Set<String>)
 }
@@ -26,10 +26,13 @@ class SettingsBaselineStore(private val settings: SettingsRepository) : Baseline
     override fun baselineOf(id: String): String? =
         settings.getGamingBaselines()[id]?.takeIf { it != ABSENT }
 
-    override suspend fun save(baselines: Map<String, String?>) {
-        val merged = settings.getGamingBaselines() + baselines.mapValues { it.value ?: ABSENT }
-        settings.setGamingBaselines(merged)
-        settings.flushRecoveryWrites()
+    override suspend fun save(baselines: Map<String, String?>): Boolean {
+        val previous = settings.getGamingBaselines()
+        settings.setGamingBaselines(previous + baselines.mapValues { it.value ?: ABSENT })
+        if (settings.flushRecoveryWrites()) return true
+        // The cache already holds the new ids; leaving them would read as captured next time.
+        settings.setGamingBaselines(previous)
+        return false
     }
 
     override suspend fun clear(ids: Set<String>) {

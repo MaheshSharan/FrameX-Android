@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.dialogs
 
+import com.framex.app.ui.components.asString
+import com.framex.app.ui.components.UiText
 import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -20,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun BoxScope.RamSuccessBanner(bannerText: String?) {
+fun BoxScope.RamSuccessBanner(bannerText: UiText?) {
     AnimatedVisibility(
         visible = bannerText != null,
         enter = fadeIn() + scaleIn(initialScale = 0.9f),
@@ -46,7 +48,7 @@ fun BoxScope.RamSuccessBanner(bannerText: String?) {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = bannerText ?: "",
+                    text = bannerText?.asString().orEmpty(),
                     color = Color.White,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold

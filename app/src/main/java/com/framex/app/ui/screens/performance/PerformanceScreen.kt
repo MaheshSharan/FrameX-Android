@@ -4,31 +4,21 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.framex.app.R
@@ -41,6 +31,7 @@ import com.framex.app.ui.screens.performance.dialogs.GameConfigModal
 import com.framex.app.ui.screens.performance.dialogs.RamSuccessBanner
 import com.framex.app.ui.screens.performance.sections.AppWhitelistSection
 import com.framex.app.ui.screens.performance.sections.GameLauncherSection
+import com.framex.app.ui.screens.performance.sections.SuspendedAppsSection
 import com.framex.app.ui.screens.performance.sections.SystemAppsSection
 import com.framex.app.ui.screens.performance.sections.HeroGamingCard
 import com.framex.app.ui.screens.performance.sections.RequirementsSection
@@ -161,8 +152,7 @@ fun PerformanceScreen(
                     cpuPercentage = uiState.metricsState.cpuPercentage?.toFloat(),
                     ramUsedGb = uiState.metricsState.ramUsedGb,
                     ramTotalGb = uiState.metricsState.ramTotalGb,
-                    fps = uiState.metricsState.fps,
-                    maxRefreshRate = uiState.maxRefreshRate
+                    fps = uiState.metricsState.fps
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }
@@ -193,6 +183,14 @@ fun PerformanceScreen(
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }
+
+            // Recovery for apps left suspended outside a session
+            SuspendedAppsSection(
+                suspendedCount = uiState.suspendedAppsCount,
+                isRestoring = uiState.isRestoringSuspended,
+                sessionBusy = uiState.gamingState !is GamingModeState.Idle,
+                onRestore = { onEvent(PerformanceUiEvent.RestoreSuspendedApps) }
+            )
 
             // App Whitelist
             AppWhitelistSection(

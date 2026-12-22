@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -198,7 +197,7 @@ private fun HeroBrandingContent(
             contentAlignment = Alignment.Center
         ) {
             FrameXLogo(
-                contentDescription = "FrameX Logo",
+                contentDescription = stringResource(R.string.a11y_app_logo),
                 vectorScale = 1.70f,
                 modifier = Modifier.fillMaxSize()
             )

@@ -96,4 +96,13 @@ class AutoModeDeciderTest {
         assertEquals(AUTO_STOP_GRACE_MS - 4_000, graceRemainingMs(state, 5_000))
         assertNull(graceRemainingMs(AutoModeState(ownedGame = "game.a"), 5_000))
     }
+
+    @Test
+    fun `veto backoff doubles from the grace period and is capped`() {
+        assertEquals(10_000L, vetoBackoffMs(1))
+        assertEquals(20_000L, vetoBackoffMs(2))
+        assertEquals(40_000L, vetoBackoffMs(3))
+        assertEquals(60_000L, vetoBackoffMs(4))
+        assertEquals(60_000L, vetoBackoffMs(99))
+    }
 }

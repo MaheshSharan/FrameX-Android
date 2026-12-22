@@ -33,6 +33,8 @@ import com.framex.app.ui.screens.about.components.LegalInfoDialog
 import com.framex.app.ui.screens.about.components.LegalListCard
 import com.framex.app.ui.screens.about.components.PrivacyCommitmentCard
 import com.framex.app.ui.screens.about.components.SeasonalEffectsCard
+import com.framex.app.ui.screens.about.components.RecentSessionsCard
+import com.framex.app.ui.screens.about.components.StartOnBootCard
 import com.framex.app.ui.seasonal.SeasonalConfig
 import com.framex.app.ui.theme.FrameXSpacing
 
@@ -102,6 +104,20 @@ fun AboutScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 LanguageCard()
+
+                Spacer(modifier = Modifier.height(24.dp))
+                StartOnBootCard(
+                    enabled = state.startOnBootEnabled,
+                    onToggle = { onEvent(AboutUiEvent.SetStartOnBoot(it)) }
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+                RecentSessionsCard(
+                    enabled = state.recentSessionsEnabled,
+                    selectedMetricIds = state.recentSessionMetrics,
+                    onToggle = { onEvent(AboutUiEvent.SetRecentSessions(it)) },
+                    onToggleMetric = { id, on -> onEvent(AboutUiEvent.SetRecentSessionMetric(id, on)) }
+                )
 
                 if (SeasonalConfig.isChristmasSeason()) {
                     Spacer(modifier = Modifier.height(24.dp))
@@ -185,7 +201,7 @@ private fun AboutScreenDialogs(
                 onEvent(AboutUiEvent.HandleSignatureMismatchUninstall)
             },
             onDismiss = {
-                onEvent(AboutUiEvent.SetSignatureError(null))
+                onEvent(AboutUiEvent.DismissSignatureError)
             }
         )
     }

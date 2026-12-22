@@ -1,7 +1,6 @@
 package com.framex.app.metrics
 
 import android.os.SystemClock
-import androidx.compose.runtime.Immutable
 import com.framex.app.gaming.LogStatus
 import com.framex.app.gaming.SystemAuditLogRepository
 import com.framex.app.metrics.monitors.BatteryMonitor
@@ -16,6 +15,7 @@ import com.framex.app.repository.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,59 +23,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
-
-@Immutable
-data class MetricsState(
-    val fps: Int = 0,
-    val jankyFrames: Int = 0,
-    val totalFrames: Int = 0,
-    val frameTimeMs: Int = 0,
-    val fpsReadStatus: MetricReadStatus = MetricReadStatus.Loading,
-    val cpuMhz: Int = 0,
-    val cpuPercentage: Int? = null,
-    val cpuClusterUltraMhz: Int? = null,
-    val cpuClusterPerfMhz: Int? = null,
-    val cpuClusterEffMhz: Int? = null,
-    val cpuClusters: List<CpuClusterMetric> = emptyList(),
-    val cpuReadStatus: MetricReadStatus = MetricReadStatus.Loading,
-    val ramUsedGb: Float = 0f,
-    val ramTotalGb: Float = 0f,
-    val batteryTempC: Float = 0f,
-    val batteryLevel: Int = -1,
-    val batteryVoltageMv: Int = 0,
-    val batteryCurrentMa: Float = 0f,
-    val powerWatts: Float = 0f,
-    val currentTime: String = "",
-    val sessionElapsedSec: Long = 0L,
-    val networkRxKbps: Float = 0f,
-    val networkTxKbps: Float = 0f,
-    val pingMs: Int = 0,
-    val pingReadStatus: MetricReadStatus = MetricReadStatus.Loading,
-    val thermalCpuC: Float = 0f,
-    val thermalGpuC: Float = 0f,
-    val thermalNpuC: Float = 0f,
-    val thermalSkinC: Float = 0f,
-    val thermalStatus: Int = 0,
-    val thermalReadStatus: MetricReadStatus = MetricReadStatus.Loading,
-    val hasThermalCpu: Boolean = false,
-    val hasThermalGpu: Boolean = false,
-    val hasThermalNpu: Boolean = false,
-    val hasThermalSkin: Boolean = false,
-    val hasThermalBattery: Boolean = false,
-
-    /** The thermal service's battery sensor; the fallback when the battery broadcast reports 0. */
-    val thermalBatteryC: Float = 0f,
-    val isThrottling: Boolean = false,
-    val topProcessName: String? = null,
-    val topProcessCpuPercent: Float = 0f,
-    val topProcesses: List<CpuInfoTopParser.TopProcess> = emptyList(),
-    val topProcessReadStatus: MetricReadStatus = MetricReadStatus.Loading
-)
 
 @Singleton
 class MetricsEngine @Inject constructor(
@@ -101,9 +56,11 @@ class MetricsEngine @Inject constructor(
     val snapshotHistory: StateFlow<List<MetricsSnapshot>> = _snapshotHistory.asStateFlow()
 
     private val engineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val moduleJobs = mutableMapOf<String, Job>()
+    private val moduleJobs = ConcurrentHashMap<String, Job>()
     private var batteryJobWithPower = false
     private var snapshotTickJob: Job? = null
+    private var firstFpsLogged = false
+    private var lastThermalStatus = NO_THERMAL_STATUS
     private var sessionStartTimeMs: Long = SystemClock.elapsedRealtime()
 
     private val fpsRing = ArrayDeque<Int>(MAX_FPS_HISTORY_SIZE + 1)
@@ -114,8 +71,7 @@ class MetricsEngine @Inject constructor(
     // Prevents polling overlay modules when the overlay service is stopped/hidden.
     private val _isOverlayActive = MutableStateFlow(false)
 
-    private val _screenOverrideRequests = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
-    private val screenOverrideModules = MutableStateFlow<Set<String>>(emptySet())
+    private val screenOverrideRequests = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
 
     fun setOverlayActive(active: Boolean) {
         _isOverlayActive.value = active
@@ -123,7 +79,7 @@ class MetricsEngine @Inject constructor(
 
     fun resetSessionTimer() {
         sessionStartTimeMs = SystemClock.elapsedRealtime()
-        _metricsState.value = _metricsState.value.copy(sessionElapsedSec = 0L)
+        _metricsState.update { it.copy(sessionElapsedSec = 0L) }
     }
 
     private fun getCurrentFormattedTime(): String {
@@ -136,13 +92,9 @@ class MetricsEngine @Inject constructor(
      * under [requesterKey] so independent callers never clobber one another.
      */
     fun setScreenOverrideModules(modules: Set<String>, requesterKey: String = "default") {
-        val next = if (modules.isEmpty()) {
-            _screenOverrideRequests.value - requesterKey
-        } else {
-            _screenOverrideRequests.value + (requesterKey to modules)
+        screenOverrideRequests.update { requests ->
+            if (modules.isEmpty()) requests - requesterKey else requests + (requesterKey to modules)
         }
-        _screenOverrideRequests.value = next
-        screenOverrideModules.value = next.values.flatten().toSet()
     }
 
     init {
@@ -150,13 +102,13 @@ class MetricsEngine @Inject constructor(
             combine(
                 _isOverlayActive,
                 settingsRepository.enabledModules,
-                screenOverrideModules,
+                screenOverrideRequests,
                 settingsRepository.isGamingModeActiveFlow
-            ) { overlayActive, persistedOverlayMods, screenMods, gamingActive ->
+            ) { overlayActive, persistedOverlayMods, requests, gamingActive ->
                 buildSet {
                     if (overlayActive) addAll(persistedOverlayMods)
-                    addAll(screenMods)
-                    if (gamingActive) add("thermal")
+                    requests.values.forEach(::addAll)
+                    if (gamingActive) add(MODULE_THERMAL)
                 }
             }
                 .distinctUntilChanged()
@@ -166,41 +118,55 @@ class MetricsEngine @Inject constructor(
         }
     }
 
-    private fun updateActiveCollectors(enabled: Set<String>) {
-        toggleModule("fps", enabled) {
-            var loggedFirstFps = false
-            fpsMonitor.fpsState.collect { state ->
-                _metricsState.value = _metricsState.value.copy(
+    private suspend fun updateActiveCollectors(enabled: Set<String>) {
+        toggleModule(MODULE_FPS, enabled) { collectFps() }
+        updateCpuCollector(enabled)
+        toggleModule(MODULE_RAM, enabled) { collectRam() }
+        toggleModule(MODULE_NET, enabled) { collectNetwork() }
+        updateBatteryCollector(enabled)
+        toggleModule(MODULE_THERMAL, enabled) { collectThermal() }
+        toggleModule(MODULE_PING, enabled) { collectPing() }
+        toggleModule(MODULE_TOP_PROCESS, enabled) { collectTopProcess() }
+        updateSnapshotTicker(enabled.isNotEmpty())
+    }
+
+    private suspend fun collectFps() {
+        fpsMonitor.fpsState.collect { state ->
+            _metricsState.update {
+                it.copy(
                     fps = state.fps,
                     jankyFrames = state.jankyFrames,
                     totalFrames = state.totalFrames,
                     frameTimeMs = state.maxFrameTimeMs,
                     fpsReadStatus = state.readStatus
                 )
-                if (!loggedFirstFps && state.fps > 0) {
-                    loggedFirstFps = true
-                    auditLogRepository.addLog(
-                        "Telemetry: FPS Polling Active",
-                        "SurfaceFlinger stream initialized (first reading: ${state.fps} FPS)",
-                        LogStatus.SUCCESS
-                    )
-                }
-                val updatedHistory = synchronized(ringLock) {
-                    fpsRing.addLast(state.fps)
-                    if (fpsRing.size > MAX_FPS_HISTORY_SIZE) fpsRing.removeFirst()
-                    ArrayList(fpsRing)
-                }
-                _fpsHistory.value = updatedHistory
             }
+            if (!firstFpsLogged && state.fps > 0) {
+                firstFpsLogged = true
+                auditLogRepository.addLog(
+                    "Telemetry: FPS Polling Active",
+                    "SurfaceFlinger stream initialized (first reading: ${state.fps} FPS)",
+                    LogStatus.SUCCESS
+                )
+            }
+            val updatedHistory = synchronized(ringLock) {
+                fpsRing.addLast(state.fps)
+                if (fpsRing.size > MAX_FPS_HISTORY_SIZE) fpsRing.removeFirst()
+                ArrayList(fpsRing)
+            }
+            _fpsHistory.value = updatedHistory
         }
+    }
 
-        val needsCpu = "cpu" in enabled || "cpu_cluster" in enabled
-        if (needsCpu) {
-            if (moduleJobs["cpu_combined"]?.isActive != true) {
-                moduleJobs["cpu_combined"] = engineScope.launch {
-                    cpuMonitor.cpuSnapshot.collect { snap ->
-                        _metricsState.value = _metricsState.value.copy(
-                            cpuMhz = if ("cpu" in enabled || "cpu_cluster" in enabled) snap.peakMhz else 0,
+    /** CPU frequency and cluster readings share one telemetry read, so they share one job. */
+    private suspend fun updateCpuCollector(enabled: Set<String>) {
+        if (MODULE_CPU in enabled || MODULE_CPU_CLUSTER in enabled) {
+            if (moduleJobs[CPU_JOB]?.isActive == true) return
+            moduleJobs[CPU_JOB] = engineScope.launch {
+                cpuMonitor.cpuSnapshot.collect { snap ->
+                    _metricsState.update {
+                        it.copy(
+                            cpuMhz = snap.peakMhz,
                             cpuPercentage = snap.totalUsagePercent,
                             cpuClusterEffMhz = snap.effMhz,
                             cpuClusterPerfMhz = snap.perfMhz,
@@ -212,43 +178,41 @@ class MetricsEngine @Inject constructor(
                 }
             }
         } else {
-            moduleJobs["cpu_combined"]?.cancel()
-            moduleJobs.remove("cpu_combined")
-            _metricsState.value = _metricsState.value.copy(
-                cpuMhz = 0,
-                cpuPercentage = null,
-                cpuClusterEffMhz = null,
-                cpuClusterPerfMhz = null,
-                cpuClusterUltraMhz = null,
-                cpuClusters = emptyList(),
-                cpuReadStatus = MetricReadStatus.Loading
-            )
-        }
-
-        toggleModule("ram", enabled) {
-            ramMonitor.ramUsage.collect {
-                _metricsState.value = _metricsState.value.copy(
-                    ramUsedGb = it.usedGb,
-                    ramTotalGb = it.totalGb
+            moduleJobs.remove(CPU_JOB)?.cancelAndJoin()
+            _metricsState.update {
+                it.copy(
+                    cpuMhz = 0,
+                    cpuPercentage = null,
+                    cpuClusterEffMhz = null,
+                    cpuClusterPerfMhz = null,
+                    cpuClusterUltraMhz = null,
+                    cpuClusters = emptyList(),
+                    cpuReadStatus = MetricReadStatus.Loading
                 )
             }
         }
+    }
 
-        toggleModule("net", enabled) {
-            networkMonitor.networkSpeed.collect {
-                _metricsState.value = _metricsState.value.copy(
-                    networkRxKbps = it.rxSpeedKbps,
-                    networkTxKbps = it.txSpeedKbps
-                )
+    private suspend fun collectRam() {
+        ramMonitor.ramUsage.collect { ram ->
+            _metricsState.update { it.copy(ramUsedGb = ram.usedGb, ramTotalGb = ram.totalGb) }
+        }
+    }
+
+    private suspend fun collectNetwork() {
+        networkMonitor.networkSpeed.collect { net ->
+            _metricsState.update {
+                it.copy(networkRxKbps = net.rxSpeedKbps, networkTxKbps = net.txSpeedKbps)
             }
         }
+    }
 
-        updateBatteryCollector(enabled)
-
-        toggleModule("thermal", enabled) {
-            var lastThermalStatus = -1
-            thermalMonitor.thermalState.collect { t ->
-                _metricsState.value = _metricsState.value.copy(
+    private suspend fun collectThermal() {
+        thermalMonitor.thermalState.collect { t ->
+            // Read before the update: the update block may run more than once.
+            val batteryActive = moduleJobs[BATTERY_JOB]?.isActive == true
+            _metricsState.update {
+                it.copy(
                     thermalCpuC = t.cpuC,
                     thermalGpuC = t.gpuC,
                     thermalNpuC = t.npuC,
@@ -261,78 +225,84 @@ class MetricsEngine @Inject constructor(
                     hasThermalSkin = t.hasSkin,
                     hasThermalBattery = t.hasBattery,
                     thermalBatteryC = t.batteryC,
-                    batteryTempC = if (moduleJobs[BATTERY_JOB]?.isActive == true) {
-                        resolveBatteryTempC(_metricsState.value.batteryTempC, t.batteryC)
+                    batteryTempC = if (batteryActive) {
+                        resolveBatteryTempC(it.batteryTempC, t.batteryC)
                     } else {
-                        _metricsState.value.batteryTempC
+                        it.batteryTempC
                     },
                     isThrottling = t.isThrottling
                 )
-                if (t.status != lastThermalStatus) {
-                    lastThermalStatus = t.status
-                    if (t.status >= 1) {
-                        auditLogRepository.addLog(
-                            "Thermal Alert",
-                            "${t.statusLabel} (CPU: ${t.cpuC}°C, GPU: ${t.gpuC}°C, Skin: ${t.skinC}°C)",
-                            LogStatus.FAILED
-                        )
-                    } else if (lastThermalStatus != -1) {
-                        auditLogRepository.addLog(
-                            "Thermal Status",
-                            "Normal operating temperature restored",
-                            LogStatus.SUCCESS
-                        )
-                    }
-                }
+            }
+            if (t.status != lastThermalStatus) {
+                val previous = lastThermalStatus
+                lastThermalStatus = t.status
+                logThermalStatus(t, previous)
             }
         }
+    }
 
-        toggleModule("ping", enabled) {
-            pingMonitor.ping.collect { p ->
-                _metricsState.value = _metricsState.value.copy(
-                    pingMs = p.pingMs,
-                    pingReadStatus = p.readStatus
-                )
-            }
+    /** Logs a status change; "restored" is only news after a throttling status. */
+    private fun logThermalStatus(t: ThermalMonitor.ThermalState, previous: Int) {
+        if (t.status >= 1) {
+            auditLogRepository.addLog(
+                "Thermal Alert",
+                "${t.statusLabel} (CPU: ${t.cpuC}°C, GPU: ${t.gpuC}°C, Skin: ${t.skinC}°C)",
+                LogStatus.FAILED
+            )
+        } else if (previous >= 1) {
+            auditLogRepository.addLog(
+                "Thermal Status",
+                "Normal operating temperature restored",
+                LogStatus.SUCCESS
+            )
         }
+    }
 
-        toggleModule("top_process", enabled) {
-            topProcessMonitor.topProcess.collect { top ->
-                _metricsState.value = _metricsState.value.copy(
-                    topProcessName = if (top.readStatus == MetricReadStatus.Ok) top.name else null,
+    private suspend fun collectPing() {
+        pingMonitor.ping.collect { p ->
+            _metricsState.update { it.copy(pingMs = p.pingMs, pingReadStatus = p.readStatus) }
+        }
+    }
+
+    private suspend fun collectTopProcess() {
+        topProcessMonitor.topProcess.collect { top ->
+            val ok = top.readStatus == MetricReadStatus.Ok
+            _metricsState.update {
+                it.copy(
+                    topProcessName = if (ok) top.name else null,
                     topProcessCpuPercent = top.cpuPercent,
-                    topProcesses = if (top.readStatus == MetricReadStatus.Ok) top.topProcesses else emptyList(),
+                    topProcesses = if (ok) top.topProcesses else emptyList(),
                     topProcessReadStatus = top.readStatus
                 )
             }
         }
+    }
 
-        // Maintain clock, session timer, and snapshot timeline only while at least one consumer is active.
-        if (enabled.isNotEmpty()) {
-            if (snapshotTickJob?.isActive != true) {
-                snapshotTickJob = engineScope.launch {
-                    while (true) {
-                        val elapsed = (SystemClock.elapsedRealtime() - sessionStartTimeMs) / 1000L
-                        val timeStr = getCurrentFormattedTime()
-                        val current = _metricsState.value.copy(
-                            currentTime = timeStr,
-                            sessionElapsedSec = elapsed.coerceAtLeast(0L)
-                        )
-                        _metricsState.value = current
-
-                        val snapList = synchronized(ringLock) {
-                            snapshotRing.addLast(MetricsSnapshot(System.currentTimeMillis(), current))
-                            if (snapshotRing.size > MAX_SNAPSHOTS) snapshotRing.removeFirst()
-                            ArrayList(snapshotRing)
-                        }
-                        _snapshotHistory.value = snapList
-                        delay(1000L)
-                    }
-                }
-            }
-        } else {
+    /** Keeps the clock, session timer and snapshot timeline running only while a consumer is active. */
+    private fun updateSnapshotTicker(hasConsumers: Boolean) {
+        if (!hasConsumers) {
             snapshotTickJob?.cancel()
             snapshotTickJob = null
+            return
+        }
+        if (snapshotTickJob?.isActive == true) return
+        snapshotTickJob = engineScope.launch {
+            while (true) {
+                val elapsed = (SystemClock.elapsedRealtime() - sessionStartTimeMs) / 1000L
+                val timeStr = getCurrentFormattedTime()
+                val current = _metricsState.updateAndGet {
+                    it.copy(currentTime = timeStr, sessionElapsedSec = elapsed.coerceAtLeast(0L))
+                }
+                // The ring always grows, but the full copy is only made while someone collects
+                // the history; a collector that starts between ticks sees it on the next tick.
+                val snapList = synchronized(ringLock) {
+                    snapshotRing.addLast(MetricsSnapshot(System.currentTimeMillis(), current))
+                    if (snapshotRing.size > MAX_SNAPSHOTS) snapshotRing.removeFirst()
+                    if (_snapshotHistory.subscriptionCount.value > 0) ArrayList(snapshotRing) else null
+                }
+                if (snapList != null) _snapshotHistory.value = snapList
+                delay(1000L)
+            }
         }
     }
 
@@ -341,77 +311,48 @@ class MetricsEngine @Inject constructor(
      * a screen that asked for it, or a recording session. Power is a costlier read, so the job
      * restarts without it when no consumer shows power.
      */
-    private fun updateBatteryCollector(enabled: Set<String>) {
-        val needsBattery = "temp" in enabled || "battery_level" in enabled || "power" in enabled
+    private suspend fun updateBatteryCollector(enabled: Set<String>) {
+        val needsBattery = MODULE_TEMP in enabled || MODULE_BATTERY_LEVEL in enabled || MODULE_POWER in enabled
         if (!needsBattery) {
-            moduleJobs[BATTERY_JOB]?.cancel()
-            moduleJobs.remove(BATTERY_JOB)
-            _metricsState.value = _metricsState.value.copy(
-                batteryTempC = 0f,
-                batteryLevel = -1,
-                batteryVoltageMv = 0,
-                batteryCurrentMa = 0f,
-                powerWatts = 0f
-            )
+            moduleJobs.remove(BATTERY_JOB)?.cancelAndJoin()
+            _metricsState.update {
+                it.copy(
+                    batteryTempC = 0f,
+                    batteryLevel = -1,
+                    batteryVoltageMv = 0,
+                    batteryCurrentMa = 0f,
+                    powerWatts = 0f
+                )
+            }
             return
         }
-        val withPower = "power" in enabled
+        val withPower = MODULE_POWER in enabled
         if (moduleJobs[BATTERY_JOB]?.isActive == true && withPower == batteryJobWithPower) return
-        moduleJobs[BATTERY_JOB]?.cancel()
+        moduleJobs[BATTERY_JOB]?.cancelAndJoin()
         batteryJobWithPower = withPower
         moduleJobs[BATTERY_JOB] = engineScope.launch {
             batteryMonitor.batteryState(withPower).collect { b ->
-                _metricsState.value = _metricsState.value.copy(
-                    batteryTempC = resolveBatteryTempC(b.tempC, _metricsState.value.thermalBatteryC),
-                    batteryLevel = b.level,
-                    batteryVoltageMv = b.voltageMv,
-                    batteryCurrentMa = b.currentMa,
-                    powerWatts = b.powerWatts
-                )
+                _metricsState.update {
+                    it.copy(
+                        batteryTempC = resolveBatteryTempC(b.tempC, it.thermalBatteryC),
+                        batteryLevel = b.level,
+                        batteryVoltageMv = b.voltageMv,
+                        batteryCurrentMa = b.currentMa,
+                        powerWatts = b.powerWatts
+                    )
+                }
             }
         }
     }
 
-    private fun toggleModule(key: String, enabled: Set<String>, block: suspend () -> Unit) {
+    private suspend fun toggleModule(key: String, enabled: Set<String>, block: suspend () -> Unit) {
         if (key in enabled) {
             if (moduleJobs[key]?.isActive == true) return
             moduleJobs[key] = engineScope.launch { block() }
         } else {
-            moduleJobs[key]?.cancel()
-            moduleJobs.remove(key)
-            _metricsState.value = when (key) {
-                "fps" -> _metricsState.value.copy(
-                    fps = 0,
-                    jankyFrames = 0,
-                    totalFrames = 0,
-                    frameTimeMs = 0,
-                    fpsReadStatus = MetricReadStatus.Loading
-                )
-                "ram" -> _metricsState.value.copy(ramUsedGb = 0f, ramTotalGb = 0f)
-                "net" -> _metricsState.value.copy(networkRxKbps = 0f, networkTxKbps = 0f)
-                "thermal" -> _metricsState.value.copy(
-                    thermalCpuC = 0f,
-                    thermalGpuC = 0f,
-                    thermalNpuC = 0f,
-                    thermalSkinC = 0f,
-                    thermalStatus = 0,
-                    thermalReadStatus = MetricReadStatus.Loading,
-                    hasThermalCpu = false,
-                    hasThermalGpu = false,
-                    hasThermalNpu = false,
-                    hasThermalSkin = false,
-                    hasThermalBattery = false,
-                    isThrottling = false
-                )
-                "ping" -> _metricsState.value.copy(pingMs = 0, pingReadStatus = MetricReadStatus.Loading)
-                "top_process" -> _metricsState.value.copy(
-                    topProcessName = null,
-                    topProcessCpuPercent = 0f,
-                    topProcesses = emptyList(),
-                    topProcessReadStatus = MetricReadStatus.Loading
-                )
-                else -> _metricsState.value
-            }
+            // Join first: a collector still inside its update would otherwise write after the reset.
+            moduleJobs.remove(key)?.cancelAndJoin()
+            _metricsState.update { it.withModuleCleared(key) }
         }
     }
 
@@ -419,5 +360,7 @@ class MetricsEngine @Inject constructor(
         private const val MAX_FPS_HISTORY_SIZE = 60
         private const val MAX_SNAPSHOTS = 3600
         private const val BATTERY_JOB = "battery_combined"
+        private const val CPU_JOB = "cpu_combined"
+        private const val NO_THERMAL_STATUS = -1
     }
 }

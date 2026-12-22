@@ -142,15 +142,21 @@ class HardwareTuningViewModel @Inject constructor(
             var allApplied = true
             for (policyId in draft.cpuFreqKHz.keys + draft.cpuGovernor.keys) {
                 val cluster = _uiState.value.cpuClusters.firstOrNull { it.policyId == policyId } ?: continue
-                baselines.captureCpuIfAbsent(policyId, cluster.maxFreqKHz, cluster.currentGovernor)
+                if (!baselines.captureCpuIfAbsent(policyId, cluster.maxFreqKHz, cluster.currentGovernor)) {
+                    allApplied = false
+                    continue
+                }
                 draft.cpuFreqKHz[policyId]?.let { allApplied = cpuTuningController.setClusterMaxFreq(policyId, it) && allApplied }
                 draft.cpuGovernor[policyId]?.let { allApplied = cpuTuningController.setClusterGovernor(policyId, it) && allApplied }
             }
             if (draft.gpuFreqKHz != null || draft.gpuGovernor != null) {
                 val gpu = _uiState.value.gpu
-                baselines.captureGpuIfAbsent(gpu.maxFreqKHz, gpu.currentGovernor)
-                draft.gpuFreqKHz?.let { allApplied = gpuTuningController.setGpuMaxFreq(it) && allApplied }
-                draft.gpuGovernor?.let { allApplied = gpuTuningController.setGpuGovernor(it) && allApplied }
+                if (baselines.captureGpuIfAbsent(gpu.maxFreqKHz, gpu.currentGovernor)) {
+                    draft.gpuFreqKHz?.let { allApplied = gpuTuningController.setGpuMaxFreq(it) && allApplied }
+                    draft.gpuGovernor?.let { allApplied = gpuTuningController.setGpuGovernor(it) && allApplied }
+                } else {
+                    allApplied = false
+                }
             }
             _draft.value = TuningDraft()
             if (!allApplied) {

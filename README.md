@@ -97,10 +97,10 @@ cd FrameX-Android
 | Draw over other apps | Display the overlay on top of games |
 | Foreground service | Keep the overlay alive while the screen is on |
 | Wake lock | Prevent CPU sleep during an active session |
-| PACKAGE_USAGE_STATS | Optional. Granted from System Status for foreground-game detection |
 | REQUEST_IGNORE_BATTERY_OPTIMIZATIONS | Survive aggressive OEM background-kill policies |
 | Receive boot completed | Auto-restart overlay after reboot if it was active |
-| Internet | Ping measurement to `8.8.8.8` (Google Public DNS) only |
+| Internet | Ping measurement to `8.8.8.8` (Google Public DNS), and checking GitHub for FrameX updates |
+| Install and delete packages | Install a downloaded FrameX update and remove a conflicting debug build |
 | Access notification policy | Required to toggle Do Not Disturb mode automatically |
 | Modify system settings | Required to deploy per-game brightness, volume, and rotation overrides |
 | Foreground service (Special Use) | Ensures Gaming Mode stays active on Android 14+ |
@@ -112,7 +112,7 @@ cd FrameX-Android
 
 ## Security & Privacy
 
-- **No data collection** — nothing is sent anywhere
+- **No data collection** — no personal data is sent anywhere
 - **No analytics** — no Firebase, no Crashlytics, no tracking SDKs
 - **No accounts** — FrameX has no sign-in or user identity
 - **No ads** — ever

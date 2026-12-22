@@ -1,12 +1,8 @@
 package com.framex.app.ui.theme
 
 import android.provider.Settings
-import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -66,9 +62,6 @@ object FrameXMotion {
             }.getOrDefault(false)
         }
     }
-
-    fun <T> pressScaleSpring(reduceMotion: Boolean = false): AnimationSpec<T> =
-        if (reduceMotion) snap() else spring(stiffness = Spring.StiffnessMediumLow)
 }
 
 object FrameXAccessibility {

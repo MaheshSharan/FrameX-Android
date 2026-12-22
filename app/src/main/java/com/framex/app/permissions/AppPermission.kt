@@ -6,7 +6,6 @@ import java.util.EnumSet
 enum class AppPermission {
     OVERLAY,
     NOTIFICATIONS,
-    USAGE_STATS,
     BATTERY_OPT,
     WRITE_SETTINGS,
     DND,

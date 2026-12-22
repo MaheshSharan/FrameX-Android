@@ -33,6 +33,7 @@ internal object CpuTopologyParser {
     private const val KHZ_TO_MHZ = 1000
     private const val TWO_CLUSTER_ULTRA_THRESHOLD_MHZ = 2800
     private const val TOTAL_CPU_KEY = -1
+    private const val MAX_PROBED_CORES = 16
 
     private data class RawPolicyEntry(
         val policyId: Int,
@@ -59,66 +60,10 @@ internal object CpuTopologyParser {
 
         for (rawLine in payload.lineSequence()) {
             val line = rawLine.trim()
-            if (line.isEmpty()) continue
-
             when {
-                line.startsWith("STAT:") -> {
-                    val statContent = line.substring(5).trim()
-                    if (statContent.startsWith("cpu ")) {
-                        parseCpuTimeLine(statContent)?.let { currentTimes[TOTAL_CPU_KEY] = it }
-                    } else if (statContent.startsWith("cpu")) {
-                        val spaceIdx = statContent.indexOf(' ')
-                        if (spaceIdx > 3) {
-                            val coreId = statContent.substring(3, spaceIdx).toIntOrNull()
-                            if (coreId != null) {
-                                parseCpuTimeLine(statContent)?.let { currentTimes[coreId] = it }
-                            }
-                        }
-                    }
-                }
-                line.startsWith("POLICY:") -> {
-                    // Format: POLICY:<policyId>:<related_cpus>:<maxFreqKhz>:<curFreqKhz>
-                    val parts = line.substring(7).split(':')
-                    if (parts.size >= 4) {
-                        val policyId = parts[0].trim().toIntOrNull() ?: 0
-                        val cores = parseSpaceSeparatedInts(parts[1])
-                        val maxKhz = parts[2].trim().toLongOrNull() ?: 0L
-                        val curKhz = parts[3].trim().toLongOrNull() ?: 0L
-                        val curMhz = (curKhz / KHZ_TO_MHZ).toInt()
-                        val maxMhz = (maxKhz / KHZ_TO_MHZ).toInt().coerceAtLeast(curMhz)
-                        if (maxMhz > 0 || curMhz > 0) {
-                            rawPolicies.add(
-                                RawPolicyEntry(
-                                    policyId = policyId,
-                                    coreIndices = if (cores.isNotEmpty()) cores else listOf(policyId),
-                                    maxMhz = maxMhz,
-                                    currentMhz = curMhz
-                                )
-                            )
-                        }
-                    }
-                }
-                line.startsWith("CORE:") -> {
-                    // Format: CORE:<coreId>:<maxFreqKhz>:<curFreqKhz>
-                    val parts = line.substring(5).split(':')
-                    if (parts.size >= 3) {
-                        val coreId = parts[0].trim().toIntOrNull() ?: continue
-                        val maxKhz = parts[1].trim().toLongOrNull() ?: 0L
-                        val curKhz = parts[2].trim().toLongOrNull() ?: 0L
-                        val curMhz = (curKhz / KHZ_TO_MHZ).toInt()
-                        val maxMhz = (maxKhz / KHZ_TO_MHZ).toInt().coerceAtLeast(curMhz)
-                        if (maxMhz > 0 || curMhz > 0) {
-                            fallbackCores.add(
-                                RawPolicyEntry(
-                                    policyId = coreId,
-                                    coreIndices = listOf(coreId),
-                                    maxMhz = maxMhz,
-                                    currentMhz = curMhz
-                                )
-                            )
-                        }
-                    }
-                }
+                line.startsWith("STAT:") -> recordStatLine(line.substring(5).trim(), currentTimes)
+                line.startsWith("POLICY:") -> parsePolicyRow(line.substring(7))?.let(rawPolicies::add)
+                line.startsWith("CORE:") -> parseCoreRow(line.substring(5))?.let(fallbackCores::add)
             }
         }
 
@@ -135,6 +80,44 @@ internal object CpuTopologyParser {
         )
     }
 
+    /** Stores a `cpu` or `cpuN` row of /proc/stat; the aggregate row is keyed by [TOTAL_CPU_KEY]. */
+    private fun recordStatLine(content: String, times: MutableMap<Int, CpuTimes>) {
+        if (!content.startsWith("cpu")) return
+        if (content.startsWith("cpu ")) {
+            parseCpuTimeLine(content)?.let { times[TOTAL_CPU_KEY] = it }
+            return
+        }
+        val spaceIdx = content.indexOf(' ')
+        if (spaceIdx <= 3) return
+        val coreId = content.substring(3, spaceIdx).toIntOrNull() ?: return
+        parseCpuTimeLine(content)?.let { times[coreId] = it }
+    }
+
+    /** Row format after the prefix: `<policyId>:<related_cpus>:<maxFreqKhz>:<curFreqKhz>`. */
+    private fun parsePolicyRow(row: String): RawPolicyEntry? {
+        val parts = row.split(':')
+        if (parts.size < 4) return null
+        val policyId = parts[0].trim().toIntOrNull() ?: 0
+        val cores = parseSpaceSeparatedInts(parts[1])
+        val curMhz = khzToMhz(parts[3].trim().toLongOrNull() ?: 0L)
+        val maxMhz = khzToMhz(parts[2].trim().toLongOrNull() ?: 0L).coerceAtLeast(curMhz)
+        if (maxMhz <= 0 && curMhz <= 0) return null
+        return RawPolicyEntry(policyId, cores.ifEmpty { listOf(policyId) }, maxMhz, curMhz)
+    }
+
+    /** Row format after the prefix: `<coreId>:<maxFreqKhz>:<curFreqKhz>`. */
+    private fun parseCoreRow(row: String): RawPolicyEntry? {
+        val parts = row.split(':')
+        if (parts.size < 3) return null
+        val coreId = parts[0].trim().toIntOrNull() ?: return null
+        val curMhz = khzToMhz(parts[2].trim().toLongOrNull() ?: 0L)
+        val maxMhz = khzToMhz(parts[1].trim().toLongOrNull() ?: 0L).coerceAtLeast(curMhz)
+        if (maxMhz <= 0 && curMhz <= 0) return null
+        return RawPolicyEntry(coreId, listOf(coreId), maxMhz, curMhz)
+    }
+
+    private fun khzToMhz(khz: Long): Int = (khz / KHZ_TO_MHZ).toInt()
+
     /**
      * Local non-Shizuku JVM File fallback for reading CPU topology and /proc/stat directly
      * from the app UID when allowed by the device's SELinux policy.
@@ -144,93 +127,80 @@ internal object CpuTopologyParser {
         shizukuReady: Boolean
     ): Pair<CpuTelemetrySnapshot, Map<Int, CpuTimes>> {
         val currentTimes = HashMap<Int, CpuTimes>(18)
-        var anyFileReadable = false
+        var anyFileReadable = readLocalStat(currentTimes)
 
-        try {
-            val statFile = File("/proc/stat")
-            if (statFile.exists() && statFile.canRead()) {
-                BufferedReader(FileReader(statFile), 1024).use { reader ->
-                    var line: String? = reader.readLine()
-                    while (line != null) {
-                        val trimmed = line.trim()
-                        if (trimmed.startsWith("cpu ")) {
-                            parseCpuTimeLine(trimmed)?.let {
-                                currentTimes[TOTAL_CPU_KEY] = it
-                                anyFileReadable = true
-                            }
-                        } else if (trimmed.startsWith("cpu")) {
-                            val spaceIdx = trimmed.indexOf(' ')
-                            if (spaceIdx > 3) {
-                                val coreId = trimmed.substring(3, spaceIdx).toIntOrNull()
-                                if (coreId != null) {
-                                    parseCpuTimeLine(trimmed)?.let { currentTimes[coreId] = it }
-                                }
-                            }
-                        } else if (currentTimes.isNotEmpty()) {
-                            break
-                        }
-                        line = reader.readLine()
-                    }
-                }
-            }
-        } catch (_: Exception) {
-            // /proc/stat restricted by hidepid/SELinux on unprivileged UID
-        }
-
-        val rawPolicies = ArrayList<RawPolicyEntry>(6)
-        try {
-            val policyDir = File("/sys/devices/system/cpu/cpufreq")
-            val dirs = policyDir.listFiles { f -> f.isDirectory && f.name.startsWith("policy") }
-            if (!dirs.isNullOrEmpty()) {
-                for (dir in dirs) {
-                    val policyId = dir.name.removePrefix("policy").toIntOrNull() ?: 0
-                    val relatedStr = readLineFast(File(dir, "related_cpus"))
-                        .ifEmpty { readLineFast(File(dir, "affected_cpus")) }
-                    val cores = parseSpaceSeparatedInts(relatedStr).ifEmpty { listOf(policyId) }
-                    val curMhz = (readLongFast(File(dir, "scaling_cur_freq")) / KHZ_TO_MHZ).toInt()
-                    val maxMhz = (readLongFast(File(dir, "cpuinfo_max_freq")) / KHZ_TO_MHZ)
-                        .toInt()
-                        .coerceAtLeast(curMhz)
-                    if (curMhz > 0 || maxMhz > 0) {
-                        anyFileReadable = true
-                        rawPolicies.add(RawPolicyEntry(policyId, cores, maxMhz, curMhz))
-                    }
-                }
-            }
-        } catch (_: Exception) {
-            // Fallback to cpu0..cpu15 below
-        }
-
-        val sortedPolicies = if (rawPolicies.isNotEmpty()) {
-            rawPolicies.sortedWith(compareBy<RawPolicyEntry> { it.maxMhz }.thenBy { it.policyId })
+        val policies = readLocalPolicies()
+        val sortedPolicies = if (policies.isNotEmpty()) {
+            policies.sortedWith(compareBy<RawPolicyEntry> { it.maxMhz }.thenBy { it.policyId })
         } else {
-            val cores = ArrayList<RawPolicyEntry>(16)
-            val cpuRoot = File("/sys/devices/system/cpu")
-            for (i in 0..15) {
-                val freqDir = File(cpuRoot, "cpu$i/cpufreq")
-                if (!freqDir.exists()) continue
-                val curMhz = (readLongFast(File(freqDir, "scaling_cur_freq")) / KHZ_TO_MHZ).toInt()
-                val maxMhz = (readLongFast(File(freqDir, "cpuinfo_max_freq")) / KHZ_TO_MHZ)
-                    .toInt()
-                    .coerceAtLeast(curMhz)
-                if (curMhz > 0 || maxMhz > 0) {
-                    anyFileReadable = true
-                    cores.add(RawPolicyEntry(i, listOf(i), maxMhz, curMhz))
-                }
-            }
-            groupCoresByMaxFrequency(cores)
+            groupCoresByMaxFrequency(readLocalCores())
         }
+        if (sortedPolicies.isNotEmpty()) anyFileReadable = true
 
-        if (!anyFileReadable && sortedPolicies.isEmpty()) {
+        if (!anyFileReadable) {
             val status = if (shizukuReady) MetricReadStatus.PermissionDenied else MetricReadStatus.NoShizuku
             return CpuTelemetrySnapshot(readStatus = status) to previousTimes
         }
-
         return buildSnapshot(
             sortedPolicies = sortedPolicies,
             currentTimes = currentTimes,
             previousTimes = previousTimes
         )
+    }
+
+    /** Fills [times] from /proc/stat; true when the aggregate row was readable. */
+    private fun readLocalStat(times: MutableMap<Int, CpuTimes>): Boolean {
+        try {
+            val statFile = File("/proc/stat")
+            if (!statFile.exists() || !statFile.canRead()) return false
+            BufferedReader(FileReader(statFile), 1024).use { reader ->
+                var line: String? = reader.readLine()
+                while (line != null) {
+                    val trimmed = line.trim()
+                    if (trimmed.startsWith("cpu")) {
+                        recordStatLine(trimmed, times)
+                    } else if (times.isNotEmpty()) {
+                        break
+                    }
+                    line = reader.readLine()
+                }
+            }
+        } catch (_: Exception) {
+            // /proc/stat restricted by hidepid/SELinux on unprivileged UID
+        }
+        return times.containsKey(TOTAL_CPU_KEY)
+    }
+
+    private fun readLocalPolicies(): List<RawPolicyEntry> {
+        val policies = ArrayList<RawPolicyEntry>(6)
+        try {
+            val dirs = File("/sys/devices/system/cpu/cpufreq")
+                .listFiles { f -> f.isDirectory && f.name.startsWith("policy") }
+            for (dir in dirs.orEmpty()) {
+                val policyId = dir.name.removePrefix("policy").toIntOrNull() ?: 0
+                val related = readLineFast(File(dir, "related_cpus"))
+                    .ifEmpty { readLineFast(File(dir, "affected_cpus")) }
+                val cores = parseSpaceSeparatedInts(related).ifEmpty { listOf(policyId) }
+                val curMhz = khzToMhz(readLongFast(File(dir, "scaling_cur_freq")))
+                val maxMhz = khzToMhz(readLongFast(File(dir, "cpuinfo_max_freq"))).coerceAtLeast(curMhz)
+                if (curMhz > 0 || maxMhz > 0) policies.add(RawPolicyEntry(policyId, cores, maxMhz, curMhz))
+            }
+        } catch (_: Exception) {
+            // Fall back to the per-core files.
+        }
+        return policies
+    }
+
+    private fun readLocalCores(): List<RawPolicyEntry> {
+        val cores = ArrayList<RawPolicyEntry>(MAX_PROBED_CORES)
+        for (i in 0 until MAX_PROBED_CORES) {
+            val freqDir = File("/sys/devices/system/cpu/cpu$i/cpufreq")
+            if (!freqDir.exists()) continue
+            val curMhz = khzToMhz(readLongFast(File(freqDir, "scaling_cur_freq")))
+            val maxMhz = khzToMhz(readLongFast(File(freqDir, "cpuinfo_max_freq"))).coerceAtLeast(curMhz)
+            if (curMhz > 0 || maxMhz > 0) cores.add(RawPolicyEntry(i, listOf(i), maxMhz, curMhz))
+        }
+        return cores
     }
 
     private fun buildSnapshot(
@@ -266,22 +236,7 @@ internal object CpuTopologyParser {
             )
         }
 
-        val (effMhz, perfMhz, ultraMhz) = when (sortedPolicies.size) {
-            0 -> Triple(null, null, null)
-            1 -> Triple(sortedPolicies[0].currentMhz, null, null)
-            2 -> {
-                if (sortedPolicies[1].maxMhz >= TWO_CLUSTER_ULTRA_THRESHOLD_MHZ) {
-                    Triple(null, sortedPolicies[0].currentMhz, sortedPolicies[1].currentMhz)
-                } else {
-                    Triple(sortedPolicies[0].currentMhz, sortedPolicies[1].currentMhz, null)
-                }
-            }
-            else -> Triple(
-                sortedPolicies.first().currentMhz,
-                sortedPolicies[sortedPolicies.lastIndex - 1].currentMhz,
-                sortedPolicies.last().currentMhz
-            )
-        }
+        val (effMhz, perfMhz, ultraMhz) = clusterTiers(sortedPolicies)
 
         val nextTimes = if (currentTimes.isNotEmpty()) currentTimes else previousTimes
         val status = if (sortedPolicies.isNotEmpty() || totalPct != null) {
@@ -300,6 +255,23 @@ internal object CpuTopologyParser {
             readStatus = status
         ) to nextTimes
     }
+
+    /** Maps clusters, slowest first, onto the efficiency, performance and ultra tiers. */
+    private fun clusterTiers(sortedPolicies: List<RawPolicyEntry>): Triple<Int?, Int?, Int?> =
+        when (sortedPolicies.size) {
+            0 -> Triple(null, null, null)
+            1 -> Triple(sortedPolicies[0].currentMhz, null, null)
+            2 -> if (sortedPolicies[1].maxMhz >= TWO_CLUSTER_ULTRA_THRESHOLD_MHZ) {
+                Triple(null, sortedPolicies[0].currentMhz, sortedPolicies[1].currentMhz)
+            } else {
+                Triple(sortedPolicies[0].currentMhz, sortedPolicies[1].currentMhz, null)
+            }
+            else -> Triple(
+                sortedPolicies.first().currentMhz,
+                sortedPolicies[sortedPolicies.lastIndex - 1].currentMhz,
+                sortedPolicies.last().currentMhz
+            )
+        }
 
     private fun calculateClusterUsagePercent(
         coreIndices: List<Int>,

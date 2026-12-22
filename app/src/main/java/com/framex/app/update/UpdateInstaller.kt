@@ -7,11 +7,13 @@ import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import com.framex.app.utils.FrameXLog
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileInputStream
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,19 +22,22 @@ sealed class InstallResult {
     object PermissionRequired : InstallResult()
     data class SignatureMismatch(val errorMessage: String) : InstallResult()
     data class Failed(val reason: String) : InstallResult()
+
+    /** The person closed the system installer; nothing needs to be shown. */
+    object Aborted : InstallResult()
 }
 
 @Singleton
-class UpdateInstaller @Inject constructor(
+open class UpdateInstaller @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
-    fun canInstallPackages(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    open fun canInstallPackages(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             context.packageManager.canRequestPackageInstalls()
         } else {
             true
         }
 
-    suspend fun installApk(
+    open suspend fun installApk(
         apkFile: File,
         onResult: (InstallResult) -> Unit
     ) = withContext(Dispatchers.IO) {
@@ -58,11 +63,13 @@ class UpdateInstaller @Inject constructor(
             return
         }
 
+        var session: PackageInstaller.Session? = null
+        var committed = false
         try {
             val packageInstaller = context.packageManager.packageInstaller
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
             val sessionId = packageInstaller.createSession(params)
-            val session = packageInstaller.openSession(sessionId)
+            session = packageInstaller.openSession(sessionId)
 
             session.openWrite("package", 0, apkFile.length()).use { output ->
                 FileInputStream(apkFile).use { input ->
@@ -80,10 +87,23 @@ class UpdateInstaller @Inject constructor(
             val pendingIntent = PendingIntent.getBroadcast(context, sessionId, intent, pendingIntentFlags)
 
             session.commit(pendingIntent.intentSender)
-            session.close()
-        } catch (e: Exception) {
-            onResult(InstallResult.Failed(e.localizedMessage ?: "Failed to launch package installer session"))
+            committed = true
+        } catch (e: RuntimeException) {
+            reportSessionFailure(e, onResult)
+        } catch (e: IOException) {
+            reportSessionFailure(e, onResult)
+        } finally {
+            // A session that was never committed would otherwise stay open on the device.
+            runCatching {
+                if (!committed) session?.abandon()
+                session?.close()
+            }
         }
+    }
+
+    private fun reportSessionFailure(e: Exception, onResult: (InstallResult) -> Unit) {
+        FrameXLog.w("Package installer session failed", e, tag = TAG)
+        onResult(InstallResult.Failed(e.localizedMessage ?: "Failed to launch package installer session"))
     }
 
     fun openUnknownAppSourcesSettings() {
@@ -133,7 +153,7 @@ class UpdateInstaller @Inject constructor(
                     ).show()
                 }
             } catch (e: Exception) {
-                com.framex.app.utils.FrameXLog.e("Failed to copy APK to MediaStore/Downloads", e)
+                FrameXLog.e("Failed to copy APK to MediaStore/Downloads", e)
             }
         }
 
@@ -148,8 +168,12 @@ class UpdateInstaller @Inject constructor(
                 }
                 context.startActivity(uninstallIntent)
             } catch (e: Exception) {
-                com.framex.app.utils.FrameXLog.e("Failed to launch uninstaller intent", e)
+                FrameXLog.e("Failed to launch uninstaller intent", e)
             }
         }
+    }
+
+    private companion object {
+        const val TAG = "UpdateInstaller"
     }
 }

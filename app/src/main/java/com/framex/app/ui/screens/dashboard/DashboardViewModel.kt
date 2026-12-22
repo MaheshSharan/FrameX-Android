@@ -1,7 +1,10 @@
 package com.framex.app.ui.screens.dashboard
 
+import com.framex.app.sessions.SessionHistoryRepository
+import com.framex.app.repository.SettingsRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.framex.app.metrics.MODULE_FPS
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.overlay.OverlayService
 import com.framex.app.overlay.OverlayServiceController
@@ -22,16 +25,17 @@ class DashboardViewModel @Inject constructor(
     private val overlayServiceController: OverlayServiceController,
     private val permissionsManager: PermissionsManager,
     private val privilegeManager: PrivilegeManager,
-    private val metricsEngine: MetricsEngine
+    private val metricsEngine: MetricsEngine,
+    settingsRepository: SettingsRepository,
+    sessionHistory: SessionHistoryRepository
 ) : ViewModel() {
 
-    init {
-        metricsEngine.setScreenOverrideModules(setOf("fps"), requesterKey = "dashboard_screen")
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        metricsEngine.setScreenOverrideModules(emptySet(), requesterKey = "dashboard_screen")
+    /** Polls only while the screen is on display, so a backgrounded app costs no shell calls. */
+    fun setScreenPolling(active: Boolean) {
+        metricsEngine.setScreenOverrideModules(
+            if (active) setOf(MODULE_FPS) else emptySet(),
+            requesterKey = POLLING_REQUESTER
+        )
     }
 
     val uiState: StateFlow<DashboardUiState> = combine(
@@ -49,6 +53,11 @@ class DashboardViewModel @Inject constructor(
         )
     }
     .flowOn(Dispatchers.Default)
+    .combine(
+        combine(settingsRepository.recentSessionsEnabled, sessionHistory.sessions) { enabled, sessions ->
+            if (enabled) sessions.take(RECENT_SESSIONS_SHOWN) else null
+        }
+    ) { state, recent -> state.copy(recentSessions = recent) }
     .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -64,5 +73,10 @@ class DashboardViewModel @Inject constructor(
             DashboardUiEvent.StartOverlay -> overlayServiceController.startOverlayService()
             DashboardUiEvent.StopOverlay -> overlayServiceController.stopOverlayService()
         }
+    }
+
+    private companion object {
+        const val POLLING_REQUESTER = "dashboard_screen"
+        const val RECENT_SESSIONS_SHOWN = 3
     }
 }

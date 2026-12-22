@@ -3,7 +3,6 @@ package com.framex.app.ui.screens.appearance.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -106,6 +105,7 @@ fun ThemeCard(
                 ) {
                     accentColors.forEachIndexed { index, color ->
                         val isSelected = selectedColorIndex == index
+                        val accentDescription = stringResource(R.string.a11y_accent_color, index + 1)
                         Box(
                             modifier = Modifier
                                 .size(48.dp)
@@ -119,7 +119,7 @@ fun ThemeCard(
                                 .semantics {
                                     role = Role.RadioButton
                                     selected = isSelected
-                                    contentDescription = "Accent color option ${index + 1}"
+                                    contentDescription = accentDescription
                                 }
                                 .clickable { onColorSelect(index) },
                             contentAlignment = Alignment.Center
@@ -183,6 +183,11 @@ fun ThemeCard(
                             Modifier.background(col.copy(alpha = 0.15f))
                         }
 
+                        val valueDescription = if (isAuto) {
+                            stringResource(R.string.a11y_auto_value_color)
+                        } else {
+                            stringResource(R.string.a11y_value_color, label)
+                        }
                         Box(
                             modifier = Modifier
                                 .size(48.dp)
@@ -196,11 +201,7 @@ fun ThemeCard(
                                 .semantics {
                                     role = Role.RadioButton
                                     selected = isSelected
-                                    contentDescription = if (isAuto) {
-                                        "Auto Value Color: Dynamically colors metrics based on live FPS performance"
-                                    } else {
-                                        "$label Value Color"
-                                    }
+                                    contentDescription = valueDescription
                                 }
                                 .clickable { onTextColorSelect(index) },
                             contentAlignment = Alignment.Center

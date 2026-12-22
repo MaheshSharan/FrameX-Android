@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance
 
+import com.framex.app.ui.components.UiText
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.colorspace.ColorSpace
@@ -38,12 +39,12 @@ class PerformanceStateTest {
             totalOps = 5
         )
         val session = ActiveGamingSession(
-            title = "Gaming Mode Active",
+            title = UiText.Raw("Gaming Mode Active"),
             activeGamePackage = "com.test.game",
             suspendedAppsCount = 3,
             summary = summary
         )
-        assertEquals("Gaming Mode Active", session.title)
+        assertEquals(UiText.Raw("Gaming Mode Active"), session.title)
         assertEquals("com.test.game", session.activeGamePackage)
         assertEquals(3, session.suspendedAppsCount)
         assertEquals(5, session.summary.totalApplied)

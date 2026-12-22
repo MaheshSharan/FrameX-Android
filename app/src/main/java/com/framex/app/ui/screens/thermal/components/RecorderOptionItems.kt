@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.thermal.components
 
+import androidx.compose.ui.res.stringResource
+import com.framex.app.ui.screens.thermal.targetDisplayLabel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -84,11 +86,8 @@ internal fun TargetGameCard(
             )
         }
         Spacer(modifier = Modifier.width(8.dp))
-        val displayTitle = if (option.versionName.isNotBlank()) {
-            "${option.label} (${option.versionName})"
-        } else {
-            option.label
-        }
+        val optionLabel = targetDisplayLabel(option.label)
+        val displayTitle = if (option.versionName.isNotBlank()) "$optionLabel (${option.versionName})" else optionLabel
         Text(
             text = displayTitle,
             color = if (isSelected) Color.White else Color.LightGray,
@@ -131,7 +130,7 @@ internal fun MetricCheckboxItem(
         )
         Spacer(modifier = Modifier.width(4.dp))
         Text(
-            text = metric.label,
+            text = stringResource(metric.labelRes),
             color = if (checked) Color.White else Color.Gray,
             fontSize = 11.sp,
             fontWeight = if (checked) FontWeight.SemiBold else FontWeight.Normal,

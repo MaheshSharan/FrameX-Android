@@ -4,7 +4,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -111,6 +110,7 @@ fun ContainerStyleCard(
                             option.color
                         }
 
+                        val backgroundDescription = stringResource(R.string.a11y_container_background, optionLabel)
                         Box(
                             modifier = Modifier
                                 .weight(1f)
@@ -125,7 +125,7 @@ fun ContainerStyleCard(
                                 .semantics {
                                     role = Role.RadioButton
                                     selected = isSelected
-                                    contentDescription = "$optionLabel background"
+                                    contentDescription = backgroundDescription
                                 }
                                 .clickable { onBgColorSelect(index) },
                             contentAlignment = Alignment.Center
@@ -208,6 +208,7 @@ fun ContainerStyleCard(
                             label = "borderTabBg"
                         )
 
+                        val borderDescription = stringResource(R.string.a11y_container_border, optionLabel)
                         Box(
                             modifier = Modifier
                                 .weight(1f)
@@ -217,7 +218,7 @@ fun ContainerStyleCard(
                                 .semantics {
                                     role = Role.RadioButton
                                     selected = isSelected
-                                    contentDescription = "$optionLabel border style"
+                                    contentDescription = borderDescription
                                 }
                                 .clickable { onBorderColorSelect(index) },
                             contentAlignment = Alignment.Center

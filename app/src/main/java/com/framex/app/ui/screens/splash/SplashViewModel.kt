@@ -2,12 +2,11 @@ package com.framex.app.ui.screens.splash
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.framex.app.BuildConfig
 import com.framex.app.repository.SettingsRepository
 import com.framex.app.update.AppUpdateInfo
-import com.framex.app.update.InstallResult
-import com.framex.app.update.UpdateInstaller
-import com.framex.app.update.UpdateInstallerBus
+import com.framex.app.update.DownloadState
+import com.framex.app.update.UpdateCoordinator
+import com.framex.app.update.UpdateInstallEffect
 import com.framex.app.update.UpdateRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -17,19 +16,20 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.File
 import javax.inject.Inject
 
 @HiltViewModel
 class SplashViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
-    val updateRepository: UpdateRepository,
-    val updateInstaller: UpdateInstaller
+    private val updateRepository: UpdateRepository,
+    private val updateCoordinator: UpdateCoordinator
 ) : ViewModel() {
 
     private val _effectChannel = Channel<SplashUiEffect>(Channel.BUFFERED)
@@ -37,9 +37,6 @@ class SplashViewModel @Inject constructor(
 
     private val _isCheckingUpdates = MutableStateFlow(false)
     private val _updateInfoState = MutableStateFlow<AppUpdateInfo?>(null)
-    private val _signatureErrorMessage = MutableStateFlow<String?>(null)
-    private val _pendingInstallApk = MutableStateFlow<File?>(null)
-    private val _waitingForInstallPermission = MutableStateFlow(false)
 
     private var hasInitialized = false
     private var hasNavigated = false
@@ -48,25 +45,19 @@ class SplashViewModel @Inject constructor(
         settingsRepository.isOnboardingCompleted,
         settingsRepository.autoUpdateCheckEnabled,
         updateRepository.downloadState,
-        _isCheckingUpdates,
-        _updateInfoState
-    ) { completed, autoUpdate, downloadState, isChecking, updateInfo ->
+        combine(_isCheckingUpdates, _updateInfoState) { checking, info -> checking to info },
+        updateCoordinator.state
+    ) { completed, autoUpdate, downloadState, (isChecking, updateInfo), install ->
         SplashUiState(
             isOnboardingCompleted = completed,
             autoUpdateEnabled = autoUpdate,
             isCheckingUpdates = isChecking,
             updateInfoState = updateInfo,
-            signatureErrorMessage = _signatureErrorMessage.value,
+            signatureErrorMessage = install.signatureError,
             downloadState = downloadState,
-            pendingInstallApk = _pendingInstallApk.value,
-            waitingForInstallPermission = _waitingForInstallPermission.value
+            pendingInstallApk = install.pendingApk,
+            waitingForInstallPermission = install.waitingForPermission
         )
-    }.combine(_signatureErrorMessage) { state, sigError ->
-        state.copy(signatureErrorMessage = sigError)
-    }.combine(_pendingInstallApk) { state, pendingApk ->
-        state.copy(pendingInstallApk = pendingApk)
-    }.combine(_waitingForInstallPermission) { state, waitingPerm ->
-        state.copy(waitingForInstallPermission = waitingPerm)
     }.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
@@ -77,50 +68,73 @@ class SplashViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             updateRepository.cleanupStaleUpdateApks()
         }
-        observeInstallBus()
+        observeInstallEffects()
+        observeSignatureError()
     }
 
-    private fun observeInstallBus() {
+    /** A finished download is installed again directly; its state would not change to re-trigger. */
+    private fun resumeOrDownloadUpdate() {
+        val info = _updateInfoState.value ?: return
+        val done = updateRepository.downloadState.value as? DownloadState.Completed
+        if (done != null) {
+            viewModelScope.launch { updateCoordinator.install(done.apkFile) }
+        } else {
+            updateRepository.requestDownloadOrResume(info)
+        }
+    }
+
+    /** A rejected install replaces the update prompt, so the prompt must not stay underneath. */
+    private fun observeSignatureError() {
         viewModelScope.launch {
-            UpdateInstallerBus.installEvents.collect { result ->
-                when (result) {
-                    is InstallResult.SignatureMismatch -> {
-                        _signatureErrorMessage.value = result.errorMessage
-                        _updateInfoState.value = null
-                    }
-                    is InstallResult.PermissionRequired -> {
-                        _waitingForInstallPermission.value = true
-                        _effectChannel.send(SplashUiEffect.OpenUnknownSourcesSettings)
-                    }
-                    else -> Unit
-                }
+            updateCoordinator.state.map { it.signatureError }.filterNotNull().collect {
+                _updateInfoState.value = null
             }
         }
     }
+
+    private fun observeInstallEffects() {
+        viewModelScope.launch {
+            updateCoordinator.effects.collect { effect ->
+                _effectChannel.send(
+                    when (effect) {
+                        UpdateInstallEffect.OpenUnknownSources -> SplashUiEffect.OpenUnknownSourcesSettings
+                        is UpdateInstallEffect.Failed -> SplashUiEffect.InstallFailed(effect.reason)
+                    }
+                )
+            }
+        }
+    }
+
+    fun openUnknownAppSourcesSettings() = updateCoordinator.openUnknownAppSourcesSettings()
 
     fun onEvent(event: SplashUiEvent) {
         when (event) {
             SplashUiEvent.StartInitialization -> startInitialization()
             SplashUiEvent.ProceedToNextScreen -> proceedToNextScreen()
-            is SplashUiEvent.InstallDownloadedApk -> installDownloadedApk(event.apkFile)
-            SplashUiEvent.ResumeOrDownloadUpdate -> {
-                val info = _updateInfoState.value
-                if (info != null) {
-                    updateRepository.requestDownloadOrResume(info)
-                }
+            is SplashUiEvent.InstallDownloadedApk -> viewModelScope.launch { updateCoordinator.install(event.apkFile) }
+            SplashUiEvent.ResumeOrDownloadUpdate -> resumeOrDownloadUpdate()
+            SplashUiEvent.CancelOrResetDownload -> {
+                updateRepository.resetDownloadState()
+                updateCoordinator.reset()
             }
-            SplashUiEvent.CancelOrResetDownload -> updateRepository.resetDownloadState()
             SplashUiEvent.DismissUpdateDialog -> {
                 _updateInfoState.value = null
                 updateRepository.resetDownloadState()
+                updateCoordinator.reset()
                 proceedToNextScreen()
             }
-            SplashUiEvent.HandleSignatureMismatchUninstall -> handleSignatureMismatch()
+            SplashUiEvent.HandleSignatureMismatchUninstall -> viewModelScope.launch {
+                updateCoordinator.uninstallToFixSignature(_updateInfoState.value) {
+                    _updateInfoState.value = null
+                    proceedToNextScreen()
+                }
+            }
             SplashUiEvent.DismissSignatureError -> {
-                _signatureErrorMessage.value = null
+                updateCoordinator.dismissSignatureError()
                 proceedToNextScreen()
             }
-            SplashUiEvent.OnResumeCheckInstallPermission -> checkPendingInstallOnResume()
+            SplashUiEvent.OnResumeCheckInstallPermission ->
+                viewModelScope.launch { updateCoordinator.onScreenResumed() }
         }
     }
 
@@ -149,7 +163,7 @@ class SplashViewModel @Inject constructor(
 
             // Safety timeout ensures navigation even if UI animation callback stalls.
             delay(5000L)
-            if (_updateInfoState.value == null && _signatureErrorMessage.value == null) {
+            if (_updateInfoState.value == null && updateCoordinator.state.value.signatureError == null) {
                 proceedToNextScreen()
             }
         }
@@ -167,45 +181,6 @@ class SplashViewModel @Inject constructor(
                 _effectChannel.send(SplashUiEffect.NavigateToDashboard)
             } else {
                 _effectChannel.send(SplashUiEffect.NavigateToOnboarding)
-            }
-        }
-    }
-
-    private fun installDownloadedApk(apkFile: File) {
-        _pendingInstallApk.value = apkFile
-        viewModelScope.launch {
-            updateInstaller.installApk(apkFile) { installResult ->
-                when (installResult) {
-                    is InstallResult.PermissionRequired -> {
-                        _waitingForInstallPermission.value = true
-                        _effectChannel.trySend(SplashUiEffect.OpenUnknownSourcesSettings)
-                    }
-                    is InstallResult.SignatureMismatch -> {
-                        _signatureErrorMessage.value = installResult.errorMessage
-                        _updateInfoState.value = null
-                    }
-                    else -> Unit
-                }
-            }
-        }
-    }
-
-    private fun checkPendingInstallOnResume() {
-        val apkFile = _pendingInstallApk.value
-        if (_waitingForInstallPermission.value && apkFile != null && updateInstaller.canInstallPackages()) {
-            _waitingForInstallPermission.value = false
-            installDownloadedApk(apkFile)
-        }
-    }
-
-    private fun handleSignatureMismatch() {
-        viewModelScope.launch {
-            val targetVer = _updateInfoState.value?.versionName ?: BuildConfig.VERSION_NAME
-            val apkFile = updateRepository.getCachedApkIfValid(targetVer, _updateInfoState.value?.sha256)
-            updateInstaller.handleSignatureMismatch(apkFile, targetVer) {
-                _signatureErrorMessage.value = null
-                _updateInfoState.value = null
-                proceedToNextScreen()
             }
         }
     }

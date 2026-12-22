@@ -1,25 +1,27 @@
 package com.framex.app.metrics
 
+import com.framex.app.R
+import androidx.annotation.StringRes
 import android.content.Context
-import android.content.Intent
 import android.os.Build
 import androidx.compose.runtime.Immutable
-import androidx.core.content.FileProvider
 import com.framex.app.device.DeviceDiagnosticManager
+import com.framex.app.utils.FrameXLog
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.BufferedWriter
 import java.io.File
 import java.io.FileOutputStream
@@ -34,26 +36,32 @@ import javax.inject.Singleton
  */
 enum class RecordableMetric(
     val id: String,
-    val label: String,
+    @StringRes val labelRes: Int,
     val engineModules: Set<String>
 ) {
-    FPS("fps", "FPS & Stability", setOf("fps")),
-    FRAME_TIME("frame_time", "Frame Time (ms)", setOf("fps")),
-    TEMPERATURES("temperatures", "Temperatures (°C)", setOf("thermal", "temp")),
-    CPU_USAGE("cpu_usage", "CPU Usage (%)", setOf("cpu", "cpu_cluster")),
-    CPU_FREQUENCY("cpu_frequency", "CPU Frequency (MHz)", setOf("cpu", "cpu_cluster")),
-    POWER("power", "Power (W) & Battery %", setOf("power", "battery_level", "temp")),
-    RAM("ram", "RAM Usage (GB)", setOf("ram"));
+    FPS("fps", R.string.metric_fps, setOf(MODULE_FPS)),
+    FRAME_TIME("frame_time", R.string.metric_frame_time, setOf(MODULE_FPS)),
+    TEMPERATURES("temperatures", R.string.metric_temperatures, setOf(MODULE_THERMAL, MODULE_TEMP)),
+    CPU_USAGE("cpu_usage", R.string.metric_cpu_usage, setOf(MODULE_CPU, MODULE_CPU_CLUSTER)),
+    CPU_FREQUENCY("cpu_frequency", R.string.metric_cpu_frequency, setOf(MODULE_CPU, MODULE_CPU_CLUSTER)),
+    POWER("power", R.string.metric_power, setOf(MODULE_POWER, MODULE_BATTERY_LEVEL, MODULE_TEMP)),
+    RAM("ram", R.string.metric_ram, setOf(MODULE_RAM));
 
     companion object {
         val DEFAULT_SET: Set<RecordableMetric> = entries.toSet()
+
+        /** What a Gaming Mode session can record: everything the session charts can draw. */
+        val SESSION_OPTIONS: List<RecordableMetric> = listOf(FPS, FRAME_TIME, TEMPERATURES, POWER, CPU_USAGE, CPU_FREQUENCY)
+
+        /** Picked by default: the readings the overlay already takes, so recording costs little. */
+        val SESSION_DEFAULT_IDS: Set<String> = setOf(FPS.id, FRAME_TIME.id, TEMPERATURES.id, POWER.id)
     }
 }
 
 @Immutable
 data class SessionRecordingConfig(
     val targetPackageName: String? = null,
-    val targetAppLabel: String = "System-Wide",
+    val targetAppLabel: String = "System-Wide", // Matches SYSTEM_WIDE_TARGET; kept stable for exported CSV.
     val targetAppVersion: String = "",
     val selectedMetrics: Set<RecordableMetric> = RecordableMetric.DEFAULT_SET
 )
@@ -99,20 +107,21 @@ class SessionLogger @Inject constructor(
     private val _recordedSnapshots = MutableStateFlow<List<MetricsEngine.MetricsSnapshot>>(emptyList())
     val recordedSnapshots: StateFlow<List<MetricsEngine.MetricsSnapshot>> = _recordedSnapshots.asStateFlow()
 
-    private var _recordingStartTimestampMs: Long = 0L
+    @Volatile private var _recordingStartTimestampMs: Long = 0L
     val recordingStartTimestampMs: Long get() = _recordingStartTimestampMs
 
     private var snapshotChannel: Channel<MetricsEngine.MetricsSnapshot>? = null
     private var collectorJob: Job? = null
-    private var writerJob: Job? = null
-    private var activeSessionFile: File? = null
+    @Volatile private var writerJob: Job? = null
+    @Volatile private var stopSignal: CompletableDeferred<Unit>? = null
+    @Volatile private var activeSessionFile: File? = null
     private val recordedBuffer = ArrayDeque<MetricsEngine.MetricsSnapshot>(1800)
     private val bufferLock = Any()
 
     fun updateConfig(newConfig: SessionRecordingConfig) {
         _config.value = newConfig
         if (_isRecording.value) {
-            val requiredModules = newConfig.selectedMetrics.flatMap { it.engineModules }.toSet() + "top_process"
+            val requiredModules = newConfig.selectedMetrics.flatMap { it.engineModules }.toSet() + MODULE_TOP_PROCESS
             metricsEngine.setScreenOverrideModules(requiredModules, requesterKey = REQUESTER_KEY)
         }
     }
@@ -129,15 +138,12 @@ class SessionLogger @Inject constructor(
             _recordedSnapshots.value = emptyList()
         }
 
-        val metadata = buildMetadataHeader(customConfig, startMs)
-        _lastMetadata.value = metadata
-
         val requiredModules = customConfig.selectedMetrics
             .flatMap { it.engineModules }
-            .toSet() + "top_process"
+            .toSet() + MODULE_TOP_PROCESS
         metricsEngine.setScreenOverrideModules(requiredModules, requesterKey = REQUESTER_KEY)
 
-        val dir = File(context.filesDir, "session_logs").apply { mkdirs() }
+        val dir = File(context.filesDir, LOG_DIR).apply { mkdirs() }
         val fileTag = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(startMs)
         val file = File(dir, "framex_session_$fileTag.csv")
         activeSessionFile = file
@@ -147,6 +153,8 @@ class SessionLogger @Inject constructor(
             onBufferOverflow = BufferOverflow.DROP_OLDEST
         )
         snapshotChannel = channel
+        _lastMetadata.value = null
+        val stop = CompletableDeferred<Unit>().also { stopSignal = it }
         _isRecording.value = true
 
         // Producer: non-blocking O(1) offer into ring-buffered channel on each new snapshot
@@ -171,7 +179,10 @@ class SessionLogger @Inject constructor(
 
         // Consumer: writes crash-safe header immediately and flushes chunks every 5 seconds
         writerJob = ioScope.launch {
-            writeSessionStream(file, metadata, channel)
+            // Reading device properties starts a process, so the header is built off the caller's thread.
+            val metadata = buildMetadataHeader(customConfig, startMs)
+            _lastMetadata.value = metadata
+            writeSessionStream(file, metadata, channel, stop)
         }
     }
 
@@ -183,23 +194,27 @@ class SessionLogger @Inject constructor(
         collectorJob = null
         snapshotChannel?.close()
         snapshotChannel = null
+        // Wakes the writer so the last rows reach disk now, not after the next flush interval.
+        stopSignal?.complete(Unit)
+        stopSignal = null
     }
 
     private suspend fun writeSessionStream(
         file: File,
         metadata: SessionMetadataHeader,
-        channel: Channel<MetricsEngine.MetricsSnapshot>
+        channel: Channel<MetricsEngine.MetricsSnapshot>,
+        stop: CompletableDeferred<Unit>
     ) {
-        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
+        val dateFormat = SimpleDateFormat(ROW_TIME_PATTERN, Locale.US)
         val chunkBuffer = ArrayList<MetricsEngine.MetricsSnapshot>(16)
 
         runCatching {
-            BufferedWriter(OutputStreamWriter(FileOutputStream(file, false), Charsets.UTF_8), 8192).use { writer ->
+            BufferedWriter(OutputStreamWriter(FileOutputStream(file, false), Charsets.UTF_8), WRITER_BUFFER_BYTES).use { writer ->
                 writeCrashSafeHeader(writer, metadata)
                 writer.flush()
 
                 while (kotlin.coroutines.coroutineContext.isActive) {
-                    delay(CHUNK_FLUSH_INTERVAL_MS)
+                    val stopped = withTimeoutOrNull(CHUNK_FLUSH_INTERVAL_MS) { stop.await() } != null
                     chunkBuffer.clear()
                     while (true) {
                         val item = channel.tryReceive().getOrNull() ?: break
@@ -211,7 +226,7 @@ class SessionLogger @Inject constructor(
                         }
                         writer.flush()
                     }
-                    if (channel.isClosedForReceive) break
+                    if (stopped || channel.isClosedForReceive) break
                 }
 
                 // Drain any remaining items after stopRecording() closes the channel
@@ -221,7 +236,7 @@ class SessionLogger @Inject constructor(
                 }
                 writer.flush()
             }
-        }
+        }.onFailure { FrameXLog.e("Session log could not be written", it, tag = TAG) }
     }
 
     private fun writeCrashSafeHeader(writer: BufferedWriter, meta: SessionMetadataHeader) {
@@ -272,7 +287,7 @@ class SessionLogger @Inject constructor(
             append(String.format(Locale.US, "%.1f", s.thermalSkinC)).append(',')
             append(s.thermalStatus).append(',')
             append(s.isThrottling).append(',')
-            append(s.topProcessName?.replace(',', ';').orEmpty()).append(',')
+            append(s.topProcessName.orEmpty().replace(CSV_UNSAFE, ";")).append(',')
             append(String.format(Locale.US, "%.1f", s.topProcessCpuPercent)).append('\n')
         }
     }
@@ -281,20 +296,13 @@ class SessionLogger @Inject constructor(
         cfg: SessionRecordingConfig,
         startMs: Long
     ): SessionMetadataHeader {
-        val soc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            Build.SOC_MODEL.takeIf { it.isNotBlank() && it != Build.UNKNOWN }
-                ?: deviceDiagnosticManager.getProperty("ro.board.platform")
-                ?: Build.HARDWARE
-        } else {
-            deviceDiagnosticManager.getProperty("ro.board.platform") ?: Build.HARDWARE
-        }
         val kernel = System.getProperty("os.version") ?: "Unknown"
-        val startFormatted = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(startMs)
+        val startFormatted = SimpleDateFormat(ROW_TIME_PATTERN, Locale.US).format(startMs)
         val maxHz = deviceDiagnosticManager.getMaxHardwareRefreshRate().toInt().coerceAtLeast(60)
 
         return SessionMetadataHeader(
             deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}",
-            socIdentifier = soc,
+            socIdentifier = deviceDiagnosticManager.socIdentifier(),
             androidVersion = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
             kernelVersion = kernel,
             maxRefreshRateHz = maxHz,
@@ -307,39 +315,56 @@ class SessionLogger @Inject constructor(
     }
 
     /**
-     * Flushes any pending in-memory samples and returns the session CSV file for sharing.
+     * Returns a CSV of the session for sharing. A finished recording is already complete on
+     * disk, so that file is returned as it is. While recording, the complete rows written so
+     * far are copied, so the live file is never reopened. Only when the file is missing do the
+     * samples held in memory (the latest hour) become the export.
      */
     suspend fun exportToFile(): File? = withContext(Dispatchers.IO) {
-        val existingFile = activeSessionFile
+        val active = activeSessionFile
+        if (!_isRecording.value && active != null) {
+            withTimeoutOrNull(WRITER_JOIN_MS) { writerJob?.join() }
+            if (active.length() > 0) return@withContext active
+        }
+        val dir = File(context.filesDir, LOG_DIR).apply { mkdirs() }
+        val target = File(dir, "${active?.nameWithoutExtension ?: "framex_session"}_export.csv")
+        if (active != null && copyCompleteRows(active, target)) return@withContext target
+        writeMemoryExport(target)
+    }
+
+    /** Copies up to the last full line; the writer may have flushed half of the newest row. */
+    private fun copyCompleteRows(source: File, target: File): Boolean {
+        val bytes = runCatching { source.readBytes() }.getOrNull() ?: return false
+        val end = bytes.lastIndexOf('\n'.code.toByte())
+        if (end < 0) return false
+        target.writeBytes(bytes.copyOf(end + 1))
+        return true
+    }
+
+    private fun writeMemoryExport(target: File): File? {
         val snapshots = synchronized(bufferLock) { recordedBuffer.toList() }
             .ifEmpty {
                 if (_recordingStartTimestampMs == 0L) emptyList()
                 else metricsEngine.snapshotHistory.value.filter { it.timestampMs >= _recordingStartTimestampMs }
             }
-
-        if (snapshots.isEmpty()) return@withContext null
-
-        val dir = File(context.filesDir, "session_logs").apply { mkdirs() }
-        val targetFile = existingFile ?: File(
-            dir,
-            "framex_session_${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(System.currentTimeMillis())}.csv"
-        )
-
+        if (snapshots.isEmpty()) return null
         val meta = _lastMetadata.value ?: buildMetadataHeader(_config.value, _recordingStartTimestampMs)
-        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
-
-        BufferedWriter(OutputStreamWriter(FileOutputStream(targetFile, false), Charsets.UTF_8), 8192).use { writer ->
-            writeCrashSafeHeader(writer, meta)
-            for (snap in snapshots) {
-                writer.write(formatCsvRow(dateFormat, snap))
+        val dateFormat = SimpleDateFormat(ROW_TIME_PATTERN, Locale.US)
+        BufferedWriter(OutputStreamWriter(FileOutputStream(target, false), Charsets.UTF_8), WRITER_BUFFER_BYTES)
+            .use { writer ->
+                writeCrashSafeHeader(writer, meta)
+                for (snap in snapshots) writer.write(formatCsvRow(dateFormat, snap))
             }
-            writer.flush()
-        }
-
-        targetFile
+        return target
     }
 
     companion object {
+        private const val TAG = "SessionLogger"
+        private const val LOG_DIR = "session_logs"
+        private const val WRITER_BUFFER_BYTES = 8192
+        private const val WRITER_JOIN_MS = 3_000L
+        private const val ROW_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss"
+        internal val CSV_UNSAFE = Regex("[,\"\\r\\n]")
         private const val REQUESTER_KEY = "session_logger"
         private const val CHANNEL_CAPACITY = 512
         private const val CHUNK_FLUSH_INTERVAL_MS = 5_000L

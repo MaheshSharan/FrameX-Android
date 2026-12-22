@@ -19,6 +19,9 @@ internal class FakePrivilegeBackend(
     /** Overrides the result for a command while connected. Telemetry uses the key [CPU_KEY]. */
     var handler: ((String) -> PrivilegedOutcome)? = null
 
+    /** Overrides [suspendPackages]; the default answers null, as a dropped call does. */
+    var suspendHandler: ((List<String>, Boolean) -> SuspendOutcome?)? = null
+
     override fun start() {
         startCalls++
         _state.value = if (connectsOnStart) {
@@ -47,7 +50,8 @@ internal class FakePrivilegeBackend(
 
     override suspend fun readThermalTemperatures(): PrivilegedOutcome = exec(THERMAL_KEY, PrivilegeBackend.DEFAULT_TIMEOUT_MS)
 
-    override suspend fun suspendPackages(packages: List<String>, suspended: Boolean): SuspendOutcome? = null
+    override suspend fun suspendPackages(packages: List<String>, suspended: Boolean): SuspendOutcome? =
+        suspendHandler?.invoke(packages, suspended)
 
     override suspend fun setAppOpMode(packages: List<String>, opCode: Int, mode: Int): Int = 0
 

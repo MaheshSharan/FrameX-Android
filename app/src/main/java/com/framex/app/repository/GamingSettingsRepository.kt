@@ -1,5 +1,6 @@
 package com.framex.app.repository
 
+import com.framex.app.utils.FrameXLog
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,7 +46,7 @@ class GamingSettingsRepository @Inject constructor(
     val hasSeenDeepFreezeNotice: StateFlow<Boolean> = _hasSeenDeepFreezeNotice.asStateFlow()
 
     private val _isGamingModeActiveFlow = MutableStateFlow(
-        store.getBoolean("is_gaming_mode_active", false)
+        store.getBoolean(KEY_ACTIVE, false)
     )
     val isGamingModeActiveFlow: StateFlow<Boolean> = _isGamingModeActiveFlow.asStateFlow()
 
@@ -62,7 +63,7 @@ class GamingSettingsRepository @Inject constructor(
             prefs[booleanPreferencesKey("deep_freeze_enabled")]?.let { _deepFreezeEnabled.value = it }
             prefs[booleanPreferencesKey("remember_live_app_choices")]?.let { _rememberLiveAppChoices.value = it }
             prefs[booleanPreferencesKey("has_seen_deep_freeze_notice")]?.let { _hasSeenDeepFreezeNotice.value = it }
-            prefs[booleanPreferencesKey("is_gaming_mode_active")]?.let { _isGamingModeActiveFlow.value = it }
+            prefs[booleanPreferencesKey(KEY_ACTIVE)]?.let { _isGamingModeActiveFlow.value = it }
             prefs[booleanPreferencesKey(KEY_AUTO_GAME_MODE)]?.let { _autoGameModeEnabled.value = it }
         }
     }
@@ -73,6 +74,18 @@ class GamingSettingsRepository @Inject constructor(
         val copy = current.toSet()
         _gamingModeWhitelist.value = copy
         store.putStringSet("gaming_mode_whitelist", copy)
+    }
+
+    /** Apps Android refused to suspend on this device, so later sessions skip them. */
+    fun getUnsuspendablePackages(): Set<String> = store.getStringSet(KEY_UNSUSPENDABLE, emptySet())
+
+    fun addUnsuspendablePackages(packages: Set<String>) {
+        val merged = getUnsuspendablePackages() + packages
+        if (merged.size > MAX_UNSUSPENDABLE) {
+            FrameXLog.w("Unsuspendable list full ($MAX_UNSUSPENDABLE); not adding ${packages.size} more", tag = "GamingSettings")
+            return
+        }
+        store.putStringSet(KEY_UNSUSPENDABLE, merged)
     }
 
     fun setRoleOverride(packageName: String, allowSuspend: Boolean) {
@@ -125,37 +138,45 @@ class GamingSettingsRepository @Inject constructor(
     /**
      * Suspends until every preference write issued so far is on disk. Call it after writing a
      * recovery record and before the system mutation that the record protects (AGENTS 2.8).
+     * Returns false when a recovery key could not be written, in which case nothing may be changed.
      */
-    suspend fun flushWrites() = store.flush()
+    suspend fun flushWrites(): Boolean = store.flush(*RECOVERY_KEYS)
 
-    fun isGamingModeActive(): Boolean = store.getBoolean("is_gaming_mode_active", false)
+    fun isGamingModeActive(): Boolean = store.getBoolean(KEY_ACTIVE, false)
 
     fun setGamingModeActive(active: Boolean) {
         _isGamingModeActiveFlow.value = active
-        store.putBoolean("is_gaming_mode_active", active)
+        store.putBoolean(KEY_ACTIVE, active)
+    }
+
+    /** The interruption filter that was active before the session; null when none is saved. */
+    fun getDndBaseline(): Int? = store.getInt(KEY_DND_BASELINE, NO_DND_BASELINE).takeIf { it != NO_DND_BASELINE }
+
+    fun setDndBaseline(filter: Int?) {
+        if (filter == null) store.remove(KEY_DND_BASELINE) else store.putInt(KEY_DND_BASELINE, filter)
     }
 
     /** Backend that applied the current Gaming Mode session; recovery must undo through the same one. */
     fun getAppliedVia(): com.framex.app.privilege.PrivilegeMode? =
-        com.framex.app.privilege.PrivilegeMode.entries.firstOrNull { it.key == store.getString("gaming_applied_via", null) }
+        com.framex.app.privilege.PrivilegeMode.entries.firstOrNull { it.key == store.getString(KEY_APPLIED_VIA, null) }
 
     fun setAppliedVia(mode: com.framex.app.privilege.PrivilegeMode?) {
         if (mode == null) {
-            store.remove("gaming_applied_via")
+            store.remove(KEY_APPLIED_VIA)
         } else {
-            store.putString("gaming_applied_via", mode.key)
+            store.putString(KEY_APPLIED_VIA, mode.key)
         }
     }
 
     fun getGamingAffectedPackages(): Set<String> {
-        return store.getStringSet("gaming_affected_packages", emptySet())
+        return store.getStringSet(KEY_AFFECTED_PACKAGES, emptySet())
     }
 
     fun setGamingAffectedPackages(packages: Set<String>) {
         if (packages.isEmpty()) {
-            store.remove("gaming_affected_packages")
+            store.remove(KEY_AFFECTED_PACKAGES)
         } else {
-            store.putStringSet("gaming_affected_packages", packages)
+            store.putStringSet(KEY_AFFECTED_PACKAGES, packages)
         }
     }
 
@@ -178,15 +199,15 @@ class GamingSettingsRepository @Inject constructor(
     }
 
     fun needsThermalOverrideRecovery(): Boolean {
-        return store.getBoolean("needs_thermal_override_recovery", false)
+        return store.getBoolean(KEY_THERMAL_RECOVERY, false)
     }
 
     fun setNeedsThermalOverrideActive(active: Boolean) {
-        store.putBoolean("needs_thermal_override_recovery", active)
+        store.putBoolean(KEY_THERMAL_RECOVERY, active)
     }
 
     fun markThermalOverrideRecoveryComplete() {
-        store.remove("needs_thermal_override_recovery")
+        store.remove(KEY_THERMAL_RECOVERY)
     }
 
     fun needsLegacySettingsCleanup(): Boolean {
@@ -224,11 +245,26 @@ class GamingSettingsRepository @Inject constructor(
     }
 
     companion object {
+        private const val KEY_UNSUSPENDABLE = "gaming_unsuspendable"
+        private const val MAX_UNSUSPENDABLE = 200
+        private const val KEY_ACTIVE = "is_gaming_mode_active"
+        private const val KEY_APPLIED_VIA = "gaming_applied_via"
+        private const val KEY_AFFECTED_PACKAGES = "gaming_affected_packages"
+        private const val KEY_THERMAL_RECOVERY = "needs_thermal_override_recovery"
+
         private const val KEY_GAMING_BASELINES = "gaming_command_baselines"
         private const val KEY_ACTIVE_GAME_PACKAGE = "gaming_active_game_package"
         private const val KEY_ACTIVE_GAME_UID = "gaming_active_game_uid"
         private const val KEY_AUTO_GAME_MODE = "auto_game_mode_enabled"
         private const val BASELINE_SEPARATOR = '\u0001'
         private const val NO_UID = -1
+        private const val KEY_DND_BASELINE = "gaming_dnd_baseline"
+        private const val NO_DND_BASELINE = -1
+
+        /** The keys a session needs on disk before it changes anything on the device. */
+        private val RECOVERY_KEYS = arrayOf(
+            KEY_ACTIVE, KEY_APPLIED_VIA, KEY_AFFECTED_PACKAGES, KEY_THERMAL_RECOVERY,
+            KEY_GAMING_BASELINES, KEY_DND_BASELINE
+        )
     }
 }

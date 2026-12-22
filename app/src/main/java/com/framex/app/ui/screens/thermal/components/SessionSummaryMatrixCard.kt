@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.screens.thermal.targetDisplayLabel
 import com.framex.app.ui.screens.thermal.ThermalThresholds
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -75,12 +76,9 @@ fun SessionSummaryMatrixCard(
         }
     }
 
-    val titleText = remember(config.targetAppLabel, config.targetAppVersion) {
-        if (config.targetAppVersion.isNotBlank()) {
-            "${config.targetAppLabel} (${config.targetAppVersion})"
-        } else {
-            config.targetAppLabel
-        }
+    val targetLabel = targetDisplayLabel(config.targetAppLabel)
+    val titleText = remember(targetLabel, config.targetAppVersion) {
+        if (config.targetAppVersion.isNotBlank()) "$targetLabel (${config.targetAppVersion})" else targetLabel
     }
 
     Card(
@@ -107,7 +105,7 @@ fun SessionSummaryMatrixCard(
                     if (iconBitmap != null) {
                         Image(
                             bitmap = iconBitmap,
-                            contentDescription = config.targetAppLabel,
+                            contentDescription = targetLabel,
                             modifier = Modifier
                                 .size(28.dp)
                                 .clip(RoundedCornerShape(7.dp))

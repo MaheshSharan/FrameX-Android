@@ -1,19 +1,21 @@
 package com.framex.app.gaming.ledger
 
 import androidx.annotation.Keep
+import androidx.annotation.StringRes
+import com.framex.app.R
 import androidx.compose.runtime.Immutable
 
-enum class Stage(val label: String) {
-    MEMORY("Memory & RAM"),
-    APPS("Background Apps"),
-    POWER("Power & Performance"),
-    NETWORK("Network & Doze"),
-    DISPLAY("Display & Thermal"),
-    TOUCH("Touch & Sampling"),
-    GYRO("Hardware Gyro"),
-    KERNEL("Kernel & Sched"),
-    HANDSHAKE("Live Handshake"),
-    DND("Do Not Disturb")
+enum class Stage(@StringRes val labelRes: Int) {
+    MEMORY(R.string.stage_memory),
+    APPS(R.string.stage_apps),
+    POWER(R.string.stage_power),
+    NETWORK(R.string.stage_network),
+    DISPLAY(R.string.stage_display),
+    TOUCH(R.string.stage_touch),
+    GYRO(R.string.stage_gyro),
+    KERNEL(R.string.stage_kernel),
+    HANDSHAKE(R.string.stage_handshake),
+    DND(R.string.stage_dnd)
 }
 
 enum class OpStatus {

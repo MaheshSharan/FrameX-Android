@@ -2,6 +2,8 @@
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Matches SessionLogger's File(context.filesDir, "session_logs") output dir. -->
     <files-path name="session_logs" path="session_logs/" />
+    <files-path name="session_history" path="session_history/" />
     <external-cache-path name="update_apks" path="updates" />
     <cache-path name="cache_update_apks" path="updates" />
+    <cache-path name="shared_logs" path="shared_logs/" />
 </paths>

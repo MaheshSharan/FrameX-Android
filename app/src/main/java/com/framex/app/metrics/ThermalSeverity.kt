@@ -22,13 +22,12 @@ object ThermalThresholds {
  */
 enum class SensorTemperatureAdvisory(
     val shortLabel: String,
-    val displayLabel: String,
     val color: Color
 ) {
-    NOMINAL("OK", "Nominal", Color(0xFF10B981)),
-    ELEVATED("WARM", "Elevated Temperature", Color(0xFFF59E0B)),
-    HIGH("HOT", "High Temperature", Color(0xFFEF4444)),
-    EXTREME("CRIT", "Critical Temperature", Color(0xFFDC2626));
+    NOMINAL("OK", Color(0xFF10B981)),
+    ELEVATED("WARM", Color(0xFFF59E0B)),
+    HIGH("HOT", Color(0xFFEF4444)),
+    EXTREME("CRIT", Color(0xFFDC2626));
 
     companion object {
         fun fromTemperatures(

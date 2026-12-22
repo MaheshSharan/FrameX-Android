@@ -51,7 +51,8 @@ class BootReceiver : BroadcastReceiver() {
             return
         }
         val wasRunning = settingsRepository.overlay.wasOverlayRunning()
-        if (!shouldRestoreOverlay(action, wasRunning, permissionsManager.isGranted(AppPermission.OVERLAY))) return
+        val canDraw = permissionsManager.isGranted(AppPermission.OVERLAY)
+        if (!shouldRestoreOverlay(action, wasRunning, canDraw, settingsRepository.startOnBootEnabled.value)) return
         startOverlay(context)
     }
 

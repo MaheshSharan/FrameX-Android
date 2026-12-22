@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.screens.thermal.rememberDurationFormats
 import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.compose.foundation.BorderStroke
@@ -76,7 +77,8 @@ internal fun MetricChartCard(
     leftYLabels: List<String>,
     rightYLabels: List<String>? = null,
     referenceLineRatio: Float? = null,
-    footerText: String? = null
+    footerText: String? = null,
+    elapsedAxis: Boolean = false
 ) {
     val density = LocalDensity.current
     val strokePaths = remember(seriesList.size) { List(seriesList.size) { Path() } }
@@ -102,15 +104,21 @@ internal fun MetricChartCard(
 
     // Oldest sample sits on the left, so labels count the age back from "now" on the right.
     val nowLabel = stringResource(R.string.thermal_axis_now)
-    val xLabels = remember(snapshots.size, snapshots.firstOrNull()?.timestampMs, snapshots.lastOrNull()?.timestampMs, nowLabel) {
+    val durationFormats = rememberDurationFormats()
+    val xLabels = remember(snapshots.size, snapshots.firstOrNull()?.timestampMs, snapshots.lastOrNull()?.timestampMs, nowLabel, durationFormats, elapsedAxis) {
         val totalSec = if (snapshots.size >= 2) {
             ((snapshots.last().timestampMs - snapshots.first().timestampMs) / 1000L).toInt().coerceAtLeast(snapshots.size)
         } else {
             60
         }
         List(5) { idx ->
-            val ageSec = (totalSec * (4 - idx)) / 4
-            if (ageSec == 0) nowLabel else "-" + formatDurationMinSec(ageSec)
+            if (elapsedAxis) {
+                // A finished session reads from its start, like a recording.
+                formatDurationMinSec((totalSec * idx) / 4, durationFormats)
+            } else {
+                val ageSec = (totalSec * (4 - idx)) / 4
+                if (ageSec == 0) nowLabel else "-" + formatDurationMinSec(ageSec, durationFormats)
+            }
         }
     }
 

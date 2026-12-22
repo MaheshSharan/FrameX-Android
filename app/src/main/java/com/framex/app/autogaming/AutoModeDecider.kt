@@ -36,6 +36,18 @@ data class AutoModeStep(val state: AutoModeState, val action: AutoAction)
 /** Time to wait before an owned session is stopped after its game goes out of view. */
 const val AUTO_STOP_GRACE_MS = 10_000L
 
+/** Longest wait between two checks while the game is still on top after a stop was due. */
+private const val MAX_VETO_BACKOFF_MS = 60_000L
+
+/**
+ * Delay before the next stop check after [vetoes] consecutive vetoes (1 for the first). It
+ * doubles from the grace period so a long session does not query the system every 10 s.
+ */
+fun vetoBackoffMs(vetoes: Int, graceMs: Long = AUTO_STOP_GRACE_MS): Long =
+    (graceMs shl (vetoes - 1).coerceIn(0, MAX_BACKOFF_DOUBLINGS)).coerceAtMost(MAX_VETO_BACKOFF_MS)
+
+private const val MAX_BACKOFF_DOUBLINGS = 3
+
 /**
  * Pure decision logic for starting and stopping Gaming Mode around games. Keeping it free of
  * Android and coroutines makes every rule here unit-testable.

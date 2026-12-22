@@ -3,7 +3,6 @@ package com.framex.app.ui.screens.appearance.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -109,6 +108,7 @@ fun TypographyCard(
                                 label = "sizeTabBg"
                             )
 
+                            val sizeDescription = stringResource(R.string.a11y_text_size, optionLabel)
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
@@ -118,7 +118,7 @@ fun TypographyCard(
                                     .semantics {
                                         role = Role.RadioButton
                                         selected = isSelected
-                                        contentDescription = "$optionLabel text size"
+                                        contentDescription = sizeDescription
                                     }
                                     .clickable { onTextSizeSelect(index) },
                                 contentAlignment = Alignment.Center
@@ -135,6 +135,7 @@ fun TypographyCard(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
+                    val scaleDescription = stringResource(R.string.a11y_text_scale, percentText)
                     Slider(
                         value = scale,
                         onValueChange = onScaleChange,
@@ -142,7 +143,7 @@ fun TypographyCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .semantics {
-                                contentDescription = "Overlay text scale $percentText"
+                                contentDescription = scaleDescription
                             },
                         colors = SliderDefaults.colors(
                             thumbColor = Color.White,

@@ -17,6 +17,7 @@ import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.framex.app.permissions.ShizukuIntents
 
@@ -26,6 +27,13 @@ fun ThermalDiagnosticsRoute(
     modifier: Modifier = Modifier,
     viewModel: ThermalDiagnosticsViewModel = hiltViewModel()
 ) {
+    // The charts are only sampled while this screen is started.
+    LifecycleStartEffect(viewModel) {
+        viewModel.setScreenPolling(true)
+        onStopOrDispose { viewModel.setScreenPolling(false) }
+    }
+
+    val platformInfo by viewModel.platformInfo.collectAsStateWithLifecycle()
     val metricsState by viewModel.metricsState.collectAsStateWithLifecycle()
     val snapshotHistory by viewModel.snapshotHistory.collectAsStateWithLifecycle()
     val recordedSnapshots by viewModel.recordedSnapshots.collectAsStateWithLifecycle()
@@ -57,7 +65,7 @@ fun ThermalDiagnosticsRoute(
         recordedSnapshots = recordedSnapshots,
         recordingConfig = recordingConfig,
         installedApps = installedApps,
-        platformInfo = viewModel.platformInfo,
+        platformInfo = platformInfo,
         maxRefreshRateHz = viewModel.maxRefreshRateHz,
         sessionTimestamp = lastMetadata?.startTimeFormatted ?: stringResource(R.string.thermal_live_telemetry),
         isRecording = isRecording,

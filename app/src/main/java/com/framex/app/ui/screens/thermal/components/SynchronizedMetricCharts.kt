@@ -29,7 +29,8 @@ fun SynchronizedMetricCharts(
     history: List<MetricsEngine.MetricsSnapshot>,
     selectedMetrics: Set<RecordableMetric>,
     maxRefreshRateHz: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    elapsedAxis: Boolean = false
 ) {
     val maxFpsScale = maxRefreshRateHz.toFloat().coerceAtLeast(60f)
     // UI-only choice, so it lives here rather than in the ViewModel.
@@ -46,17 +47,24 @@ fun SynchronizedMetricCharts(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        TimelineWindowChips(selected = window, onSelect = { windowIndex = it.ordinal })
+        // A saved session is shown whole; the window chips only make sense for live telemetry.
+        if (!elapsedAxis) TimelineWindowChips(selected = window, onSelect = { windowIndex = it.ordinal })
 
         if (RecordableMetric.FPS in selectedMetrics || RecordableMetric.TEMPERATURES in selectedMetrics) {
-            val fpsTempSeries = remember(maxFpsScale) {
-                listOf(
+            // CPU load is only drawn when it was recorded; otherwise it would read as a flat zero.
+            val showCpu = RecordableMetric.CPU_USAGE in selectedMetrics
+            val fpsTempSeries = remember(maxFpsScale, showCpu) {
+                listOfNotNull(
                     TelemetryLineSeries("FPS", PrimaryRed, maxFpsScale, fillArea = true) { it.state.fps.toFloat() },
                     TelemetryLineSeries("TEMP(°C)", Color(0xFFF59E0B), 100f) {
                         it.state.socOrBatteryC().orNoReading()
                     },
-                    TelemetryLineSeries("CPU(%)", Color(0xFFA78BFA), 100f) {
-                        (it.state.cpuPercentage ?: 0).toFloat()
+                    if (showCpu) {
+                        TelemetryLineSeries("CPU(%)", Color(0xFFA78BFA), 100f) {
+                            (it.state.cpuPercentage ?: 0).toFloat()
+                        }
+                    } else {
+                        null
                     }
                 )
             }
@@ -80,6 +88,7 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_fps_temp_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_fps_temp_sub),
                 snapshots = snapshots,
@@ -96,7 +105,8 @@ fun SynchronizedMetricCharts(
             val ftSeries = remember(maxFtScale) {
                 listOf(
                     TelemetryLineSeries("Frame Time(ms)", Color(0xFF22D3EE), maxFtScale, fillArea = true) {
-                        it.state.frameTimeMs.toFloat()
+                        // Long stalls are pinned to the top so they cannot draw outside the chart.
+                        it.state.frameTimeMs.toFloat().coerceAtMost(maxFtScale)
                     }
                 )
             }
@@ -105,6 +115,7 @@ fun SynchronizedMetricCharts(
             }
             val ftFooterTemplate = stringResource(R.string.thermal_chart_ft_footer, kpiSummary.maxFrameTimeMs)
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_ft_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_ft_sub),
                 snapshots = snapshots,
@@ -135,6 +146,7 @@ fun SynchronizedMetricCharts(
             }
             val pctYLabels = remember { listOf("100%", "75%", "50%", "25%", "0%") }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_cpu_usage_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_cpu_usage_sub),
                 snapshots = snapshots,
@@ -163,6 +175,7 @@ fun SynchronizedMetricCharts(
             }
             val mhzYLabels = remember { listOf("3600", "2700", "1800", "900", "0") }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_cpu_freq_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_cpu_freq_sub),
                 snapshots = snapshots,
@@ -199,6 +212,7 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_power_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_power_sub),
                 snapshots = snapshots,
@@ -231,6 +245,7 @@ fun SynchronizedMetricCharts(
                 )
             }
             MetricChartCard(
+                elapsedAxis = elapsedAxis,
                 title = stringResource(R.string.thermal_chart_soc_temp_title),
                 rightSubtitle = stringResource(R.string.thermal_chart_soc_temp_sub),
                 snapshots = snapshots,

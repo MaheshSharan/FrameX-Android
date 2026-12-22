@@ -58,6 +58,10 @@ class GameDetectionAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString()?.takeIf { it.isNotEmpty() } ?: return
         if (isTransientSystemWindow(pkg)) return
         val isSelectedGame = pkg in settingsRepository.launcherGames.value
+        // Every other window counts as the game leaving, overlays included. Some skins (vivo
+        // OriginOS) mark even launchers and full apps as not full screen, so that flag cannot
+        // be trusted; a popup over the game is caught by the controller, which asks the system
+        // whether the game is still the resumed activity before it stops anything.
         _foregroundGame.value = if (isSelectedGame) pkg else null
     }
 

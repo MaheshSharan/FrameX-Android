@@ -20,9 +20,10 @@ class GamingCommandRestorer @Inject constructor(
     /**
      * Reads the current value of every entry that has no recorded baseline yet and stores them.
      * Returns false, with nothing written to the device, only on a genuine infrastructure
-     * failure (the shell invocation itself did not come back successfully). An entry whose
-     * capture line is simply missing from the output — because the key does not exist on this
-     * device (#118) — is captured as absent (`null`), not treated as a failure of the batch.
+     * failure: the shell invocation did not come back successfully, or the baselines did not
+     * reach disk. An entry whose capture line is simply missing from the output — because the
+     * key does not exist on this device (#118) — is captured as absent (`null`), not treated as
+     * a failure of the batch.
      */
     suspend fun capture(entries: List<CommandEntry>): Boolean {
         FrameXLog.i("capture() called with ${entries.size} entries: ${entries.map { it.id }}", tag = TAG)
@@ -51,24 +52,7 @@ class GamingCommandRestorer @Inject constructor(
         )
 
         if (captureLines.isNotEmpty()) {
-            val script = captureLines.joinToString("\n") { it.second }
-            FrameXLog.i("capture(): running script:\n$script", tag = TAG)
-            val outcome = privilegeManager.exec(script, CAPTURE_TIMEOUT_MS)
-            FrameXLog.i(
-                "capture(): outcome=${outcome::class.simpleName} exit=${outcome.exitCode} " +
-                    "output=${outcome.output.take(2000)}",
-                tag = TAG
-            )
-            if (!outcome.isSuccess) {
-                FrameXLog.w(
-                    "Baseline capture failed: outcome=${outcome::class.simpleName} exit=${outcome.exitCode} " +
-                        "output=${outcome.output.take(500)}; nothing was changed",
-                    tag = TAG
-                )
-                return false
-            }
-            val parsed = parseCapture(outcome.output)
-            FrameXLog.i("capture(): parsed ${parsed.size} of ${capturable.size} capture lines: $parsed", tag = TAG)
+            val parsed = runCaptureScript(captureLines.map { it.second }, capturable.size) ?: return false
             capturable.forEach { entry ->
                 // Missing line => captured as absent, consistent with an existing-but-null value.
                 captured[entry.id] = parsed[entry.id]
@@ -78,9 +62,35 @@ class GamingCommandRestorer @Inject constructor(
             }
         }
 
-        store.save(captured)
+        if (!store.save(captured)) {
+            FrameXLog.w("capture(): baselines did not reach disk; nothing was changed", tag = TAG)
+            return false
+        }
         FrameXLog.i("capture(): saved ${captured.size} baselines: $captured", tag = TAG)
         return true
+    }
+
+    /** Runs the batched capture script; null when the shell call failed, so nothing is changed. */
+    private suspend fun runCaptureScript(lines: List<String>, expected: Int): Map<String, String?>? {
+        val script = lines.joinToString("\n")
+        FrameXLog.i("capture(): running script:\n$script", tag = TAG)
+        val outcome = privilegeManager.exec(script, CAPTURE_TIMEOUT_MS)
+        FrameXLog.i(
+            "capture(): outcome=${outcome::class.simpleName} exit=${outcome.exitCode} " +
+                "output=${outcome.output.take(2000)}",
+            tag = TAG
+        )
+        if (!outcome.isSuccess) {
+            FrameXLog.w(
+                "Baseline capture failed: outcome=${outcome::class.simpleName} exit=${outcome.exitCode} " +
+                    "output=${outcome.output.take(500)}; nothing was changed",
+                tag = TAG
+            )
+            return null
+        }
+        val parsed = parseCapture(outcome.output)
+        FrameXLog.i("capture(): parsed ${parsed.size} of $expected capture lines: $parsed", tag = TAG)
+        return parsed
     }
 
     /**

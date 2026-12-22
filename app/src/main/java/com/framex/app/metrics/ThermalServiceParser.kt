@@ -83,117 +83,131 @@ internal object ThermalServiceParser {
     fun parse(output: String): Result? {
         if (output.isBlank()) return null
 
-        val halSection = if (output.contains("Current temperatures from HAL:")) {
-            output.substringAfter("Current temperatures from HAL:")
-                .substringBefore("Current cooling devices")
-                .substringBefore("Temperature static thresholds")
-        } else {
-            ""
-        }
+        val halSection = halSectionOf(output)
         val section = if (halSection.isNotBlank()) halSection else output
 
-        val rawSensors = mutableListOf<RawSensor>()
-        val cpuCandidates = mutableListOf<CpuCandidate>()
-        var gpu: Float? = null
-        var skin: Float? = null
-        var npu: Float? = null
-        var battery: Float? = null
-        var entryCount = 0
-
+        val tally = SensorTally()
         for (match in blockRegex.findAll(section)) {
             val body = match.groupValues[1]
             val value = valueRegex.find(body)?.groupValues?.get(1)?.toFloatOrNull() ?: continue
+            if (value !in 0f..120f) continue
             val type = typeRegex.find(body)?.groupValues?.get(1)?.toIntOrNull()
             val name = nameRegex.find(body)?.groupValues?.get(1).orEmpty()
-
-            if (value !in 0f..120f) continue
-
-            val kind = classify(type, name)
-            val raw = RawSensor(name = name, type = type, valueC = value, kind = kind)
-            rawSensors.add(raw)
-
-            when (kind) {
-                SensorKind.CPU -> {
-                    val rank = rankCpuCandidate(name)
-                    cpuCandidates.add(CpuCandidate(raw, rank))
-                    entryCount++
-                }
-                SensorKind.GPU -> {
-                    if (gpu == null) gpu = value
-                    entryCount++
-                }
-                SensorKind.SKIN -> {
-                    if (skin == null) skin = value
-                    entryCount++
-                }
-                SensorKind.NPU -> {
-                    if (npu == null) npu = value
-                    entryCount++
-                }
-                SensorKind.BATTERY -> {
-                    if (battery == null) battery = value
-                    entryCount++
-                }
-                SensorKind.UNKNOWN -> {}
-            }
+            tally.add(name, type, value, countDuplicates = true)
         }
 
-        var isCpuThrottling = false
-
-        // Parse cooling devices from HAL dump specifically for CPU cooling
-        for (match in coolingBlockRegex.findAll(output)) {
-            val body = match.groupValues[1]
-            val cVal = coolingValueRegex.find(body)?.groupValues?.get(1)?.toIntOrNull() ?: 0
-            val cType = coolingTypeRegex.find(body)?.groupValues?.get(1)?.toIntOrNull()
-            val cName = coolingNameRegex.find(body)?.groupValues?.get(1).orEmpty()
-            if (cVal > 0 && isCpuCoolingDevice(cType, cName)) {
-                isCpuThrottling = true
-                break
-            }
-        }
-
-        // Also check cooling_device lines from sysfs specifically for CPU/cpufreq
-        if (!isCpuThrottling) {
-            val coolingLine = output.lines().firstOrNull { line ->
-                val l = line.lowercase()
-                (l.contains("cooling") || l.contains("cooling_device")) &&
-                    isCpuCoolingDevice(null, line) &&
-                    line.trim().split(Regex("""[:\s]+""")).lastOrNull()?.toIntOrNull()?.let { it > 0 } == true
-            }
-            if (coolingLine != null) {
-                isCpuThrottling = true
-            }
-        }
-
-        var cpu: Float? = selectRepresentativeCpuTemp(cpuCandidates)
-
-        if (entryCount == 0) {
+        var isCpuThrottling = detectCpuThrottling(output)
+        if (tally.entryCount == 0) {
             val fallback = parseFallbackZones(output)
             if (fallback.entryCount > 0) {
-                cpu = fallback.cpuC
-                gpu = fallback.gpuC
-                skin = fallback.skinC
-                npu = fallback.npuC
-                battery = fallback.batteryC
-                entryCount = fallback.entryCount
-                rawSensors.addAll(fallback.rawSensors)
-                cpuCandidates.addAll(fallback.cpuCandidates)
+                tally.absorb(fallback)
                 if (fallback.isCpuThrottling) isCpuThrottling = true
             }
         }
+        return tally.toResult(
+            thermalStatus = thermalStatusOf(output),
+            halNotReady = isHalNotReady(output),
+            halReportedNoSensors = tally.entryCount == 0 && halSection.isBlank() &&
+                output.contains(HAL_HEADER),
+            isCpuThrottling = isCpuThrottling
+        )
+    }
 
-        val thermalStatus = statusRegex.find(output)
-            ?.groupValues?.get(1)
-            ?.toIntOrNull()
+    private fun halSectionOf(output: String): String {
+        if (!output.contains(HAL_HEADER)) return ""
+        return output.substringAfter(HAL_HEADER)
+            .substringBefore("Current cooling devices")
+            .substringBefore("Temperature static thresholds")
+    }
+
+    /** True when a CPU cooling device reports a non-zero state, in the HAL dump or in sysfs rows. */
+    private fun detectCpuThrottling(output: String): Boolean {
+        for (match in coolingBlockRegex.findAll(output)) {
+            val body = match.groupValues[1]
+            val state = coolingValueRegex.find(body)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+            val type = coolingTypeRegex.find(body)?.groupValues?.get(1)?.toIntOrNull()
+            val name = coolingNameRegex.find(body)?.groupValues?.get(1).orEmpty()
+            if (state > 0 && isCpuCoolingDevice(type, name)) return true
+        }
+        return output.lines().any { line ->
+            val l = line.lowercase()
+            (l.contains("cooling") || l.contains("cooling_device")) &&
+                isCpuCoolingDevice(null, line) &&
+                line.trim().split(Regex("""[:\s]+""")).lastOrNull()?.toIntOrNull()?.let { it > 0 } == true
+        }
+    }
+
+    private fun thermalStatusOf(output: String): Int =
+        statusRegex.find(output)?.groupValues?.get(1)?.toIntOrNull()
             ?: propStatusRegex.find(output)?.groupValues?.get(1)?.toIntOrNull()
             ?: 0
 
-        val halNotReady = output.contains("HAL Ready: false", ignoreCase = true) || 
-                          output.contains("mHalReady: false", ignoreCase = true) ||
-                          output.contains("Thermal HAL is not ready", ignoreCase = true)
+    private fun isHalNotReady(output: String): Boolean =
+        output.contains("HAL Ready: false", ignoreCase = true) ||
+            output.contains("mHalReady: false", ignoreCase = true) ||
+            output.contains("Thermal HAL is not ready", ignoreCase = true)
 
-        return Result(
-            cpuC = cpu,
+    /**
+     * Collects classified readings while a dump is walked: one slot per non-CPU kind (the first
+     * reading wins) and every CPU reading as a ranked candidate.
+     */
+    private class SensorTally {
+        val rawSensors = mutableListOf<RawSensor>()
+        val cpuCandidates = mutableListOf<CpuCandidate>()
+        var entryCount = 0
+            private set
+        private var gpu: Float? = null
+        private var skin: Float? = null
+        private var npu: Float? = null
+        private var battery: Float? = null
+
+        /**
+         * [countDuplicates] keeps the HAL block behaviour, where every classified block counts as
+         * an entry; the sysfs fallbacks count only the readings that fill a slot.
+         */
+        fun add(name: String, type: Int?, valueC: Float, countDuplicates: Boolean) {
+            val kind = classify(type, name)
+            val raw = RawSensor(name = name, type = type, valueC = valueC, kind = kind)
+            rawSensors.add(raw)
+            when (kind) {
+                SensorKind.CPU -> {
+                    cpuCandidates.add(CpuCandidate(raw, rankCpuCandidate(name)))
+                    entryCount++
+                }
+                SensorKind.GPU -> gpu = fill(gpu, valueC, countDuplicates)
+                SensorKind.SKIN -> skin = fill(skin, valueC, countDuplicates)
+                SensorKind.NPU -> npu = fill(npu, valueC, countDuplicates)
+                SensorKind.BATTERY -> battery = fill(battery, valueC, countDuplicates)
+                SensorKind.UNKNOWN -> Unit
+            }
+        }
+
+        private fun fill(slot: Float?, valueC: Float, countDuplicates: Boolean): Float? {
+            if (slot != null && !countDuplicates) return slot
+            entryCount++
+            return slot ?: valueC
+        }
+
+        fun absorb(other: Result) {
+            gpu = other.gpuC
+            skin = other.skinC
+            npu = other.npuC
+            battery = other.batteryC
+            entryCount = other.entryCount
+            rawSensors.addAll(other.rawSensors)
+            cpuCandidates.addAll(other.cpuCandidates)
+            cpuOverride = other.cpuC
+        }
+
+        private var cpuOverride: Float? = null
+
+        fun toResult(
+            thermalStatus: Int = 0,
+            halNotReady: Boolean = false,
+            halReportedNoSensors: Boolean = false,
+            isCpuThrottling: Boolean = false
+        ) = Result(
+            cpuC = cpuOverride ?: selectRepresentativeCpuTemp(cpuCandidates),
             gpuC = gpu,
             skinC = skin,
             npuC = npu,
@@ -201,8 +215,7 @@ internal object ThermalServiceParser {
             thermalStatus = thermalStatus,
             entryCount = entryCount,
             halNotReady = halNotReady,
-            halReportedNoSensors = entryCount == 0 && halSection.isBlank() &&
-                output.contains("Current temperatures from HAL:"),
+            halReportedNoSensors = halReportedNoSensors,
             isCpuThrottling = isCpuThrottling,
             rawSensors = rawSensors,
             cpuCandidates = cpuCandidates
@@ -264,116 +277,48 @@ internal object ThermalServiceParser {
     }
 
     private fun parseFallbackZones(output: String): Result {
-        val rawSensors = mutableListOf<RawSensor>()
-        val cpuCandidates = mutableListOf<CpuCandidate>()
-        var gpu: Float? = null
-        var skin: Float? = null
-        var npu: Float? = null
-        var battery: Float? = null
-        var count = 0
-
         val lines = output.lines().map { it.trim() }.filter { it.isNotBlank() }
+        val tally = SensorTally()
+        // Strategy 1: explicit name:value rows (from sh -c 'for z in ...; do echo "$name:$temp"; done').
+        readNamedRows(lines, tally)
+        // Strategy 2: unstructured text, where a name line is followed by its value line.
+        if (tally.entryCount == 0) readLooseLines(lines, tally)
+        return tally.toResult()
+    }
 
-        // Strategy 1: Explicit name:value pair lines (from sh -c 'for z in ...; do echo "$name:$temp"; done')
+    private fun readNamedRows(lines: List<String>, tally: SensorTally) {
         for (line in lines) {
-            if (line.contains(":")) {
-                val parts = line.split(":").map { it.trim() }
-                if (parts.size >= 2) {
-                    val namePart = parts[parts.size - 2]
-                    val valPart = parts.last()
-                    val rawNum = valPart.toFloatOrNull()
-                    if (rawNum != null) {
-                        val degC = if (kotlin.math.abs(rawNum) > 200f) rawNum / 1000f else rawNum
-                        if (degC in 0f..120f) {
-                            val kind = classify(null, namePart)
-                            val raw = RawSensor(name = namePart, type = null, valueC = degC, kind = kind)
-                            rawSensors.add(raw)
-                            when (kind) {
-                                SensorKind.CPU -> {
-                                    val rank = rankCpuCandidate(namePart)
-                                    cpuCandidates.add(CpuCandidate(raw, rank))
-                                    count++
-                                }
-                                SensorKind.GPU -> if (gpu == null) { gpu = degC; count++ }
-                                SensorKind.SKIN -> if (skin == null) { skin = degC; count++ }
-                                SensorKind.NPU -> if (npu == null) { npu = degC; count++ }
-                                SensorKind.BATTERY -> if (battery == null) { battery = degC; count++ }
-                                else -> {}
-                            }
-                        }
-                    }
-                }
-            }
+            val parts = line.split(":").map { it.trim() }
+            if (parts.size < 2) continue
+            val degC = toCelsius(parts.last().toFloatOrNull() ?: continue)
+            if (degC in 0f..120f) tally.add(parts[parts.size - 2], null, degC, countDuplicates = false)
         }
+    }
 
-        if (count > 0) {
-            val cpu = selectRepresentativeCpuTemp(cpuCandidates)
-            return Result(
-                cpuC = cpu,
-                gpuC = gpu,
-                skinC = skin,
-                npuC = npu,
-                batteryC = battery,
-                entryCount = count,
-                rawSensors = rawSensors,
-                cpuCandidates = cpuCandidates
-            )
-        }
-
-        // Strategy 2: Legacy fallback for unstructured text
+    private fun readLooseLines(lines: List<String>, tally: SensorTally) {
         val names = mutableListOf<Pair<Int, String>>()
         val values = mutableListOf<Pair<Int, Float>>()
-
         for ((idx, line) in lines.withIndex()) {
             val num = line.toFloatOrNull()
             if (num != null) {
-                val degC = if (kotlin.math.abs(num) > 200f) num / 1000f else num
-                if (degC in 0f..120f) {
-                    values.add(idx to degC)
-                }
-            } else {
-                val kind = classify(null, line)
-                if (kind != SensorKind.UNKNOWN) {
-                    names.add(idx to line)
-                }
+                val degC = toCelsius(num)
+                if (degC in 0f..120f) values.add(idx to degC)
+            } else if (classify(null, line) != SensorKind.UNKNOWN) {
+                names.add(idx to line)
             }
         }
-
-        if (names.isNotEmpty() && values.isNotEmpty()) {
-            for ((nameIdx, lineName) in names) {
-                val matchVal = values.firstOrNull { it.first >= nameIdx } ?: values.firstOrNull()
-                if (matchVal != null) {
-                    val kind = classify(null, lineName)
-                    val raw = RawSensor(name = lineName, type = null, valueC = matchVal.second, kind = kind)
-                    rawSensors.add(raw)
-                    when (kind) {
-                        SensorKind.CPU -> {
-                            val rank = rankCpuCandidate(lineName)
-                            cpuCandidates.add(CpuCandidate(raw, rank))
-                            count++
-                        }
-                        SensorKind.GPU -> if (gpu == null) { gpu = matchVal.second; count++ }
-                        SensorKind.SKIN -> if (skin == null) { skin = matchVal.second; count++ }
-                        SensorKind.NPU -> if (npu == null) { npu = matchVal.second; count++ }
-                        SensorKind.BATTERY -> if (battery == null) { battery = matchVal.second; count++ }
-                        else -> {}
-                    }
-                }
-            }
+        if (names.isEmpty() || values.isEmpty()) return
+        for ((nameIdx, name) in names) {
+            val match = values.firstOrNull { it.first >= nameIdx } ?: values.first()
+            tally.add(name, null, match.second, countDuplicates = false)
         }
-
-        val cpu = selectRepresentativeCpuTemp(cpuCandidates)
-        return Result(
-            cpuC = cpu,
-            gpuC = gpu,
-            skinC = skin,
-            npuC = npu,
-            batteryC = battery,
-            entryCount = count,
-            rawSensors = rawSensors,
-            cpuCandidates = cpuCandidates
-        )
     }
+
+    /** Some kernels report millidegrees; anything above this cut-off cannot be a plain Celsius value. */
+    private fun toCelsius(raw: Float): Float = if (kotlin.math.abs(raw) > MILLIDEGREE_CUTOFF) raw / 1000f else raw
+
+    private const val MILLIDEGREE_CUTOFF = 200f
+    private const val HAL_HEADER = "Current temperatures from HAL:"
 
     enum class SensorKind { CPU, GPU, SKIN, NPU, BATTERY, UNKNOWN }
 

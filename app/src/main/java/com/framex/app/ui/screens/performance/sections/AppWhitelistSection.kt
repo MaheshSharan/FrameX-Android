@@ -62,7 +62,7 @@ private fun AppWhitelistContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "App Whitelist",
+                text = stringResource(R.string.perf_whitelist_title),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = Color.White,
                 modifier = Modifier.padding(start = 4.dp)
@@ -71,7 +71,7 @@ private fun AppWhitelistContent(
                 text = if (switchState.sessionActive) {
                     stringResource(R.string.perf_whitelist_suspended_count, suspendedCount)
                 } else {
-                    "${switchState.whitelist.size} protected"
+                    stringResource(R.string.perf_protected_count, switchState.whitelist.size)
                 },
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary
@@ -84,7 +84,7 @@ private fun AppWhitelistContent(
             text = if (switchState.sessionActive) {
                 stringResource(R.string.perf_whitelist_hint_live)
             } else {
-                "Apps switched ON will not be killed or restricted when Gaming Mode activates."
+                stringResource(R.string.perf_whitelist_hint)
             },
             color = Color.Gray,
             fontSize = 12.sp,

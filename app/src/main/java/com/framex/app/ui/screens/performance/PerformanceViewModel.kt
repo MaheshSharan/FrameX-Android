@@ -1,16 +1,21 @@
 package com.framex.app.ui.screens.performance
 
+import com.framex.app.ui.components.UiText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.R
-import com.framex.app.device.DeviceDiagnosticManager
 import com.framex.app.gaming.AppInfo
 import com.framex.app.gaming.GamingDeviceReset
 import com.framex.app.gaming.GamingModeEngine
 import com.framex.app.gaming.GamingModeState
 import com.framex.app.gaming.GamingServiceController
 import com.framex.app.gaming.ProtectionRole
+import com.framex.app.gaming.RamBooster
+import com.framex.app.gaming.SuspendedAppsRecovery
 import com.framex.app.gaming.ledger.ExecutionLedger
+import com.framex.app.metrics.MODULE_CPU
+import com.framex.app.metrics.MODULE_FPS
+import com.framex.app.metrics.MODULE_RAM
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.permissions.PermissionsManager
 import com.framex.app.repository.SettingsRepository
@@ -22,8 +27,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -36,17 +41,17 @@ class PerformanceViewModel @Inject constructor(
     private val privilegeManager: PrivilegeManager,
     private val settingsRepository: SettingsRepository,
     private val metricsEngine: MetricsEngine,
-    private val deviceDiagnosticManager: DeviceDiagnosticManager,
     private val permissionsManager: PermissionsManager,
     private val executionLedger: ExecutionLedger,
     private val gamingServiceController: GamingServiceController,
-    private val gamingDeviceReset: GamingDeviceReset
+    private val gamingDeviceReset: GamingDeviceReset,
+    private val suspendedAppsRecovery: SuspendedAppsRecovery,
+    private val ramBooster: RamBooster
 ) : ViewModel() {
 
     private val _effectChannel = Channel<PerformanceUiEffect>(Channel.BUFFERED)
     val effect = _effectChannel.receiveAsFlow()
 
-    val maxRefreshRate: Int = deviceDiagnosticManager.getMaxHardwareRefreshRate().toInt().coerceAtLeast(60)
 
     // Dynamic state streams
     private val _userApps = MutableStateFlow<List<AppInfo>>(emptyList())
@@ -56,7 +61,7 @@ class PerformanceViewModel @Inject constructor(
     private val _protectedRoles = MutableStateFlow<Map<String, ProtectionRole>>(emptyMap())
 
     // Banner message state
-    private val _bannerMessage = MutableStateFlow<String?>(null)
+    private val _bannerMessage = MutableStateFlow<UiText?>(null)
 
     // Optimization Sliders state
     private val _isBoostingRam = MutableStateFlow(false)
@@ -66,6 +71,9 @@ class PerformanceViewModel @Inject constructor(
     private val _isResettingDefaults = MutableStateFlow(false)
     private val _showResetResult = MutableStateFlow(false)
     private val _activeLatencyDiagnostic = MutableStateFlow<Int?>(null)
+
+    private val _suspendedAppsCount = MutableStateFlow(0)
+    private val _isRestoringSuspended = MutableStateFlow(false)
 
     // Dialog & Modal visibility states
     private val _showAddGameSheet = MutableStateFlow(false)
@@ -83,7 +91,7 @@ class PerformanceViewModel @Inject constructor(
             null
         } else {
             ActiveGamingSession(
-                title = "Gaming Mode Active",
+                title = UiText.Res(R.string.perf_session_active_title),
                 activeGamePackage = activePkg,
                 suspendedAppsCount = suspendedCount,
                 summary = executionLedger.getSummary()
@@ -134,6 +142,10 @@ class PerformanceViewModel @Inject constructor(
         DialogStateGroup(addGame, configPkg, deployingPkg)
     }
 
+    private val recoveryStream = combine(_suspendedAppsCount, _isRestoringSuspended) { count, restoring ->
+        RecoveryStateGroup(count, restoring)
+    }
+
     val uiState: StateFlow<PerformanceUiState> = combine(
         shizukuAndGamingStream,
         systemSettingsStream,
@@ -144,11 +156,11 @@ class PerformanceViewModel @Inject constructor(
             _systemApps,
             activeGamingSession,
             _bannerMessage,
-            combine(dialogStateStream, permissionsManager.status, actionStateStream) { dialogs, access, actions ->
-                Triple(dialogs, access, actions)
+            combine(dialogStateStream, permissionsManager.status, actionStateStream, recoveryStream) {
+                dialogs, access, actions, recovery -> Tuple4(dialogs, access, actions, recovery)
             }
-        ) { user, google, session, banner, (dialogs, access, actions) ->
-            IntermediateUiState(user, google, session, banner, actions, dialogs, access)
+        ) { user, google, session, banner, (dialogs, access, actions, recovery) ->
+            IntermediateUiState(user, google, session, banner, actions, dialogs, access, recovery)
         }
     ) { sg, sys, metrics, live, inter ->
         PerformanceUiState(
@@ -168,7 +180,6 @@ class PerformanceViewModel @Inject constructor(
             deepFreezeEnabled = sys.deepFreezeEnabled,
             hasSeenDeepFreezeNotice = sys.hasSeenDeepFreezeNotice,
             activeGamingSession = inter.activeSession,
-            maxRefreshRate = maxRefreshRate,
             permissions = inter.permissions,
             bannerMessage = inter.bannerMessage,
             isBoostingRam = inter.actions.isBoostingRam,
@@ -178,6 +189,8 @@ class PerformanceViewModel @Inject constructor(
             isResettingDefaults = inter.actions.isResettingDefaults,
             showResetResult = inter.actions.showResetResult,
             activeLatencyDiagnostic = inter.actions.activeLatencyDiagnostic,
+            suspendedAppsCount = inter.recovery.suspendedAppsCount,
+            isRestoringSuspended = inter.recovery.isRestoring,
             showAddGameSheet = inter.dialogs.showAddGameSheet,
             configGamePkg = inter.dialogs.configGamePkg,
             activeDeployingGamePkg = inter.dialogs.activeDeployingGamePkg
@@ -187,7 +200,7 @@ class PerformanceViewModel @Inject constructor(
     private fun createInitialUiState(): PerformanceUiState {
         val activeSession = if (gamingModeEngine.state.value is GamingModeState.Active) {
             ActiveGamingSession(
-                title = "Gaming Mode Active",
+                title = UiText.Res(R.string.perf_session_active_title),
                 activeGamePackage = gamingModeEngine.activeGamePackage.value,
                 suspendedAppsCount = gamingModeEngine.suspendedPackagesCount.value,
                 summary = executionLedger.getSummary()
@@ -209,7 +222,6 @@ class PerformanceViewModel @Inject constructor(
             deepFreezeEnabled = settingsRepository.deepFreezeEnabled.value,
             hasSeenDeepFreezeNotice = settingsRepository.hasSeenDeepFreezeNotice.value,
             activeGamingSession = activeSession,
-            maxRefreshRate = maxRefreshRate,
             permissions = permissionsManager.status.value,
             bannerMessage = null,
             showAddGameSheet = false,
@@ -220,12 +232,15 @@ class PerformanceViewModel @Inject constructor(
 
     init {
         loadUserApps()
-        metricsEngine.setScreenOverrideModules(setOf("cpu", "ram", "fps"), requesterKey = "performance_screen")
+        observeSessionEnd()
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        metricsEngine.setScreenOverrideModules(emptySet(), requesterKey = "performance_screen")
+    /** Polls only while the screen is on display, so a backgrounded app costs no shell calls. */
+    fun setScreenPolling(active: Boolean) {
+        metricsEngine.setScreenOverrideModules(
+            if (active) setOf(MODULE_CPU, MODULE_RAM, MODULE_FPS) else emptySet(),
+            requesterKey = POLLING_REQUESTER
+        )
     }
 
     fun onEvent(event: PerformanceUiEvent) {
@@ -242,11 +257,47 @@ class PerformanceViewModel @Inject constructor(
             PerformanceUiEvent.BoostRam -> boostRamAction()
             PerformanceUiEvent.CheckPing -> checkPingAction()
             PerformanceUiEvent.ResetDefaults -> resetDefaultsAction()
+            PerformanceUiEvent.RestoreSuspendedApps -> restoreSuspendedApps()
             PerformanceUiEvent.RefreshInstalledApps -> loadUserApps()
             is PerformanceUiEvent.SetAddGameSheetVisible -> _showAddGameSheet.value = event.visible
             is PerformanceUiEvent.SetConfigGamePkg -> _configGamePkg.value = event.packageName
             is PerformanceUiEvent.SetDeployingGamePkg -> _activeDeployingGamePkg.value = event.packageName
             is PerformanceUiEvent.SetGameConfigBoostRam -> settingsRepository.setGameConfigBoostRam(event.packageName, event.enabled)
+        }
+    }
+
+    /** A session that ends can leave apps suspended, so the count is read again each time. */
+    private fun observeSessionEnd() {
+        viewModelScope.launch {
+            // The first value is the current state, which loadUserApps already covers.
+            gamingModeEngine.state.drop(1).collect { state ->
+                if (state is GamingModeState.Idle) refreshSuspendedCount()
+            }
+        }
+    }
+
+    private suspend fun refreshSuspendedCount() {
+        _suspendedAppsCount.value = suspendedAppsRecovery.suspendedCount() ?: 0
+    }
+
+    private fun restoreSuspendedApps() {
+        if (_isRestoringSuspended.value) return
+        viewModelScope.launch {
+            _isRestoringSuspended.value = true
+            val result = try {
+                suspendedAppsRecovery.restoreAll().also { refreshSuspendedCount() }
+            } finally {
+                _isRestoringSuspended.value = false
+            }
+            val effect = if (result == null) {
+                PerformanceUiEffect.ShowToast(R.string.perf_suspended_unavailable)
+            } else {
+                PerformanceUiEffect.ShowToast(
+                    R.string.perf_suspended_result,
+                    listOf(result.restored, result.remaining)
+                )
+            }
+            _effectChannel.trySend(effect)
         }
     }
 
@@ -259,6 +310,7 @@ class PerformanceViewModel @Inject constructor(
             _protectedRoles.value = withContext(Dispatchers.IO) { gamingModeEngine.getProtectedRoles() }
             _userApps.value = installedUser
             _systemApps.value = installedSystem
+            refreshSuspendedCount()
 
             val installedPkgs = installedUser.map { it.packageName }.toSet()
             if (installedPkgs.isNotEmpty()) {
@@ -330,9 +382,7 @@ class PerformanceViewModel @Inject constructor(
             var freedMb = 0L
             if (shouldBoostRam) {
                 val currentWhitelist = settingsRepository.gamingModeWhitelist.value
-                val (freed, _) = manualBoostRam(currentWhitelist + packageName)
-                // Critical Fix: manualBoostRam already returns freed in MB, do not divide by 1024*1024 again!
-                freedMb = freed.coerceAtLeast(0L)
+                freedMb = ramBooster.boost(currentWhitelist + packageName).freedMb
             }
 
             val launched = gamingServiceController.launchApp(packageName)
@@ -346,19 +396,17 @@ class PerformanceViewModel @Inject constructor(
         }
     }
 
-    suspend fun manualBoostRam(whitelist: Set<String>): Pair<Long, Int> =
-        PerformanceUtils.manualBoostRam(whitelist, deviceDiagnosticManager, privilegeManager, gamingModeEngine)
-
     fun getGameConfigBoostRam(pkg: String): Boolean = settingsRepository.getGameConfigBoostRam(pkg)
     fun setGameConfigBoostRam(pkg: String, enabled: Boolean) = settingsRepository.setGameConfigBoostRam(pkg, enabled)
 
     private fun boostRamAction() {
         viewModelScope.launch {
             _isBoostingRam.value = true
-            val (freed, stopped) = manualBoostRam(settingsRepository.gamingModeWhitelist.value)
+            val keep = settingsRepository.gamingModeWhitelist.value + listOfNotNull(gamingModeEngine.activeGamePackage.value)
+            val (freed, closed) = ramBooster.boost(keep)
             _isBoostingRam.value = false
             _showRamResult.value = true
-            _bannerMessage.value = "Boosted! Freed $freed MB, stopped $stopped apps"
+            _bannerMessage.value = UiText.Plural(R.plurals.perf_banner_boosted, closed, listOf(freed, closed))
             delay(2500)
             _showRamResult.value = false
             delay(300)
@@ -373,7 +421,11 @@ class PerformanceViewModel @Inject constructor(
             _isOptimizingNet.value = false
             _showPingResult.value = true
             _activeLatencyDiagnostic.value = pingRes ?: 0
-            _bannerMessage.value = if (pingRes != null) "Latency check complete: $pingRes ms" else "Latency check failed: network unreachable"
+            _bannerMessage.value = if (pingRes != null) {
+                UiText.Res(R.string.perf_banner_latency_ok, listOf(pingRes))
+            } else {
+                UiText.Res(R.string.perf_banner_latency_failed)
+            }
             delay(2500)
             _showPingResult.value = false
             delay(300)
@@ -389,9 +441,9 @@ class PerformanceViewModel @Inject constructor(
             _showResetResult.value = true
             _bannerMessage.value = when {
                 outcome.usedLegacyFallback ->
-                    "Original values could not be restored precisely; a generic reset was applied instead"
-                outcome.success -> "Device settings reset to their values before the session"
-                else -> "Device reset partially completed"
+                    UiText.Res(R.string.perf_banner_reset_generic)
+                outcome.success -> UiText.Res(R.string.perf_banner_reset_ok)
+                else -> UiText.Res(R.string.perf_banner_reset_partial)
             }
             delay(2500)
             _showResetResult.value = false
@@ -405,4 +457,8 @@ class PerformanceViewModel @Inject constructor(
 
     suspend fun resetToDeviceDefaults() =
         gamingDeviceReset.resetToDeviceDefaults(forceReset = true)
+
+    private companion object {
+        const val POLLING_REQUESTER = "performance_screen"
+    }
 }

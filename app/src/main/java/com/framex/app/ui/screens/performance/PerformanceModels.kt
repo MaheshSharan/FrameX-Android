@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance
 
+import com.framex.app.ui.components.UiText
 import androidx.compose.runtime.Immutable
 import com.framex.app.gaming.AppInfo
 import com.framex.app.gaming.GamingModeState
@@ -14,7 +15,7 @@ import com.framex.app.permissions.AppPermission
  */
 @Immutable
 data class ActiveGamingSession(
-    val title: String,
+    val title: UiText,
     val activeGamePackage: String?,
     val suspendedAppsCount: Int,
     val summary: LedgerSummary
@@ -47,13 +48,12 @@ data class PerformanceUiState(
     val deepFreezeEnabled: Boolean = false,
     val hasSeenDeepFreezeNotice: Boolean = false,
     val activeGamingSession: ActiveGamingSession? = null,
-    val maxRefreshRate: Int = 60,
 
     /** Read-only copy of the central permission state; granting happens on System Status. */
     val permissions: Map<AppPermission, Boolean> = emptyMap(),
 
     // Banner message
-    val bannerMessage: String? = null,
+    val bannerMessage: UiText? = null,
 
     // Optimization Sliders state
     val isBoostingRam: Boolean = false,
@@ -63,6 +63,10 @@ data class PerformanceUiState(
     val isResettingDefaults: Boolean = false,
     val showResetResult: Boolean = false,
     val activeLatencyDiagnostic: Int? = null,
+
+    /** Apps Android reports as suspended; offered for restore when no session runs. */
+    val suspendedAppsCount: Int = 0,
+    val isRestoringSuspended: Boolean = false,
 
     // Dialog & Modal visibility states
     val showAddGameSheet: Boolean = false,
@@ -116,6 +120,7 @@ sealed interface PerformanceUiEvent {
     data object BoostRam : PerformanceUiEvent
     data object CheckPing : PerformanceUiEvent
     data object ResetDefaults : PerformanceUiEvent
+    data object RestoreSuspendedApps : PerformanceUiEvent
 
     data object RefreshInstalledApps : PerformanceUiEvent
     data class SetAddGameSheetVisible(val visible: Boolean) : PerformanceUiEvent
@@ -182,12 +187,19 @@ data class ActionStateGroup(
 )
 
 @Immutable
+data class RecoveryStateGroup(
+    val suspendedAppsCount: Int,
+    val isRestoring: Boolean
+)
+
+@Immutable
 data class IntermediateUiState(
     val userApps: List<AppInfo>,
     val systemApps: List<AppInfo>,
     val activeSession: ActiveGamingSession?,
-    val bannerMessage: String?,
+    val bannerMessage: UiText?,
     val actions: ActionStateGroup,
     val dialogs: DialogStateGroup,
-    val permissions: Map<AppPermission, Boolean>
+    val permissions: Map<AppPermission, Boolean>,
+    val recovery: RecoveryStateGroup
 )

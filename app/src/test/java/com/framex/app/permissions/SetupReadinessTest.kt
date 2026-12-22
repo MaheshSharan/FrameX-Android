@@ -29,10 +29,10 @@ class SetupReadinessTest {
     fun optionalPermissionsDoNotAffectReadiness() {
         assertTrue(
             isSetupReady(
-                status(AppPermission.OVERLAY, AppPermission.NOTIFICATIONS, AppPermission.USAGE_STATS),
+                status(AppPermission.OVERLAY, AppPermission.NOTIFICATIONS, AppPermission.BATTERY_OPT),
                 privilegeReady = true
             )
         )
-        assertFalse(isSetupReady(status(AppPermission.DND, AppPermission.USAGE_STATS), privilegeReady = true))
+        assertFalse(isSetupReady(status(AppPermission.DND, AppPermission.BATTERY_OPT), privilegeReady = true))
     }
 }

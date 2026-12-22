@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -137,7 +136,7 @@ fun ModuleRow(
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     ) {
                         Text(
-                            text = module.capability.shortBadge,
+                            text = stringResource(module.capability.shortBadgeRes),
                             color = Color(0xFFFBBF24),
                             style = MaterialTheme.typography.labelSmall,
                             fontSize = 9.sp,
@@ -152,7 +151,7 @@ fun ModuleRow(
                 text = if (module.capability.isAvailable) {
                     info.previewSampleValue
                 } else {
-                    module.capability.userExplanation
+                    stringResource(module.capability.explanationRes)
                 },
                 color = if (module.capability.isAvailable) {
                     Color(0xFF9E9E9E)

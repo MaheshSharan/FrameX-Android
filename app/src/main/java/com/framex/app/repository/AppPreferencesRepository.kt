@@ -1,5 +1,7 @@
 package com.framex.app.repository
 
+import com.framex.app.metrics.RecordableMetric
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +28,24 @@ class AppPreferencesRepository @Inject constructor(
     )
     val seasonalEffectsEnabled: StateFlow<Boolean> = _seasonalEffectsEnabled.asStateFlow()
 
+    // Off by default so a reboot starts from a clean slate; people who want the overlay back opt in.
+    private val _startOnBootEnabled = MutableStateFlow(
+        store.getBoolean("start_on_boot_enabled", false)
+    )
+    val startOnBootEnabled: StateFlow<Boolean> = _startOnBootEnabled.asStateFlow()
+
+    // Off by default: it makes the metrics engine read FPS, temperature and battery during a
+    // Gaming Mode session, which is work the person should opt into.
+    private val _recentSessionsEnabled = MutableStateFlow(
+        store.getBoolean("recent_sessions_enabled", false)
+    )
+    val recentSessionsEnabled: StateFlow<Boolean> = _recentSessionsEnabled.asStateFlow()
+
+    private val _recentSessionMetrics = MutableStateFlow(
+        store.getStringSet("recent_session_metrics", RecordableMetric.SESSION_DEFAULT_IDS)
+    )
+    val recentSessionMetrics: StateFlow<Set<String>> = _recentSessionMetrics.asStateFlow()
+
     init {
         store.observeKey("app_preferences") { prefs ->
             prefs[booleanPreferencesKey("onboarding_completed")]?.let {
@@ -36,6 +56,15 @@ class AppPreferencesRepository @Inject constructor(
             }
             prefs[booleanPreferencesKey("seasonal_effects_enabled")]?.let {
                 _seasonalEffectsEnabled.value = it
+            }
+            prefs[stringSetPreferencesKey("recent_session_metrics")]?.let {
+                _recentSessionMetrics.value = it
+            }
+            prefs[booleanPreferencesKey("recent_sessions_enabled")]?.let {
+                _recentSessionsEnabled.value = it
+            }
+            prefs[booleanPreferencesKey("start_on_boot_enabled")]?.let {
+                _startOnBootEnabled.value = it
             }
         }
     }
@@ -53,6 +82,22 @@ class AppPreferencesRepository @Inject constructor(
     fun setSeasonalEffectsEnabled(enabled: Boolean) {
         _seasonalEffectsEnabled.value = enabled
         store.putBoolean("seasonal_effects_enabled", enabled)
+    }
+
+    fun setRecentSessionsEnabled(enabled: Boolean) {
+        _recentSessionsEnabled.value = enabled
+        store.putBoolean("recent_sessions_enabled", enabled)
+    }
+
+    fun setRecentSessionMetric(metricId: String, enabled: Boolean) {
+        val updated = if (enabled) _recentSessionMetrics.value + metricId else _recentSessionMetrics.value - metricId
+        _recentSessionMetrics.value = updated
+        store.putStringSet("recent_session_metrics", updated)
+    }
+
+    fun setStartOnBootEnabled(enabled: Boolean) {
+        _startOnBootEnabled.value = enabled
+        store.putBoolean("start_on_boot_enabled", enabled)
     }
 
     fun isFeatureDiscoveryGloballyDismissed(): Boolean {

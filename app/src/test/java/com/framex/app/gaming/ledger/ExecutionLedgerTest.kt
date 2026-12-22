@@ -1,5 +1,6 @@
 package com.framex.app.gaming.ledger
 
+import com.framex.app.R
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -174,8 +175,8 @@ class ExecutionLedgerTest {
 
     @Test
     fun stageLabels_verifyRenamedPowerAndAddedNetwork() {
-        assertEquals("Power & Performance", Stage.POWER.label)
-        assertEquals("Network & Doze", Stage.NETWORK.label)
+        assertEquals(R.string.stage_power, Stage.POWER.labelRes)
+        assertEquals(R.string.stage_network, Stage.NETWORK.labelRes)
     }
 
     @Test

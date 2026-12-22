@@ -63,6 +63,8 @@ class GamingModeEngine @Inject constructor(
     private val gamingDeviceReset: GamingDeviceReset,
     private val settingsRepository: SettingsRepository,
     private val candidateResolver: SuspendCandidateResolver,
+    private val suspendPipeline: GamingSuspendPipeline,
+    private val backgroundSuspender: BackgroundAppSuspender,
     private val executionLedger: ExecutionLedger,
     private val ledgerExecutor: LedgerExecutor,
     private val auditLog: SystemAuditLogRepository
@@ -103,6 +105,9 @@ class GamingModeEngine @Inject constructor(
         }.getOrNull()?.takeIf { it.isNotEmpty() } ?: fallback
     }
 
+    /** Runs [block] while no activation or deactivation is in progress. */
+    suspend fun <T> runExclusive(block: suspend () -> T): T = engineMutex.withLock { block() }
+
     fun getInstalledUserApps(): List<AppInfo> = candidateResolver.userApps(context)
 
     /** User-facing system apps, the group the OEM (Deep Freeze) toggle controls. */
@@ -113,9 +118,9 @@ class GamingModeEngine @Inject constructor(
 
     /**
      * Suspends or restores one app while Gaming Mode is active, without restarting the session.
-     * Returns false when the session is not active, the app may never be suspended, or the
-     * backend refused. The recovery record is written before a suspend and updated after, so a
-     * crash in between still restores the app.
+     * Returns false when the session is not active, the app may never be suspended, the backend
+     * refused, or the recovery record could not be saved. The record is written before a suspend
+     * and updated after, so a crash in between still restores the app.
      */
     suspend fun setAppSuspended(packageName: String, suspended: Boolean): Boolean =
         withContext(Dispatchers.IO) {
@@ -131,13 +136,17 @@ class GamingModeEngine @Inject constructor(
         val tracked = settingsRepository.getGamingAffectedPackages()
         if (suspended) {
             settingsRepository.setGamingAffectedPackages(tracked + pkg)
-            settingsRepository.flushRecoveryWrites()
+            if (!settingsRepository.flushRecoveryWrites()) {
+                settingsRepository.setGamingAffectedPackages(tracked)
+                _toastEvents.tryEmit(safeString(R.string.gaming_toast_app_toggle_failed, "Couldn't change $pkg", pkg))
+                return false
+            }
         }
         val applied = if (suspended) {
             val result = privilegeManager.suspendPackages(listOf(pkg), suspended = true)
             result != null && pkg !in result.failedPackages
         } else {
-            GamingSuspendPipeline.unsuspend(privilegeManager, setOf(pkg)).isEmpty()
+            suspendPipeline.unsuspend(setOf(pkg)).isEmpty()
         }
         // The app is suspended afterwards after a successful suspend or a failed restore, and
         // only then does it stay in the recovery record.
@@ -153,11 +162,6 @@ class GamingModeEngine @Inject constructor(
         )
         if (!applied) _toastEvents.tryEmit(safeString(R.string.gaming_toast_app_toggle_failed, "Couldn't change $pkg", pkg))
         return applied
-    }
-
-    fun setSessionActiveForTesting(active: Boolean) {
-        _isSessionActive.value = active
-        _isActive.value = active
     }
 
     /**
@@ -226,14 +230,18 @@ class GamingModeEngine @Inject constructor(
         executionLedger.clear()
         enabling(0.10f, R.string.gaming_status_preparing, "Preparing…")
 
-        persistRecoveryRecord()
+        if (!persistRecoveryRecord()) {
+            clearRecoveryFlags()
+            fail(R.string.gaming_err_record_failed, "Could not save recovery data. Nothing was changed.")
+            return
+        }
 
         enabling(0.25f, R.string.gaming_status_initializing, "Initializing…")
         if (!applyBaselineOptimizations()) return
 
         enabling(0.45f, R.string.gaming_status_suspending_bg, "Suspending Background Apps…")
         suspendBackgroundApps(whitelist)
-        GamingDnd.enable(context)
+        GamingDnd.enable(context, settingsRepository)
 
         _isSessionActive.value = true
         _isActive.value = true
@@ -249,16 +257,19 @@ class GamingModeEngine @Inject constructor(
         }
     }
 
-    /** Durable recovery record, written BEFORE any mutation (Rule 2.8 / Plan 6.2). */
-    private suspend fun persistRecoveryRecord() {
+    /**
+     * Durable recovery record, written BEFORE any mutation (Rule 2.8 / Plan 6.2). Returns false
+     * when it could not reach disk, in which case nothing may be changed on the device.
+     */
+    private suspend fun persistRecoveryRecord(): Boolean {
         settingsRepository.setGamingModeActive(true)
         settingsRepository.setGamingAppliedVia(privilegeManager.currentMode.value)
-        settingsRepository.flushRecoveryWrites()
+        return settingsRepository.flushRecoveryWrites()
     }
 
     /**
      * Captures baselines and applies the catalog's activation entries. Only an infrastructure
-     * failure (baselines could not be read, nothing was changed) blocks the session — a single
+     * failure (baselines could not be read or saved, nothing was changed) blocks the session — a single
      * command failing to apply is surfaced as a toast and the session still goes Active, since one
      * broken optimization (e.g. RAM pre-trim) must never prevent every other one, or background
      * app suspension and DND, from taking effect.
@@ -267,7 +278,7 @@ class GamingModeEngine @Inject constructor(
         val context = ResolveContext(targetPackage = _activeGamePackage.value, uid = null)
         val outcome = gamingCommandExecutor.activate(context)
         if (!outcome.baselinesCaptured) {
-            settingsRepository.setGamingModeActive(false)
+            clearRecoveryFlags()
             fail(R.string.gaming_err_snapshot_failed, "Failed to capture system settings snapshot")
             return false
         }
@@ -283,63 +294,26 @@ class GamingModeEngine @Inject constructor(
         return true
     }
 
-    /** Suspends background apps, persisting the candidate set first so a crash can undo it. */
+    /** Suspends background apps and reports the result in the state, ledger and toasts. */
     private suspend fun suspendBackgroundApps(whitelist: Set<String>) {
-        val plan = candidateResolver.resolve(
-            context = context,
-            whitelist = whitelist,
-            launcherGames = settingsRepository.launcherGames.value,
-            roleOverrides = settingsRepository.roleOverrides.value,
-            includeSystemApps = settingsRepository.deepFreezeEnabled.value,
-            frameXSuspended = settingsRepository.getGamingAffectedPackages()
-        )
-        val candidates = plan.candidates
-        auditSuspendPlan(plan)
-        if (candidates.isEmpty()) {
-            FrameXLog.i("No apps to suspend: every installed app is protected or already suspended", tag = TAG)
-            _suspendedPackages.value = emptySet()
-            return
-        }
-        _state.value = GamingModeState.Enabling(
-            0.50f,
-            safeString(
-                R.string.gaming_status_suspending_count,
-                "Suspending ${candidates.size} background apps…",
-                candidates.size
+        val step = backgroundSuspender.suspend(whitelist) { count ->
+            _state.value = GamingModeState.Enabling(
+                0.50f,
+                safeString(R.string.gaming_status_suspending_count, "Suspending $count background apps…", count)
             )
-        )
-        settingsRepository.setGamingAffectedPackages(
-            settingsRepository.getGamingAffectedPackages() + candidates
-        )
-        settingsRepository.flushRecoveryWrites()
-
-        val result = privilegeManager.suspendPackages(candidates, suspended = true)
-        val failed = result?.failedPackages?.toSet() ?: emptySet()
-        val verified = if (result != null) candidates.filter { it !in failed }.toSet() else emptySet()
-        if (result == null) {
-            FrameXLog.w("Suspend returned no result: backend not connected or call dropped", tag = TAG)
-            auditLog.addLog("APPS: Suspend failed", "Backend not connected or call dropped", LogStatus.FAILED)
-        } else if (failed.isNotEmpty()) {
-            auditLog.addLog("APPS: Suspend failed", failed.joinToString(", "), LogStatus.FAILED)
         }
-        FrameXLog.i(
-            "Suspend finished: requested=${candidates.size} ok=${result?.successCount ?: 0} failed=${failed.size}",
-            tag = TAG
-        )
-        settingsRepository.setGamingAffectedPackages(verified)
-        _suspendedPackages.value = verified
-        recordSuspendedLedger(verified.size)
-    }
-
-    /** One audit entry naming every eligible app that stays running and why. */
-    private fun auditSuspendPlan(plan: SuspendPlan) {
-        val kept = plan.kept.entries.joinToString("; ") { (pkg, reasons) -> "$pkg (${reasons.joinToString(", ")})" }
-        auditLog.addLog(
-            action = "APPS: Suspend plan",
-            details = "${plan.candidates.size} to suspend, ${plan.kept.size} kept running" +
-                if (kept.isEmpty()) "" else ": $kept",
-            status = LogStatus.INFO
-        )
+        when (step) {
+            SuspendStep.NothingToSuspend -> _suspendedPackages.value = emptySet()
+            SuspendStep.RecordNotSaved -> {
+                _suspendedPackages.value = settingsRepository.getGamingAffectedPackages()
+                recordSuspendedLedger(0)
+                _toastEvents.tryEmit(safeString(R.string.gaming_err_record_failed, "Could not save recovery data."))
+            }
+            is SuspendStep.Done -> {
+                _suspendedPackages.value = step.held
+                recordSuspendedLedger(step.held.size)
+            }
+        }
     }
 
     private fun recordSuspendedLedger(count: Int, audit: Boolean = true) {
@@ -364,7 +338,9 @@ class GamingModeEngine @Inject constructor(
                 runDeactivation()
             } catch (e: Exception) {
                 FrameXLog.e("disableGamingMode failed", e, tag = TAG)
-                _state.value = GamingModeState.Error(deactivationUnavailableMessage())
+                _state.value = GamingModeState.Error(
+                    safeString(R.string.gaming_err_deactivate_failed, "Deactivation failed unexpectedly. Tap to retry.")
+                )
             }
         }
     }
@@ -375,6 +351,8 @@ class GamingModeEngine @Inject constructor(
     )
 
     private fun reportDeactivationUnavailable() {
+        // Do Not Disturb needs no privileged access, so it is put back even now.
+        GamingDnd.restore(context, settingsRepository)
         _state.value = GamingModeState.Error(deactivationUnavailableMessage())
         GamingNotificationHelper.showRecoveryNotification(context)
     }
@@ -396,7 +374,7 @@ class GamingModeEngine @Inject constructor(
         timer.log("catalog restore ranAtAll=${restoreOutcome.ranAtAll} allReverted=${restoreOutcome.allReverted}", t)
 
         t = System.nanoTime()
-        GamingDnd.restore(context)
+        GamingDnd.restore(context, settingsRepository)
         timer.log("dnd restore", t)
 
         // Only a true infrastructure failure (the restore batch could not run at all) or apps
@@ -434,7 +412,7 @@ class GamingModeEngine @Inject constructor(
         var remaining = emptySet<String>()
         if (toUnsuspend.isNotEmpty()) {
             val t = System.nanoTime()
-            remaining = GamingSuspendPipeline.unsuspend(privilegeManager, toUnsuspend)
+            remaining = suspendPipeline.unsuspend(toUnsuspend)
             timer.log("unsuspend ${toUnsuspend.size} pkgs", t)
             settingsRepository.setGamingAffectedPackages(remaining)
         }
@@ -449,9 +427,14 @@ class GamingModeEngine @Inject constructor(
         return remaining
     }
 
-    private fun clearSessionState() {
+    /** Marks that no session is in progress, for an aborted activation or a finished session. */
+    private fun clearRecoveryFlags() {
         settingsRepository.setGamingModeActive(false)
         settingsRepository.setGamingAppliedVia(null)
+    }
+
+    private fun clearSessionState() {
+        clearRecoveryFlags()
         settingsRepository.setGamingActiveGame(null, null)
         _activeGamePackage.value = null
         _isSessionActive.value = false
@@ -474,13 +457,8 @@ class GamingModeEngine @Inject constructor(
         private const val TAG = "GamingModeEngine"
         private const val READY_WAIT_MS = 8_000L
         private const val ACTIVATION_BUDGET_MS = 5_000L
-        const val RECOVERY_NOTIFICATION_ID = GamingNotificationHelper.RECOVERY_NOTIFICATION_ID
 
         private val _isActive = MutableStateFlow(false)
         val isActive: StateFlow<Boolean> = _isActive.asStateFlow()
-
-        fun resetSessionStateForTesting() {
-            _isActive.value = false
-        }
     }
 }
