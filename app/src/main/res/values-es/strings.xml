@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">Desactivar</string>
     <string name="perm_notifications_title">Notificaciones</string>
     <string name="perm_notifications_desc">Muestra el estado de la superposición y alertas de recuperación del Modo Juego</string>
-    <string name="perm_write_settings_title">Modificar ajustes del sistema</string>
-    <string name="perm_write_settings_desc">Necesario para alternar brillo automático y rotación</string>
     <string name="perm_dnd_title">Acceso a No molestar</string>
     <string name="perm_dnd_desc">Permite al Modo Juego silenciar llamadas y alertas mientras juegas</string>
     <string name="perm_listener_title">Acceso a notificaciones</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">Privilegio</string>
     <string name="perf_req_privilege_ok">Conectado mediante el modo de privilegios seleccionado</string>
     <string name="perf_req_privilege_missing">Sin conexión. Abre Estado del sistema para solucionarlo</string>
-    <string name="perf_req_write_settings">Modificar ajustes</string>
-    <string name="perf_req_write_settings_ok">Autorizado para modificar brillo y rotación</string>
-    <string name="perf_req_write_settings_missing">Necesario para anulaciones de brillo y rotación</string>
     <string name="perf_req_dnd">Política DND</string>
     <string name="perf_req_dnd_ok">Puede silenciar notificaciones mediante DND</string>
     <string name="perf_req_dnd_missing">Necesario para activar No molestar al jugar</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">Opcional: cancela notificaciones que omiten DND</string>
     <string name="perf_state_connected">Conectado</string>
     <string name="perf_state_offline">Desconectado</string>
-    <string name="perf_state_authorized">Autorizado</string>
-    <string name="perf_state_denied">Denegado</string>
     <string name="perf_state_available">Disponible</string>
     <string name="perf_state_missing">Falta</string>
     <string name="perf_state_active">Activo</string>

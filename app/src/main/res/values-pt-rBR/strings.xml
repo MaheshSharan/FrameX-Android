@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">Desativar</string>
     <string name="perm_notifications_title">Notificações</string>
     <string name="perm_notifications_desc">Exibe o status da sobreposição e alertas de recuperação do Modo Jogo</string>
-    <string name="perm_write_settings_title">Modificar configurações do sistema</string>
-    <string name="perm_write_settings_desc">Necessário para alternar brilho automático e rotação</string>
     <string name="perm_dnd_title">Acesso a Não perturbe</string>
     <string name="perm_dnd_desc">Permite que o Modo Jogo silencie chamadas e alertas enquanto você joga</string>
     <string name="perm_listener_title">Acesso às notificações</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">Privilégio</string>
     <string name="perf_req_privilege_ok">Conectado pelo modo de privilégio selecionado</string>
     <string name="perf_req_privilege_missing">Desconectado. Abra Status do sistema para corrigir</string>
-    <string name="perf_req_write_settings">Modificar configurações</string>
-    <string name="perf_req_write_settings_ok">Autorizado a modificar brilho e rotação</string>
-    <string name="perf_req_write_settings_missing">Necessário para substituições de brilho e rotação</string>
     <string name="perf_req_dnd">Política DND</string>
     <string name="perf_req_dnd_ok">Pode silenciar notificações via DND</string>
     <string name="perf_req_dnd_missing">Necessário para ativar Não perturbe durante o jogo</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">Opcional: cancela notificações que ignoram DND</string>
     <string name="perf_state_connected">Conectado</string>
     <string name="perf_state_offline">Offline</string>
-    <string name="perf_state_authorized">Autorizado</string>
-    <string name="perf_state_denied">Negado</string>
     <string name="perf_state_available">Disponível</string>
     <string name="perf_state_missing">Ausente</string>
     <string name="perf_state_active">Ativo</string>

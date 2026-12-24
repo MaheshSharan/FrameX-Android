@@ -135,8 +135,6 @@
     <string name="perm_battery_disable">Disable</string>
     <string name="perm_notifications_title">Notifications</string>
     <string name="perm_notifications_desc">Shows overlay status and Gaming Mode recovery alerts</string>
-    <string name="perm_write_settings_title">Write System Settings</string>
-    <string name="perm_write_settings_desc">Required to toggle auto-brightness &amp; rotation</string>
     <string name="perm_dnd_title">Do Not Disturb Access</string>
     <string name="perm_dnd_desc">Lets Gaming Mode silence calls and alerts while you play</string>
     <string name="perm_listener_title">Notification Listener</string>
@@ -335,9 +333,6 @@
     <string name="perf_req_privilege">Privilege</string>
     <string name="perf_req_privilege_ok">Connected through the selected privilege mode</string>
     <string name="perf_req_privilege_missing">Not connected. Open System Status to fix this</string>
-    <string name="perf_req_write_settings">Write Settings</string>
-    <string name="perf_req_write_settings_ok">Authorized to modify brightness &amp; rotation</string>
-    <string name="perf_req_write_settings_missing">Required for custom brightness/rotate overrides</string>
     <string name="perf_req_dnd">DND Policy</string>
     <string name="perf_req_dnd_ok">Can suppress notifications via DND</string>
     <string name="perf_req_dnd_missing">Required to enable Do Not Disturb during gaming</string>
@@ -346,8 +341,6 @@
     <string name="perf_req_listener_missing">Optional: cancels notifications that bypass DND</string>
     <string name="perf_state_connected">Connected</string>
     <string name="perf_state_offline">Offline</string>
-    <string name="perf_state_authorized">Authorized</string>
-    <string name="perf_state_denied">Denied</string>
     <string name="perf_state_available">Available</string>
     <string name="perf_state_missing">Missing</string>
     <string name="perf_state_active">Active</string>

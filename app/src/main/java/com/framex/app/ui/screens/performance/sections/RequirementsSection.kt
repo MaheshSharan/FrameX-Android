@@ -69,11 +69,6 @@ private fun requirements(privilegeReady: Boolean, permissions: Map<AppPermission
         R.string.perf_req_privilege_ok, R.string.perf_req_privilege_missing, privilegeReady
     ),
     Requirement(
-        R.string.perf_req_write_settings, R.string.perf_state_authorized, R.string.perf_state_denied,
-        R.string.perf_req_write_settings_ok, R.string.perf_req_write_settings_missing,
-        permissions[AppPermission.WRITE_SETTINGS] == true
-    ),
-    Requirement(
         R.string.perf_req_dnd, R.string.perf_state_available, R.string.perf_state_missing,
         R.string.perf_req_dnd_ok, R.string.perf_req_dnd_missing,
         permissions[AppPermission.DND] == true

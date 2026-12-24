@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">Nonaktifkan</string>
     <string name="perm_notifications_title">Notifikasi</string>
     <string name="perm_notifications_desc">Menampilkan status overlay dan peringatan pemulihan Mode Game</string>
-    <string name="perm_write_settings_title">Ubah Pengaturan Sistem</string>
-    <string name="perm_write_settings_desc">Diperlukan untuk mengalihkan kecerahan otomatis &amp; rotasi</string>
     <string name="perm_dnd_title">Akses Jangan Ganggu</string>
     <string name="perm_dnd_desc">Memungkinkan Mode Game membisukan panggilan dan peringatan saat bermain</string>
     <string name="perm_listener_title">Pendengar Notifikasi</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">Hak Istimewa</string>
     <string name="perf_req_privilege_ok">Terhubung melalui mode hak istimewa yang dipilih</string>
     <string name="perf_req_privilege_missing">Belum terhubung. Buka Status Sistem untuk memperbaiki</string>
-    <string name="perf_req_write_settings">Ubah Pengaturan</string>
-    <string name="perf_req_write_settings_ok">Diizinkan untuk mengubah kecerahan &amp; rotasi</string>
-    <string name="perf_req_write_settings_missing">Diperlukan untuk penimpaan kecerahan/rotasi kustom</string>
     <string name="perf_req_dnd">Kebijakan DND</string>
     <string name="perf_req_dnd_ok">Dapat membisukan notifikasi melalui DND</string>
     <string name="perf_req_dnd_missing">Diperlukan untuk mengaktifkan Jangan Ganggu saat bermain</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">Opsional: membatalkan notifikasi yang melewati DND</string>
     <string name="perf_state_connected">Terhubung</string>
     <string name="perf_state_offline">Luring</string>
-    <string name="perf_state_authorized">Diizinkan</string>
-    <string name="perf_state_denied">Ditolak</string>
     <string name="perf_state_available">Tersedia</string>
     <string name="perf_state_missing">Hilang</string>
     <string name="perf_state_active">Aktif</string>

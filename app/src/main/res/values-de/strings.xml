@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">Deaktivieren</string>
     <string name="perm_notifications_title">Benachrichtigungen</string>
     <string name="perm_notifications_desc">Zeigt Overlay-Status und Wiederherstellungshinweise des Spielmodus</string>
-    <string name="perm_write_settings_title">Systemeinstellungen schreiben</string>
-    <string name="perm_write_settings_desc">Erforderlich zum Umschalten von Auto-Helligkeit &amp; Drehung</string>
     <string name="perm_dnd_title">Bitte-nicht-stören-Zugriff (DND)</string>
     <string name="perm_dnd_desc">Ermöglicht dem Spielmodus, Anrufe und Hinweise beim Spielen stummzuschalten</string>
     <string name="perm_listener_title">Benachrichtigungs-Listener</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">Berechtigung</string>
     <string name="perf_req_privilege_ok">Über den gewählten Berechtigungsmodus verbunden</string>
     <string name="perf_req_privilege_missing">Nicht verbunden. Öffne den Systemstatus zur Behebung</string>
-    <string name="perf_req_write_settings">Einstellungen schreiben</string>
-    <string name="perf_req_write_settings_ok">Autorisiert zum Ändern von Helligkeit &amp; Drehung</string>
-    <string name="perf_req_write_settings_missing">Erforderlich für benutzerdefinierte Helligkeits-/Drehungs-Überschreibungen</string>
     <string name="perf_req_dnd">DND-Richtlinie</string>
     <string name="perf_req_dnd_ok">Kann Benachrichtigungen über DND unterdrücken</string>
     <string name="perf_req_dnd_missing">Erforderlich für Bitte nicht stören beim Spielen</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">Optional: verwirft Benachrichtigungen, die DND umgehen</string>
     <string name="perf_state_connected">Verbunden</string>
     <string name="perf_state_offline">Offline</string>
-    <string name="perf_state_authorized">Autorisiert</string>
-    <string name="perf_state_denied">Verweigert</string>
     <string name="perf_state_available">Verfügbar</string>
     <string name="perf_state_missing">Fehlt</string>
     <string name="perf_state_active">Aktiv</string>

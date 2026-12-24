@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">無効化</string>
     <string name="perm_notifications_title">通知</string>
     <string name="perm_notifications_desc">オーバーレイの状態とゲームモードの復元アラートを表示します</string>
-    <string name="perm_write_settings_title">システム設定の変更</string>
-    <string name="perm_write_settings_desc">自動明るさ調整 &amp; 画面回転の切り替えに必要です</string>
     <string name="perm_dnd_title">サイレントモード (DND) アクセス</string>
     <string name="perm_dnd_desc">プレイ中にゲームモードで着信やアラートを消音できるようにします</string>
     <string name="perm_listener_title">通知リスナー</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">権限</string>
     <string name="perf_req_privilege_ok">選択した権限モードで接続済み</string>
     <string name="perf_req_privilege_missing">未接続です。システムステータスを開いて修正してください</string>
-    <string name="perf_req_write_settings">設定の書き込み</string>
-    <string name="perf_req_write_settings_ok">明るさ &amp; 画面回転の変更が許可されています</string>
-    <string name="perf_req_write_settings_missing">カスタム明るさ・回転の上書きに必要です</string>
     <string name="perf_req_dnd">DND ポリシー</string>
     <string name="perf_req_dnd_ok">DND 経由で通知を抑制できます</string>
     <string name="perf_req_dnd_missing">ゲーム中にサイレントモードを有効にするために必要です</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">任意: DND をバイパスする通知をキャンセルします</string>
     <string name="perf_state_connected">接続済み</string>
     <string name="perf_state_offline">オフライン</string>
-    <string name="perf_state_authorized">認証済み</string>
-    <string name="perf_state_denied">拒否</string>
     <string name="perf_state_available">利用可能</string>
     <string name="perf_state_missing">不足</string>
     <string name="perf_state_active">稼働中</string>

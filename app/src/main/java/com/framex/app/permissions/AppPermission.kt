@@ -7,7 +7,6 @@ enum class AppPermission {
     OVERLAY,
     NOTIFICATIONS,
     BATTERY_OPT,
-    WRITE_SETTINGS,
     DND,
     NOTIF_LISTENER,
     ACCESSIBILITY;

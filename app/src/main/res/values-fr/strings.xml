@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">Désactiver</string>
     <string name="perm_notifications_title">Notifications</string>
     <string name="perm_notifications_desc">Affiche l\'état de la superposition et les alertes de récupération du Mode Jeu</string>
-    <string name="perm_write_settings_title">Modifier les paramètres système</string>
-    <string name="perm_write_settings_desc">Requis pour activer/désactiver la luminosité auto &amp; la rotation</string>
     <string name="perm_dnd_title">Accès Ne pas déranger (DND)</string>
     <string name="perm_dnd_desc">Permet au Mode Jeu de couper le son des appels et alertes pendant que vous jouez</string>
     <string name="perm_listener_title">Écouteur de notifications</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">Privilège</string>
     <string name="perf_req_privilege_ok">Connecté via le mode de privilèges sélectionné</string>
     <string name="perf_req_privilege_missing">Non connecté. Ouvrez l\'état du système pour corriger</string>
-    <string name="perf_req_write_settings">Modifier les paramètres</string>
-    <string name="perf_req_write_settings_ok">Autorisé à modifier la luminosité &amp; la rotation</string>
-    <string name="perf_req_write_settings_missing">Requis pour les réglages personnalisés de luminosité/rotation</string>
     <string name="perf_req_dnd">Politique DND</string>
     <string name="perf_req_dnd_ok">Peut masquer les notifications via DND</string>
     <string name="perf_req_dnd_missing">Requis pour activer Ne pas déranger pendant le jeu</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">Optionnel : annule les notifications qui contournent DND</string>
     <string name="perf_state_connected">Connecté</string>
     <string name="perf_state_offline">Hors ligne</string>
-    <string name="perf_state_authorized">Autorisé</string>
-    <string name="perf_state_denied">Refusé</string>
     <string name="perf_state_available">Disponible</string>
     <string name="perf_state_missing">Manquant</string>
     <string name="perf_state_active">Actif</string>

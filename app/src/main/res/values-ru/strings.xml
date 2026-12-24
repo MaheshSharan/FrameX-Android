@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">Отключить</string>
     <string name="perm_notifications_title">Уведомления</string>
     <string name="perm_notifications_desc">Показывает статус оверлея и оповещения восстановления Игрового режима</string>
-    <string name="perm_write_settings_title">Изменение системных настроек</string>
-    <string name="perm_write_settings_desc">Требуется для переключения автояркости и автоповорота</string>
     <string name="perm_dnd_title">Доступ к «Не беспокоить»</string>
     <string name="perm_dnd_desc">Позволяет Игровому режиму отключать звук звонков и уведомлений во время игры</string>
     <string name="perm_listener_title">Доступ к уведомлениям</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">Привилегии</string>
     <string name="perf_req_privilege_ok">Подключено через выбранный режим привилегий</string>
     <string name="perf_req_privilege_missing">Нет подключения. Откройте «Статус системы» для исправления</string>
-    <string name="perf_req_write_settings">Изменение настроек</string>
-    <string name="perf_req_write_settings_ok">Разрешено изменение яркости и поворота</string>
-    <string name="perf_req_write_settings_missing">Требуется для переопределения яркости и поворота</string>
     <string name="perf_req_dnd">Политика DND</string>
     <string name="perf_req_dnd_ok">Может отключать уведомления через DND</string>
     <string name="perf_req_dnd_missing">Требуется для включения режима «Не беспокоить» в играх</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">Необязательно: отменяет уведомления, обходящие DND</string>
     <string name="perf_state_connected">Подключено</string>
     <string name="perf_state_offline">Не в сети</string>
-    <string name="perf_state_authorized">Разрешено</string>
-    <string name="perf_state_denied">Отклонено</string>
     <string name="perf_state_available">Доступно</string>
     <string name="perf_state_missing">Отсутствует</string>
     <string name="perf_state_active">Активно</string>

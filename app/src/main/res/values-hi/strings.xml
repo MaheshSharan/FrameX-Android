@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">अक्षम करें</string>
     <string name="perm_notifications_title">सूचनाएं</string>
     <string name="perm_notifications_desc">ओवरले स्थिति और गेमिंग मोड रिकवरी अलर्ट दिखाता है</string>
-    <string name="perm_write_settings_title">सिस्टम सेटिंग्स लिखें</string>
-    <string name="perm_write_settings_desc">ऑटो-ब्राइटनेस &amp; रोटेशन टॉगल करने के लिए आवश्यक</string>
     <string name="perm_dnd_title">परेशान न करें (DND) एक्सेस</string>
     <string name="perm_dnd_desc">गेम खेलते समय गेमिंग मोड को कॉल और अलर्ट म्यूट करने देता है</string>
     <string name="perm_listener_title">सूचना लिसनर</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">विशेषाधिकार</string>
     <string name="perf_req_privilege_ok">चयनित विशेषाधिकार मोड के माध्यम से कनेक्टेड</string>
     <string name="perf_req_privilege_missing">कनेक्ट नहीं है। इसे ठीक करने के लिए सिस्टम स्थिति खोलें</string>
-    <string name="perf_req_write_settings">सेटिंग्स लिखें</string>
-    <string name="perf_req_write_settings_ok">ब्राइटनेस &amp; रोटेशन बदलने के लिए अधिकृत</string>
-    <string name="perf_req_write_settings_missing">कस्टम ब्राइटनेस/रोटेट ओवरराइड के लिए आवश्यक</string>
     <string name="perf_req_dnd">DND नीति</string>
     <string name="perf_req_dnd_ok">DND के माध्यम से सूचनाएं दबा सकता है</string>
     <string name="perf_req_dnd_missing">गेमिंग के दौरान परेशान न करें सक्षम करने के लिए आवश्यक</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">वैकल्पिक: DND को बायपास करने वाली सूचनाओं को रद्द करता है</string>
     <string name="perf_state_connected">कनेक्टेड</string>
     <string name="perf_state_offline">ऑफ़लाइन</string>
-    <string name="perf_state_authorized">अधिकृत</string>
-    <string name="perf_state_denied">अस्वीकृत</string>
     <string name="perf_state_available">उपलब्ध</string>
     <string name="perf_state_missing">अनुपस्थित</string>
     <string name="perf_state_active">सक्रिय</string>

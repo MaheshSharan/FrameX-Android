@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">关闭优化</string>
     <string name="perm_notifications_title">通知权限</string>
     <string name="perm_notifications_desc">显示悬浮窗状态及游戏模式恢复提醒</string>
-    <string name="perm_write_settings_title">修改系统设置</string>
-    <string name="perm_write_settings_desc">用于切换自动亮度和屏幕旋转</string>
     <string name="perm_dnd_title">勿扰模式权限</string>
     <string name="perm_dnd_desc">允许游戏模式在游玩时静音来电与提醒</string>
     <string name="perm_listener_title">通知使用权</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">特权</string>
     <string name="perf_req_privilege_ok">已通过所选权限模式连接</string>
     <string name="perf_req_privilege_missing">未连接。请打开系统状态进行修复</string>
-    <string name="perf_req_write_settings">修改设置</string>
-    <string name="perf_req_write_settings_ok">已授权修改亮度与屏幕旋转</string>
-    <string name="perf_req_write_settings_missing">自定义亮度/旋转覆盖所需</string>
     <string name="perf_req_dnd">DND 策略</string>
     <string name="perf_req_dnd_ok">可通过 DND 屏蔽通知</string>
     <string name="perf_req_dnd_missing">游戏期间开启勿扰模式所需</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">可选：取消绕过 DND 的通知</string>
     <string name="perf_state_connected">已连接</string>
     <string name="perf_state_offline">离线</string>
-    <string name="perf_state_authorized">已授权</string>
-    <string name="perf_state_denied">已拒绝</string>
     <string name="perf_state_available">可用</string>
     <string name="perf_state_missing">缺失</string>
     <string name="perf_state_active">已激活</string>

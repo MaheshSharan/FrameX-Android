@@ -136,8 +136,6 @@
     <string name="perm_battery_disable">تعطيل</string>
     <string name="perm_notifications_title">الإشعارات</string>
     <string name="perm_notifications_desc">يعرض حالة التراكب وتنبيهات استعادة وضع الألعاب</string>
-    <string name="perm_write_settings_title">كتابة إعدادات النظام</string>
-    <string name="perm_write_settings_desc">مطلوب لتبديل السطوع التلقائي &amp; التدوير</string>
     <string name="perm_dnd_title">الوصول إلى عدم الإزعاج (DND)</string>
     <string name="perm_dnd_desc">يتيح لوضع الألعاب كتم المكالمات والتنبيهات أثناء اللعب</string>
     <string name="perm_listener_title">مستمع الإشعارات</string>
@@ -336,9 +334,6 @@
     <string name="perf_req_privilege">الصلاحية</string>
     <string name="perf_req_privilege_ok">متصل عبر وضع الصلاحيات المحدد</string>
     <string name="perf_req_privilege_missing">غير متصل. افتح حالة النظام لإصلاح ذلك</string>
-    <string name="perf_req_write_settings">كتابة الإعدادات</string>
-    <string name="perf_req_write_settings_ok">مصرّح له بتعديل السطوع &amp; التدوير</string>
-    <string name="perf_req_write_settings_missing">مطلوب لتجاوزات السطوع/التدوير المخصصة</string>
     <string name="perf_req_dnd">سياسة DND</string>
     <string name="perf_req_dnd_ok">يمكنه كتم الإشعارات عبر DND</string>
     <string name="perf_req_dnd_missing">مطلوب لتفعيل عدم الإزعاج أثناء اللعب</string>
@@ -347,8 +342,6 @@
     <string name="perf_req_listener_missing">اختياري: يلغي الإشعارات التي تتجاوز DND</string>
     <string name="perf_state_connected">متصل</string>
     <string name="perf_state_offline">غير متصل</string>
-    <string name="perf_state_authorized">مصرّح به</string>
-    <string name="perf_state_denied">مرفوض</string>
     <string name="perf_state_available">متاح</string>
     <string name="perf_state_missing">مفقود</string>
     <string name="perf_state_active">نشط</string>
