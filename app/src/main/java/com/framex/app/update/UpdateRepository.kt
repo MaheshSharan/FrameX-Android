@@ -100,7 +100,7 @@ class UpdateRepository internal constructor(
     fun getCachedApkIfValid(targetVersionName: String, expectedSha256: String?): File? {
         val apkFile = apkFile(targetVersionName)
         if (!apkFile.exists()) return null
-        if (expectedSha256.isNullOrBlank()) return apkFile
+        if (expectedSha256.isNullOrBlank()) return null
         if (computeSha256(apkFile).equals(expectedSha256, ignoreCase = true)) return apkFile
         apkFile.delete()
         return null
@@ -168,7 +168,9 @@ class UpdateRepository internal constructor(
             }
             _downloadState.value = DownloadState.VerifyingSha
             val computed = computeSha256(part)
-            if (!expectedSha256.isNullOrBlank() && !computed.equals(expectedSha256, ignoreCase = true)) {
+            // Every release publishes a checksum, so a missing one is as suspect as a wrong one.
+            if (expectedSha256.isNullOrBlank()) return DownloadState.Failed("This release has no checksum")
+            if (!computed.equals(expectedSha256, ignoreCase = true)) {
                 return DownloadState.Failed("SHA-256 checksum mismatch (expected $expectedSha256, got $computed)")
             }
             currentCoroutineContext().ensureActive()
