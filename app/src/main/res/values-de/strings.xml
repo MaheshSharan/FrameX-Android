@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">Telemetrie</string>
     <string name="dashboard_theme_title">Design</string>
     <string name="dashboard_theme_desc">Erscheinungsbild</string>
-    <string name="dashboard_performance_title">Gaming-Modus</string>
-    <string name="dashboard_performance_desc">Spielmodus</string>
+    <string name="dashboard_performance_title">Gaming</string>
+    <string name="dashboard_performance_desc">Spiele boosten</string>
     <string name="dashboard_system_title">System</string>
     <string name="dashboard_system_ready">Bereit</string>
     <string name="dashboard_system_setup_needed">Einrichtung nötig</string>
@@ -827,4 +827,6 @@
     <string name="link_copied">Keine passende App, Adresse kopiert</string>
     <string name="session_logs_english_note">Einträge sind für Fehlerberichte auf Englisch.</string>
     <string name="unsaved_keep">Weiter bearbeiten</string>
+    <string name="auto_mode_on">An</string>
+    <string name="auto_mode_off">Aus</string>
 </resources>

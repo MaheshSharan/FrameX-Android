@@ -48,8 +48,8 @@
     <string name="dashboard_metrics_desc">Telemetry</string>
     <string name="dashboard_theme_title">Theme</string>
     <string name="dashboard_theme_desc">Appearance</string>
-    <string name="dashboard_performance_title">Gaming Mode</string>
-    <string name="dashboard_performance_desc">Game mode</string>
+    <string name="dashboard_performance_title">Gaming</string>
+    <string name="dashboard_performance_desc">Boost games</string>
     <string name="dashboard_system_title">System</string>
     <string name="dashboard_system_ready">Ready</string>
     <string name="dashboard_system_setup_needed">Setup needed</string>
@@ -826,4 +826,6 @@
     <string name="link_copied">No app can open this, address copied</string>
     <string name="session_logs_english_note">Entries are written in English for bug reports.</string>
     <string name="unsaved_keep">Keep editing</string>
+    <string name="auto_mode_on">On</string>
+    <string name="auto_mode_off">Off</string>
 </resources>

@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">Телеметрия</string>
     <string name="dashboard_theme_title">Тема</string>
     <string name="dashboard_theme_desc">Внешний вид</string>
-    <string name="dashboard_performance_title">Игровой режим</string>
-    <string name="dashboard_performance_desc">Игровой режим</string>
+    <string name="dashboard_performance_title">Игры</string>
+    <string name="dashboard_performance_desc">Ускорение игр</string>
     <string name="dashboard_system_title">Система</string>
     <string name="dashboard_system_ready">Готово</string>
     <string name="dashboard_system_setup_needed">Требуется настройка</string>
@@ -833,4 +833,6 @@
     <string name="link_copied">Нечем открыть, адрес скопирован</string>
     <string name="session_logs_english_note">Записи ведутся на английском для отчётов об ошибках.</string>
     <string name="unsaved_keep">Продолжить</string>
+    <string name="auto_mode_on">Вкл.</string>
+    <string name="auto_mode_off">Выкл.</string>
 </resources>

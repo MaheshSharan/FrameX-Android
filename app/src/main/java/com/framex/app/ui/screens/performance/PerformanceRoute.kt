@@ -61,6 +61,8 @@ fun PerformanceRoute(
         }
     }
 
+    val autoModeEnabled by viewModel.autoModeEnabled.collectAsStateWithLifecycle()
+
     PerformanceScreen(
         uiState = uiState,
         onEvent = viewModel::onEvent,
@@ -68,6 +70,7 @@ fun PerformanceRoute(
         setGameConfigBoostRam = viewModel::setGameConfigBoostRam,
         onNavigateToPermissions = onNavigateToPermissions,
         onNavigateToSettings = onNavigateToSettings,
+        autoModeEnabled = autoModeEnabled,
         onNavigateBack = onNavigateBack,
         modifier = modifier,
         listState = listState

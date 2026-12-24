@@ -148,6 +148,8 @@ class PerformanceViewModel @Inject constructor(
         RecoveryStateGroup(count, restoring)
     }
 
+    val autoModeEnabled: StateFlow<Boolean> = settingsRepository.autoGameModeEnabled
+
     val uiState: StateFlow<PerformanceUiState> = combine(
         shizukuAndGamingStream,
         systemSettingsStream,

@@ -19,7 +19,7 @@
 
 ### Changed
 - **Nothing is read while the screen is off**, which saves battery. An active session log keeps recording. Closes #164.
-- **Performance** is now **Gaming Mode**, and Session logs is now **Activity log**.
+- **Performance** is now **Gaming** on the home screen and **Gaming Mode** inside, and Session logs is now **Activity log**.
 - Faster start-up and one intro page.
 - **Write Settings permission removed.**
 

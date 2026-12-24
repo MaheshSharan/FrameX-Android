@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about
 
+import com.framex.app.ui.seasonal.FrameXLogo
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -68,6 +69,8 @@ fun SettingsScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp)
             ) {
+                AboutRow(versionName = state.versionName, onClick = onOpenAbout)
+                Spacer(modifier = Modifier.height(SectionGap))
                 if (gamingFirst) {
                     // Hosted by the caller so this screen stays free of view models.
                     gameFeatures()
@@ -83,7 +86,6 @@ fun SettingsScreen(
                     GamingSettings(state, onEvent)
                 }
                 Spacer(modifier = Modifier.height(SectionGap))
-                AboutRow(onClick = onOpenAbout)
                 Spacer(modifier = Modifier.height(SectionGap).navigationBarsPadding())
             }
         }
@@ -143,24 +145,35 @@ private fun GamingSettings(state: AboutUiState, onEvent: (AboutUiEvent) -> Unit)
 }
 
 @Composable
-private fun AboutRow(onClick: () -> Unit) {
+private fun AboutRow(versionName: String, onClick: () -> Unit) {
+    val accent = MaterialTheme.colorScheme.primary
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF0F1015)),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.3f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = stringResource(R.string.settings_about_row),
-                color = Color.White,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f)
-            )
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .background(accent.copy(alpha = 0.12f), RoundedCornerShape(14.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                FrameXLogo(contentDescription = null, vectorScale = 1.4f, modifier = Modifier.size(32.dp))
+            }
+            Column(modifier = Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_about_row),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White
+                )
+                Text(text = "v$versionName", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+            }
             Icon(Icons.AutoMirrored.Filled.NavigateNext, contentDescription = null, tint = Color.Gray)
         }
     }

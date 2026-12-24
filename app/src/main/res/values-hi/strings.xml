@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">टेलीमेट्री</string>
     <string name="dashboard_theme_title">थीम</string>
     <string name="dashboard_theme_desc">दिखावट</string>
-    <string name="dashboard_performance_title">गेमिंग मोड</string>
-    <string name="dashboard_performance_desc">गेम मोड</string>
+    <string name="dashboard_performance_title">गेमिंग</string>
+    <string name="dashboard_performance_desc">गेम बूस्ट</string>
     <string name="dashboard_system_title">सिस्टम</string>
     <string name="dashboard_system_ready">तैयार</string>
     <string name="dashboard_system_setup_needed">सेटअप आवश्यक</string>
@@ -827,4 +827,6 @@
     <string name="link_copied">कोई ऐप नहीं खोल सकता, पता कॉपी हुआ</string>
     <string name="session_logs_english_note">बग रिपोर्ट के लिए प्रविष्टियाँ अंग्रेज़ी में हैं।</string>
     <string name="unsaved_keep">संपादन जारी रखें</string>
+    <string name="auto_mode_on">चालू</string>
+    <string name="auto_mode_off">बंद</string>
 </resources>

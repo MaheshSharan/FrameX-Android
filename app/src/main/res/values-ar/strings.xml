@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">القياس عن بُعد</string>
     <string name="dashboard_theme_title">السمة</string>
     <string name="dashboard_theme_desc">المظهر</string>
-    <string name="dashboard_performance_title">وضع الألعاب</string>
-    <string name="dashboard_performance_desc">وضع الألعاب</string>
+    <string name="dashboard_performance_title">الألعاب</string>
+    <string name="dashboard_performance_desc">تسريع الألعاب</string>
     <string name="dashboard_system_title">النظام</string>
     <string name="dashboard_system_ready">جاهز</string>
     <string name="dashboard_system_setup_needed">يلزم الإعداد</string>
@@ -839,4 +839,6 @@
     <string name="link_copied">لا يوجد تطبيق لفتحه، تم نسخ العنوان</string>
     <string name="session_logs_english_note">تُكتب المدخلات بالإنجليزية لتقارير الأخطاء.</string>
     <string name="unsaved_keep">متابعة التعديل</string>
+    <string name="auto_mode_on">مفعّل</string>
+    <string name="auto_mode_off">متوقف</string>
 </resources>

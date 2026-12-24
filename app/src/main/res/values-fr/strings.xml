@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">Télémétrie</string>
     <string name="dashboard_theme_title">Thème</string>
     <string name="dashboard_theme_desc">Apparence</string>
-    <string name="dashboard_performance_title">Mode jeu</string>
-    <string name="dashboard_performance_desc">Mode Jeu</string>
+    <string name="dashboard_performance_title">Jeux</string>
+    <string name="dashboard_performance_desc">Booster les jeux</string>
     <string name="dashboard_system_title">Système</string>
     <string name="dashboard_system_ready">Prêt</string>
     <string name="dashboard_system_setup_needed">Configuration requise</string>
@@ -830,4 +830,6 @@
     <string name="link_copied">Aucune appli, adresse copiée</string>
     <string name="session_logs_english_note">Les entrées sont en anglais pour les rapports de bug.</string>
     <string name="unsaved_keep">Continuer</string>
+    <string name="auto_mode_on">Activé</string>
+    <string name="auto_mode_off">Désactivé</string>
 </resources>

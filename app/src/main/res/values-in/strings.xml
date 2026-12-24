@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">Telemetri</string>
     <string name="dashboard_theme_title">Tema</string>
     <string name="dashboard_theme_desc">Tampilan</string>
-    <string name="dashboard_performance_title">Mode Game</string>
-    <string name="dashboard_performance_desc">Mode Game</string>
+    <string name="dashboard_performance_title">Game</string>
+    <string name="dashboard_performance_desc">Percepat game</string>
     <string name="dashboard_system_title">Sistem</string>
     <string name="dashboard_system_ready">Siap</string>
     <string name="dashboard_system_setup_needed">Perlu pengaturan</string>
@@ -824,4 +824,6 @@
     <string name="link_copied">Tak ada aplikasi, alamat disalin</string>
     <string name="session_logs_english_note">Entri ditulis dalam bahasa Inggris untuk laporan bug.</string>
     <string name="unsaved_keep">Lanjut mengedit</string>
+    <string name="auto_mode_on">Aktif</string>
+    <string name="auto_mode_off">Nonaktif</string>
 </resources>

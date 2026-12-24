@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">遥测数据</string>
     <string name="dashboard_theme_title">主题</string>
     <string name="dashboard_theme_desc">外观样式</string>
-    <string name="dashboard_performance_title">游戏模式</string>
-    <string name="dashboard_performance_desc">游戏模式</string>
+    <string name="dashboard_performance_title">游戏</string>
+    <string name="dashboard_performance_desc">游戏加速</string>
     <string name="dashboard_system_title">系统</string>
     <string name="dashboard_system_ready">就绪</string>
     <string name="dashboard_system_setup_needed">需要设置</string>
@@ -824,4 +824,6 @@
     <string name="link_copied">没有可打开的应用，已复制地址</string>
     <string name="session_logs_english_note">日志以英文记录，便于提交问题。</string>
     <string name="unsaved_keep">继续编辑</string>
+    <string name="auto_mode_on">开</string>
+    <string name="auto_mode_off">关</string>
 </resources>

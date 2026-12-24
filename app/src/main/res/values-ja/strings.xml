@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">テレメトリ</string>
     <string name="dashboard_theme_title">テーマ</string>
     <string name="dashboard_theme_desc">外観</string>
-    <string name="dashboard_performance_title">ゲームモード</string>
-    <string name="dashboard_performance_desc">ゲームモード</string>
+    <string name="dashboard_performance_title">ゲーム</string>
+    <string name="dashboard_performance_desc">ゲーム高速化</string>
     <string name="dashboard_system_title">システム</string>
     <string name="dashboard_system_ready">準備完了</string>
     <string name="dashboard_system_setup_needed">設定が必要</string>
@@ -824,4 +824,6 @@
     <string name="link_copied">開けるアプリがないためアドレスをコピーしました</string>
     <string name="session_logs_english_note">ログは不具合報告用に英語で記録されます。</string>
     <string name="unsaved_keep">編集を続ける</string>
+    <string name="auto_mode_on">オン</string>
+    <string name="auto_mode_off">オフ</string>
 </resources>

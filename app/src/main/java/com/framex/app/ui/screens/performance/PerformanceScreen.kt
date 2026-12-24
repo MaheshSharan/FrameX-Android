@@ -1,8 +1,6 @@
 package com.framex.app.ui.screens.performance
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -53,6 +51,7 @@ fun PerformanceScreen(
     setGameConfigBoostRam: (String, Boolean) -> Unit,
     onNavigateToPermissions: () -> Unit,
     onNavigateToSettings: () -> Unit,
+    autoModeEnabled: Boolean,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState()
@@ -139,11 +138,10 @@ fun PerformanceScreen(
                     primaryRed = primaryRed,
                     activeSession = uiState.activeGamingSession,
                     onActivate = { if (canActivate) onEvent(PerformanceUiEvent.EnableGamingMode) },
-                    onDeactivate = { onEvent(PerformanceUiEvent.DisableGamingMode) }
+                    onDeactivate = { onEvent(PerformanceUiEvent.DisableGamingMode) },
+                    autoModeEnabled = autoModeEnabled,
+                    onOpenAutoMode = onNavigateToSettings
                 )
-                TextButton(onClick = onNavigateToSettings, modifier = Modifier.padding(horizontal = FrameXSpacing.XLarge)) {
-                    Text(stringResource(R.string.gamefeatures_auto_title))
-                }
                 Spacer(modifier = Modifier.height(16.dp))
             }
 

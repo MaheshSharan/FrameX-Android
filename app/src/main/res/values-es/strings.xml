@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">Telemetría</string>
     <string name="dashboard_theme_title">Tema</string>
     <string name="dashboard_theme_desc">Apariencia</string>
-    <string name="dashboard_performance_title">Modo de juego</string>
-    <string name="dashboard_performance_desc">Modo juego</string>
+    <string name="dashboard_performance_title">Juegos</string>
+    <string name="dashboard_performance_desc">Potencia juegos</string>
     <string name="dashboard_system_title">Sistema</string>
     <string name="dashboard_system_ready">Listo</string>
     <string name="dashboard_system_setup_needed">Requiere configuración</string>
@@ -830,4 +830,6 @@
     <string name="link_copied">Ninguna app lo abre, dirección copiada</string>
     <string name="session_logs_english_note">Las entradas están en inglés para reportar errores.</string>
     <string name="unsaved_keep">Seguir editando</string>
+    <string name="auto_mode_on">Activado</string>
+    <string name="auto_mode_off">Desactivado</string>
 </resources>
