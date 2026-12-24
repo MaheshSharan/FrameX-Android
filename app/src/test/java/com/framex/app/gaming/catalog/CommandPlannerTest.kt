@@ -55,9 +55,9 @@ class CommandPlannerTest {
 
     @Test
     fun entriesThatNeedAGameAreWaitingUntilItsPackageOrUidAreKnown() {
-        val noGame = ResolveContext(null)
-        val packageOnly = ResolveContext("com.game.app")
-        val packageAndUid = ResolveContext("com.game.app", uid = 4242)
+        val noGame = ResolveContext(null, refreshRateHz = 60)
+        val packageOnly = ResolveContext("com.game.app", refreshRateHz = 60)
+        val packageAndUid = ResolveContext("com.game.app", uid = 4242, refreshRateHz = 60)
         assertFalse(noGame.satisfies(Need.PACKAGE))
         assertTrue(packageOnly.satisfies(Need.PACKAGE))
         assertFalse(packageOnly.satisfies(Need.PACKAGE_AND_UID))

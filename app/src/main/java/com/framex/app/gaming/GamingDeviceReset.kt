@@ -1,7 +1,7 @@
 package com.framex.app.gaming
 
 import com.framex.app.gaming.catalog.GamingCommandRestorer
-import com.framex.app.gaming.catalog.ResolveContext
+import com.framex.app.gaming.catalog.ResolveContextFactory
 import com.framex.app.privilege.PrivilegeManager
 import com.framex.app.repository.SettingsRepository
 import com.framex.app.utils.FrameXLog
@@ -23,7 +23,8 @@ class GamingDeviceReset @Inject constructor(
     private val privilegeManager: PrivilegeManager,
     private val settingsRepository: SettingsRepository,
     private val restorer: GamingCommandRestorer,
-    private val suspendPipeline: GamingSuspendPipeline
+    private val suspendPipeline: GamingSuspendPipeline,
+    private val resolveContexts: ResolveContextFactory
 ) {
 
     suspend fun recoverThermalOverrideIfNeeded(): Boolean {
@@ -71,7 +72,7 @@ class GamingDeviceReset @Inject constructor(
         unsuspendAllTrackedPackages()
 
         val hasBaseline = settingsRepository.getGamingBaselines().isNotEmpty()
-        val context = ResolveContext(
+        val context = resolveContexts.create(
             targetPackage = settingsRepository.getGamingActiveGamePackage(),
             uid = settingsRepository.getGamingActiveGameUid()
         )

@@ -34,7 +34,8 @@ class GamingCommandRestorer @Inject constructor(
         }
         FrameXLog.i("capture(): ${pending.size} pending: ${pending.map { it.id }}", tag = TAG)
 
-        val resolveless = ResolveContext(null)
+        // Only settings keys and fixed shapes are read here, so no rate or game is needed.
+        val resolveless = ResolveContext(null, refreshRateHz = 0)
         val captureLines: List<Pair<CommandEntry, String>> = pending.mapNotNull { entry ->
             CommandRenderer.captureLine(entry, resolveless)?.let { entry to it }
         }

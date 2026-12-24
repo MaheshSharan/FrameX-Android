@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 import com.framex.app.R
 import com.framex.app.gaming.catalog.GamingCommandExecutor
 import com.framex.app.gaming.catalog.GamingCommandRestorer
-import com.framex.app.gaming.catalog.ResolveContext
+import com.framex.app.gaming.catalog.ResolveContextFactory
 import com.framex.app.gaming.ledger.ExecutionLedger
 import com.framex.app.gaming.ledger.LedgerExecutor
 import com.framex.app.gaming.ledger.OpPriority
@@ -67,7 +67,8 @@ class GamingModeEngine @Inject constructor(
     private val backgroundSuspender: BackgroundAppSuspender,
     private val executionLedger: ExecutionLedger,
     private val ledgerExecutor: LedgerExecutor,
-    private val auditLog: SystemAuditLogRepository
+    private val auditLog: SystemAuditLogRepository,
+    private val resolveContexts: ResolveContextFactory
 ) {
 
     internal val recoveryScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -275,7 +276,7 @@ class GamingModeEngine @Inject constructor(
      * app suspension and DND, from taking effect.
      */
     private suspend fun applyBaselineOptimizations(): Boolean {
-        val context = ResolveContext(targetPackage = _activeGamePackage.value, uid = null)
+        val context = resolveContexts.create(_activeGamePackage.value)
         val outcome = gamingCommandExecutor.activate(context)
         if (!outcome.baselinesCaptured) {
             clearRecoveryFlags()
@@ -370,7 +371,7 @@ class GamingModeEngine @Inject constructor(
         t = System.nanoTime()
         val pkg = _activeGamePackage.value
         val uid = GamingProcessResolver.uidOf(context, pkg)
-        val restoreOutcome = gamingCommandRestorer.restore(ResolveContext(pkg, uid))
+        val restoreOutcome = gamingCommandRestorer.restore(resolveContexts.create(pkg, uid))
         timer.log("catalog restore ranAtAll=${restoreOutcome.ranAtAll} allReverted=${restoreOutcome.allReverted}", t)
 
         t = System.nanoTime()
@@ -450,7 +451,7 @@ class GamingModeEngine @Inject constructor(
         _activeGamePackage.value = safePkg
         val uid = GamingProcessResolver.uidOf(context, safePkg)
         settingsRepository.setGamingActiveGame(safePkg, uid)
-        gamingCommandExecutor.promote(ResolveContext(safePkg, uid))
+        gamingCommandExecutor.promote(resolveContexts.create(safePkg, uid))
     }
 
     companion object {

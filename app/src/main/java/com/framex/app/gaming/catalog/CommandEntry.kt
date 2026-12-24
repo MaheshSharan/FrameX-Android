@@ -47,7 +47,8 @@ enum class Restore {
 data class ResolveContext(
     val targetPackage: String?,
     val uid: Int? = null,
-    val refreshRateHz: Int = 60
+    /** No default: a caller that forgets it would pin the screen to the wrong rate. */
+    val refreshRateHz: Int
 ) {
     /** Package used when only the shape of a command is needed, for example in the ledger. */
     val packageOrDefault: String get() = targetPackage ?: DEFAULT_PACKAGE

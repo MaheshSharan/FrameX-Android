@@ -1,6 +1,7 @@
 package com.framex.app.gaming
 
 import com.framex.app.gaming.catalog.GamingCommandRestorer
+import com.framex.app.gaming.catalog.ResolveContextFactory
 import com.framex.app.privilege.FakePrivilegeBackend
 import com.framex.app.privilege.PrivilegeManager
 import com.framex.app.privilege.PrivilegeMode
@@ -32,7 +33,8 @@ class GamingDeviceResetTest {
         manager,
         settings,
         GamingCommandRestorer(manager, settings),
-        GamingSuspendPipeline(manager, scanner)
+        GamingSuspendPipeline(manager, scanner),
+        ResolveContextFactory { 120 }
     )
 
     @Test
