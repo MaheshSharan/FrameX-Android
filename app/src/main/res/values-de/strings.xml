@@ -776,4 +776,25 @@
     <string name="theme_pure_black_desc">Spart Strom bei OLED</string>
     <string name="theme_wallpaper_title">Hintergrundfarben</string>
     <string name="theme_wallpaper_desc">Passend zum Handy</string>
+    <string name="legal_licenses_title">Open-Source-Lizenzen</string>
+    <string name="legal_licenses_subtitle">Genutzte Bibliotheken</string>
+    <string name="legal_privacy_title">Datenschutz</string>
+    <string name="legal_privacy_subtitle">Umgang mit deinen Daten</string>
+    <string name="legal_terms_title">Bedingungen und Grenzen</string>
+    <string name="legal_terms_subtitle">Vor der Nutzung</string>
+    <string name="legal_licenses_intro">FrameX steht unter der MIT-Lizenz und nutzt:</string>
+    <string name="legal_no_data">Keine Datensammlung</string>
+    <string name="legal_no_data_body">FrameX sammelt, sendet oder verkauft keine persönlichen Daten, Standorte oder Analysen.</string>
+    <string name="legal_local">Auf deinem Gerät</string>
+    <string name="legal_local_body">Einstellungen, Spieleliste und Verlauf bleiben auf diesem Gerät.</string>
+    <string name="legal_telemetry">Privilegierter Zugriff</string>
+    <string name="legal_telemetry_body">Shizuku oder Root liest Leistungsdaten und setzt aktivierte Optionen um.</string>
+    <string name="legal_as_is">Ohne Gewähr</string>
+    <string name="legal_as_is_body">FrameX wird ohne Gewährleistung unter der MIT-Lizenz bereitgestellt.</string>
+    <string name="legal_privileged">Änderungen am System</string>
+    <string name="legal_privileged_body">Tuning ändert Systemeinstellungen. FrameX sichert die alten Werte und stellt sie wieder her.</string>
+    <string name="legal_oem">Je nach Hersteller</string>
+    <string name="legal_oem_body">Manche Optionen wirken nicht überall; riskante werden bei bekannten Marken gesperrt.</string>
+    <string name="legal_view_web">Online ansehen</string>
+    <string name="action_close">Schließen</string>
 </resources>

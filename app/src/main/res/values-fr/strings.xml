@@ -779,4 +779,25 @@
     <string name="theme_pure_black_desc">Économise sur OLED</string>
     <string name="theme_wallpaper_title">Couleurs du fond d’écran</string>
     <string name="theme_wallpaper_desc">Comme votre téléphone</string>
+    <string name="legal_licenses_title">Licences open source</string>
+    <string name="legal_licenses_subtitle">Bibliothèques utilisées</string>
+    <string name="legal_privacy_title">Confidentialité</string>
+    <string name="legal_privacy_subtitle">Traitement de vos données</string>
+    <string name="legal_terms_title">Conditions et limites</string>
+    <string name="legal_terms_subtitle">Avant d’utiliser FrameX</string>
+    <string name="legal_licenses_intro">FrameX est sous licence MIT et utilise :</string>
+    <string name="legal_no_data">Aucune collecte</string>
+    <string name="legal_no_data_body">FrameX ne collecte, n’envoie ni ne vend aucune donnée personnelle, position ou statistique.</string>
+    <string name="legal_local">Stocké sur le téléphone</string>
+    <string name="legal_local_body">Réglages, jeux et historique restent sur cet appareil.</string>
+    <string name="legal_telemetry">Accès privilégié</string>
+    <string name="legal_telemetry_body">Shizuku ou root lisent les performances et appliquent vos options.</string>
+    <string name="legal_as_is">Fourni en l’état</string>
+    <string name="legal_as_is_body">FrameX est fourni sans garantie sous licence MIT.</string>
+    <string name="legal_privileged">Modifications du système</string>
+    <string name="legal_privileged_body">Les réglages modifient le système. FrameX sauvegarde et restaure les valeurs.</string>
+    <string name="legal_oem">Selon le fabricant</string>
+    <string name="legal_oem_body">Certaines options restent sans effet ; les risquées sont bloquées sur certaines marques.</string>
+    <string name="legal_view_web">Voir en ligne</string>
+    <string name="action_close">Fermer</string>
 </resources>

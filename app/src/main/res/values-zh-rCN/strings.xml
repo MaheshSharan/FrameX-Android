@@ -773,4 +773,25 @@
     <string name="theme_pure_black_desc">OLED 屏更省电</string>
     <string name="theme_wallpaper_title">壁纸取色</string>
     <string name="theme_wallpaper_desc">与手机一致</string>
+    <string name="legal_licenses_title">开源许可</string>
+    <string name="legal_licenses_subtitle">使用的开源库</string>
+    <string name="legal_privacy_title">隐私政策</string>
+    <string name="legal_privacy_subtitle">数据处理方式</string>
+    <string name="legal_terms_title">条款与限制</string>
+    <string name="legal_terms_subtitle">使用前须知</string>
+    <string name="legal_licenses_intro">FrameX 采用 MIT 许可，使用以下库：</string>
+    <string name="legal_no_data">不收集数据</string>
+    <string name="legal_no_data_body">FrameX 不收集、发送或出售个人数据、位置或分析信息。</string>
+    <string name="legal_local">仅存于手机</string>
+    <string name="legal_local_body">设置、游戏列表和记录仅保存在本机。</string>
+    <string name="legal_telemetry">特权访问</string>
+    <string name="legal_telemetry_body">Shizuku 或 root 用于读取性能数据并应用你开启的选项。</string>
+    <string name="legal_as_is">按原样提供</string>
+    <string name="legal_as_is_body">FrameX 依据 MIT 许可提供，不含任何担保。</string>
+    <string name="legal_privileged">系统更改</string>
+    <string name="legal_privileged_body">调节会修改系统设置，FrameX 会保存并恢复原值。</string>
+    <string name="legal_oem">机型差异</string>
+    <string name="legal_oem_body">部分选项在某些手机上无效，高风险项在特定品牌上会被禁用。</string>
+    <string name="legal_view_web">网页查看</string>
+    <string name="action_close">关闭</string>
 </resources>

@@ -773,4 +773,25 @@
     <string name="theme_pure_black_desc">有機ELで省電力</string>
     <string name="theme_wallpaper_title">壁紙の色</string>
     <string name="theme_wallpaper_desc">端末に合わせる</string>
+    <string name="legal_licenses_title">オープンソースライセンス</string>
+    <string name="legal_licenses_subtitle">使用ライブラリ</string>
+    <string name="legal_privacy_title">プライバシーポリシー</string>
+    <string name="legal_privacy_subtitle">データの取り扱い</string>
+    <string name="legal_terms_title">利用条件と制限</string>
+    <string name="legal_terms_subtitle">ご利用の前に</string>
+    <string name="legal_licenses_intro">FrameXはMITライセンスで、次のライブラリを使用します：</string>
+    <string name="legal_no_data">データ収集なし</string>
+    <string name="legal_no_data_body">個人情報、位置情報、解析データを収集・送信・販売しません。</string>
+    <string name="legal_local">端末内に保存</string>
+    <string name="legal_local_body">設定、ゲーム一覧、履歴は端末内に残ります。</string>
+    <string name="legal_telemetry">特権アクセス</string>
+    <string name="legal_telemetry_body">Shizukuまたはrootは性能データの取得と有効化した設定の適用に使います。</string>
+    <string name="legal_as_is">現状のまま提供</string>
+    <string name="legal_as_is_body">MITライセンスに基づき無保証で提供されます。</string>
+    <string name="legal_privileged">システムの変更</string>
+    <string name="legal_privileged_body">調整はシステム設定を変更します。以前の値は保存し復元します。</string>
+    <string name="legal_oem">機種による違い</string>
+    <string name="legal_oem_body">機種により効果のない項目があり、危険な項目は一部で無効です。</string>
+    <string name="legal_view_web">ウェブで見る</string>
+    <string name="action_close">閉じる</string>
 </resources>

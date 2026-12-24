@@ -773,4 +773,25 @@
     <string name="theme_pure_black_desc">Hemat daya di OLED</string>
     <string name="theme_wallpaper_title">Warna wallpaper</string>
     <string name="theme_wallpaper_desc">Sesuai ponsel</string>
+    <string name="legal_licenses_title">Lisensi sumber terbuka</string>
+    <string name="legal_licenses_subtitle">Pustaka yang dipakai</string>
+    <string name="legal_privacy_title">Kebijakan privasi</string>
+    <string name="legal_privacy_subtitle">Cara data ditangani</string>
+    <string name="legal_terms_title">Ketentuan dan batasan</string>
+    <string name="legal_terms_subtitle">Sebelum memakai FrameX</string>
+    <string name="legal_licenses_intro">FrameX berlisensi MIT dan memakai pustaka ini:</string>
+    <string name="legal_no_data">Tanpa pengumpulan data</string>
+    <string name="legal_no_data_body">FrameX tidak mengumpulkan, mengirim, atau menjual data pribadi, lokasi, atau analitik.</string>
+    <string name="legal_local">Disimpan di ponsel</string>
+    <string name="legal_local_body">Setelan, daftar game, dan riwayat tetap di perangkat ini.</string>
+    <string name="legal_telemetry">Akses istimewa</string>
+    <string name="legal_telemetry_body">Shizuku atau root membaca performa dan menerapkan opsi yang Anda aktifkan.</string>
+    <string name="legal_as_is">Apa adanya</string>
+    <string name="legal_as_is_body">FrameX tanpa jaminan di bawah Lisensi MIT.</string>
+    <string name="legal_privileged">Perubahan pada sistem</string>
+    <string name="legal_privileged_body">Penyetelan mengubah setelan sistem. FrameX menyimpan dan memulihkan nilai lama.</string>
+    <string name="legal_oem">Tiap merek berbeda</string>
+    <string name="legal_oem_body">Sebagian opsi tidak berpengaruh di beberapa ponsel; yang berisiko ditahan.</string>
+    <string name="legal_view_web">Lihat online</string>
+    <string name="action_close">Tutup</string>
 </resources>

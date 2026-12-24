@@ -775,4 +775,25 @@
     <string name="theme_pure_black_desc">Saves power on OLED</string>
     <string name="theme_wallpaper_title">Wallpaper colours</string>
     <string name="theme_wallpaper_desc">Match your phone</string>
+    <string name="legal_licenses_title">Open source licences</string>
+    <string name="legal_licenses_subtitle">Libraries FrameX uses</string>
+    <string name="legal_privacy_title">Privacy policy</string>
+    <string name="legal_privacy_subtitle">How your data is handled</string>
+    <string name="legal_terms_title">Terms and limitations</string>
+    <string name="legal_terms_subtitle">Before you use FrameX</string>
+    <string name="legal_licenses_intro">FrameX is MIT licensed and builds on these libraries:</string>
+    <string name="legal_no_data">No data collection</string>
+    <string name="legal_no_data_body">FrameX does not collect, send or sell personal data, location or analytics.</string>
+    <string name="legal_local">Stored on your phone</string>
+    <string name="legal_local_body">Settings, game list and session history stay on this device.</string>
+    <string name="legal_telemetry">Privileged access</string>
+    <string name="legal_telemetry_body">Shizuku or root is used to read performance data and apply the options you turn on.</string>
+    <string name="legal_as_is">Provided as is</string>
+    <string name="legal_as_is_body">FrameX comes without warranty under the MIT License.</string>
+    <string name="legal_privileged">Changes to your system</string>
+    <string name="legal_privileged_body">Tuning options change system settings. FrameX saves the earlier values and restores them.</string>
+    <string name="legal_oem">Phone makers differ</string>
+    <string name="legal_oem_body">Some options do nothing on some phones, and risky ones are held back on known brands.</string>
+    <string name="legal_view_web">View online</string>
+    <string name="action_close">Close</string>
 </resources>
