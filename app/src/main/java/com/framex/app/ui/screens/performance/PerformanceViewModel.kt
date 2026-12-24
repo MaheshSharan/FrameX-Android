@@ -23,6 +23,7 @@ import com.framex.app.privilege.PrivilegeManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import com.framex.app.gaming.ResetOutcome
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -442,7 +443,7 @@ class PerformanceViewModel @Inject constructor(
     private fun resetDefaultsAction() {
         viewModelScope.launch {
             _isResettingDefaults.value = true
-            val outcome = resetToDeviceDefaults()
+            val outcome = withContext(NonCancellable) { endSessionAndReset() }
             _isResettingDefaults.value = false
             _showResetResult.value = true
             _bannerMessage.value = when {
@@ -461,8 +462,14 @@ class PerformanceViewModel @Inject constructor(
     suspend fun measureNetworkLatency(): Int? =
         PerformanceUtils.measureNetworkLatency(privilegeManager)
 
-    suspend fun resetToDeviceDefaults() =
-        gamingDeviceReset.resetToDeviceDefaults(forceReset = true)
+    /** A reset under a live session would pull its changes out from under it, so it ends first. */
+    private suspend fun endSessionAndReset(): ResetOutcome {
+        if (gamingModeEngine.state.value != GamingModeState.Idle) {
+            gamingModeEngine.disableGamingMode()
+            gamingServiceController.stopGamingService()
+        }
+        return gamingModeEngine.runExclusive { gamingDeviceReset.resetToDeviceDefaults(forceReset = true) }
+    }
 
     private companion object {
         const val POLLING_REQUESTER = "performance_screen"
