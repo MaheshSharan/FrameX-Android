@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.3
+
+### Added
+- **Overlay Settings** in About: turn off tap to collapse or long press to change mode. Both are on by default. Closes #167.
+
+### Changed
+- **Nothing is read while the screen is off**, which saves battery. An active session log keeps recording. Closes #164.
+
 ## 1.6.2
 
 ### Fixed
