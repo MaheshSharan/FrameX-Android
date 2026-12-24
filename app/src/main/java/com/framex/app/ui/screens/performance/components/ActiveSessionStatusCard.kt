@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.components.quietClickable
 import com.framex.app.ui.components.asString
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -214,7 +215,7 @@ private fun ActiveSessionHeaderRow(
                 modifier = Modifier
                     .defaultMinSize(minHeight = 36.dp)
                     .clip(HeaderTagShape)
-                    .clickable(role = Role.Button, onClick = onToggleExpandAll)
+                    .quietClickable(onClick = onToggleExpandAll)
                     .padding(horizontal = 8.dp, vertical = 6.dp)
             )
         }

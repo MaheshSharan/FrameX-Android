@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about.components
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.annotation.StringRes
@@ -94,6 +95,7 @@ fun ToggleSettingRow(
     onToggle: (Boolean) -> Unit
 ) {
     val accent = MaterialTheme.colorScheme.primary
+    val interactionSource = remember { MutableInteractionSource() }
 
     Row(
         modifier = Modifier
@@ -103,6 +105,8 @@ fun ToggleSettingRow(
             .toggleable(
                 value = enabled,
                 role = Role.Switch,
+                interactionSource = interactionSource,
+                indication = null,
                 onValueChange = onToggle
             ),
         verticalAlignment = Alignment.CenterVertically,

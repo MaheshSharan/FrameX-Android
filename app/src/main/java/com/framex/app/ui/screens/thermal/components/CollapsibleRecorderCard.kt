@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.components.quietClickable
 import androidx.compose.material3.minimumInteractiveComponentSize
 import com.framex.app.ui.theme.tracking
 import com.framex.app.ui.screens.thermal.rememberDurationFormats
@@ -95,7 +96,7 @@ fun CollapsibleRecorderCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable(onClick = onToggleExpand),
+                        .quietClickable(onClick = onToggleExpand),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {

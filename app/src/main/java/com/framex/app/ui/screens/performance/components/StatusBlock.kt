@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.components.quietClickable
 import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
@@ -117,8 +118,7 @@ private fun ParentStageRow(
             .fillMaxWidth()
             .defaultMinSize(minHeight = 44.dp)
             .clip(RowClipShape)
-            .clickable(
-                role = Role.Button,
+            .quietClickable(
                 onClickLabel = if (isExpanded) stringResource(R.string.perf_stage_collapse, stageLabel) else stringResource(R.string.perf_stage_expand, stageLabel)
             ) { onToggleExpand() }
             .padding(vertical = 6.dp, horizontal = 4.dp),
@@ -289,8 +289,7 @@ private fun DetailMoreToggle(
             .padding(start = 24.dp)
             .defaultMinSize(minHeight = 40.dp)
             .clip(RowClipShape)
-            .clickable(
-                role = Role.Button,
+            .quietClickable(
                 onClickLabel = if (isExpanded) stringResource(R.string.perf_hide_details) else stringResource(R.string.perf_show_details),
                 onClick = onToggle
             )
@@ -319,8 +318,7 @@ private fun ChildOpRow(
             .padding(start = 24.dp)
             .defaultMinSize(minHeight = 32.dp)
             .clip(RowClipShape)
-            .clickable(
-                role = Role.Button,
+            .quietClickable(
                 onClickLabel = if (showRawCommand) stringResource(R.string.perf_hide_raw) else stringResource(R.string.perf_show_raw)
             ) {
                 showRawCommand = !showRawCommand

@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.components.quietClickable
 import androidx.compose.ui.res.stringResource
 import com.framex.app.R
 import androidx.compose.foundation.BorderStroke
@@ -37,7 +38,7 @@ fun ThermalDetailsSection(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onToggleExpand() },
+                    .quietClickable { onToggleExpand() },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {

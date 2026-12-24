@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.components.quietClickable
 import com.framex.app.ui.components.asString
 import com.framex.app.ui.components.UiText
 import com.framex.app.R
@@ -172,7 +173,7 @@ private fun ExpandToggle(isExpanded: Boolean, total: Int, accent: Color, onClick
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .clickable(role = Role.Button, onClick = onClick)
+            .quietClickable(onClick = onClick)
             .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically

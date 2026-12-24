@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about
 
+import com.framex.app.ui.components.quietClickable
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
 import com.framex.app.ui.theme.tracking
@@ -149,7 +150,7 @@ private fun ExecutionCenterHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onToggleExpand() }
+            .quietClickable { onToggleExpand() }
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
