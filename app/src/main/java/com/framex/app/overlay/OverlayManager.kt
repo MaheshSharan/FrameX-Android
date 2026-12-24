@@ -1,6 +1,7 @@
 package com.framex.app.overlay
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.PixelFormat
 import android.os.Build
 import android.view.Gravity
@@ -99,6 +100,7 @@ class OverlayManager @Inject constructor(
         } catch (e: Exception) {
             auditLogRepository.addLog("Overlay: Error", e.message ?: "Failed to add overlay", LogStatus.FAILED)
             FrameXLog.e("Failed to add overlay to WindowManager: ${e.message}", e)
+            discardFailedOverlay()
         }
     }
 
@@ -308,6 +310,15 @@ class OverlayManager @Inject constructor(
         metricsEngine.setOverlayActive(false)
         auditLogRepository.addLog("Overlay: Hidden", "Overlay removed from WindowManager", LogStatus.INFO)
         metricsEngine.resetSessionTimer()
+    }
+
+    /** A view that never attached would block every later attempt and keep the service alive. */
+    private fun discardFailedOverlay() {
+        overlayLifecycleOwner?.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+        composeView = null
+        overlayLifecycleOwner = null
+        windowParams = null
+        context.stopService(Intent(context, OverlayService::class.java))
     }
 
     fun handleOrientationChange(orientation: Int) {
