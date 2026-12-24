@@ -766,4 +766,6 @@
     <string name="overlay_tap_collapse_desc">Свернуть или развернуть оверлей</string>
     <string name="overlay_long_press_title">Переключить удержанием</string>
     <string name="overlay_long_press_desc">Сменить режим оверлея</string>
+    <string name="update_saved_to_downloads">Обновление сохранено в папке «Загрузки»</string>
+    <string name="update_save_failed">Не удалось сохранить. Скачайте с GitHub.</string>
 </resources>

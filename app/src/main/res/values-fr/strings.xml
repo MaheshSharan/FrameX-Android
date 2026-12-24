@@ -763,4 +763,6 @@
     <string name="overlay_tap_collapse_desc">Réduire ou agrandir l\'overlay</string>
     <string name="overlay_long_press_title">Appui long pour changer</string>
     <string name="overlay_long_press_desc">Changer le mode</string>
+    <string name="update_saved_to_downloads">Mise à jour enregistrée dans Téléchargements</string>
+    <string name="update_save_failed">Impossible d\'enregistrer. Téléchargez-la depuis GitHub.</string>
 </resources>

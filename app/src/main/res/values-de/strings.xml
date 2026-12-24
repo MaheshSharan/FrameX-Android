@@ -760,4 +760,6 @@
     <string name="overlay_tap_collapse_desc">Overlay ein- oder ausklappen</string>
     <string name="overlay_long_press_title">Lange drücken zum Wechseln</string>
     <string name="overlay_long_press_desc">Overlay-Modus ändern</string>
+    <string name="update_saved_to_downloads">Update im Download-Ordner gespeichert</string>
+    <string name="update_save_failed">Update konnte nicht gespeichert werden. Lade es von GitHub.</string>
 </resources>

@@ -763,4 +763,6 @@
     <string name="overlay_tap_collapse_desc">Contraer o expandir superposición</string>
     <string name="overlay_long_press_title">Mantener para cambiar</string>
     <string name="overlay_long_press_desc">Cambiar el modo</string>
+    <string name="update_saved_to_downloads">Actualización guardada en Descargas</string>
+    <string name="update_save_failed">No se pudo guardar. Descárgala desde GitHub.</string>
 </resources>

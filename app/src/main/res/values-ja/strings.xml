@@ -757,4 +757,6 @@
     <string name="overlay_tap_collapse_desc">オーバーレイの開閉</string>
     <string name="overlay_long_press_title">長押しで切り替え</string>
     <string name="overlay_long_press_desc">表示モードを変更</string>
+    <string name="update_saved_to_downloads">更新をダウンロードフォルダに保存しました</string>
+    <string name="update_save_failed">保存できませんでした。GitHubから入手してください。</string>
 </resources>

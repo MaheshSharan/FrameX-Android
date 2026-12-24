@@ -757,4 +757,6 @@
     <string name="overlay_tap_collapse_desc">收起或展开悬浮窗</string>
     <string name="overlay_long_press_title">长按切换</string>
     <string name="overlay_long_press_desc">更改悬浮窗模式</string>
+    <string name="update_saved_to_downloads">更新已保存到下载文件夹</string>
+    <string name="update_save_failed">无法保存更新，请从 GitHub 下载。</string>
 </resources>

@@ -772,4 +772,6 @@
     <string name="overlay_tap_collapse_desc">طي الطبقة أو توسيعها</string>
     <string name="overlay_long_press_title">الضغط المطوّل للتبديل</string>
     <string name="overlay_long_press_desc">تغيير وضع الطبقة</string>
+    <string name="update_saved_to_downloads">تم حفظ التحديث في مجلد التنزيلات</string>
+    <string name="update_save_failed">تعذر حفظ التحديث. نزّله من GitHub.</string>
 </resources>

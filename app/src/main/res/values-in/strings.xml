@@ -757,4 +757,6 @@
     <string name="overlay_tap_collapse_desc">Ciutkan atau bentangkan overlay</string>
     <string name="overlay_long_press_title">Tekan lama untuk beralih</string>
     <string name="overlay_long_press_desc">Ubah mode overlay</string>
+    <string name="update_saved_to_downloads">Pembaruan disimpan di folder Download</string>
+    <string name="update_save_failed">Gagal menyimpan pembaruan. Unduh dari GitHub.</string>
 </resources>

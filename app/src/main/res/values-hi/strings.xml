@@ -760,4 +760,6 @@
     <string name="overlay_tap_collapse_desc">ओवरले समेटें या फैलाएँ</string>
     <string name="overlay_long_press_title">बदलने के लिए दबाए रखें</string>
     <string name="overlay_long_press_desc">ओवरले मोड बदलें</string>
+    <string name="update_saved_to_downloads">अपडेट आपके डाउनलोड फ़ोल्डर में सहेजा गया</string>
+    <string name="update_save_failed">अपडेट सहेजा नहीं जा सका। GitHub से डाउनलोड करें।</string>
 </resources>
