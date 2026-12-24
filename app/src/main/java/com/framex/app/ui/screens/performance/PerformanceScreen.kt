@@ -15,6 +15,9 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -52,6 +55,7 @@ fun PerformanceScreen(
 ) {
     val shizukuReady = uiState.isShizukuAvailable && uiState.hasShizukuPermission
     val canActivate = shizukuReady
+    var showDeepFreezeNotice by rememberSaveable { mutableStateOf(false) }
 
     val isActive = uiState.gamingState is GamingModeState.Active
     val isBusy = uiState.gamingState is GamingModeState.Enabling || uiState.gamingState is GamingModeState.Disabling
@@ -208,17 +212,25 @@ fun PerformanceScreen(
                 onToggle = onAppSwitch,
                 onRememberChoiceChange = { onEvent(PerformanceUiEvent.SetRememberLiveAppChoices(it)) },
                 deepFreezeEnabled = uiState.deepFreezeEnabled,
-                onToggleDeepFreeze = { enabled -> onEvent(PerformanceUiEvent.ToggleDeepFreeze(enabled)) }
+                onToggleDeepFreeze = { enabled ->
+                    // The first time it is switched on, the safeguard notice asks first.
+                    if (enabled && !uiState.hasSeenDeepFreezeNotice) {
+                        showDeepFreezeNotice = true
+                    } else {
+                        onEvent(PerformanceUiEvent.ToggleDeepFreeze(enabled))
+                    }
+                }
             )
         }
 
         // Deep Freeze Safeguard Notice Dialog
-        if (!uiState.hasSeenDeepFreezeNotice) {
+        if (showDeepFreezeNotice) {
             DeepFreezeSafeguardDialog(
-                onDismiss = { onEvent(PerformanceUiEvent.DismissDeepFreezeNotice) },
+                onDismiss = { showDeepFreezeNotice = false },
                 onConfirmEnable = {
                     onEvent(PerformanceUiEvent.ToggleDeepFreeze(true))
                     onEvent(PerformanceUiEvent.DismissDeepFreezeNotice)
+                    showDeepFreezeNotice = false
                 }
             )
         }

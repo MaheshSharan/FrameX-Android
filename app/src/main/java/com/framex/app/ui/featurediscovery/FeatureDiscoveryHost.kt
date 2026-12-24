@@ -56,7 +56,7 @@ fun FeatureDiscoveryHost(
                 guideState = guideState,
                 completionEvent = completionEvent,
                 onComplete = viewModel::completeGuide,
-                onSkip = viewModel::skipAll,
+                onSkip = viewModel::dismissOverlay,
                 onDismissOutside = viewModel::dismissOverlay,
                 onLaunchAction = viewModel::launchAction,
                 onCompletionDismiss = viewModel::consumeCompletionEvent
