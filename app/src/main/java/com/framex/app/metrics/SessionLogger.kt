@@ -2,6 +2,7 @@ package com.framex.app.metrics
 
 import com.framex.app.R
 import androidx.annotation.StringRes
+import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
 import androidx.compose.runtime.Immutable
@@ -77,7 +78,9 @@ data class SessionMetadataHeader(
     val targetPackageName: String,
     val targetAppVersion: String,
     val startTimeFormatted: String,
-    val selectedMetrics: Set<RecordableMetric>
+    val selectedMetrics: Set<RecordableMetric>,
+    /** Why Android last ended FrameX, which tells a crash apart from the system killing it. */
+    val lastExitReason: String? = null
 )
 
 /**
@@ -262,6 +265,7 @@ class SessionLogger @Inject constructor(
         writer.write("# Device Model: ${meta.deviceModel}\n")
         writer.write("# SoC Platform: ${meta.socIdentifier}\n")
         writer.write("# Android OS: ${meta.androidVersion} | Kernel: ${meta.kernelVersion}\n")
+        meta.lastExitReason?.let { writer.write("# Last app exit: $it\n") }
         writer.write("# Display Max Refresh Rate: ${meta.maxRefreshRateHz} Hz\n")
         writer.write("# Target App: ${meta.targetAppLabel} (${meta.targetPackageName.ifEmpty { "system" }}) ${meta.targetAppVersion}\n")
         writer.write("# Session Start: ${meta.startTimeFormatted}\n")
@@ -310,6 +314,14 @@ class SessionLogger @Inject constructor(
         }
     }
 
+    private fun lastExitReason(): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        val manager = context.getSystemService(ActivityManager::class.java) ?: return null
+        val exit = manager.getHistoricalProcessExitReasons(context.packageName, 0, 1).firstOrNull()
+            ?: return null
+        return "reason=${exit.reason} importance=${exit.importance} ${exit.description.orEmpty()}".trim()
+    }
+
     private fun buildMetadataHeader(
         cfg: SessionRecordingConfig,
         startMs: Long
@@ -328,7 +340,8 @@ class SessionLogger @Inject constructor(
             targetPackageName = cfg.targetPackageName.orEmpty(),
             targetAppVersion = cfg.targetAppVersion,
             startTimeFormatted = startFormatted,
-            selectedMetrics = cfg.selectedMetrics
+            selectedMetrics = cfg.selectedMetrics,
+            lastExitReason = lastExitReason()
         )
     }
 
