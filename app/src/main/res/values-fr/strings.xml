@@ -419,8 +419,6 @@
     <string name="about_exec_collapsed_desc">Gérer les commandes d\'optimisation individuelles</string>
     <string name="about_exec_collapse">Réduire</string>
     <string name="about_exec_expand">Développer</string>
-    <string name="about_exec_tab_common">Courant</string>
-    <string name="about_exec_tab_generic">Générique</string>
     <string name="about_exec_thermal_title">Contourner le bridage thermique</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">Contourner la sécurité thermique empêche la réduction de fréquence CPU/GPU en cas de surchauffe, ce qui peut augmenter la température de l\'appareil et l\'usure matérielle à long terme.</string>
@@ -454,7 +452,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• Minimise la latence tactile et optimise la distribution du numériseur</string>
     <string name="about_exec_touch_on">Tactile faible latence</string>
     <string name="about_exec_touch_off">Filtrage tactile par défaut</string>
-    <string name="about_exec_footer_note">Remplacements système et cgroup de bas niveau. Sûr pour un fonctionnement standard.</string>
+    <string name="about_exec_footer_note">Les effets varient selon le téléphone.</string>
     <string name="about_exec_rescan">Analyser à nouveau l\'appareil</string>
 
     <!-- Overlay Metric Modules -->
@@ -821,4 +819,15 @@
     <string name="sensor_no_process">Aucun processus</string>
     <string name="sensor_details_title">Détails des capteurs</string>
     <string name="a11y_open_item">Ouvrir %1$s</string>
+    <string name="about_exec_thermal_plain">Garde la vitesse malgré la chaleur</string>
+    <string name="about_exec_ram_plain">Libère la mémoire avant de jouer</string>
+    <string name="about_exec_ppk_plain">Les jeux gardent leurs processus</string>
+    <string name="about_exec_cpu_plain">Votre jeu reste prioritaire</string>
+    <string name="about_exec_fixed_plain">Stabilise la vitesse du processeur</string>
+    <string name="about_exec_net_plain">Garde le jeu connecté</string>
+    <string name="about_exec_refresh_plain">Garde la fréquence maximale</string>
+    <string name="about_exec_touch_plain">Toucher plus réactif</string>
+    <string name="about_exec_show_command">Voir la commande</string>
+    <string name="about_exec_none">Aucune option sur ce téléphone</string>
+    <string name="about_exec_turn_on">Activer</string>
 </resources>

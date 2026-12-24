@@ -419,8 +419,6 @@
     <string name="about_exec_collapsed_desc">管理各项独立优化命令</string>
     <string name="about_exec_collapse">收起</string>
     <string name="about_exec_expand">展开</string>
-    <string name="about_exec_tab_common">常用</string>
-    <string name="about_exec_tab_generic">通用</string>
     <string name="about_exec_thermal_title">绕过温控降频</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">绕过温控保护会阻止发热时的 CPU/GPU 降频，可能导致设备温度升高并增加长期硬件损耗。</string>
@@ -454,7 +452,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• 降低触控延迟并优化触控采样分发</string>
     <string name="about_exec_touch_on">低延迟触控</string>
     <string name="about_exec_touch_off">默认触控滤波</string>
-    <string name="about_exec_footer_note">底层系统与 cgroup 覆盖。常规使用下安全。</string>
+    <string name="about_exec_footer_note">效果因机型而异。</string>
     <string name="about_exec_rescan">重新扫描设备</string>
 
     <!-- Overlay Metric Modules -->
@@ -815,4 +813,15 @@
     <string name="sensor_no_process">无进程数据</string>
     <string name="sensor_details_title">传感器详情</string>
     <string name="a11y_open_item">打开%1$s</string>
+    <string name="about_exec_thermal_plain">手机发热时保持性能</string>
+    <string name="about_exec_ram_plain">游戏前释放内存</string>
+    <string name="about_exec_ppk_plain">保留游戏的后台进程</string>
+    <string name="about_exec_cpu_plain">让游戏保持最高优先级</string>
+    <string name="about_exec_fixed_plain">保持处理器速度稳定</string>
+    <string name="about_exec_net_plain">空闲时保持游戏联网</string>
+    <string name="about_exec_refresh_plain">保持最高刷新率</string>
+    <string name="about_exec_touch_plain">触控响应更快</string>
+    <string name="about_exec_show_command">查看命令</string>
+    <string name="about_exec_none">此手机无可用选项</string>
+    <string name="about_exec_turn_on">开启</string>
 </resources>

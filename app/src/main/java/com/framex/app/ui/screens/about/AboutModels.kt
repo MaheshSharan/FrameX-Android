@@ -1,17 +1,11 @@
 package com.framex.app.ui.screens.about
 
 import com.framex.app.ui.components.UiText
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import com.framex.app.R
 import com.framex.app.update.AppUpdateInfo
 import com.framex.app.update.DownloadState
 import java.io.File
-
-enum class ExecutionCenterTab(@StringRes val labelRes: Int) {
-    COMMON(R.string.about_exec_tab_common),
-    GENERIC(R.string.about_exec_tab_generic)
-}
 
 @Immutable
 data class AboutUiState(
@@ -30,7 +24,6 @@ data class AboutUiState(
     val updateInfoState: AppUpdateInfo? = null,
     val signatureErrorMessage: String? = null,
     val downloadState: DownloadState = DownloadState.Idle,
-    val selectedExecutionTab: ExecutionCenterTab = ExecutionCenterTab.COMMON,
     val disableThermalThrottling: Boolean = false,
     val ramCachePreTrimEnabled: Boolean = true,
     val disablePhantomProcKiller: Boolean = true,
@@ -59,7 +52,6 @@ sealed interface AboutUiEvent {
     data class SetRecentSessions(val enabled: Boolean) : AboutUiEvent
     data class SetRecentSessionMetric(val metricId: String, val enabled: Boolean) : AboutUiEvent
     data object CheckForUpdates : AboutUiEvent
-    data class SelectExecutionCenterTab(val tab: ExecutionCenterTab) : AboutUiEvent
     data class SetDisableThermalThrottling(val enabled: Boolean) : AboutUiEvent
     data class SetRamCachePreTrim(val enabled: Boolean) : AboutUiEvent
     data class SetDisablePhantomProcKiller(val enabled: Boolean) : AboutUiEvent

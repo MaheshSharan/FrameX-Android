@@ -418,8 +418,6 @@
     <string name="about_exec_collapsed_desc">Manage individual optimization commands</string>
     <string name="about_exec_collapse">Collapse</string>
     <string name="about_exec_expand">Expand</string>
-    <string name="about_exec_tab_common">Common</string>
-    <string name="about_exec_tab_generic">Generic</string>
     <string name="about_exec_thermal_title">Bypass Thermal Throttling</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">Bypassing thermal safety prevents CPU/GPU downclocking during heat buildup, which can increase device temperature and long-term hardware wear.</string>
@@ -453,7 +451,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• Minimizes touch latency and optimizes digitizer dispatch</string>
     <string name="about_exec_touch_on">Low Latency Touch</string>
     <string name="about_exec_touch_off">Default Touch Filtering</string>
-    <string name="about_exec_footer_note">Low-level system and cgroup overrides. Safe for standard operation.</string>
+    <string name="about_exec_footer_note">Results differ between phones.</string>
     <string name="about_exec_rescan">Rescan Device</string>
 
     <!-- Overlay Metric Modules -->
@@ -817,4 +815,15 @@
     <string name="sensor_no_process">No process data</string>
     <string name="sensor_details_title">Sensor details</string>
     <string name="a11y_open_item">Open %1$s</string>
+    <string name="about_exec_thermal_plain">Keeps speed when the phone is warm</string>
+    <string name="about_exec_ram_plain">Frees memory before you play</string>
+    <string name="about_exec_ppk_plain">Lets games keep background processes</string>
+    <string name="about_exec_cpu_plain">Keeps your game at top priority</string>
+    <string name="about_exec_fixed_plain">Holds a steady processor speed</string>
+    <string name="about_exec_net_plain">Keeps the game online when idle</string>
+    <string name="about_exec_refresh_plain">Holds the highest refresh rate</string>
+    <string name="about_exec_touch_plain">Faster touch response</string>
+    <string name="about_exec_show_command">Show command</string>
+    <string name="about_exec_none">No options available on this phone</string>
+    <string name="about_exec_turn_on">Turn on</string>
 </resources>

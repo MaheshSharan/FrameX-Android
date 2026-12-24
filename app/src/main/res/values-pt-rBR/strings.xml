@@ -419,8 +419,6 @@
     <string name="about_exec_collapsed_desc">Gerencie comandos de otimização individuais</string>
     <string name="about_exec_collapse">Recolher</string>
     <string name="about_exec_expand">Expandir</string>
-    <string name="about_exec_tab_common">Comuns</string>
-    <string name="about_exec_tab_generic">Genéricos</string>
     <string name="about_exec_thermal_title">Ignorar estrangulamento térmico</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">Ignorar a segurança térmica impede a redução de clock da CPU/GPU durante o aquecimento, o que pode aumentar a temperatura do dispositivo e o desgaste do hardware a longo prazo.</string>
@@ -454,7 +452,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• Minimiza a latência de toque e otimiza o despacho do digitalizador</string>
     <string name="about_exec_touch_on">Toque de baixa latência</string>
     <string name="about_exec_touch_off">Filtragem de toque padrão</string>
-    <string name="about_exec_footer_note">Substituições de sistema de baixo nível e cgroup. Seguro para operação padrão.</string>
+    <string name="about_exec_footer_note">O resultado varia por aparelho.</string>
     <string name="about_exec_rescan">Reescanear dispositivo</string>
 
     <!-- Overlay Metric Modules -->
@@ -821,4 +819,15 @@
     <string name="sensor_no_process">Sem dados de processos</string>
     <string name="sensor_details_title">Detalhes dos sensores</string>
     <string name="a11y_open_item">Abrir %1$s</string>
+    <string name="about_exec_thermal_plain">Mantém a velocidade com calor</string>
+    <string name="about_exec_ram_plain">Libera memória antes de jogar</string>
+    <string name="about_exec_ppk_plain">Jogos mantêm seus processos</string>
+    <string name="about_exec_cpu_plain">Seu jogo com prioridade máxima</string>
+    <string name="about_exec_fixed_plain">Mantém o processador estável</string>
+    <string name="about_exec_net_plain">Mantém o jogo conectado</string>
+    <string name="about_exec_refresh_plain">Mantém a maior taxa</string>
+    <string name="about_exec_touch_plain">Toque mais rápido</string>
+    <string name="about_exec_show_command">Ver comando</string>
+    <string name="about_exec_none">Nenhuma opção neste celular</string>
+    <string name="about_exec_turn_on">Ativar</string>
 </resources>

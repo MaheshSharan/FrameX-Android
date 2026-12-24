@@ -419,8 +419,6 @@
     <string name="about_exec_collapsed_desc">إدارة أوامر التحسين الفردية</string>
     <string name="about_exec_collapse">طي</string>
     <string name="about_exec_expand">توسيع</string>
-    <string name="about_exec_tab_common">شائع</string>
-    <string name="about_exec_tab_generic">عام</string>
     <string name="about_exec_thermal_title">تجاوز الاختناق الحراري</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">يمنع تجاوز الأمان الحراري خفض تردد CPU/GPU أثناء ارتفاع الحرارة، مما قد يزيد من حرارة الجهاز وتآكل العتاد على المدى الطويل.</string>
@@ -454,7 +452,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• يقلل زمن استجابة اللمس ويحسّن إرسال إشارات الشاشة</string>
     <string name="about_exec_touch_on">لمس بزمن استجابة منخفض</string>
     <string name="about_exec_touch_off">تصفية اللمس الافتراضية</string>
-    <string name="about_exec_footer_note">تجاوزات منخفضة المستوى للنظام وcgroup. آمنة للتشغيل القياسي.</string>
+    <string name="about_exec_footer_note">تختلف النتائج بين الهواتف.</string>
     <string name="about_exec_rescan">إعادة فحص الجهاز</string>
 
     <!-- Overlay Metric Modules -->
@@ -830,4 +828,15 @@
     <string name="sensor_no_process">لا بيانات عمليات</string>
     <string name="sensor_details_title">تفاصيل المستشعرات</string>
     <string name="a11y_open_item">فتح %1$s</string>
+    <string name="about_exec_thermal_plain">يحافظ على السرعة عند سخونة الهاتف</string>
+    <string name="about_exec_ram_plain">يحرر الذاكرة قبل اللعب</string>
+    <string name="about_exec_ppk_plain">يسمح للألعاب بإبقاء عملياتها</string>
+    <string name="about_exec_cpu_plain">يمنح لعبتك الأولوية القصوى</string>
+    <string name="about_exec_fixed_plain">يثبّت سرعة المعالج</string>
+    <string name="about_exec_net_plain">يبقي اللعبة متصلة أثناء الخمول</string>
+    <string name="about_exec_refresh_plain">يثبّت أعلى معدل تحديث</string>
+    <string name="about_exec_touch_plain">استجابة لمس أسرع</string>
+    <string name="about_exec_show_command">عرض الأمر</string>
+    <string name="about_exec_none">لا خيارات متاحة على هذا الهاتف</string>
+    <string name="about_exec_turn_on">تشغيل</string>
 </resources>

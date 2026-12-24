@@ -18,7 +18,6 @@ internal data class SettingsSnapshot(
 )
 
 internal data class CommonSnapshot(
-    val tab: ExecutionCenterTab,
     val thermal: Boolean,
     val ram: Boolean,
     val phantom: Boolean,
@@ -33,7 +32,6 @@ internal data class GenericSnapshot(
 )
 
 internal data class ExecutionCenterSnapshot(
-    val selectedTab: ExecutionCenterTab,
     val disableThermal: Boolean,
     val ramCachePreTrim: Boolean,
     val disablePhantom: Boolean,

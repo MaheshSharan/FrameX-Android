@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about
 
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import com.framex.app.ui.theme.tracking
 import androidx.compose.ui.res.stringResource
 import com.framex.app.R
@@ -73,8 +75,6 @@ fun ExecutionCenterSection(
         label = "chevron_rotation"
     )
 
-    val availableTabs = listOf(ExecutionCenterTab.COMMON, ExecutionCenterTab.GENERIC)
-
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -125,18 +125,7 @@ fun ExecutionCenterSection(
                                 modifier = Modifier.padding(bottom = 16.dp)
                             )
 
-                            ExecutionTabBar(
-                                tabs = availableTabs,
-                                selectedTab = state.selectedExecutionTab,
-                                onSelectTab = { onEvent(AboutUiEvent.SelectExecutionCenterTab(it)) }
-                            )
-
-                            Spacer(modifier = Modifier.height(16.dp))
-
-                            when (state.selectedExecutionTab) {
-                                ExecutionCenterTab.COMMON -> CommonCommandsTab(state, onEvent)
-                                ExecutionCenterTab.GENERIC -> GenericCommandsTab(state, onEvent)
-                            }
+                            CommandList(state, onEvent)
 
                             Spacer(modifier = Modifier.height(16.dp))
                             RescanDeviceAction(
@@ -217,43 +206,45 @@ private fun ExecutionCenterHeader(
     }
 }
 
+/** Every supported command, the everyday ones first and the experimental ones below. */
 @Composable
-private fun ExecutionTabBar(
-    tabs: List<ExecutionCenterTab>,
-    selectedTab: ExecutionCenterTab,
-    onSelectTab: (ExecutionCenterTab) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF0F0F16))
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        tabs.forEach { tab ->
-            val isSelected = tab == selectedTab || (!tabs.contains(selectedTab) && tab == ExecutionCenterTab.COMMON)
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(
-                        if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.30f)
-                        else Color.Transparent
-                    )
-                    .clickable { onSelectTab(tab) }
-                    .padding(vertical = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(tab.labelRes),
-                    fontSize = 12.sp,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    color = if (isSelected) Color.White else Color.White.copy(alpha = 0.5f)
-                )
-            }
-        }
+private fun CommandList(state: AboutUiState, onEvent: (AboutUiEvent) -> Unit) {
+    if (state.capableCommandIds.isEmpty()) {
+        Text(text = stringResource(R.string.about_exec_none), color = Color.Gray, fontSize = 13.sp)
+        return
     }
+    var confirmThermal by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        CommonCommandsTab(state, onEvent = { event ->
+            // Removing thermal protection is the one switch that asks first.
+            if (event is AboutUiEvent.SetDisableThermalThrottling && event.enabled) {
+                confirmThermal = true
+            } else {
+                onEvent(event)
+            }
+        })
+        GenericCommandsTab(state, onEvent)
+    }
+    if (confirmThermal) {
+        ThermalBypassDialog(
+            onConfirm = {
+                onEvent(AboutUiEvent.SetDisableThermalThrottling(true))
+                confirmThermal = false
+            },
+            onDismiss = { confirmThermal = false }
+        )
+    }
+}
+
+@Composable
+private fun ThermalBypassDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.about_exec_thermal_title)) },
+        text = { Text(stringResource(R.string.about_exec_thermal_warning)) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.about_exec_turn_on)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
+    )
 }
 
 @Composable
@@ -265,6 +256,7 @@ private fun CommonCommandsTab(
         if (ExecutionCenterCapabilities.THERMAL_OVERRIDE in state.capableCommandIds) {
             CommandToggleCard(
                 title = stringResource(R.string.about_exec_thermal_title),
+                description = stringResource(R.string.about_exec_thermal_plain),
                 commandSummary = stringResource(R.string.about_exec_thermal_summary),
                 statusText = stringResource(
                     if (state.disableThermalThrottling) R.string.about_exec_thermal_on else R.string.about_exec_thermal_off
@@ -280,6 +272,7 @@ private fun CommonCommandsTab(
         if (ExecutionCenterCapabilities.RAM_TRIM in state.capableCommandIds) {
             CommandToggleCard(
                 title = stringResource(R.string.about_exec_ram_title),
+                description = stringResource(R.string.about_exec_ram_plain),
                 commandSummary = stringResource(R.string.about_exec_ram_summary),
                 statusText = stringResource(
                     if (state.ramCachePreTrimEnabled) R.string.about_exec_ram_on else R.string.about_exec_ram_off
@@ -291,13 +284,17 @@ private fun CommonCommandsTab(
             )
         }
 
-        ExperimentalSectionDivider(
-            description = stringResource(R.string.about_exec_footer_note)
-        )
+        val hasAdvanced = state.capableCommandIds.any {
+            it != ExecutionCenterCapabilities.THERMAL_OVERRIDE && it != ExecutionCenterCapabilities.RAM_TRIM
+        }
+        if (hasAdvanced) {
+            ExperimentalSectionDivider(description = stringResource(R.string.about_exec_footer_note))
+        }
 
         if (ExecutionCenterCapabilities.PHANTOM_PROC_KILLER in state.capableCommandIds) {
             CommandToggleCard(
                 title = stringResource(R.string.about_exec_ppk_title),
+                description = stringResource(R.string.about_exec_ppk_plain),
                 commandSummary = stringResource(R.string.about_exec_ppk_summary),
                 statusText = stringResource(
                     if (state.disablePhantomProcKiller) R.string.about_exec_ppk_on else R.string.about_exec_ppk_off
@@ -312,6 +309,7 @@ private fun CommonCommandsTab(
         if (ExecutionCenterCapabilities.CPU_PRIORITY_LOCK in state.capableCommandIds) {
             CommandToggleCard(
                 title = stringResource(R.string.about_exec_cpu_title),
+                description = stringResource(R.string.about_exec_cpu_plain),
                 commandSummary = stringResource(R.string.about_exec_cpu_summary),
                 statusText = stringResource(
                     if (state.cpuPriorityLock) R.string.about_exec_cpu_on else R.string.about_exec_cpu_off
@@ -334,6 +332,7 @@ private fun GenericCommandsTab(
         if (ExecutionCenterCapabilities.FIXED_PERFORMANCE_MODE in state.capableCommandIds) {
             CommandToggleCard(
                 title = stringResource(R.string.about_exec_fixed_title),
+                description = stringResource(R.string.about_exec_fixed_plain),
                 commandSummary = stringResource(R.string.about_exec_fixed_summary),
                 statusText = stringResource(
                     if (state.fixedPerformanceMode) R.string.about_exec_fixed_on else R.string.about_exec_fixed_off
@@ -348,6 +347,7 @@ private fun GenericCommandsTab(
         if (ExecutionCenterCapabilities.NETWORK_FIREWALL in state.capableCommandIds) {
             CommandToggleCard(
                 title = stringResource(R.string.about_exec_net_title),
+                description = stringResource(R.string.about_exec_net_plain),
                 commandSummary = stringResource(R.string.about_exec_net_summary),
                 statusText = stringResource(
                     if (state.networkFirewall) R.string.about_exec_net_on else R.string.about_exec_net_off
@@ -362,6 +362,7 @@ private fun GenericCommandsTab(
         if (ExecutionCenterCapabilities.REFRESH_RATE_LOCK in state.capableCommandIds) {
             CommandToggleCard(
                 title = stringResource(R.string.about_exec_refresh_title),
+                description = stringResource(R.string.about_exec_refresh_plain),
                 commandSummary = stringResource(R.string.about_exec_refresh_summary),
                 statusText = stringResource(
                     if (state.refreshRateLock) R.string.about_exec_refresh_on else R.string.about_exec_refresh_off
@@ -376,6 +377,7 @@ private fun GenericCommandsTab(
         if (ExecutionCenterCapabilities.TOUCH_BOOST in state.capableCommandIds) {
             CommandToggleCard(
                 title = stringResource(R.string.about_exec_touch_title),
+                description = stringResource(R.string.about_exec_touch_plain),
                 commandSummary = stringResource(R.string.about_exec_touch_summary),
                 statusText = stringResource(
                     if (state.touchBoost) R.string.about_exec_touch_on else R.string.about_exec_touch_off

@@ -49,7 +49,6 @@ class AboutViewModel @Inject constructor(
     private val _versionName = MutableStateFlow(BuildConfig.VERSION_NAME)
     private val _versionCode = MutableStateFlow(BuildConfig.VERSION_CODE.toLong())
 
-    private val _selectedExecutionTab = MutableStateFlow(ExecutionCenterTab.COMMON)
     private val _isCheckingUpdate = MutableStateFlow(false)
     private val _statusMessage = MutableStateFlow<UiText?>(null)
     private val _updateInfoState = MutableStateFlow<AppUpdateInfo?>(null)
@@ -75,13 +74,12 @@ class AboutViewModel @Inject constructor(
     }
 
     private val executionCenterCommonStream = combine(
-        _selectedExecutionTab,
         settingsRepository.disableThermalThrottling,
         settingsRepository.ramCachePreTrimEnabled,
         settingsRepository.disablePhantomProcKiller,
         settingsRepository.cpuPriorityLock
-    ) { tab, thermal, ram, phantom, cpu ->
-        CommonSnapshot(tab, thermal, ram, phantom, cpu)
+    ) { thermal, ram, phantom, cpu ->
+        CommonSnapshot(thermal, ram, phantom, cpu)
     }
 
     private val executionCenterGenericStream = combine(
@@ -98,7 +96,6 @@ class AboutViewModel @Inject constructor(
         executionCenterGenericStream
     ) { common, generic ->
         ExecutionCenterSnapshot(
-            selectedTab = common.tab,
             disableThermal = common.thermal,
             ramCachePreTrim = common.ram,
             disablePhantom = common.phantom,
@@ -155,7 +152,6 @@ class AboutViewModel @Inject constructor(
             updateInfoState = actions.updateInfo,
             signatureErrorMessage = actions.signatureError,
             downloadState = downloadState,
-            selectedExecutionTab = exec.selectedTab,
             disableThermalThrottling = exec.disableThermal,
             ramCachePreTrimEnabled = exec.ramCachePreTrim,
             disablePhantomProcKiller = exec.disablePhantom,
@@ -249,7 +245,6 @@ class AboutViewModel @Inject constructor(
                 settingsRepository.setOverlayLongPressSwitch(event.enabled)
             is AboutUiEvent.SetRecentSessions -> settingsRepository.setRecentSessionsEnabled(event.enabled)
             is AboutUiEvent.SetRecentSessionMetric -> settingsRepository.setRecentSessionMetric(event.metricId, event.enabled)
-            is AboutUiEvent.SelectExecutionCenterTab -> _selectedExecutionTab.value = event.tab
             is AboutUiEvent.SetDisableThermalThrottling -> settingsRepository.setDisableThermalThrottling(event.enabled)
             is AboutUiEvent.SetRamCachePreTrim -> settingsRepository.setRamCachePreTrimEnabled(event.enabled)
             is AboutUiEvent.SetDisablePhantomProcKiller -> settingsRepository.setDisablePhantomProcKiller(event.enabled)

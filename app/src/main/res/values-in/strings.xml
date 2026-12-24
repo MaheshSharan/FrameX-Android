@@ -419,8 +419,6 @@
     <string name="about_exec_collapsed_desc">Kelola perintah optimasi individual</string>
     <string name="about_exec_collapse">Ciutkan</string>
     <string name="about_exec_expand">Perluas</string>
-    <string name="about_exec_tab_common">Umum</string>
-    <string name="about_exec_tab_generic">Generik</string>
     <string name="about_exec_thermal_title">Lewati Pembatasan Termal</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">Melewati pengaman termal mencegah penurunan clock CPU/GPU saat panas meningkat, yang dapat menaikkan suhu perangkat dan keausan perangkat keras jangka panjang.</string>
@@ -454,7 +452,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• Meminimalkan latensi sentuh dan mengoptimalkan pengiriman digitizer</string>
     <string name="about_exec_touch_on">Sentuhan Latensi Rendah</string>
     <string name="about_exec_touch_off">Penyaringan Sentuh Default</string>
-    <string name="about_exec_footer_note">Pengabaian sistem tingkat rendah dan cgroup. Aman untuk pengoperasian standar.</string>
+    <string name="about_exec_footer_note">Hasil berbeda tiap ponsel.</string>
     <string name="about_exec_rescan">Pindai Ulang Perangkat</string>
 
     <!-- Overlay Metric Modules -->
@@ -815,4 +813,15 @@
     <string name="sensor_no_process">Tak ada data proses</string>
     <string name="sensor_details_title">Detail sensor</string>
     <string name="a11y_open_item">Buka %1$s</string>
+    <string name="about_exec_thermal_plain">Menjaga kecepatan saat panas</string>
+    <string name="about_exec_ram_plain">Melegakan memori sebelum main</string>
+    <string name="about_exec_ppk_plain">Proses latar game tetap hidup</string>
+    <string name="about_exec_cpu_plain">Game tetap prioritas utama</string>
+    <string name="about_exec_fixed_plain">Menjaga kecepatan prosesor stabil</string>
+    <string name="about_exec_net_plain">Game tetap online saat diam</string>
+    <string name="about_exec_refresh_plain">Menahan refresh rate tertinggi</string>
+    <string name="about_exec_touch_plain">Sentuhan lebih responsif</string>
+    <string name="about_exec_show_command">Lihat perintah</string>
+    <string name="about_exec_none">Tak ada opsi di ponsel ini</string>
+    <string name="about_exec_turn_on">Aktifkan</string>
 </resources>

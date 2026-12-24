@@ -419,8 +419,6 @@
     <string name="about_exec_collapsed_desc">Управление отдельными командами оптимизации</string>
     <string name="about_exec_collapse">Свернуть</string>
     <string name="about_exec_expand">Развернуть</string>
-    <string name="about_exec_tab_common">Основные</string>
-    <string name="about_exec_tab_generic">Общие</string>
     <string name="about_exec_thermal_title">Обход теплового троттлинга</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">Отключение тепловой защиты предотвращает снижение частот CPU/GPU при нагреве, что может повысить температуру устройства и ускорить износ оборудования.</string>
@@ -454,7 +452,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• Минимизирует задержку касаний и оптимизирует обработку дигитайзера</string>
     <string name="about_exec_touch_on">Низкая задержка касаний</string>
     <string name="about_exec_touch_off">Стандартная фильтрация</string>
-    <string name="about_exec_footer_note">Низкоуровневые переопределения системы и cgroup. Безопасно для обычной работы.</string>
+    <string name="about_exec_footer_note">Эффект зависит от телефона.</string>
     <string name="about_exec_rescan">Пересканировать устройство</string>
 
     <!-- Overlay Metric Modules -->
@@ -824,4 +822,15 @@
     <string name="sensor_no_process">Нет данных о процессах</string>
     <string name="sensor_details_title">Сведения о датчиках</string>
     <string name="a11y_open_item">Открыть: %1$s</string>
+    <string name="about_exec_thermal_plain">Сохраняет скорость при нагреве</string>
+    <string name="about_exec_ram_plain">Освобождает память перед игрой</string>
+    <string name="about_exec_ppk_plain">Игры сохраняют фоновые процессы</string>
+    <string name="about_exec_cpu_plain">Игра получает высший приоритет</string>
+    <string name="about_exec_fixed_plain">Держит частоту процессора ровной</string>
+    <string name="about_exec_net_plain">Игра остаётся на связи</string>
+    <string name="about_exec_refresh_plain">Держит максимальную частоту</string>
+    <string name="about_exec_touch_plain">Более быстрый отклик</string>
+    <string name="about_exec_show_command">Показать команду</string>
+    <string name="about_exec_none">Нет доступных опций</string>
+    <string name="about_exec_turn_on">Включить</string>
 </resources>
