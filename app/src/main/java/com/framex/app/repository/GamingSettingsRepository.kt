@@ -269,7 +269,7 @@ class GamingSettingsRepository @Inject constructor(
         /** The keys a session needs on disk before it changes anything on the device. */
         private val RECOVERY_KEYS = arrayOf(
             KEY_ACTIVE, KEY_APPLIED_VIA, KEY_AFFECTED_PACKAGES, KEY_THERMAL_RECOVERY,
-            KEY_GAMING_BASELINES, KEY_DND_BASELINE
+            KEY_GAMING_BASELINES, KEY_DND_BASELINE, KEY_ACTIVE_GAME_PACKAGE, KEY_ACTIVE_GAME_UID
         )
     }
 }
