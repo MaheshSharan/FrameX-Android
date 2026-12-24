@@ -17,6 +17,7 @@ import com.framex.app.MainActivity
 import com.framex.app.R
 import com.framex.app.utils.FrameXLog
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -46,6 +47,19 @@ class GamingModeService : Service() {
         super.onCreate()
         createNotificationChannel()
         sessionRecorder.attach(serviceScope)
+        stopWhenNoSession()
+    }
+
+    /**
+     * Recovery, or a restart by the system, can leave this service with no session behind its
+     * "active" notification.
+     */
+    private fun stopWhenNoSession() {
+        serviceScope.launch {
+            gamingModeEngine.awaitRecoverySettled()
+            gamingModeEngine.state.first { it == GamingModeState.Idle }
+            stopSelf()
+        }
     }
 
     override fun onDestroy() {
