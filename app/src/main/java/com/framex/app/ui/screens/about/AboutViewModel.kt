@@ -311,7 +311,7 @@ class AboutViewModel @Inject constructor(
                     _statusMessage.value = UiText.Res(R.string.about_up_to_date, listOf(_versionName.value))
                 }
             }.onFailure { err ->
-                _statusMessage.value = err.localizedMessage?.let { UiText.Raw(it) } ?: UiText.Res(R.string.about_check_failed)
+                _statusMessage.value = UiText.Res(R.string.about_check_failed)
             }
         }
     }

@@ -37,7 +37,8 @@ fun SessionLogsActionRow(
     onExport: () -> Unit,
     onCopyAll: () -> Unit,
     onClearClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hasLogs: Boolean = true
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -48,6 +49,7 @@ fun SessionLogsActionRow(
             label = stringResource(R.string.session_logs_export),
             tint = MaterialTheme.colorScheme.primary,
             onClick = onExport,
+            enabled = hasLogs,
             modifier = Modifier.weight(1f)
         )
         LogActionButton(
@@ -55,6 +57,7 @@ fun SessionLogsActionRow(
             label = stringResource(R.string.session_logs_copy),
             tint = MaterialTheme.colorScheme.primary,
             onClick = onCopyAll,
+            enabled = hasLogs,
             modifier = Modifier.weight(1f)
         )
         LogActionButton(
@@ -73,10 +76,12 @@ private fun LogActionButton(
     label: String,
     tint: Color,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     OutlinedButton(
         onClick = onClick,
+        enabled = enabled,
         shape = FrameXShapes.Medium,
         border = BorderStroke(1.dp, tint.copy(alpha = 0.4f)),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = tint),

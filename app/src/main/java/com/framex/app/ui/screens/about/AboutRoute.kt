@@ -1,5 +1,10 @@
 package com.framex.app.ui.screens.about
 
+import com.framex.app.utils.FrameXLog
+import android.content.Context
+import android.content.ClipboardManager
+import android.content.ClipData
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -94,14 +99,20 @@ fun AboutRoute(
         state = state,
         onEvent = viewModel::onEvent,
         onNavigateBack = onNavigateBack,
-        onOpenUrl = { url ->
-            runCatching {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                context.startActivity(intent)
-            }
-        },
+        onOpenUrl = { url -> openLink(context, url) },
         modifier = modifier
     )
+}
+
+/** Without a mail app or browser the address is copied, so the tap is never silent. */
+private fun openLink(context: Context, url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+        context.startActivity(intent)
+    } catch (e: ActivityNotFoundException) {
+        FrameXLog.w("No app can open $url", e)
+        val clipboard = context.getSystemService(ClipboardManager::class.java)
+        clipboard?.setPrimaryClip(ClipData.newPlainText("FrameX", url.removePrefix("mailto:")))
+        Toast.makeText(context, R.string.link_copied, Toast.LENGTH_LONG).show()
+    }
 }

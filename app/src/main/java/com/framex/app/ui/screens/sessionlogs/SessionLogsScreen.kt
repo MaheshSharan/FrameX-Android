@@ -87,7 +87,8 @@ private fun SessionLogsListContent(
             SessionLogsActionRow(
                 onExport = { onEvent(SessionLogsUiEvent.ShareAllLogs) },
                 onCopyAll = { onEvent(SessionLogsUiEvent.CopyAllLogs) },
-                onClearClick = onOpenClearDialog
+                onClearClick = onOpenClearDialog,
+                hasLogs = uiState.totalCount > 0
             )
         }
 
