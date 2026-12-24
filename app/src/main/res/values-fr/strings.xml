@@ -765,4 +765,15 @@
     <string name="overlay_long_press_desc">Changer le mode</string>
     <string name="update_saved_to_downloads">Mise à jour enregistrée dans Téléchargements</string>
     <string name="update_save_failed">Impossible d\'enregistrer. Téléchargez-la depuis GitHub.</string>
+    <string name="perm_setup_all_title">Tout configurer</string>
+    <string name="perm_setup_dialog_title">Autoriser l’accès</string>
+    <string name="perm_setup_dialog_note">Seuls les éléments cochés sont activés. Révocables dans les réglages Android.</string>
+    <string name="perm_setup_confirm">Autoriser la sélection (%1$d)</string>
+    <string name="perm_setup_select_all">Tout sélectionner</string>
+    <string name="perm_setup_done">Terminé</string>
+    <string name="perm_setup_granted">Accordé</string>
+    <string name="perm_setup_open">Ouvrir</string>
+    <string name="perm_setup_restricted">Grisé ? Infos de l’appli, menu, Autoriser les paramètres restreints.</string>
+    <string name="perm_setup_vendor">Xiaomi : activez le débogage USB (paramètres de sécurité). OPPO, OnePlus : désactivez la surveillance des autorisations.</string>
+    <string name="action_cancel">Annuler</string>
 </resources>

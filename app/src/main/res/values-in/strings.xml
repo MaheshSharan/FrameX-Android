@@ -759,4 +759,15 @@
     <string name="overlay_long_press_desc">Ubah mode overlay</string>
     <string name="update_saved_to_downloads">Pembaruan disimpan di folder Download</string>
     <string name="update_save_failed">Gagal menyimpan pembaruan. Unduh dari GitHub.</string>
+    <string name="perm_setup_all_title">Atur semuanya</string>
+    <string name="perm_setup_dialog_title">Izinkan akses</string>
+    <string name="perm_setup_dialog_note">Hanya yang dicentang diaktifkan. Bisa dicabut di setelan Android.</string>
+    <string name="perm_setup_confirm">Izinkan pilihan (%1$d)</string>
+    <string name="perm_setup_select_all">Pilih semua</string>
+    <string name="perm_setup_done">Selesai</string>
+    <string name="perm_setup_granted">Diberikan</string>
+    <string name="perm_setup_open">Buka</string>
+    <string name="perm_setup_restricted">Berwarna abu-abu? Info aplikasi, menu, Izinkan setelan terbatas.</string>
+    <string name="perm_setup_vendor">Xiaomi: aktifkan debugging USB (setelan keamanan). OPPO, OnePlus: matikan pemantauan izin.</string>
+    <string name="action_cancel">Batal</string>
 </resources>

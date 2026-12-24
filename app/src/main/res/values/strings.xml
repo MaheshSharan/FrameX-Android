@@ -761,4 +761,15 @@
     <string name="overlay_long_press_desc">Change overlay mode</string>
     <string name="update_saved_to_downloads">Update saved to your Downloads folder</string>
     <string name="update_save_failed">Could not save the update. Download it from GitHub.</string>
+    <string name="perm_setup_all_title">Set up everything</string>
+    <string name="perm_setup_dialog_title">Allow access</string>
+    <string name="perm_setup_dialog_note">Only ticked items are turned on. You can revoke them in Android settings.</string>
+    <string name="perm_setup_confirm">Allow selected (%1$d)</string>
+    <string name="perm_setup_select_all">Select all</string>
+    <string name="perm_setup_done">Done</string>
+    <string name="perm_setup_granted">Granted</string>
+    <string name="perm_setup_open">Open</string>
+    <string name="perm_setup_restricted">Greyed out? Open App info, menu, Allow restricted settings.</string>
+    <string name="perm_setup_vendor">Xiaomi: enable USB debugging (Security settings). OPPO, OnePlus: disable permission monitoring.</string>
+    <string name="action_cancel">Cancel</string>
 </resources>

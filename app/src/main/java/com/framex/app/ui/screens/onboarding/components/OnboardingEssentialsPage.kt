@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -25,6 +27,7 @@ import com.framex.app.privilege.PrivilegeMode
 import com.framex.app.ui.screens.onboarding.OnboardingUiState
 import com.framex.app.ui.screens.permissions.components.PermissionRow
 import com.framex.app.ui.screens.permissions.components.PrivilegeModeSelector
+import com.framex.app.ui.screens.permissions.components.ShizukuStatusCard
 
 /** Last onboarding page: privilege mode plus the permissions needed to show the overlay. */
 @Composable
@@ -32,7 +35,10 @@ fun OnboardingEssentialsPage(
     uiState: OnboardingUiState,
     onSelectMode: (PrivilegeMode) -> Unit,
     onGrantPermission: (AppPermission) -> Unit,
-    modifier: Modifier = Modifier
+    onLaunchShizuku: () -> Unit,
+    onRequestAccess: () -> Unit,
+    modifier: Modifier = Modifier,
+    setupContent: @Composable () -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -64,10 +70,31 @@ fun OnboardingEssentialsPage(
             onModeSelected = onSelectMode
         )
         Spacer(modifier = Modifier.height(16.dp))
+        ConnectStep(uiState, onLaunchShizuku, onRequestAccess)
+        setupContent()
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             uiState.essentials.forEach { item ->
                 PermissionRow(item = item, onGrantClick = { onGrantPermission(item.permission) })
             }
         }
     }
+}
+
+/** Shows how to connect the chosen backend until it is connected. */
+@Composable
+private fun ConnectStep(uiState: OnboardingUiState, onLaunchShizuku: () -> Unit, onRequestAccess: () -> Unit) {
+    if (uiState.isPrivilegeReady) return
+    if (uiState.selectedMode == PrivilegeMode.SHIZUKU) {
+        ShizukuStatusCard(
+            isShizukuAvailable = uiState.isPrivilegeAvailable,
+            hasShizukuPermission = false,
+            onLaunchShizuku = onLaunchShizuku,
+            onRequestPermission = onRequestAccess
+        )
+    } else {
+        OutlinedButton(onClick = onRequestAccess, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.perm_mode_root_retry))
+        }
+    }
+    Spacer(modifier = Modifier.height(12.dp))
 }

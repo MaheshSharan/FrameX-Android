@@ -759,4 +759,15 @@
     <string name="overlay_long_press_desc">表示モードを変更</string>
     <string name="update_saved_to_downloads">更新をダウンロードフォルダに保存しました</string>
     <string name="update_save_failed">保存できませんでした。GitHubから入手してください。</string>
+    <string name="perm_setup_all_title">まとめて設定</string>
+    <string name="perm_setup_dialog_title">アクセスを許可</string>
+    <string name="perm_setup_dialog_note">チェックした項目のみ有効になります。Androidの設定で取り消せます。</string>
+    <string name="perm_setup_confirm">選択を許可 (%1$d)</string>
+    <string name="perm_setup_select_all">すべて選択</string>
+    <string name="perm_setup_done">完了</string>
+    <string name="perm_setup_granted">許可済み</string>
+    <string name="perm_setup_open">開く</string>
+    <string name="perm_setup_restricted">グレー表示の場合：アプリ情報、メニュー、制限付き設定を許可。</string>
+    <string name="perm_setup_vendor">Xiaomi：USBデバッグ（セキュリティ設定）を有効化。OPPO、OnePlus：権限の監視を無効化。</string>
+    <string name="action_cancel">キャンセル</string>
 </resources>

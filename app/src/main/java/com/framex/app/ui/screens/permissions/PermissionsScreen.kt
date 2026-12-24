@@ -42,7 +42,8 @@ fun PermissionsScreen(
     onEvent: (PermissionsUiEvent) -> Unit,
     onGrantPermission: (AppPermission) -> Unit,
     onLaunchShizuku: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    setupContent: @Composable () -> Unit = {}
 ) {
     Box(
         modifier = modifier
@@ -119,6 +120,8 @@ fun PermissionsScreen(
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
+
+                setupContent()
 
                 // Permissions List
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

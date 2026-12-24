@@ -759,4 +759,15 @@
     <string name="overlay_long_press_desc">更改悬浮窗模式</string>
     <string name="update_saved_to_downloads">更新已保存到下载文件夹</string>
     <string name="update_save_failed">无法保存更新，请从 GitHub 下载。</string>
+    <string name="perm_setup_all_title">一键设置</string>
+    <string name="perm_setup_dialog_title">授予权限</string>
+    <string name="perm_setup_dialog_note">仅开启勾选项，可在 Android 设置中撤销。</string>
+    <string name="perm_setup_confirm">允许所选 (%1$d)</string>
+    <string name="perm_setup_select_all">全选</string>
+    <string name="perm_setup_done">完成</string>
+    <string name="perm_setup_granted">已授予</string>
+    <string name="perm_setup_open">打开</string>
+    <string name="perm_setup_restricted">显示灰色？应用信息、菜单、允许受限设置。</string>
+    <string name="perm_setup_vendor">小米：开启 USB 调试（安全设置）。OPPO、一加：关闭权限监控。</string>
+    <string name="action_cancel">取消</string>
 </resources>

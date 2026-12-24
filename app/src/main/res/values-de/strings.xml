@@ -762,4 +762,15 @@
     <string name="overlay_long_press_desc">Overlay-Modus ändern</string>
     <string name="update_saved_to_downloads">Update im Download-Ordner gespeichert</string>
     <string name="update_save_failed">Update konnte nicht gespeichert werden. Lade es von GitHub.</string>
+    <string name="perm_setup_all_title">Alles einrichten</string>
+    <string name="perm_setup_dialog_title">Zugriff erlauben</string>
+    <string name="perm_setup_dialog_note">Nur markierte Einträge werden aktiviert. Widerruf in den Android-Einstellungen.</string>
+    <string name="perm_setup_confirm">Ausgewählte erlauben (%1$d)</string>
+    <string name="perm_setup_select_all">Alle auswählen</string>
+    <string name="perm_setup_done">Fertig</string>
+    <string name="perm_setup_granted">Erteilt</string>
+    <string name="perm_setup_open">Öffnen</string>
+    <string name="perm_setup_restricted">Ausgegraut? App-Info, Menü, Eingeschränkte Einstellungen zulassen.</string>
+    <string name="perm_setup_vendor">Xiaomi: USB-Debugging (Sicherheitseinstellungen) aktivieren. OPPO, OnePlus: Berechtigungsüberwachung deaktivieren.</string>
+    <string name="action_cancel">Abbrechen</string>
 </resources>

@@ -1,6 +1,9 @@
 package com.framex.app.ui.screens.permissions
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import com.framex.app.ui.screens.permissions.setup.PermissionSetupHost
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -32,6 +35,7 @@ fun PermissionsRoute(
         onEvent = viewModel::onEvent,
         onGrantPermission = grantPermission,
         onLaunchShizuku = { ShizukuIntents.launch(context) },
-        modifier = modifier
+        modifier = modifier,
+        setupContent = { PermissionSetupHost(Modifier.padding(bottom = 14.dp)) }
     )
 }

@@ -762,4 +762,15 @@
     <string name="overlay_long_press_desc">ओवरले मोड बदलें</string>
     <string name="update_saved_to_downloads">अपडेट आपके डाउनलोड फ़ोल्डर में सहेजा गया</string>
     <string name="update_save_failed">अपडेट सहेजा नहीं जा सका। GitHub से डाउनलोड करें।</string>
+    <string name="perm_setup_all_title">सब कुछ सेट करें</string>
+    <string name="perm_setup_dialog_title">एक्सेस दें</string>
+    <string name="perm_setup_dialog_note">केवल चुने गए विकल्प चालू होंगे। Android सेटिंग्स में रद्द कर सकते हैं।</string>
+    <string name="perm_setup_confirm">चुने हुए दें (%1$d)</string>
+    <string name="perm_setup_select_all">सभी चुनें</string>
+    <string name="perm_setup_done">हो गया</string>
+    <string name="perm_setup_granted">मिल गया</string>
+    <string name="perm_setup_open">खोलें</string>
+    <string name="perm_setup_restricted">धूसर दिख रहा है? ऐप जानकारी, मेनू, प्रतिबंधित सेटिंग्स की अनुमति दें।</string>
+    <string name="perm_setup_vendor">Xiaomi: USB डिबगिंग (सुरक्षा सेटिंग्स) चालू करें। OPPO, OnePlus: अनुमति निगरानी बंद करें।</string>
+    <string name="action_cancel">रद्द करें</string>
 </resources>

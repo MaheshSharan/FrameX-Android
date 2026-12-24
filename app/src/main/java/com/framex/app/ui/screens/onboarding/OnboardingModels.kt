@@ -36,6 +36,7 @@ val DefaultOnboardingPages = listOf(
 data class OnboardingUiState(
     val selectedMode: PrivilegeMode = PrivilegeMode.SHIZUKU,
     val isPrivilegeReady: Boolean = false,
+    val isPrivilegeAvailable: Boolean = false,
     val essentials: List<PermissionItem> = emptyList()
 )
 
@@ -43,4 +44,5 @@ sealed interface OnboardingUiEvent {
     data object CompleteOnboarding : OnboardingUiEvent
     data class SelectMode(val mode: PrivilegeMode) : OnboardingUiEvent
     data object RefreshPermissions : OnboardingUiEvent
+    data object RequestPrivilegeAccess : OnboardingUiEvent
 }

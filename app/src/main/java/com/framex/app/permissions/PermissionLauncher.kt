@@ -38,11 +38,15 @@ fun Context.startSettingsActivity(intent: Intent) {
 /** Opens the Shizuku manager app, which is where the user starts the service and grants access. */
 object ShizukuIntents {
     const val PACKAGE = "moe.shizuku.privileged.api"
+    private const val DOWNLOAD_URL = "https://shizuku.rikka.app/download/"
 
     fun launch(context: Context) {
         val intent = context.packageManager.getLaunchIntentForPackage(PACKAGE)
         if (intent == null) {
             Toast.makeText(context, R.string.perm_shizuku_not_found, Toast.LENGTH_SHORT).show()
+            context.startSettingsActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse(DOWNLOAD_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
         } else {
             context.startSettingsActivity(intent)
         }

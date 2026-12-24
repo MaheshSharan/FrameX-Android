@@ -774,4 +774,15 @@
     <string name="overlay_long_press_desc">تغيير وضع الطبقة</string>
     <string name="update_saved_to_downloads">تم حفظ التحديث في مجلد التنزيلات</string>
     <string name="update_save_failed">تعذر حفظ التحديث. نزّله من GitHub.</string>
+    <string name="perm_setup_all_title">إعداد كل شيء</string>
+    <string name="perm_setup_dialog_title">منح الأذونات</string>
+    <string name="perm_setup_dialog_note">يتم تفعيل العناصر المحددة فقط. يمكنك إلغاؤها من إعدادات Android.</string>
+    <string name="perm_setup_confirm">السماح بالمحدد (%1$d)</string>
+    <string name="perm_setup_select_all">تحديد الكل</string>
+    <string name="perm_setup_done">تم</string>
+    <string name="perm_setup_granted">ممنوح</string>
+    <string name="perm_setup_open">فتح</string>
+    <string name="perm_setup_restricted">الخيار معطل؟ افتح معلومات التطبيق ثم القائمة ثم السماح بالإعدادات المقيّدة.</string>
+    <string name="perm_setup_vendor">Xiaomi: فعّل تصحيح USB (إعدادات الأمان). OPPO وOnePlus: عطّل مراقبة الأذونات.</string>
+    <string name="action_cancel">إلغاء</string>
 </resources>

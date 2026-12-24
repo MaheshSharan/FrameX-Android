@@ -765,4 +765,15 @@
     <string name="overlay_long_press_desc">Cambiar el modo</string>
     <string name="update_saved_to_downloads">Actualización guardada en Descargas</string>
     <string name="update_save_failed">No se pudo guardar. Descárgala desde GitHub.</string>
+    <string name="perm_setup_all_title">Configurar todo</string>
+    <string name="perm_setup_dialog_title">Permitir acceso</string>
+    <string name="perm_setup_dialog_note">Solo se activa lo marcado. Puedes revocarlo en los ajustes de Android.</string>
+    <string name="perm_setup_confirm">Permitir selección (%1$d)</string>
+    <string name="perm_setup_select_all">Seleccionar todo</string>
+    <string name="perm_setup_done">Listo</string>
+    <string name="perm_setup_granted">Concedido</string>
+    <string name="perm_setup_open">Abrir</string>
+    <string name="perm_setup_restricted">¿En gris? Info de la app, menú, Permitir ajustes restringidos.</string>
+    <string name="perm_setup_vendor">Xiaomi: activa depuración USB (ajustes de seguridad). OPPO, OnePlus: desactiva el control de permisos.</string>
+    <string name="action_cancel">Cancelar</string>
 </resources>

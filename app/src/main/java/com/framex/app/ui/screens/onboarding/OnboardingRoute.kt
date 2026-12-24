@@ -1,6 +1,11 @@
 package com.framex.app.ui.screens.onboarding
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.framex.app.permissions.ShizukuIntents
+import com.framex.app.ui.screens.permissions.setup.PermissionSetupHost
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -19,6 +24,7 @@ fun OnboardingRoute(
         viewModel.onEvent(OnboardingUiEvent.RefreshPermissions)
     }
     ToastEffect(viewModel.toasts)
+    val context = LocalContext.current
 
     OnboardingScreen(
         uiState = uiState,
@@ -28,6 +34,8 @@ fun OnboardingRoute(
             viewModel.onEvent(OnboardingUiEvent.CompleteOnboarding)
             onFinishOnboarding()
         },
-        modifier = modifier
+        modifier = modifier,
+        onLaunchShizuku = { ShizukuIntents.launch(context) },
+        setupContent = { PermissionSetupHost(Modifier.padding(bottom = 10.dp)) }
     )
 }
