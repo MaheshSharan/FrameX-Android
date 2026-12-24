@@ -74,7 +74,7 @@ fun OverlayPreviewCard(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(160.dp)
+                .height(if (selectedMode == "Expanded") 220.dp else 160.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(Color(0xFF090B10))
                 .background(

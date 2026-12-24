@@ -1,5 +1,8 @@
 package com.framex.app.ui.screens.overlay
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
 import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -63,134 +66,21 @@ fun OverlayCustomizationScreen(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            // Mode Selector
-            ModeSelector(
-                selectedMode = uiState.selectedMode,
-                accentColor = accentColor,
-                onModeSelected = { onEvent(OverlayCustomizationUiEvent.SelectMode(it)) },
-                modifier = Modifier.padding(horizontal = 24.dp)
-            )
-
-            Spacer(modifier = Modifier.height(18.dp))
-
-            // Live Preview Card
-            OverlayPreviewCard(
-                modules = uiState.modules,
-                selectedMode = uiState.selectedMode,
-                opacity = uiState.opacity,
-                accentColor = accentColor,
-                colorIndex = uiState.colorIndex,
-                fontFamily = fontFamily,
-                textScale = uiState.overlayScale,
-                textSize = uiState.textSize,
-                bgColorIndex = uiState.bgColorIndex,
-                borderColorIndex = uiState.borderColorIndex,
-                textColorIndex = uiState.textColorIndex,
-                modifier = Modifier.padding(horizontal = 24.dp)
-            )
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Active Modules Title & Outlined Reset Row
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.GridView,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.overlay_active_modules),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White,
-                            letterSpacing = tracking(0.5.sp)
-                        )
-                    }
-
-                    // Outlined Reset Button (48dp minimum touch target via minimumInteractiveComponentSize before clip)
-                    Box(
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(MaterialTheme.colorScheme.surface)
-                            .border(1.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
-                            .clickable(
-                                role = Role.Button,
-                                onClick = { onEvent(OverlayCustomizationUiEvent.ResetToDefaultOrder) }
-                            )
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Default.RestartAlt,
-                                contentDescription = stringResource(R.string.overlay_reset_order_cd),
-                                tint = Color.LightGray,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = stringResource(R.string.overlay_reset_btn),
-                                color = Color.White,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 11.sp
-                            )
+            // Side by side when wide, so a landscape phone still has room for the module list.
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                if (maxWidth > maxHeight) {
+                    Row(modifier = Modifier.fillMaxSize()) {
+                        Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                            ModeAndPreview(uiState, onEvent, accentColor, fontFamily)
                         }
+                        Column(modifier = Modifier.weight(1f)) { ModuleList(uiState, onEvent, accentColor) }
+                    }
+                } else {
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        ModeAndPreview(uiState, onEvent, accentColor, fontFamily)
+                        ModuleList(uiState, onEvent, accentColor)
                     }
                 }
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = stringResource(R.string.overlay_reorder_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF9E9E9E),
-                    fontSize = 11.sp
-                )
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Reorderable list of active modules
-            ReorderableList(
-                items = uiState.modules,
-                key = { it.id.storageKey },
-                itemHeight = MODULE_ROW_HEIGHT,
-                itemSpacing = MODULE_ROW_SPACING,
-                minReorderIndex = 1,
-                onMove = { from, to ->
-                    onEvent(OverlayCustomizationUiEvent.ReorderModules(from, to))
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
-                contentPadding = PaddingValues(bottom = 120.dp)
-            ) { module, dragHandleModifier, isDragging ->
-                ModuleRow(
-                    module = module,
-                    accentColor = accentColor,
-                    isDragging = isDragging,
-                    dragHandleModifier = dragHandleModifier,
-                    onEnabledChanged = { isChecked ->
-                        onEvent(OverlayCustomizationUiEvent.ToggleModuleEnabled(module.id, isChecked))
-                    },
-                    onToggleIcon = {
-                        onEvent(OverlayCustomizationUiEvent.ToggleModuleIcon(module.id))
-                    }
-                )
             }
         }
 
@@ -211,5 +101,150 @@ fun OverlayCustomizationScreen(
                 modifier = Modifier.widthIn(max = FrameXSpacing.MaxContentWidth)
             )
         }
+    }
+}
+
+@Composable
+private fun ModeAndPreview(
+    uiState: OverlayCustomizationUiState,
+    onEvent: (OverlayCustomizationUiEvent) -> Unit,
+    accentColor: Color,
+    fontFamily: FontFamily?
+) {
+    // Mode Selector
+    ModeSelector(
+        selectedMode = uiState.selectedMode,
+        accentColor = accentColor,
+        onModeSelected = { onEvent(OverlayCustomizationUiEvent.SelectMode(it)) },
+        modifier = Modifier.padding(horizontal = 24.dp)
+    )
+
+    Spacer(modifier = Modifier.height(18.dp))
+
+    // Live Preview Card
+    OverlayPreviewCard(
+        modules = uiState.modules,
+        selectedMode = uiState.selectedMode,
+        opacity = uiState.opacity,
+        accentColor = accentColor,
+        colorIndex = uiState.colorIndex,
+        fontFamily = fontFamily,
+        textScale = uiState.overlayScale,
+        textSize = uiState.textSize,
+        bgColorIndex = uiState.bgColorIndex,
+        borderColorIndex = uiState.borderColorIndex,
+        textColorIndex = uiState.textColorIndex,
+        modifier = Modifier.padding(horizontal = 24.dp)
+    )
+
+    Spacer(modifier = Modifier.height(20.dp))
+}
+
+@Composable
+private fun ModuleList(
+    uiState: OverlayCustomizationUiState,
+    onEvent: (OverlayCustomizationUiEvent) -> Unit,
+    accentColor: Color
+) {
+    // Active Modules Title & Outlined Reset Row
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Default.GridView,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.overlay_active_modules),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    letterSpacing = tracking(0.5.sp)
+                )
+            }
+
+            // Outlined Reset Button (48dp minimum touch target via minimumInteractiveComponentSize before clip)
+            Box(
+                modifier = Modifier
+                    .minimumInteractiveComponentSize()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .border(1.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
+                    .clickable(
+                        role = Role.Button,
+                        onClick = { onEvent(OverlayCustomizationUiEvent.ResetToDefaultOrder) }
+                    )
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.RestartAlt,
+                        contentDescription = stringResource(R.string.overlay_reset_order_cd),
+                        tint = Color.LightGray,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = stringResource(R.string.overlay_reset_btn),
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 11.sp
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        Text(
+            text = stringResource(R.string.overlay_reorder_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = Color(0xFF9E9E9E),
+            fontSize = 11.sp
+        )
+    }
+
+    Spacer(modifier = Modifier.height(12.dp))
+
+    // Reorderable list of active modules
+    ReorderableList(
+        items = uiState.modules,
+        key = { it.id.storageKey },
+        itemHeight = MODULE_ROW_HEIGHT,
+        itemSpacing = MODULE_ROW_SPACING,
+        minReorderIndex = 1,
+        onMove = { from, to ->
+            onEvent(OverlayCustomizationUiEvent.ReorderModules(from, to))
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp),
+        contentPadding = PaddingValues(bottom = 120.dp)
+    ) { module, dragHandleModifier, isDragging ->
+        ModuleRow(
+            module = module,
+            accentColor = accentColor,
+            isDragging = isDragging,
+            dragHandleModifier = dragHandleModifier,
+            onEnabledChanged = { isChecked ->
+                onEvent(OverlayCustomizationUiEvent.ToggleModuleEnabled(module.id, isChecked))
+            },
+            onToggleIcon = {
+                onEvent(OverlayCustomizationUiEvent.ToggleModuleIcon(module.id))
+            }
+        )
     }
 }
