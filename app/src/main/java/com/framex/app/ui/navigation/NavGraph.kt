@@ -1,5 +1,14 @@
 package com.framex.app.ui.navigation
 
+import com.framex.app.ui.theme.FrameXSpacing
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import com.framex.app.ui.screens.sessiondetail.SessionDetailViewModel
 import com.framex.app.ui.screens.sessiondetail.SessionDetailRoute
 import androidx.navigation.navArgument
@@ -68,9 +77,11 @@ fun FrameXNavGraph(
             )
         }
         composable(Screen.Onboarding.route) {
-            OnboardingRoute(
-                onFinishOnboarding = { navController.navigate(Screen.Dashboard.route) { popUpTo(0) } }
-            )
+            Framed {
+                OnboardingRoute(
+                    onFinishOnboarding = { navController.navigate(Screen.Dashboard.route) { popUpTo(0) } }
+                )
+            }
         }
         composable(Screen.Dashboard.route) {
             DashboardRoute(
@@ -111,25 +122,48 @@ fun FrameXNavGraph(
             )
         }
         composable(Screen.ThermalDiagnostics.route) {
-            ThermalDiagnosticsRoute(onNavigateBack = { navController.safePopBackStack() })
+            Framed {
+                ThermalDiagnosticsRoute(onNavigateBack = { navController.safePopBackStack() })
+            }
         }
         composable(Screen.SessionLogs.route) {
-            SessionLogsRoute(onNavigateBack = { navController.safePopBackStack() })
+            Framed {
+                SessionLogsRoute(onNavigateBack = { navController.safePopBackStack() })
+            }
         }
         composable(Screen.SessionHistory.route) {
-            SessionHistoryRoute(
-                onNavigateBack = { navController.safePopBackStack() },
-                onOpenSession = { navController.navigate(Screen.SessionDetail.route(it)) }
-            )
+            Framed {
+                SessionHistoryRoute(
+                    onNavigateBack = { navController.safePopBackStack() },
+                    onOpenSession = { navController.navigate(Screen.SessionDetail.route(it)) }
+                )
+            }
         }
         composable(
             route = Screen.SessionDetail.route,
             arguments = listOf(navArgument(SessionDetailViewModel.ARG_SESSION) { type = NavType.LongType })
         ) {
-            SessionDetailRoute(onNavigateBack = { navController.safePopBackStack() })
+            Framed {
+                SessionDetailRoute(onNavigateBack = { navController.safePopBackStack() })
+            }
         }
         composable(Screen.HardwareTuning.route) {
-            com.framex.app.ui.screens.hardware.HardwareTuningScreen(onNavigateBack = { navController.safePopBackStack() })
+            Framed {
+                com.framex.app.ui.screens.hardware.HardwareTuningScreen(onNavigateBack = { navController.safePopBackStack() })
+            }
+        }
+    }
+}
+
+/** Keeps a screen readable on wide displays and clear of the system bars. */
+@Composable
+private fun Framed(content: @Composable () -> Unit) {
+    Box(
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Box(modifier = Modifier.widthIn(max = FrameXSpacing.MaxContentWidth).fillMaxSize().safeDrawingPadding()) {
+            content()
         }
     }
 }

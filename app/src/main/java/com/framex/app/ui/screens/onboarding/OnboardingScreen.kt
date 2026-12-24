@@ -92,7 +92,9 @@ fun OnboardingScreen(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Box(
+                        // Capped so the text stays on screen in landscape.
                         modifier = Modifier
+                            .widthIn(max = 280.dp)
                             .fillMaxWidth(0.85f)
                             .aspectRatio(1f)
                             .padding(8.dp),
