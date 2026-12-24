@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal
 
+import com.framex.app.ui.components.UiText
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.remember
@@ -21,29 +22,32 @@ import com.framex.app.metrics.MetricReadStatus
 import com.framex.app.metrics.MetricsState
 import java.util.Locale
 
-fun getThermalDisplayValue(value: Float, present: Boolean, readStatus: MetricReadStatus): String = when (readStatus) {
-    MetricReadStatus.NoShizuku -> "Needs Shizuku"
-    MetricReadStatus.PermissionDenied -> "Restricted"
+fun getThermalDisplayValue(value: Float, present: Boolean, readStatus: MetricReadStatus): UiText = when (readStatus) {
+    MetricReadStatus.NoShizuku -> UiText.Res(R.string.sensor_needs_shizuku)
+    MetricReadStatus.PermissionDenied -> UiText.Res(R.string.sensor_restricted)
     MetricReadStatus.HardwareUnsupported,
-    MetricReadStatus.EmptyOutput -> "Unavailable"
-    MetricReadStatus.ParseFailed -> "Parse Failed"
-    MetricReadStatus.Loading -> "Waiting..."
-    else -> if (present && value > 0f) String.format(Locale.US, "%.1f°C", value) else "Unavailable"
+    MetricReadStatus.EmptyOutput -> UiText.Res(R.string.sensor_unavailable)
+    MetricReadStatus.ParseFailed -> UiText.Res(R.string.sensor_parse_failed)
+    MetricReadStatus.Loading -> UiText.Res(R.string.sensor_waiting)
+    else -> if (present && value > 0f) UiText.Raw(String.format(Locale.US, "%.1f°C", value))
+    else UiText.Res(R.string.sensor_unavailable)
 }
 
-fun getBatteryDisplayValue(tempC: Float): String =
-    if (tempC <= 0f) "Unavailable" else String.format(Locale.US, "%.1f°C", tempC)
+fun getBatteryDisplayValue(tempC: Float): UiText =
+    if (tempC <= 0f) UiText.Res(R.string.sensor_unavailable) else UiText.Raw(String.format(Locale.US, "%.1f°C", tempC))
 
-fun getTopProcessDisplayValue(name: String?, percent: Float, readStatus: MetricReadStatus): String = when (readStatus) {
-    MetricReadStatus.NoShizuku -> "Needs Shizuku"
-    MetricReadStatus.PermissionDenied -> "Restricted"
+fun getTopProcessDisplayValue(name: String?, percent: Float, readStatus: MetricReadStatus): UiText = when (readStatus) {
+    MetricReadStatus.NoShizuku -> UiText.Res(R.string.sensor_needs_shizuku)
+    MetricReadStatus.PermissionDenied -> UiText.Res(R.string.sensor_restricted)
     MetricReadStatus.HardwareUnsupported,
-    MetricReadStatus.EmptyOutput -> "Unavailable"
-    MetricReadStatus.ParseFailed -> "Parse Failed"
-    MetricReadStatus.Loading -> "Waiting..."
-    MetricReadStatus.NoData -> "No process data"
-    MetricReadStatus.Ok -> if (name != null) "$name (${String.format(Locale.US, "%.0f", percent)}%)" else "—"
-    else -> "—"
+    MetricReadStatus.EmptyOutput -> UiText.Res(R.string.sensor_unavailable)
+    MetricReadStatus.ParseFailed -> UiText.Res(R.string.sensor_parse_failed)
+    MetricReadStatus.Loading -> UiText.Res(R.string.sensor_waiting)
+    MetricReadStatus.NoData -> UiText.Res(R.string.sensor_no_process)
+    MetricReadStatus.Ok -> UiText.Raw(
+        if (name != null) "$name (${String.format(Locale.US, "%.0f", percent)}%)" else "—"
+    )
+    else -> UiText.Raw("—")
 }
 
 /**

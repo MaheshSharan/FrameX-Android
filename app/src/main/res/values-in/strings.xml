@@ -373,7 +373,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">BAHASA</string>
     <string name="language_picker_title">Bahasa Aplikasi</string>
-    <string name="language_system_default">Default sistem (Bahasa Indonesia)</string>
+    <string name="language_system_default">Bawaan sistem</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">Periksa pembaruan otomatis</string>
@@ -807,4 +807,12 @@
     <string name="thermal_history_section">TERMAL</string>
     <string name="thermal_history_title">Riwayat suhu</string>
     <string name="thermal_history_desc">Grafik saat bermain</string>
+    <string name="sensor_needs_shizuku">Perlu Shizuku</string>
+    <string name="sensor_restricted">Dibatasi</string>
+    <string name="sensor_unavailable">Tidak tersedia</string>
+    <string name="sensor_parse_failed">Tidak terbaca</string>
+    <string name="sensor_waiting">Menunggu…</string>
+    <string name="sensor_no_process">Tak ada data proses</string>
+    <string name="sensor_details_title">Detail sensor</string>
+    <string name="a11y_open_item">Buka %1$s</string>
 </resources>

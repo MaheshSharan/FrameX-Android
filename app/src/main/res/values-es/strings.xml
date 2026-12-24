@@ -373,7 +373,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">IDIOMA</string>
     <string name="language_picker_title">Idioma de la app</string>
-    <string name="language_system_default">Predeterminado del sistema (Español)</string>
+    <string name="language_system_default">Predeterminado del sistema</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">Buscar actualizaciones automáticamente</string>
@@ -813,4 +813,12 @@
     <string name="thermal_history_section">TEMPERATURA</string>
     <string name="thermal_history_title">Historial térmico</string>
     <string name="thermal_history_desc">Gráficas mientras juegas</string>
+    <string name="sensor_needs_shizuku">Requiere Shizuku</string>
+    <string name="sensor_restricted">Restringido</string>
+    <string name="sensor_unavailable">No disponible</string>
+    <string name="sensor_parse_failed">Ilegible</string>
+    <string name="sensor_waiting">Esperando…</string>
+    <string name="sensor_no_process">Sin datos de procesos</string>
+    <string name="sensor_details_title">Detalles de sensores</string>
+    <string name="a11y_open_item">Abrir %1$s</string>
 </resources>

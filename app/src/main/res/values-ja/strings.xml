@@ -373,7 +373,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">言語</string>
     <string name="language_picker_title">アプリ言語</string>
-    <string name="language_system_default">システムデフォルト (英語)</string>
+    <string name="language_system_default">システム標準</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">アップデートを自動確認</string>
@@ -807,4 +807,12 @@
     <string name="thermal_history_section">温度</string>
     <string name="thermal_history_title">温度の履歴</string>
     <string name="thermal_history_desc">プレイ中もグラフ記録</string>
+    <string name="sensor_needs_shizuku">Shizukuが必要</string>
+    <string name="sensor_restricted">制限あり</string>
+    <string name="sensor_unavailable">利用不可</string>
+    <string name="sensor_parse_failed">読み取り不可</string>
+    <string name="sensor_waiting">待機中…</string>
+    <string name="sensor_no_process">プロセス情報なし</string>
+    <string name="sensor_details_title">センサー詳細</string>
+    <string name="a11y_open_item">%1$sを開く</string>
 </resources>

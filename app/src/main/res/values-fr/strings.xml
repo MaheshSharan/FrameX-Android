@@ -373,7 +373,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">LANGUE</string>
     <string name="language_picker_title">Langue de l\'application</string>
-    <string name="language_system_default">Par défaut du système (Anglais)</string>
+    <string name="language_system_default">Langue du système</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">Vérifier les mises à jour automatiquement</string>
@@ -813,4 +813,12 @@
     <string name="thermal_history_section">TEMPÉRATURE</string>
     <string name="thermal_history_title">Historique thermique</string>
     <string name="thermal_history_desc">Graphiques en jeu</string>
+    <string name="sensor_needs_shizuku">Shizuku requis</string>
+    <string name="sensor_restricted">Restreint</string>
+    <string name="sensor_unavailable">Indisponible</string>
+    <string name="sensor_parse_failed">Illisible</string>
+    <string name="sensor_waiting">En attente…</string>
+    <string name="sensor_no_process">Aucun processus</string>
+    <string name="sensor_details_title">Détails des capteurs</string>
+    <string name="a11y_open_item">Ouvrir %1$s</string>
 </resources>

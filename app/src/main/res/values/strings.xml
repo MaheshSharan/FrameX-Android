@@ -372,7 +372,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">LANGUAGE</string>
     <string name="language_picker_title">App Language</string>
-    <string name="language_system_default">System default (English)</string>
+    <string name="language_system_default">System default</string>
     <string name="about_auto_update_title">Auto-check for updates</string>
     <string name="about_auto_update_desc">Check for new releases from GitHub automatically on app startup.</string>
     <string name="thermal_section_session_studio">SESSION STUDIO &amp; OVERVIEW</string>
@@ -809,4 +809,12 @@
     <string name="thermal_history_section">THERMAL</string>
     <string name="thermal_history_title">Thermal history</string>
     <string name="thermal_history_desc">Graphs while you play</string>
+    <string name="sensor_needs_shizuku">Needs Shizuku</string>
+    <string name="sensor_restricted">Restricted</string>
+    <string name="sensor_unavailable">Unavailable</string>
+    <string name="sensor_parse_failed">Unreadable</string>
+    <string name="sensor_waiting">Waiting…</string>
+    <string name="sensor_no_process">No process data</string>
+    <string name="sensor_details_title">Sensor details</string>
+    <string name="a11y_open_item">Open %1$s</string>
 </resources>

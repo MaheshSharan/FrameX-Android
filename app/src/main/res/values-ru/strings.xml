@@ -373,7 +373,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">ЯЗЫК</string>
     <string name="language_picker_title">Язык приложения</string>
-    <string name="language_system_default">По умолчанию (Русский)</string>
+    <string name="language_system_default">Как в системе</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">Автопроверка обновлений</string>
@@ -816,4 +816,12 @@
     <string name="thermal_history_section">НАГРЕВ</string>
     <string name="thermal_history_title">История температуры</string>
     <string name="thermal_history_desc">Графики во время игры</string>
+    <string name="sensor_needs_shizuku">Нужен Shizuku</string>
+    <string name="sensor_restricted">Ограничено</string>
+    <string name="sensor_unavailable">Недоступно</string>
+    <string name="sensor_parse_failed">Не читается</string>
+    <string name="sensor_waiting">Ожидание…</string>
+    <string name="sensor_no_process">Нет данных о процессах</string>
+    <string name="sensor_details_title">Сведения о датчиках</string>
+    <string name="a11y_open_item">Открыть: %1$s</string>
 </resources>

@@ -373,7 +373,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">اللغة</string>
     <string name="language_picker_title">لغة التطبيق</string>
-    <string name="language_system_default">افتراضي النظام (الإنجليزية)</string>
+    <string name="language_system_default">لغة النظام</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">التحقق التلقائي من التحديثات</string>
@@ -822,4 +822,12 @@
     <string name="thermal_history_section">الحرارة</string>
     <string name="thermal_history_title">سجل الحرارة</string>
     <string name="thermal_history_desc">رسوم أثناء اللعب</string>
+    <string name="sensor_needs_shizuku">يتطلب Shizuku</string>
+    <string name="sensor_restricted">مقيّد</string>
+    <string name="sensor_unavailable">غير متاح</string>
+    <string name="sensor_parse_failed">تعذرت القراءة</string>
+    <string name="sensor_waiting">في الانتظار…</string>
+    <string name="sensor_no_process">لا بيانات عمليات</string>
+    <string name="sensor_details_title">تفاصيل المستشعرات</string>
+    <string name="a11y_open_item">فتح %1$s</string>
 </resources>

@@ -33,15 +33,17 @@ import androidx.compose.ui.unit.sp
 import com.framex.app.R
 
 private data class ModeCardItem(
+    /** The stored setting value; [titleRes] is what people read. */
     val name: String,
+    val titleRes: Int,
     val icon: ImageVector,
     val descRes: Int
 )
 
 private val MODE_ITEMS = listOf(
-    ModeCardItem("Minimal", Icons.Outlined.ViewStream, R.string.overlay_mode_minimal_desc),
-    ModeCardItem("Compact", Icons.AutoMirrored.Outlined.FormatListBulleted, R.string.overlay_mode_compact_desc),
-    ModeCardItem("Expanded", Icons.Outlined.GridView, R.string.overlay_mode_expanded_desc)
+    ModeCardItem("Minimal", R.string.overlay_mode_minimal, Icons.Outlined.ViewStream, R.string.overlay_mode_minimal_desc),
+    ModeCardItem("Compact", R.string.overlay_mode_compact, Icons.AutoMirrored.Outlined.FormatListBulleted, R.string.overlay_mode_compact_desc),
+    ModeCardItem("Expanded", R.string.overlay_mode_expanded, Icons.Outlined.GridView, R.string.overlay_mode_expanded_desc)
 )
 
 /**
@@ -129,7 +131,7 @@ fun ModeSelector(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = item.name,
+                                text = stringResource(item.titleRes),
                                 color = iconTextColor,
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,

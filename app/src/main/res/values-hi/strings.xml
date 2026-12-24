@@ -373,7 +373,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">भाषा</string>
     <string name="language_picker_title">ऐप भाषा</string>
-    <string name="language_system_default">सिस्टम डिफ़ॉल्ट (अंग्रेज़ी)</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">अपडेट स्वतः जांचें</string>
@@ -810,4 +810,12 @@
     <string name="thermal_history_section">थर्मल</string>
     <string name="thermal_history_title">थर्मल इतिहास</string>
     <string name="thermal_history_desc">खेलते समय ग्राफ़</string>
+    <string name="sensor_needs_shizuku">Shizuku ज़रूरी</string>
+    <string name="sensor_restricted">प्रतिबंधित</string>
+    <string name="sensor_unavailable">उपलब्ध नहीं</string>
+    <string name="sensor_parse_failed">पढ़ा नहीं गया</string>
+    <string name="sensor_waiting">प्रतीक्षा…</string>
+    <string name="sensor_no_process">प्रोसेस डेटा नहीं</string>
+    <string name="sensor_details_title">सेंसर विवरण</string>
+    <string name="a11y_open_item">%1$s खोलें</string>
 </resources>

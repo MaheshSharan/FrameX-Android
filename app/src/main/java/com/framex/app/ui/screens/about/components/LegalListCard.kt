@@ -130,7 +130,7 @@ private fun LegalListItem(
             .heightIn(min = 64.dp)
             .clickable(
                 role = Role.Button,
-                onClickLabel = "Open $title",
+                onClickLabel = stringResource(R.string.a11y_open_item, title),
                 onClick = onClick
             )
             .padding(horizontal = 16.dp, vertical = 12.dp),

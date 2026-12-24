@@ -179,7 +179,7 @@ fun SessionSummaryMatrixCard(
                 KpiMetricCell(
                     badge = "JITTER",
                     value = String.format(Locale.US, "%.1f%%", kpiSummary.jitterPercent),
-                    unit = "FPS",
+                    unit = "",
                     valueColor = if (kpiSummary.jitterPercent >= ThermalThresholds.JITTER_WARN_PERCENT) Color(0xFFEF4444) else Color.White,
                     modifier = Modifier.weight(1f)
                 )

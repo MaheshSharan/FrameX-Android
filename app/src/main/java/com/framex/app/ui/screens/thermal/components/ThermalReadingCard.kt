@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.components.asString
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,6 +38,8 @@ import java.util.Locale
 @Composable
 fun ReadingCard(
     label: String,
+    /** Picks the icon and colour; the label is translated, so it cannot. */
+    kind: String,
     value: String,
     modifier: Modifier = Modifier,
     delta30s: Float = 0f,
@@ -66,11 +69,11 @@ fun ReadingCard(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(plateBgForLabel(label))
-                                .border(1.dp, plateBorderForLabel(label), RoundedCornerShape(8.dp)),
+                                .background(plateBgForLabel(kind))
+                                .border(1.dp, plateBorderForLabel(kind), RoundedCornerShape(8.dp)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(iconForLabel(label), contentDescription = null, tint = iconColorForLabel(label), modifier = Modifier.size(16.dp))
+                            Icon(iconForLabel(kind), contentDescription = null, tint = iconColorForLabel(kind), modifier = Modifier.size(16.dp))
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(label, color = Color.Gray, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
@@ -194,7 +197,7 @@ fun TopProcessCard(
 
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = com.framex.app.ui.screens.thermal.getTopProcessDisplayValue(topProcessName, topProcessCpuPercent, readStatus),
+                    text = com.framex.app.ui.screens.thermal.getTopProcessDisplayValue(topProcessName, topProcessCpuPercent, readStatus).asString(),
                     color = Color.White,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,

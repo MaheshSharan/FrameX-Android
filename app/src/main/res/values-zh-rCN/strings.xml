@@ -373,7 +373,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">语言</string>
     <string name="language_picker_title">应用语言</string>
-    <string name="language_system_default">系统默认（简体中文）</string>
+    <string name="language_system_default">跟随系统</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">自动检查更新</string>
@@ -807,4 +807,12 @@
     <string name="thermal_history_section">温度</string>
     <string name="thermal_history_title">温度历史</string>
     <string name="thermal_history_desc">游戏时记录曲线</string>
+    <string name="sensor_needs_shizuku">需要 Shizuku</string>
+    <string name="sensor_restricted">受限</string>
+    <string name="sensor_unavailable">不可用</string>
+    <string name="sensor_parse_failed">无法读取</string>
+    <string name="sensor_waiting">等待中…</string>
+    <string name="sensor_no_process">无进程数据</string>
+    <string name="sensor_details_title">传感器详情</string>
+    <string name="a11y_open_item">打开%1$s</string>
 </resources>
