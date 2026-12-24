@@ -66,6 +66,12 @@ class OverlaySettingsRepository @Inject constructor(
     private val _overlayTextColorIndex = MutableStateFlow(store.getInt("overlay_text_color_index", 0))
     val overlayTextColorIndex: StateFlow<Int> = _overlayTextColorIndex.asStateFlow()
 
+    private val _overlayTapToCollapse = MutableStateFlow(store.getBoolean("overlay_tap_collapse", true))
+    val overlayTapToCollapse: StateFlow<Boolean> = _overlayTapToCollapse.asStateFlow()
+
+    private val _overlayLongPressSwitch = MutableStateFlow(store.getBoolean("overlay_long_press_switch", true))
+    val overlayLongPressSwitch: StateFlow<Boolean> = _overlayLongPressSwitch.asStateFlow()
+
     init {
         store.observeKey("overlay_settings") { prefs ->
             prefs[stringPreferencesKey("overlay_mode")]?.let { _overlayMode.value = it }
@@ -80,6 +86,8 @@ class OverlaySettingsRepository @Inject constructor(
             prefs[intPreferencesKey("overlay_bg_color_index")]?.let { _overlayBgColorIndex.value = it }
             prefs[intPreferencesKey("overlay_border_color_index")]?.let { _overlayBorderColorIndex.value = it }
             prefs[intPreferencesKey("overlay_text_color_index")]?.let { _overlayTextColorIndex.value = it }
+            prefs[booleanPreferencesKey("overlay_tap_collapse")]?.let { _overlayTapToCollapse.value = it }
+            prefs[booleanPreferencesKey("overlay_long_press_switch")]?.let { _overlayLongPressSwitch.value = it }
             prefs[stringPreferencesKey("module_order")]?.let { _moduleOrder.value = loadModuleOrder() }
         }
     }
@@ -170,7 +178,19 @@ class OverlaySettingsRepository @Inject constructor(
         store.putInt("overlay_text_color_index", index)
     }
 
+    fun setOverlayTapToCollapse(enabled: Boolean) {
+        _overlayTapToCollapse.value = enabled
+        store.putBoolean("overlay_tap_collapse", enabled)
+    }
+
+    fun setOverlayLongPressSwitch(enabled: Boolean) {
+        _overlayLongPressSwitch.value = enabled
+        store.putBoolean("overlay_long_press_switch", enabled)
+    }
+
     fun resetOverlayToDefaults() {
+        setOverlayTapToCollapse(true)
+        setOverlayLongPressSwitch(true)
         val defaultOrderStr = defaultOrderKeys.joinToString(",")
         _overlayMode.value = "Compact"
         _enabledModules.value = defaultEnabledModules

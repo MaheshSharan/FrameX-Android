@@ -38,6 +38,11 @@ class SettingsRepository @Inject constructor(
     val overlayBorderColorIndex: StateFlow<Int> get() = overlay.overlayBorderColorIndex
     val overlayTextColorIndex: StateFlow<Int> get() = overlay.overlayTextColorIndex
 
+    val overlayTapToCollapse: StateFlow<Boolean> get() = overlay.overlayTapToCollapse
+    val overlayLongPressSwitch: StateFlow<Boolean> get() = overlay.overlayLongPressSwitch
+    fun setOverlayTapToCollapse(enabled: Boolean) = overlay.setOverlayTapToCollapse(enabled)
+    fun setOverlayLongPressSwitch(enabled: Boolean) = overlay.setOverlayLongPressSwitch(enabled)
+
     fun setOverlayMode(mode: String) = overlay.setOverlayMode(mode)
     fun setEnabledModules(modules: Set<String>) = overlay.setEnabledModules(modules)
     fun toggleModule(module: String, enabled: Boolean) = overlay.toggleModule(module, enabled)

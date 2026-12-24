@@ -32,6 +32,7 @@ import com.framex.app.ui.screens.about.components.LegalDialogType
 import com.framex.app.ui.screens.about.components.LegalInfoDialog
 import com.framex.app.ui.screens.about.components.LegalListCard
 import com.framex.app.ui.screens.about.components.PrivacyCommitmentCard
+import com.framex.app.ui.screens.about.components.OverlaySettingsCard
 import com.framex.app.ui.screens.about.components.SeasonalEffectsCard
 import com.framex.app.ui.screens.about.components.RecentSessionsCard
 import com.framex.app.ui.screens.about.components.StartOnBootCard
@@ -109,6 +110,14 @@ fun AboutScreen(
                 StartOnBootCard(
                     enabled = state.startOnBootEnabled,
                     onToggle = { onEvent(AboutUiEvent.SetStartOnBoot(it)) }
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+                OverlaySettingsCard(
+                    tapToCollapse = state.overlayTapToCollapse,
+                    longPressSwitch = state.overlayLongPressSwitch,
+                    onTapToCollapse = { onEvent(AboutUiEvent.SetOverlayTapToCollapse(it)) },
+                    onLongPressSwitch = { onEvent(AboutUiEvent.SetOverlayLongPressSwitch(it)) }
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))

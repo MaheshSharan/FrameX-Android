@@ -48,9 +48,6 @@ fun ToggleSettingCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit = {}
 ) {
-    val accent = MaterialTheme.colorScheme.primary
-    val interactionSource = remember { MutableInteractionSource() }
-
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -81,49 +78,63 @@ fun ToggleSettingCard(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .padding(16.dp)
-                    .toggleable(
-                        value = enabled,
-                        role = Role.Switch,
-                        interactionSource = interactionSource,
-                        indication = null,
-                        onValueChange = onToggle
-                    ),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                    Text(
-                        text = stringResource(titleRes),
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp
-                    )
-                    Text(
-                        text = stringResource(descriptionRes),
-                        color = Color.White.copy(alpha = 0.55f),
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp
-                    )
-                }
-                Switch(
-                    checked = enabled,
-                    onCheckedChange = null,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = accent,
-                        uncheckedThumbColor = Color.Gray,
-                        uncheckedTrackColor = Color(0xFF20222A),
-                        uncheckedBorderColor = Color.Transparent
-                    )
-                )
-            }
+            ToggleSettingRow(titleRes, descriptionRes, enabled, onToggle)
             content()
             }
         }
+    }
+}
+
+/** One titled switch with a short description, for use inside a settings card. */
+@Composable
+fun ToggleSettingRow(
+    @StringRes titleRes: Int,
+    @StringRes descriptionRes: Int,
+    enabled: Boolean,
+    onToggle: (Boolean) -> Unit
+) {
+    val accent = MaterialTheme.colorScheme.primary
+    val interactionSource = remember { MutableInteractionSource() }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .padding(16.dp)
+            .toggleable(
+                value = enabled,
+                role = Role.Switch,
+                interactionSource = interactionSource,
+                indication = null,
+                onValueChange = onToggle
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(
+                text = stringResource(titleRes),
+                color = Color.White,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp
+            )
+            Text(
+                text = stringResource(descriptionRes),
+                color = Color.White.copy(alpha = 0.55f),
+                fontSize = 12.sp,
+                lineHeight = 16.sp
+            )
+        }
+        Switch(
+            checked = enabled,
+            onCheckedChange = null,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = accent,
+                uncheckedThumbColor = Color.Gray,
+                uncheckedTrackColor = Color(0xFF20222A),
+                uncheckedBorderColor = Color.Transparent
+            )
+        )
     }
 }

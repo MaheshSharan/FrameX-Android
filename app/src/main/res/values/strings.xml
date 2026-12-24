@@ -761,4 +761,9 @@
     <string name="session_kpi_power_avg">Avg power</string>
     <string name="recent_sessions_metrics_title">Recorded metrics</string>
     <string name="recent_sessions_metrics_count">%1$d of %2$d</string>
+    <string name="overlay_settings_title">OVERLAY SETTINGS</string>
+    <string name="overlay_tap_collapse_title">Tap to collapse</string>
+    <string name="overlay_tap_collapse_desc">Collapse or expand overlay</string>
+    <string name="overlay_long_press_title">Long press to switch</string>
+    <string name="overlay_long_press_desc">Change overlay mode</string>
 </resources>
