@@ -210,7 +210,10 @@ class HardwareTuningViewModel @Inject constructor(
     fun resetCpuCluster(policyId: Int) {
         if (!_uiState.value.canTune) return reject(R.string.tuning_err_read_only)
         viewModelScope.launch {
-            if (cpuTuningController.resetClusterToStock(policyId)) {
+            // The saved governor goes back before its record is dropped.
+            val governor = baselines.cpuBaseline(policyId)?.governor.orEmpty()
+            val governorOk = governor.isBlank() || cpuTuningController.setClusterGovernor(policyId, governor)
+            if (cpuTuningController.resetClusterToStock(policyId) && governorOk) {
                 baselines.clearCpu(policyId)
                 _message.value = TuningMessage(R.string.tuning_msg_cluster_reset)
             } else {
