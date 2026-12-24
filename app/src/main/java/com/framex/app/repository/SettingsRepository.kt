@@ -77,6 +77,7 @@ class SettingsRepository @Inject constructor(
         gaming.setGamingWhitelistApp(packageName, whitelisted)
     fun getUnsuspendablePackages(): Set<String> = gaming.getUnsuspendablePackages()
     fun addUnsuspendablePackages(packages: Set<String>) = gaming.addUnsuspendablePackages(packages)
+    fun clearUnsuspendablePackages() = gaming.clearUnsuspendablePackages()
     fun setRoleOverride(packageName: String, allowSuspend: Boolean) =
         gaming.setRoleOverride(packageName, allowSuspend)
     fun setRememberLiveAppChoices(remember: Boolean) = gaming.setRememberLiveAppChoices(remember)

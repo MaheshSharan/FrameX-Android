@@ -88,6 +88,9 @@ class GamingSettingsRepository @Inject constructor(
         store.putStringSet(KEY_UNSUSPENDABLE, merged)
     }
 
+    /** Lets "Rescan Device" try every app again, after a system update or a wrong entry. */
+    fun clearUnsuspendablePackages() = store.putStringSet(KEY_UNSUSPENDABLE, emptySet())
+
     fun setRoleOverride(packageName: String, allowSuspend: Boolean) {
         val current = _roleOverrides.value.toMutableSet()
         if (allowSuspend) current.add(packageName) else current.remove(packageName)

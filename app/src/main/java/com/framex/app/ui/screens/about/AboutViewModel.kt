@@ -286,6 +286,7 @@ class AboutViewModel @Inject constructor(
         if (_isRescanningDevice.value) return
         viewModelScope.launch {
             _isRescanningDevice.value = true
+            settingsRepository.clearUnsuspendablePackages()
             capabilityProbe.runProbe()
             refreshCapableCommandIds()
             _isRescanningDevice.value = false
