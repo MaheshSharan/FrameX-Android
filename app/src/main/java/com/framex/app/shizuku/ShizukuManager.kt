@@ -277,20 +277,6 @@ class ShizukuManager @Inject constructor(
         }
     }
 
-    suspend fun setAppOpMode(packageNames: List<String>, opCode: Int, mode: Int): Int {
-        if (!_isShizukuAvailable.value || !_hasPermission.value || packageNames.isEmpty()) {
-            com.framex.app.utils.FrameXLog.w("setAppOpMode skipped: Shizuku unavailable/unpermitted or package list empty")
-            return 0
-        }
-        return executeLockedWithDeadline(
-            operationName = "setAppOpMode(count=${packageNames.size}, opCode=$opCode)",
-            timeoutMs = IPC_BATCH_DEADLINE_MS,
-            defaultValue = 0
-        ) { runner ->
-            runner.setAppOpMode(packageNames.toTypedArray(), opCode, mode)
-        }
-    }
-
     private fun connectUserService() {
         if (commandRunner != null || isConnecting) return
 
@@ -336,6 +322,8 @@ class ShizukuManager @Inject constructor(
             FrameXLog.w("connectUserService: onServiceConnected")
             runCatching {
                 service?.linkToDeath({
+                    // A replaced connection dying late must not drop the one in use.
+                    if (commandRunner?.asBinder() !== service) return@linkToDeath
                     FrameXLog.w("CommandRunner IBinder died via DeathRecipient")
                     commandRunner = null
                     isConnecting = false

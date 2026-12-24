@@ -114,15 +114,6 @@ class CommandRunnerService private constructor(
         }
     }
 
-    override fun readProcStat(): String {
-        return try {
-            java.io.File("/proc/stat").readText()
-        } catch (e: Exception) {
-            com.framex.app.utils.FrameXLog.w("Direct /proc/stat read failed, falling back to shell", e)
-            executeCommand("cat /proc/stat")
-        }
-    }
-
     /** Single-IPC combined CPU telemetry; see [CpuTelemetryReader] for the row format. */
     override fun readCpuTelemetry(): String = CpuTelemetryReader.read()
 
@@ -206,12 +197,6 @@ class CommandRunnerService private constructor(
             this.failedPackages = outcome.failedPackages.toTypedArray()
             this.successCount = outcome.successCount
         }
-    }
-
-    override fun setAppOpMode(packageNames: Array<out String>?, opCode: Int, mode: Int): Int {
-        if (packageNames.isNullOrEmpty()) return 0
-        val (_, output) = executeBoundedProcess(PackageCommands.appOpBatch(packageNames.toList(), opCode, mode))
-        return PackageCommands.countAppOpSuccesses(output)
     }
 
     override fun destroy() {

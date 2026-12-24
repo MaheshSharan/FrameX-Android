@@ -10,7 +10,6 @@ import com.framex.app.utils.ShellSanitizer
  */
 object PackageCommands {
 
-    private const val APP_OP_MARKER = "FXOP:"
     private const val SUSPEND_MARKER = "FXS|"
     private const val SUSPEND_PARALLELISM = 8
     private const val NOT_INSTALLED_PATTERN = "unknown target package|does not exist|not found"
@@ -94,21 +93,6 @@ object PackageCommands {
         }
         return SuspendOutcome(failed, succeeded)
     }
-
-    /** One chained payload with a result marker per package, so failures stay attributable. */
-    fun appOpBatch(packages: List<String>, opCode: Int, mode: Int): String {
-        val modeName = when (mode) {
-            1 -> "ignore"
-            2 -> "deny"
-            else -> "allow"
-        }
-        return validPackages(packages).joinToString("; ") { pkg ->
-            "cmd appops set $pkg $opCode $modeName >/dev/null 2>&1; echo $APP_OP_MARKER\$?"
-        }
-    }
-
-    fun countAppOpSuccesses(output: String): Int =
-        output.lineSequence().count { it.trim() == "${APP_OP_MARKER}0" }
 
     private fun verb(suspended: Boolean) = if (suspended) "suspend" else "unsuspend"
 }

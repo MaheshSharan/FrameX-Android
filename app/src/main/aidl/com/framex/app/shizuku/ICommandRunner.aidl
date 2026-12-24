@@ -4,13 +4,12 @@ import com.framex.app.shizuku.CommandResult;
 import com.framex.app.shizuku.SuspendResult;
 
 interface ICommandRunner {
-    String executeCommand(String command);
-    int executeCommandWithExitCode(String command);
-    CommandResult executeCommandWithResult(String command);
-    String readProcStat();
-    String readCpuTelemetry();
-    String getThermalTemperatures();
-    SuspendResult suspendPackages(in String[] packageNames, boolean suspended);
-    int setAppOpMode(in String[] packageNames, int opCode, int mode);
-    void destroy();
+    // Explicit ids keep the remaining calls stable for a service that is still running.
+    String executeCommand(String command) = 0;
+    int executeCommandWithExitCode(String command) = 1;
+    CommandResult executeCommandWithResult(String command) = 2;
+    String readCpuTelemetry() = 4;
+    String getThermalTemperatures() = 5;
+    SuspendResult suspendPackages(in String[] packageNames, boolean suspended) = 6;
+    void destroy() = 8;
 }

@@ -43,17 +43,5 @@ class PackageCommandsTest {
         assertEquals(0, outcome.successCount)
     }
 
-    @Test
-    fun appOpBatchHasOneMarkedCommandPerPackage() {
-        val cmd = PackageCommands.appOpBatch(listOf("a.b", "c.d"), opCode = 24, mode = 2)
-        assertTrue(cmd.contains("cmd appops set a.b 24 deny"))
-        assertTrue(cmd.contains("cmd appops set c.d 24 deny"))
-        assertEquals(2, Regex("FXOP:").findAll(cmd).count())
-        assertFalse(cmd.contains("bad"))
-    }
 
-    @Test
-    fun appOpSuccessesAreCountedFromMarkers() {
-        assertEquals(2, PackageCommands.countAppOpSuccesses("FXOP:0\nFXOP:1\nFXOP:0\n"))
-    }
 }
