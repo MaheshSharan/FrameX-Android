@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.sections
 
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.IconButton
 import com.framex.app.ui.components.asString
 import com.framex.app.ui.components.UiText
@@ -64,6 +65,9 @@ import com.framex.app.ui.theme.FrameXSpacing
 /**
  * Console-styled Game Launcher carousel for quick game configuration and launch.
  */
+/** About four or five words; anything longer is cut with an ellipsis. */
+private val MaxGameNameWidth = 200.dp
+
 @Composable
 fun GameLauncherSection(
     launcherGames: Set<String>,
@@ -201,7 +205,6 @@ fun GameLauncherSection(
                     Box {
                         Card(
                             modifier = Modifier
-                                .width(220.dp)
                                 .clip(FrameXShapes.Card)
                                 .clickable(role = Role.Button) { onGameConfigClicked(pkg) },
                             shape = FrameXShapes.Card,
@@ -210,7 +213,6 @@ fun GameLauncherSection(
                         ) {
                             Row(
                                 modifier = Modifier
-                                    .fillMaxWidth()
                                     .padding(start = 12.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -259,7 +261,7 @@ fun GameLauncherSection(
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.widthIn(max = MaxGameNameWidth)
                                 )
                                 IconButton(onClick = { onRemoveGame(pkg) }, modifier = Modifier.size(48.dp)) {
                                     Icon(
