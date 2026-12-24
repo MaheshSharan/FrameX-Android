@@ -68,11 +68,19 @@ fun AddGameModal(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
 
-                LazyColumn(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(userApps, key = { it.packageName }) { app ->
+                var query by remember { mutableStateOf("") }
+                AppSearchField(query = query, onQueryChange = { query = it })
+                Spacer(modifier = Modifier.height(8.dp))
+
+                val matches = remember(userApps, query) {
+                    userApps.filter { it.label.contains(query.trim(), ignoreCase = true) }
+                }
+                val (games, others) = remember(matches) { matches.partition { it.isGame } }
+                // Package names only help when two apps share a label.
+                val repeatedLabels = remember(userApps) {
+                    userApps.groupingBy { it.label }.eachCount().filterValues { it > 1 }.keys
+                }
+                val row: @Composable (AppInfo) -> Unit = { app ->
                         val isAdded = launcherGames.contains(app.packageName)
                         Row(
                             modifier = Modifier
@@ -116,19 +124,16 @@ fun AddGameModal(
                             }
                             Spacer(modifier = Modifier.width(16.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    app.label,
-                                    color = Color.White,
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 14.sp
-                                )
-                                Text(
-                                    app.packageName,
-                                    color = Color.Gray,
-                                    fontSize = 11.sp,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                Text(app.label, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                                if (app.label in repeatedLabels) {
+                                    Text(
+                                        app.packageName,
+                                        color = Color.Gray,
+                                        fontSize = 11.sp,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                             Checkbox(
                                 checked = isAdded,
@@ -136,7 +141,18 @@ fun AddGameModal(
                                 colors = CheckboxDefaults.colors(checkedColor = MaterialTheme.colorScheme.primary)
                             )
                         }
+                }
+
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (games.isNotEmpty()) {
+                        item(key = "header_games") { GroupHeader(R.string.perf_group_games) }
+                        items(games, key = { it.packageName }) { row(it) }
+                        if (others.isNotEmpty()) item(key = "header_other") { GroupHeader(R.string.perf_group_other) }
                     }
+                    items(others, key = { it.packageName }) { row(it) }
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -152,4 +168,25 @@ fun AddGameModal(
             }
         }
     }
+}
+
+@Composable
+private fun AppSearchField(query: String, onQueryChange: (String) -> Unit) {
+    OutlinedTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        singleLine = true,
+        placeholder = { Text(stringResource(R.string.perf_search_apps)) },
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+private fun GroupHeader(titleRes: Int) {
+    Text(
+        text = stringResource(titleRes),
+        style = MaterialTheme.typography.labelLarge,
+        color = Color.Gray,
+        modifier = Modifier.padding(vertical = 4.dp)
+    )
 }

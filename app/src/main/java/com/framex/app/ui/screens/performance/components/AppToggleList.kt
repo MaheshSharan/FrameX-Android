@@ -23,6 +23,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -66,15 +67,30 @@ fun AppToggleList(
 ) {
     var isExpanded by remember { mutableStateOf(false) }
     var pendingRoleSwitch by remember { mutableStateOf<AppInfo?>(null) }
-    val sortedApps = remember(apps, keepRunning) {
+    // Sorted when the list opens or a session starts or ends, so a tapped row never jumps away.
+    val sortedApps = remember(apps, showRememberChoice) {
         apps.sortedWith(
             compareByDescending<AppInfo> { it.packageName in keepRunning }
                 .thenBy { it.label.lowercase() }
         )
     }
-    val visibleApps = if (isExpanded) sortedApps else sortedApps.take(COLLAPSED_COUNT)
+    var query by remember { mutableStateOf("") }
+    val visibleApps = if (isExpanded) {
+        sortedApps.filter { it.label.contains(query.trim(), ignoreCase = true) }
+    } else {
+        sortedApps.take(COLLAPSED_COUNT)
+    }
 
     Column(modifier = modifier) {
+        if (isExpanded) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                singleLine = true,
+                placeholder = { Text(stringResource(R.string.perf_search_apps)) },
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+            )
+        }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             visibleApps.forEach { app ->
                 key(app.packageName) {
