@@ -774,4 +774,9 @@
     <string name="perm_setup_restricted">¿En gris? Info de la app, menú, Permitir ajustes restringidos.</string>
     <string name="perm_setup_vendor">Xiaomi: activa depuración USB (ajustes de seguridad). OPPO, OnePlus: desactiva el control de permisos.</string>
     <string name="action_cancel">Cancelar</string>
+    <string name="theme_app_section">TEMA DE LA APP</string>
+    <string name="theme_pure_black_title">Negro puro</string>
+    <string name="theme_pure_black_desc">Ahorra en pantallas OLED</string>
+    <string name="theme_wallpaper_title">Colores del fondo</string>
+    <string name="theme_wallpaper_desc">Como tu teléfono</string>
 </resources>

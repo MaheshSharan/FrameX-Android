@@ -770,4 +770,9 @@
     <string name="perm_setup_restricted">Greyed out? Open App info, menu, Allow restricted settings.</string>
     <string name="perm_setup_vendor">Xiaomi: enable USB debugging (Security settings). OPPO, OnePlus: disable permission monitoring.</string>
     <string name="action_cancel">Cancel</string>
+    <string name="theme_app_section">APP THEME</string>
+    <string name="theme_pure_black_title">Pure black</string>
+    <string name="theme_pure_black_desc">Saves power on OLED</string>
+    <string name="theme_wallpaper_title">Wallpaper colours</string>
+    <string name="theme_wallpaper_desc">Match your phone</string>
 </resources>

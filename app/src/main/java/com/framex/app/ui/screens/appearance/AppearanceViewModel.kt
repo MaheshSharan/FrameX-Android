@@ -130,6 +130,13 @@ class AppearanceViewModel @Inject constructor(
         initialValue = AppearanceUiState()
     )
 
+    val wallpaperColors: StateFlow<Boolean> = settingsRepository.wallpaperColorsEnabled
+    val pureBlack: StateFlow<Boolean> = settingsRepository.pureBlackEnabled
+
+    fun setWallpaperColors(enabled: Boolean) = settingsRepository.setWallpaperColorsEnabled(enabled)
+
+    fun setPureBlack(enabled: Boolean) = settingsRepository.setPureBlackEnabled(enabled)
+
     fun onEvent(event: AppearanceUiEvent) {
         when (event) {
             is AppearanceUiEvent.SetOpacity -> updateDraft { it.copy(opacity = event.opacity) }

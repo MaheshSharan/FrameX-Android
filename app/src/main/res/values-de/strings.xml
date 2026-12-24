@@ -771,4 +771,9 @@
     <string name="perm_setup_restricted">Ausgegraut? App-Info, Menü, Eingeschränkte Einstellungen zulassen.</string>
     <string name="perm_setup_vendor">Xiaomi: USB-Debugging (Sicherheitseinstellungen) aktivieren. OPPO, OnePlus: Berechtigungsüberwachung deaktivieren.</string>
     <string name="action_cancel">Abbrechen</string>
+    <string name="theme_app_section">APP-DESIGN</string>
+    <string name="theme_pure_black_title">Reines Schwarz</string>
+    <string name="theme_pure_black_desc">Spart Strom bei OLED</string>
+    <string name="theme_wallpaper_title">Hintergrundfarben</string>
+    <string name="theme_wallpaper_desc">Passend zum Handy</string>
 </resources>

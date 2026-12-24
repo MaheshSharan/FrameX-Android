@@ -768,4 +768,9 @@
     <string name="perm_setup_restricted">Berwarna abu-abu? Info aplikasi, menu, Izinkan setelan terbatas.</string>
     <string name="perm_setup_vendor">Xiaomi: aktifkan debugging USB (setelan keamanan). OPPO, OnePlus: matikan pemantauan izin.</string>
     <string name="action_cancel">Batal</string>
+    <string name="theme_app_section">TEMA APLIKASI</string>
+    <string name="theme_pure_black_title">Hitam pekat</string>
+    <string name="theme_pure_black_desc">Hemat daya di OLED</string>
+    <string name="theme_wallpaper_title">Warna wallpaper</string>
+    <string name="theme_wallpaper_desc">Sesuai ponsel</string>
 </resources>

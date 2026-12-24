@@ -771,4 +771,9 @@
     <string name="perm_setup_restricted">धूसर दिख रहा है? ऐप जानकारी, मेनू, प्रतिबंधित सेटिंग्स की अनुमति दें।</string>
     <string name="perm_setup_vendor">Xiaomi: USB डिबगिंग (सुरक्षा सेटिंग्स) चालू करें। OPPO, OnePlus: अनुमति निगरानी बंद करें।</string>
     <string name="action_cancel">रद्द करें</string>
+    <string name="theme_app_section">ऐप थीम</string>
+    <string name="theme_pure_black_title">शुद्ध काला</string>
+    <string name="theme_pure_black_desc">OLED पर बैटरी बचाए</string>
+    <string name="theme_wallpaper_title">वॉलपेपर रंग</string>
+    <string name="theme_wallpaper_desc">फ़ोन से मेल</string>
 </resources>

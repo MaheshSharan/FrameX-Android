@@ -774,4 +774,9 @@
     <string name="perm_setup_restricted">Acinzentado? Info do app, menu, Permitir configurações restritas.</string>
     <string name="perm_setup_vendor">Xiaomi: ative a depuração USB (configurações de segurança). OPPO, OnePlus: desative o monitoramento de permissões.</string>
     <string name="action_cancel">Cancelar</string>
+    <string name="theme_app_section">TEMA DO APP</string>
+    <string name="theme_pure_black_title">Preto puro</string>
+    <string name="theme_pure_black_desc">Economiza em telas OLED</string>
+    <string name="theme_wallpaper_title">Cores do papel de parede</string>
+    <string name="theme_wallpaper_desc">Igual ao seu celular</string>
 </resources>

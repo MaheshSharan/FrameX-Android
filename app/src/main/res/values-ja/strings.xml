@@ -768,4 +768,9 @@
     <string name="perm_setup_restricted">グレー表示の場合：アプリ情報、メニュー、制限付き設定を許可。</string>
     <string name="perm_setup_vendor">Xiaomi：USBデバッグ（セキュリティ設定）を有効化。OPPO、OnePlus：権限の監視を無効化。</string>
     <string name="action_cancel">キャンセル</string>
+    <string name="theme_app_section">アプリのテーマ</string>
+    <string name="theme_pure_black_title">ピュアブラック</string>
+    <string name="theme_pure_black_desc">有機ELで省電力</string>
+    <string name="theme_wallpaper_title">壁紙の色</string>
+    <string name="theme_wallpaper_desc">端末に合わせる</string>
 </resources>

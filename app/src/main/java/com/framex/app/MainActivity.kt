@@ -29,11 +29,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val colorIndex by settingsRepository.overlayColorIndex.collectAsStateWithLifecycle()
+            val wallpaperColors by settingsRepository.wallpaperColorsEnabled.collectAsStateWithLifecycle()
+            val pureBlack by settingsRepository.pureBlackEnabled.collectAsStateWithLifecycle()
             val seasonalEnabled by settingsRepository.seasonalEffectsEnabled.collectAsStateWithLifecycle()
             val seasonalActive = SeasonalConfig.isChristmasSeason() && seasonalEnabled
 
             CompositionLocalProvider(LocalSeasonalActive provides seasonalActive) {
-                FrameXTheme(colorIndex = colorIndex) {
+                FrameXTheme(colorIndex, wallpaperColors, pureBlack) {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background

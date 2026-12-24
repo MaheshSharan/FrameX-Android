@@ -35,7 +35,8 @@ fun AppearanceScreen(
     uiState: AppearanceUiState,
     onEvent: (AppearanceUiEvent) -> Unit,
     onNavigateBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    appThemeContent: @Composable () -> Unit = {}
 ) {
     val accentColors = PresetAccentColors
     val currentAccent = accentColors.getOrElse(uiState.colorIndex) { Color.White }
@@ -74,6 +75,8 @@ fun AppearanceScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp)
             ) {
+                appThemeContent()
+
                 // Visibility / Opacity
                 OpacityCard(
                     opacity = uiState.opacity,

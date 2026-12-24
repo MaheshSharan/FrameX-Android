@@ -1,7 +1,10 @@
 package com.framex.app.ui.screens.appearance
 
 import android.widget.Toast
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import com.framex.app.ui.screens.appearance.components.AppThemeCard
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -28,10 +31,22 @@ fun AppearanceRoute(
         }
     }
 
+    val wallpaperColors by viewModel.wallpaperColors.collectAsStateWithLifecycle()
+    val pureBlack by viewModel.pureBlack.collectAsStateWithLifecycle()
+
     AppearanceScreen(
         uiState = uiState,
         onEvent = viewModel::onEvent,
         onNavigateBack = onNavigateBack,
-        modifier = modifier
+        modifier = modifier,
+        appThemeContent = {
+            AppThemeCard(
+                wallpaperColors = wallpaperColors,
+                pureBlack = pureBlack,
+                onWallpaperColors = viewModel::setWallpaperColors,
+                onPureBlack = viewModel::setPureBlack,
+                modifier = Modifier.padding(bottom = 24.dp)
+            )
+        }
     )
 }

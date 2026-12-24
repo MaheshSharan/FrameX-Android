@@ -777,4 +777,9 @@
     <string name="perm_setup_restricted">Серое? О приложении, меню, Разрешить настройки с ограничениями.</string>
     <string name="perm_setup_vendor">Xiaomi: включите отладку по USB (настройки безопасности). OPPO, OnePlus: отключите контроль разрешений.</string>
     <string name="action_cancel">Отмена</string>
+    <string name="theme_app_section">ТЕМА ПРИЛОЖЕНИЯ</string>
+    <string name="theme_pure_black_title">Чистый чёрный</string>
+    <string name="theme_pure_black_desc">Экономит заряд на OLED</string>
+    <string name="theme_wallpaper_title">Цвета обоев</string>
+    <string name="theme_wallpaper_desc">Как на телефоне</string>
 </resources>

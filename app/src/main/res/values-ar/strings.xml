@@ -783,4 +783,9 @@
     <string name="perm_setup_restricted">الخيار معطل؟ افتح معلومات التطبيق ثم القائمة ثم السماح بالإعدادات المقيّدة.</string>
     <string name="perm_setup_vendor">Xiaomi: فعّل تصحيح USB (إعدادات الأمان). OPPO وOnePlus: عطّل مراقبة الأذونات.</string>
     <string name="action_cancel">إلغاء</string>
+    <string name="theme_app_section">مظهر التطبيق</string>
+    <string name="theme_pure_black_title">أسود خالص</string>
+    <string name="theme_pure_black_desc">يوفر الطاقة على OLED</string>
+    <string name="theme_wallpaper_title">ألوان الخلفية</string>
+    <string name="theme_wallpaper_desc">تطابق هاتفك</string>
 </resources>

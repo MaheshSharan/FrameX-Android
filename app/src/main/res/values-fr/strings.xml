@@ -774,4 +774,9 @@
     <string name="perm_setup_restricted">Grisé ? Infos de l’appli, menu, Autoriser les paramètres restreints.</string>
     <string name="perm_setup_vendor">Xiaomi : activez le débogage USB (paramètres de sécurité). OPPO, OnePlus : désactivez la surveillance des autorisations.</string>
     <string name="action_cancel">Annuler</string>
+    <string name="theme_app_section">THÈME DE L’APPLI</string>
+    <string name="theme_pure_black_title">Noir pur</string>
+    <string name="theme_pure_black_desc">Économise sur OLED</string>
+    <string name="theme_wallpaper_title">Couleurs du fond d’écran</string>
+    <string name="theme_wallpaper_desc">Comme votre téléphone</string>
 </resources>
