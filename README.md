@@ -94,6 +94,8 @@ cd FrameX-Android
 
 ## Permissions
 
+With Shizuku or root connected, **Set up everything** (System Status or onboarding) grants the ones you tick in one step. Nothing is granted without that tap.
+
 | Permission | Why |
 |---|---|
 | Draw over other apps | Display the overlay on top of games |
@@ -106,7 +108,6 @@ cd FrameX-Android
 | Internet | Ping measurement to `8.8.8.8` (Google Public DNS), and checking GitHub for FrameX updates |
 | Install and delete packages | Install a downloaded FrameX update and remove a conflicting debug build |
 | Access notification policy | Required to toggle Do Not Disturb mode automatically |
-| Modify system settings | Required to deploy per-game brightness, volume, and rotation overrides |
 | Foreground service (Special Use) | Ensures Gaming Mode stays active on Android 14+ |
 | Post Notifications (Android 13+) | Display session status & quick-control notification controls |
 | QUERY_ALL_PACKAGES | Load installed games and apps for Game Launcher optimization |
