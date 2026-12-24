@@ -355,7 +355,6 @@
     <string name="thermal_window_all">सभी</string>
     <string name="cd_timeline_window_label">समयरेखा अवधि</string>
     <string name="cd_metric_chart_summary">%1$s चार्ट, वर्तमान %2$s %3$s, न्यूनतम %4$s %3$s, अधिकतम %5$s %3$s</string>
-    <string name="cd_gauge_summary">%1$s गेज, वर्तमान %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">FrameX ऑटो गेमिंग पहचान</string>
@@ -548,7 +547,6 @@
     <string name="perf_swipe_reset_done">रीसेट पूर्ण</string>
     <string name="perf_swipe_done">पूर्ण</string>
     <string name="perf_live_performance">लाइव परफॉर्मेंस</string>
-    <string name="perf_real_time">रीयल-टाइम</string>
     <string name="perf_frame_time_title">फ़्रेम टाइम</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">गेम लॉन्चर</string>

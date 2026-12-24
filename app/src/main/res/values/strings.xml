@@ -354,7 +354,6 @@
     <string name="thermal_window_all">All</string>
     <string name="cd_timeline_window_label">Timeline span</string>
     <string name="cd_metric_chart_summary">%1$s chart, current %2$s %3$s, minimum %4$s %3$s, maximum %5$s %3$s</string>
-    <string name="cd_gauge_summary">%1$s gauge, current %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">FrameX Auto Gaming Detection</string>
@@ -547,7 +546,6 @@
     <string name="perf_swipe_reset_done">RESET DONE</string>
     <string name="perf_swipe_done">DONE</string>
     <string name="perf_live_performance">Live Performance</string>
-    <string name="perf_real_time">Real-time</string>
     <string name="perf_frame_time_title">Frame Time</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Game Launcher</string>

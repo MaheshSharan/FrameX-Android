@@ -355,7 +355,6 @@
     <string name="thermal_window_all">Todo</string>
     <string name="cd_timeline_window_label">Intervalo de tiempo</string>
     <string name="cd_metric_chart_summary">Gráfico de %1$s, actual %2$s %3$s, mínimo %4$s %3$s, máximo %5$s %3$s</string>
-    <string name="cd_gauge_summary">Indicador de %1$s, actual %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">Detección automática de juegos FrameX</string>
@@ -548,7 +547,6 @@
     <string name="perf_swipe_reset_done">RESTABLECIDO</string>
     <string name="perf_swipe_done">LISTO</string>
     <string name="perf_live_performance">Rendimiento en vivo</string>
-    <string name="perf_real_time">Tiempo real</string>
     <string name="perf_frame_time_title">Tiempo de fotograma</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Lanzador de juegos</string>

@@ -355,7 +355,6 @@
     <string name="thermal_window_all">Все</string>
     <string name="cd_timeline_window_label">Интервал времени</string>
     <string name="cd_metric_chart_summary">График %1$s, текущее %2$s %3$s, минимум %4$s %3$s, максимум %5$s %3$s</string>
-    <string name="cd_gauge_summary">Шкала %1$s, текущее %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">Автоопределение игр FrameX</string>
@@ -548,7 +547,6 @@
     <string name="perf_swipe_reset_done">СБРОС ВЫПОЛНЕН</string>
     <string name="perf_swipe_done">ГОТОВО</string>
     <string name="perf_live_performance">Живая производительность</string>
-    <string name="perf_real_time">В реальном времени</string>
     <string name="perf_frame_time_title">Время кадра</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Игровой лаунчер</string>

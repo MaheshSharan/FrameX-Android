@@ -355,7 +355,6 @@
     <string name="thermal_window_all">Semua</string>
     <string name="cd_timeline_window_label">Rentang linimasa</string>
     <string name="cd_metric_chart_summary">Grafik %1$s, saat ini %2$s %3$s, minimum %4$s %3$s, maksimum %5$s %3$s</string>
-    <string name="cd_gauge_summary">Pengukur %1$s, saat ini %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">Deteksi Game Otomatis FrameX</string>
@@ -548,7 +547,6 @@
     <string name="perf_swipe_reset_done">RESET SELESAI</string>
     <string name="perf_swipe_done">SELESAI</string>
     <string name="perf_live_performance">Performa Langsung</string>
-    <string name="perf_real_time">Waktu nyata</string>
     <string name="perf_frame_time_title">Waktu Frame</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Peluncur Game</string>

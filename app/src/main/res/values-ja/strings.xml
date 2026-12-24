@@ -355,7 +355,6 @@
     <string name="thermal_window_all">すべて</string>
     <string name="cd_timeline_window_label">タイムライン期間</string>
     <string name="cd_metric_chart_summary">%1$s チャート、現在 %2$s %3$s、最小 %4$s %3$s、最大 %5$s %3$s</string>
-    <string name="cd_gauge_summary">%1$s ゲージ、現在 %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">FrameX 自動ゲーム検出</string>
@@ -548,7 +547,6 @@
     <string name="perf_swipe_reset_done">リセット完了</string>
     <string name="perf_swipe_done">完了</string>
     <string name="perf_live_performance">ライブパフォーマンス</string>
-    <string name="perf_real_time">リアルタイム</string>
     <string name="perf_frame_time_title">フレームタイム</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">ゲームランチャー</string>

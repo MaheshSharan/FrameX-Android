@@ -355,7 +355,6 @@
     <string name="thermal_window_all">Tout</string>
     <string name="cd_timeline_window_label">Plage temporelle</string>
     <string name="cd_metric_chart_summary">Graphique %1$s, actuel %2$s %3$s, minimum %4$s %3$s, maximum %5$s %3$s</string>
-    <string name="cd_gauge_summary">Jauge %1$s, actuel %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">Détection auto de jeu FrameX</string>
@@ -548,7 +547,6 @@
     <string name="perf_swipe_reset_done">RÉINITIALISÉ</string>
     <string name="perf_swipe_done">TERMINÉ</string>
     <string name="perf_live_performance">Performances en direct</string>
-    <string name="perf_real_time">Temps réel</string>
     <string name="perf_frame_time_title">Temps d\'image</string>
     <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Lanceur de jeux</string>
