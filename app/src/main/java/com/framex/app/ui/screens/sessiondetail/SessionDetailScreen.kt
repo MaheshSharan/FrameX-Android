@@ -76,7 +76,7 @@ fun SessionDetailScreen(
 
         when {
             uiState.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.tertiary)
             }
             summary != null -> SessionDetailContent(uiState, summary, hasTimeline, Modifier.weight(1f))
             // Cleared or unknown session: there is nothing to show, so go back once loading ends.

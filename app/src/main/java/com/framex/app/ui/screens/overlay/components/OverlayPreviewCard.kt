@@ -117,7 +117,7 @@ fun OverlayPreviewCard(
                     opacity = opacity,
                     overlayScale = textScale,
                     textSize = textSize,
-                    useMonospace = fontFamily == FontFamily.Monospace,
+                    useMonospace = fontFamily == com.framex.app.ui.theme.OverlayMonoFontFamily,
                     colorIndex = colorIndex,
                     bgColorIndex = bgColorIndex,
                     borderColorIndex = borderColorIndex,

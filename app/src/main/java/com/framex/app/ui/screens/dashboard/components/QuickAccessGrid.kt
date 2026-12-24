@@ -299,7 +299,7 @@ private fun QuickAccessCard(
             Icon(
                 imageVector = Icons.Default.ChevronRight,
                 contentDescription = null,
-                tint = Color(0xFF616161),
+                tint = Color(0xFF9E9E9E),
                 modifier = Modifier.size(16.dp)
             )
         }

@@ -208,7 +208,7 @@ private fun VersionCheckRow(
                 Text(
                     text = statusMessage.asString(),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.tertiary,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -219,14 +219,14 @@ private fun VersionCheckRow(
             enabled = !isCheckingUpdate,
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = Color.White
+                contentColor = MaterialTheme.colorScheme.onPrimary
             ),
             shape = FrameXShapes.Large,
             modifier = Modifier.fillMaxWidth().heightIn(min = FrameXAccessibility.MinTouchTarget)
         ) {
             if (isCheckingUpdate) {
                 CircularProgressIndicator(
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(18.dp),
                     strokeWidth = 2.dp
                 )

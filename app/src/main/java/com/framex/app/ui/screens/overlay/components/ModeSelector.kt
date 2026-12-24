@@ -86,7 +86,7 @@ fun ModeSelector(
                     label = "modeCardIconText"
                 )
                 val descTextColor by animateColorAsState(
-                    targetValue = if (isSelected) accentColor else Color(0xFF6B7280),
+                    targetValue = if (isSelected) accentColor else Color(0xFF9E9E9E),
                     animationSpec = tween(200),
                     label = "modeCardDesc"
                 )

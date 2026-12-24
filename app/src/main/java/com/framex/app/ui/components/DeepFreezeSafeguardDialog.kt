@@ -135,7 +135,7 @@ fun DeepFreezeSafeguardDialog(
                             containerColor = MaterialTheme.colorScheme.primary
                         )
                     ) {
-                        Text(stringResource(R.string.deepfreeze_notice_enable), color = Color.White, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.deepfreeze_notice_enable), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
                     }
                 }
             }

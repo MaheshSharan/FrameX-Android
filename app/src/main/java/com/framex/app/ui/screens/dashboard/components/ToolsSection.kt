@@ -87,7 +87,7 @@ fun ToolsSection(
             ToolCard(
                 title = stringResource(R.string.dashboard_session_logs_title),
                 subtitle = stringResource(R.string.dashboard_session_logs_desc),
-                iconContainerColor = Color(0xFF64748B).copy(alpha = 0.16f),
+                iconContainerColor = Color(0xFF9E9E9E).copy(alpha = 0.16f),
                 iconContentColor = Color(0xFF94A3B8),
                 onClick = onNavigateToSessionLogs,
                 modifier = Modifier
@@ -170,7 +170,7 @@ private fun ToolCard(
             Icon(
                 imageVector = Icons.Default.ChevronRight,
                 contentDescription = null,
-                tint = Color(0xFF616161),
+                tint = Color(0xFF9E9E9E),
                 modifier = Modifier.size(16.dp)
             )
         }

@@ -269,11 +269,11 @@ private fun LegalDialogActions(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                 contentDescription = null,
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(15.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(text = "View Web", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Text(text = "View Web", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
         }
     }
 }

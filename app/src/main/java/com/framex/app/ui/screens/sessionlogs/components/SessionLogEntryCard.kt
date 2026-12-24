@@ -123,7 +123,7 @@ private fun LogEntryHeaderRow(
             text = formattedTime,
             fontFamily = FontFamily.Monospace,
             fontSize = 10.5.sp,
-            color = Color(0xFF64748B)
+            color = Color(0xFF9E9E9E)
         )
     }
 }

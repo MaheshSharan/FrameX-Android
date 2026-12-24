@@ -125,7 +125,7 @@ fun CrashDiagnosticsCard(
                             text = stringResource(R.string.about_crash_share),
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                     }
 

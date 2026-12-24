@@ -140,7 +140,7 @@ fun HardwareTuningScreen(
                         text = stringResource(R.string.tuning_gpu_section),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.tertiary
                     )
                 }
 
@@ -161,7 +161,7 @@ fun HardwareTuningScreen(
                         text = stringResource(R.string.tuning_cpu_section),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.tertiary
                     )
                 }
 

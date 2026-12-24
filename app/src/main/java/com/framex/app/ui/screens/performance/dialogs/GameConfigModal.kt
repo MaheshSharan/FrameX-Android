@@ -123,7 +123,7 @@ fun GameConfigModal(
                 Text(
                     stringResource(R.string.perf_game_config_title),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.tertiary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
 

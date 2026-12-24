@@ -136,7 +136,7 @@ fun OverlayPreviewContent(
     }
 
     val accentColor = com.framex.app.ui.theme.getAccentColor(colorIndex)
-    val fontFamily = if (useMonospace) FontFamily.Monospace else MaterialTheme.typography.bodyMedium.fontFamily
+    val fontFamily = if (useMonospace) com.framex.app.ui.theme.OverlayMonoFontFamily else MaterialTheme.typography.bodyMedium.fontFamily
     val textScale = if (overlayScale != 1.0f || textSize == 1) overlayScale else when (textSize) { 0 -> 0.8f; 2 -> 1.2f; else -> 1.0f }
 
     val bgBase = BackgroundOption.fromIndex(bgColorIndex).color

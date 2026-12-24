@@ -41,7 +41,7 @@ fun OverlayCustomizationScreen(
     modifier: Modifier = Modifier
 ) {
     val accentColor = getAccentColor(uiState.colorIndex)
-    val fontFamily = if (uiState.useMonospace) FontFamily.Monospace else MaterialTheme.typography.bodyMedium.fontFamily
+    val fontFamily = if (uiState.useMonospace) com.framex.app.ui.theme.OverlayMonoFontFamily else MaterialTheme.typography.bodyMedium.fontFamily
 
     Box(
         modifier = modifier

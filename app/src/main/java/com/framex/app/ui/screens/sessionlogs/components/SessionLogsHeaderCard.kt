@@ -128,7 +128,7 @@ private fun PulsingLedDot(isLoggingEnabled: Boolean) {
             modifier = Modifier
                 .size(10.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF64748B))
+                .background(Color(0xFF9E9E9E))
         )
         return
     }
@@ -182,7 +182,7 @@ private fun SessionLogsTelemetryStatsRow(
             modifier = Modifier.weight(1f)
         )
 
-        val errColor = if (failedCount > 0) Color(0xFFEF4444) else Color(0xFF64748B)
+        val errColor = if (failedCount > 0) Color(0xFFEF4444) else Color(0xFF9E9E9E)
         StatTile(
             label = stringResource(R.string.session_logs_stat_errors),
             value = failedCount.toString(),
@@ -222,7 +222,7 @@ private fun StatTile(
                 text = label,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color(0xFF64748B),
+                color = Color(0xFF9E9E9E),
                 letterSpacing = 0.3.sp
             )
         }

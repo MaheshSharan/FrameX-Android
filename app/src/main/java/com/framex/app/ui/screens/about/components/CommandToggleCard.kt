@@ -127,7 +127,7 @@ fun ExperimentalSectionDivider(
                 text = stringResource(R.string.experimental_header),
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.tertiary,
                 letterSpacing = 0.05.sp
             )
         }

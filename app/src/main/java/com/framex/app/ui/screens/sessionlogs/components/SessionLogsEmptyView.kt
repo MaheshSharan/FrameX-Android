@@ -69,7 +69,7 @@ fun SessionLogsEmptyView(
                 text = description,
                 fontFamily = FontFamily.Monospace,
                 fontSize = 11.5.sp,
-                color = Color(0xFF64748B),
+                color = Color(0xFF9E9E9E),
                 textAlign = TextAlign.Center,
                 lineHeight = 17.sp,
                 modifier = Modifier.padding(horizontal = 8.dp)
