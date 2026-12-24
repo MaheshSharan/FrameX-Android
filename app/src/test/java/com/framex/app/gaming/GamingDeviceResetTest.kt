@@ -52,6 +52,18 @@ class GamingDeviceResetTest {
     }
 
     @Test
+    fun resetRightAfterASessionWasRestored_neverGuesses() = runBlocking {
+        val ran = mutableListOf<String>()
+        shizuku.handler = { ran += it; PrivilegedOutcome.Success("") }
+
+        val outcome = reset(QueuedScanner(emptySet()))
+            .resetToDeviceDefaults(forceReset = true, sessionRestored = true)
+
+        assertEquals(false, outcome.usedLegacyFallback)
+        assertEquals(emptyList<String>(), ran.filter { "settings delete" in it })
+    }
+
+    @Test
     fun appsThatStaySuspended_remainInTheRecord() = runBlocking {
         settings.setGamingAffectedPackages(setOf("a.b", "c.d"))
         shizuku.suspendHandler = { pkgs, _ -> SuspendOutcome(emptyList(), pkgs.size) }

@@ -213,6 +213,8 @@ class SessionLogger @Inject constructor(
         metricsEngine.setScreenOverrideModules(emptySet(), requesterKey = REQUESTER_KEY)
         collectorJob?.cancel()
         collectorJob = null
+        // Copies were skipped while no screen was watching, so publish the whole recording now.
+        _recordedSnapshots.value = synchronized(bufferLock) { recordedBuffer.toList() }
         snapshotChannel?.close()
         snapshotChannel = null
         // Wakes the writer so the last rows reach disk now, not after the next flush interval.

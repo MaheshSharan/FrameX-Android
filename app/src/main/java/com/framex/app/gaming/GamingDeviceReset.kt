@@ -42,6 +42,15 @@ class GamingDeviceReset @Inject constructor(
     }
 
     /**
+     * With no earlier session on record there is nothing an old version could have left, so a
+     * later crash must not trigger the cleanup and delete the person's own settings.
+     */
+    fun retireLegacyCleanupIfNothingPending() {
+        if (settingsRepository.isGamingModeActive() || settingsRepository.getGamingBaselines().isNotEmpty()) return
+        if (settingsRepository.needsLegacySettingsCleanup()) settingsRepository.markLegacySettingsCleanupComplete()
+    }
+
+    /**
      * Removes keys written by versions that predate baselines. A recorded baseline means the
      * running code wrote them and will put the person's own values back, so there is nothing to
      * clean. Must run before the restore, which clears the baselines.
@@ -70,7 +79,11 @@ class GamingDeviceReset @Inject constructor(
      * .usedLegacyFallback] tells the caller to surface that this happened, per AGENTS.md §2.8:
      * a silent generic guess must not be presented as a precise restore.
      */
-    suspend fun resetToDeviceDefaults(forceReset: Boolean = false): ResetOutcome {
+    suspend fun resetToDeviceDefaults(
+        forceReset: Boolean = false,
+        /** A session was just undone from its baselines, so nothing is left to guess at. */
+        sessionRestored: Boolean = false
+    ): ResetOutcome {
         if (!forceReset && !settingsRepository.needsLegacySettingsCleanup()) {
             return ResetOutcome(success = true, usedLegacyFallback = false)
         }
@@ -85,20 +98,23 @@ class GamingDeviceReset @Inject constructor(
             targetPackage = settingsRepository.getGamingActiveGamePackage(),
             uid = settingsRepository.getGamingActiveGameUid()
         )
-        val success = if (hasBaseline) {
-            restorer.restore(context).allReverted
-        } else {
-            executeCommandList(LEGACY_RESET_COMMANDS)
+        // The generic list deletes the person's display settings, so it is only for the case
+        // where nothing is known about what they were.
+        val guessing = !hasBaseline && !sessionRestored
+        val success = when {
+            hasBaseline -> restorer.restore(context).allReverted
+            guessing -> executeCommandList(LEGACY_RESET_COMMANDS)
+            else -> true
         }
 
         settingsRepository.markLegacySettingsCleanupComplete()
         settingsRepository.setGamingActiveGame(null, null)
 
         FrameXLog.i(
-            "Device defaults reset complete (success=$success, legacyFallback=${!hasBaseline})",
+            "Device defaults reset complete (success=$success, legacyFallback=$guessing)",
             tag = TAG
         )
-        return ResetOutcome(success = success, usedLegacyFallback = !hasBaseline)
+        return ResetOutcome(success = success, usedLegacyFallback = guessing)
     }
 
     /** Restores tracked apps and keeps any that are still suspended so a retry can find them. */
@@ -111,8 +127,11 @@ class GamingDeviceReset @Inject constructor(
 
     private suspend fun executeCommandList(commands: List<String>): Boolean {
         if (commands.isEmpty()) return true
-        // A subshell keeps every command running and still reports an earlier failure.
-        val script = commands.joinToString("; ", prefix = "(rc=0; ", postfix = "; exit \$rc)") { "$it || rc=1" }
+        // A subshell keeps every command running and still reports an earlier failure. Service
+        // commands that an older Android lacks must not keep the cleanup pending for ever.
+        val script = commands.joinToString("; ", prefix = "(rc=0; ", postfix = "; exit \$rc)") {
+            if (it.startsWith("cmd ")) "$it || true" else "$it || rc=1"
+        }
         return privilegeManager.execExit(script) == 0
     }
 

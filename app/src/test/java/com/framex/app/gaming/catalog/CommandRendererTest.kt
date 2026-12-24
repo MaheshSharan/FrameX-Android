@@ -148,6 +148,11 @@ class CommandRendererTest {
     }
 
     @Test
+    fun exemptStandbyBucketIsLeftToTheSystem() {
+        assertEquals("true", CommandRenderer.restore(serviceEntry("cpu_priority_standby_bucket"), "5", running))
+    }
+
+    @Test
     fun priorityAndStageSurviveACopy() {
         val entry = settingsEntry("peak_refresh_rate")
         assertEquals(Stage.DISPLAY, entry.stage)

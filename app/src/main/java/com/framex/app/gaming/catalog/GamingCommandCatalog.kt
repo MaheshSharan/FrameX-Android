@@ -9,9 +9,19 @@ private fun fixed(value: String): (ResolveContext) -> String = { value }
 private val SETTABLE_RESTRICTION_LEVELS =
     setOf("unrestricted", "adaptive_bucket", "restricted_bucket", "background_restricted")
 
-/** `am get-standby-bucket` prints a number; anything else falls back to the normal bucket. */
-private fun standbyBucketOr(previous: String?): String =
-    previous?.takeIf { value -> value.all(Char::isDigit) } ?: "working_set"
+private const val EXEMPTED_BUCKET = 5
+private val SETTABLE_BUCKETS = 10..50
+
+/**
+ * `am get-standby-bucket` prints a number. A battery-exempt app reads as a bucket the shell
+ * cannot set, and the system returns it there by itself, so nothing is written for it.
+ */
+private fun restoreStandbyBucket(pkg: String, previous: String?): String {
+    val bucket = previous?.toIntOrNull()
+    if (bucket == EXEMPTED_BUCKET) return "true"
+    val target = bucket?.takeIf { it in SETTABLE_BUCKETS }?.toString() ?: "working_set"
+    return "am set-standby-bucket --user 0 $pkg $target"
+}
 
 /** Removes an allowlist entry only when FrameX added it; "0" or unknown means it did. */
 private fun removeUnlessListed(previousMatches: String?, remove: String): String =
@@ -96,9 +106,7 @@ object GamingCommandCatalog {
                 stableId = "cpu_priority_standby_bucket",
                 activate = { "am set-standby-bucket --user 0 ${it.packageOrDefault} active" },
                 capture = { "am get-standby-bucket --user 0 ${it.packageOrDefault} 2>/dev/null" },
-                restoreFromCapture = { game, previous ->
-                    "am set-standby-bucket --user 0 ${game.packageOrDefault} ${standbyBucketOr(previous)}"
-                }
+                restoreFromCapture = { game, previous -> restoreStandbyBucket(game.packageOrDefault, previous) }
             ),
             stage = Stage.POWER,
             toggle = Toggle.CPU_PRIORITY_LOCK,

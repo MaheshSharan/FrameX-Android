@@ -464,11 +464,14 @@ class PerformanceViewModel @Inject constructor(
 
     /** A reset under a live session would pull its changes out from under it, so it ends first. */
     private suspend fun endSessionAndReset(): ResetOutcome {
+        val hadSession = settingsRepository.getGamingBaselines().isNotEmpty()
         if (gamingModeEngine.state.value != GamingModeState.Idle) {
             gamingModeEngine.disableGamingMode()
             gamingServiceController.stopGamingService()
         }
-        return gamingModeEngine.runExclusive { gamingDeviceReset.resetToDeviceDefaults(forceReset = true) }
+        return gamingModeEngine.runExclusive {
+            gamingDeviceReset.resetToDeviceDefaults(forceReset = true, sessionRestored = hadSession)
+        }
     }
 
     private companion object {

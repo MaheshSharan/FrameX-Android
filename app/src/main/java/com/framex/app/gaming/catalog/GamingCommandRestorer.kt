@@ -111,13 +111,15 @@ class GamingCommandRestorer @Inject constructor(
 
     /**
      * Undoes only the per-game entries, before a session moves to another game. Their records are
-     * dropped either way, so the next game captures its own values.
+     * then dropped, so the next game captures its own values. False, with every record kept,
+     * when the commands could not run at all.
      */
-    suspend fun restorePerGame(context: ResolveContext) {
+    suspend fun restorePerGame(context: ResolveContext): Boolean {
         val entries = perGameEntries()
-        if (entries.isEmpty()) return
-        restoreEntries(entries, context)
+        if (entries.isEmpty()) return true
+        if (!restoreEntries(entries, context).ranAtAll) return false
         store.clear(entries.map { it.id }.toSet())
+        return true
     }
 
     fun hasPerGameBaselines(): Boolean = perGameEntries().isNotEmpty()

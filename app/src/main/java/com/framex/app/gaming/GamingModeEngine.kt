@@ -246,6 +246,7 @@ class GamingModeEngine @Inject constructor(
         executionLedger.clear()
         enabling(0.10f, R.string.gaming_status_preparing, "Preparing…")
 
+        gamingDeviceReset.retireLegacyCleanupIfNothingPending()
         if (!persistRecoveryRecord()) {
             clearRecoveryFlags()
             fail(R.string.gaming_err_record_failed, "Could not save recovery data. Nothing was changed.")
@@ -480,8 +481,11 @@ class GamingModeEngine @Inject constructor(
         engineMutex.withLock {
             if (_state.value !is GamingModeState.Active) return@withLock
             val (previous, previousUid) = sessionGame()
-            if (previous != null && previous != safePkg) {
-                gamingCommandRestorer.restorePerGame(resolveContexts.create(previous, previousUid))
+            // Moving on would drop the record of a game whose changes could not be undone.
+            if (previous != null && previous != safePkg &&
+                !gamingCommandRestorer.restorePerGame(resolveContexts.create(previous, previousUid))
+            ) {
+                return@withLock
             }
             _activeGamePackage.value = safePkg
             val uid = GamingProcessResolver.uidOf(context, safePkg)
