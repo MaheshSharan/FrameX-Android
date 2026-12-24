@@ -147,6 +147,7 @@ class SessionLogger @Inject constructor(
         val fileTag = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(startMs)
         val file = File(dir, "framex_session_$fileTag.csv")
         activeSessionFile = file
+        deleteOldRecordings(dir, keep = file)
 
         val channel = Channel<MetricsEngine.MetricsSnapshot>(
             capacity = CHANNEL_CAPACITY,
@@ -165,14 +166,15 @@ class SessionLogger @Inject constructor(
                 if (latest.timestampMs > lastSeenTimestamp) {
                     lastSeenTimestamp = latest.timestampMs
                     channel.trySend(latest)
+                    // The full copy is only made while a screen is showing the recording.
                     val snapshotCopy = synchronized(bufferLock) {
                         if (recordedBuffer.size >= MAX_SESSION_SAMPLES) {
                             recordedBuffer.removeFirst()
                         }
                         recordedBuffer.add(latest)
-                        recordedBuffer.toList()
+                        if (_recordedSnapshots.subscriptionCount.value > 0) recordedBuffer.toList() else null
                     }
-                    _recordedSnapshots.value = snapshotCopy
+                    if (snapshotCopy != null) _recordedSnapshots.value = snapshotCopy
                 }
             }
         }
@@ -191,6 +193,15 @@ class SessionLogger @Inject constructor(
         val writer = writerJob
         stopRecording()
         writer?.join()
+    }
+
+    /** Keeps the newest recordings so they cannot grow without limit. */
+    private fun deleteOldRecordings(dir: File, keep: File) {
+        dir.listFiles().orEmpty()
+            .filter { it != keep }
+            .sortedByDescending { it.lastModified() }
+            .drop(MAX_KEPT_RECORDINGS - 1)
+            .forEach { if (!it.delete()) FrameXLog.w("Could not delete an old recording: ${it.name}") }
     }
 
     fun stopRecording() {
@@ -368,6 +379,7 @@ class SessionLogger @Inject constructor(
     companion object {
         private const val TAG = "SessionLogger"
         private const val LOG_DIR = "session_logs"
+        private const val MAX_KEPT_RECORDINGS = 20
         private const val WRITER_BUFFER_BYTES = 8192
         private const val WRITER_JOIN_MS = 3_000L
         private const val ROW_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss"
