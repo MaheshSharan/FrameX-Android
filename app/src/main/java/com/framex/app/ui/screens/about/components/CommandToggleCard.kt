@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about.components
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
@@ -191,6 +193,7 @@ private fun CommandToggleHeader(
         }
 
         Switch(
+            modifier = Modifier.semantics { contentDescription = title },
             checked = isChecked,
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(

@@ -187,7 +187,9 @@ fun ModuleRow(
         Spacer(modifier = Modifier.width(8.dp))
 
         // Module Enable / Disable Switch
+        val moduleName = if (info.displayNameRes != 0) stringResource(info.displayNameRes) else info.displayName
         Switch(
+            modifier = Modifier.semantics { contentDescription = moduleName },
             checked = module.enabled,
             onCheckedChange = onEnabledChanged,
             colors = SwitchDefaults.colors(

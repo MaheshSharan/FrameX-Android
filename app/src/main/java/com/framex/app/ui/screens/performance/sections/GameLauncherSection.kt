@@ -263,18 +263,22 @@ fun GameLauncherSection(
                             }
                         }
 
-                        // Remove badge
+                        // The badge looks small but takes a full-size tap target.
                         Box(
                             modifier = Modifier
                                 .align(Alignment.TopEnd)
-                                .offset(x = 4.dp, y = (-4).dp)
-                                .size(22.dp)
-                                .clip(CircleShape)
-                                .background(Color(0xFF1E1F29))
-                                .border(1.dp, Color.White.copy(0.12f), CircleShape)
+                                .offset(x = 14.dp, y = (-14).dp)
+                                .size(48.dp)
                                 .clickable { onRemoveGame(pkg) },
                             contentAlignment = Alignment.Center
                         ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(22.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFF1E1F29))
+                                    .border(1.dp, Color.White.copy(0.12f), CircleShape)
+                            )
                             Icon(
                                 imageVector = Icons.Default.Close,
                                 contentDescription = stringResource(R.string.perf_launcher_remove_cd, app.label),

@@ -51,7 +51,8 @@ fun LiveFpsSparklineCard(
     val liveRed = Color(0xFFE6193C)
 
     val infiniteTransition = rememberInfiniteTransition(label = "sparklineDotPulse")
-    val dotGlowRadius by infiniteTransition.animateFloat(
+    val reduceMotion = FrameXMotion.rememberReduceMotion()
+    val animatedGlow = infiniteTransition.animateFloat(
         initialValue = 6f,
         targetValue = 10f,
         animationSpec = infiniteRepeatable(
@@ -229,7 +230,7 @@ fun LiveFpsSparklineCard(
                                         // Animated pulsing end dot
                                         drawCircle(
                                             color = lineColor.copy(alpha = 0.35f),
-                                            radius = dotGlowRadius.dp.toPx(),
+                                            radius = (if (reduceMotion) 6f else animatedGlow.value).dp.toPx(),
                                             center = Offset(lastX, lastY)
                                         )
                                         drawCircle(
@@ -254,7 +255,7 @@ fun LiveFpsSparklineCard(
                                         )
                                         drawCircle(
                                             color = lineColor.copy(alpha = 0.35f),
-                                            radius = dotGlowRadius.dp.toPx(),
+                                            radius = (if (reduceMotion) 6f else animatedGlow.value).dp.toPx(),
                                             center = Offset(w, baseY)
                                         )
                                         drawCircle(

@@ -1,5 +1,8 @@
 package com.framex.app.ui.screens.sessionlogs.components
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.framex.app.ui.theme.FrameXMotion
 import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -109,7 +112,9 @@ private fun RecordingStatusIndicatorRow(
             )
         }
 
+        val switchName = stringResource(R.string.session_logs_title)
         Switch(
+            modifier = Modifier.semantics { contentDescription = switchName },
             checked = isLoggingEnabled,
             onCheckedChange = onToggleLogging,
             colors = SwitchDefaults.colors(
@@ -135,6 +140,7 @@ private fun PulsingLedDot(isLoggingEnabled: Boolean) {
     }
 
     val infiniteTransition = rememberInfiniteTransition(label = "recordingPulse")
+    val reduceMotion = FrameXMotion.rememberReduceMotion()
     val pulseAlpha by infiniteTransition.animateFloat(
         initialValue = 0.4f,
         targetValue = 1.0f,
@@ -149,7 +155,7 @@ private fun PulsingLedDot(isLoggingEnabled: Boolean) {
         modifier = Modifier
             .size(10.dp)
             .clip(CircleShape)
-            .graphicsLayer { alpha = pulseAlpha }
+            .graphicsLayer { alpha = if (reduceMotion) 1f else pulseAlpha }
             .background(Color(0xFF10B981))
     )
 }

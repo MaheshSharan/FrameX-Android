@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.theme.FrameXMotion
 import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
@@ -55,7 +56,8 @@ fun GamingActivationChargeModule(
     modifier: Modifier = Modifier
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "chargeBeamPulse")
-    val pulseGlow by infiniteTransition.animateFloat(
+    val reduceMotion = FrameXMotion.rememberReduceMotion()
+    val animatedGlow = infiniteTransition.animateFloat(
         initialValue = 0.5f,
         targetValue = 1.0f,
         animationSpec = infiniteRepeatable(
@@ -143,7 +145,7 @@ fun GamingActivationChargeModule(
                     center = Offset(progressWidth - 4.dp.toPx(), size.height / 2f)
                 )
                 drawCircle(
-                    color = accentColor.copy(alpha = 0.7f * pulseGlow),
+                    color = accentColor.copy(alpha = 0.7f * (if (reduceMotion) 1f else animatedGlow.value)),
                     radius = 8.dp.toPx(),
                     center = Offset(progressWidth - 4.dp.toPx(), size.height / 2f)
                 )
@@ -161,7 +163,7 @@ fun GamingActivationChargeModule(
                 modifier = Modifier
                     .size(6.dp)
                     .clip(CircleShape)
-                    .background(accentColor.copy(alpha = pulseGlow))
+                    .background(accentColor.copy(alpha = (if (reduceMotion) 1f else animatedGlow.value)))
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(

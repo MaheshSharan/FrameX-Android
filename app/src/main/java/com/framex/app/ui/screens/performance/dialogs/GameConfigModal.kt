@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.dialogs
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
@@ -147,7 +149,9 @@ fun GameConfigModal(
                             fontSize = 11.sp
                         )
                     }
+                    val switchName = stringResource(R.string.perf_game_config_boost)
                     Switch(
+                        modifier = Modifier.semantics { contentDescription = switchName },
                         checked = boostRam,
                         onCheckedChange = {
                             boostRam = it
