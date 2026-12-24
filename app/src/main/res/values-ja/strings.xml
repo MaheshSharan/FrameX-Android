@@ -104,7 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS ファーストの哲学</string>
-    <string name="onboarding_page1_desc">FrameX は何よりもフレームレートを優先します。ワークフローを最大リフレッシュレートに保つよう設計されたモジュラーシステムを体験してください。</string>
+    <string name="onboarding_page1_desc">プレイ中の実際のFPSを確認。</string>
     <string name="onboarding_page2_title">リアルタイムメトリクス</string>
     <string name="onboarding_page2_desc">ゲームを離れることなく、CPU、RAM、GPU の負荷などデバイスの主要バイタルを一目で監視できます。</string>
     <string name="onboarding_page3_title">Shizuku または Root</string>
@@ -143,7 +143,6 @@
     <string name="perm_granted_count">%1$d / %2$d</string>
     <string name="perm_why_title">なぜこれらが必要なのですか？</string>
     <string name="perm_why_desc">FrameX は Shizuku または Root 経由でシステムメトリクスを読み取ります。オーバーレイ権限によりゲーム上に HUD を描画でき、通知で状態を表示します。その他の権限は DND などのゲームモード機能を有効にします。</string>
-    <string name="perm_return_dashboard">ダッシュボードに戻る</string>
     <string name="perm_shizuku_not_found">Shizuku アプリが見つかりません</string>
     <string name="perm_open_settings_failed">お使いの端末でこの画面を開けませんでした</string>
     <string name="perm_start_shizuku_first">先に Shizuku サービスを起動してください</string>
@@ -320,7 +319,7 @@
     <string name="gaming_status_suspending_count">%1$d 個のバックグラウンドアプリを一時停止中…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">ゲームランチャーに少なくとも 1 つのゲームを追加してください</string>
+    <string name="perf_toast_add_one_game">まずゲームを追加してください</string>
     <string name="perf_open_system_status">システムステータスを開く</string>
     <string name="perf_req_details">詳細</string>
     <string name="perf_req_hide">非表示</string>
@@ -494,9 +493,9 @@
     <string name="thermal_chart_power_sub">左: ワット · 右: バッテリー %</string>
     <string name="thermal_chart_soc_temp_title">CPU / SoC 温度 (°C)</string>
     <string name="thermal_chart_soc_temp_sub">0–100°C スケール</string>
-    <string name="thermal_shizuku_not_running">Shizuku サービスが未起動</string>
+    <string name="thermal_shizuku_not_running">未接続</string>
     <string name="thermal_shizuku_auth_req">Shizuku の認証が必要</string>
-    <string name="thermal_shizuku_not_running_desc">特権のある CPU/GPU サーマルゾーンと FPS を読み取るには、ワイヤレスデバッグまたは adb で Shizuku を起動してください。</string>
+    <string name="thermal_shizuku_not_running_desc">温度とFPSの表示にはShizukuかrootを接続してください。</string>
     <string name="thermal_shizuku_auth_req_desc">システムサーマル統計と CPU ダンプを読み取るには、Shizuku アプリで FrameX を許可してください。</string>
     <string name="thermal_shizuku_open">Shizuku を開く</string>
     <string name="thermal_shizuku_grant">権限を付与</string>
@@ -599,7 +598,7 @@
     <string name="perf_add_games_hint">ゲームランチャーに表示するアプリを選択してください。</string>
     <string name="perf_game_config_title">ゲーム設定</string>
     <string name="perf_game_config_boost">起動時に RAM をブースト</string>
-    <string name="perf_game_config_boost_desc">ゲーム開始前に実行中のアプリを閉じる</string>
+    <string name="perf_game_config_boost_desc">閉じたアプリは再起動まで通知しません</string>
     <string name="perf_game_config_action">ブースト</string>
     <string name="perf_deploying_title">最適化を適用中</string>
     <string name="perf_deploying_hint">最高の安定性とパフォーマンスのため、システムリソースを再配分しています。</string>
@@ -656,7 +655,7 @@
     <string name="about_update_checking">GitHub を確認中…</string>
     <string name="about_update_available">アップデートあり: v%1$s</string>
     <string name="about_up_to_date">FrameX は最新です (v%1$s)</string>
-    <string name="about_check_failed">確認に失敗しました</string>
+    <string name="about_check_failed">GitHubに接続できません。再試行してください。</string>
     <string name="perf_session_active_title">ゲームモード有効</string>
     <string name="perf_banner_latency_ok">遅延チェック完了: %1$d ms</string>
     <string name="perf_banner_latency_failed">遅延チェック失敗: ネットワークに接続できません</string>
@@ -824,4 +823,7 @@
     <string name="about_exec_show_command">コマンドを表示</string>
     <string name="about_exec_none">この端末で使える項目はありません</string>
     <string name="about_exec_turn_on">オンにする</string>
+    <string name="dashboard_start_without_shizuku">Shizukuなしで開始</string>
+    <string name="dashboard_fps_needs_shizuku">FPS表示にはShizukuを接続</string>
+    <string name="link_copied">開けるアプリがないためアドレスをコピーしました</string>
 </resources>

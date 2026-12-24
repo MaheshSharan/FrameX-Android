@@ -104,7 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS 至上理念</string>
-    <string name="onboarding_page1_desc">FrameX 将帧率放在首位。体验专为保持最高刷新率工作流而设计的模块化系统。</string>
+    <string name="onboarding_page1_desc">游戏时查看真实帧率。</string>
     <string name="onboarding_page2_title">实时指标</string>
     <string name="onboarding_page2_desc">无需离开游戏，一眼即可监控设备的核心状态，包括 CPU、RAM 和 GPU 负载。</string>
     <string name="onboarding_page3_title">Shizuku 或 Root</string>
@@ -143,7 +143,6 @@
     <string name="perm_granted_count">%1$d / %2$d</string>
     <string name="perm_why_title">为什么需要这些权限？</string>
     <string name="perm_why_desc">FrameX 通过 Shizuku 或 Root 读取系统指标。悬浮窗权限用于在游戏画面上绘制 HUD，通知权限用于显示运行状态，其余权限用于解锁勿扰等游戏模式功能。</string>
-    <string name="perm_return_dashboard">返回仪表盘</string>
     <string name="perm_shizuku_not_found">未找到 Shizuku 应用</string>
     <string name="perm_open_settings_failed">无法在您的设备上打开此页面</string>
     <string name="perm_start_shizuku_first">请先启动 Shizuku 服务</string>
@@ -320,7 +319,7 @@
     <string name="gaming_status_suspending_count">正在挂起 %1$d 个后台应用…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">请在游戏启动器中至少添加一款游戏</string>
+    <string name="perf_toast_add_one_game">请先添加游戏</string>
     <string name="perf_open_system_status">打开系统状态</string>
     <string name="perf_req_details">详情</string>
     <string name="perf_req_hide">隐藏</string>
@@ -494,9 +493,9 @@
     <string name="thermal_chart_power_sub">左：瓦特 · 右：电池百分比</string>
     <string name="thermal_chart_soc_temp_title">CPU / SoC 温度 (°C)</string>
     <string name="thermal_chart_soc_temp_sub">0–100°C 量程</string>
-    <string name="thermal_shizuku_not_running">Shizuku 服务未运行</string>
+    <string name="thermal_shizuku_not_running">未连接</string>
     <string name="thermal_shizuku_auth_req">需要 Shizuku 授权</string>
-    <string name="thermal_shizuku_not_running_desc">请通过无线调试或 adb 启动 Shizuku，以读取特权 CPU/GPU 温区及 FPS 数据。</string>
+    <string name="thermal_shizuku_not_running_desc">连接 Shizuku 或 root 以读取温度和 FPS。</string>
     <string name="thermal_shizuku_auth_req_desc">请在 Shizuku 应用中授权 FrameX 读取系统温度统计与 CPU 转储信息。</string>
     <string name="thermal_shizuku_open">打开 Shizuku</string>
     <string name="thermal_shizuku_grant">授予权限</string>
@@ -599,7 +598,7 @@
     <string name="perf_add_games_hint">选择要在游戏启动器中显示的应用。</string>
     <string name="perf_game_config_title">游戏配置</string>
     <string name="perf_game_config_boost">启动时加速内存</string>
-    <string name="perf_game_config_boost_desc">游戏启动前关闭正在运行的应用</string>
+    <string name="perf_game_config_boost_desc">被关闭的应用重新打开前不会提醒</string>
     <string name="perf_game_config_action">加速</string>
     <string name="perf_deploying_title">正在应用优化</string>
     <string name="perf_deploying_hint">正在重新分配系统资源，以获得最佳游戏稳定性和性能。</string>
@@ -656,7 +655,7 @@
     <string name="about_update_checking">正在检查 GitHub…</string>
     <string name="about_update_available">有可用更新：v%1$s</string>
     <string name="about_up_to_date">FrameX 已是最新版本（v%1$s）</string>
-    <string name="about_check_failed">检查失败</string>
+    <string name="about_check_failed">无法连接 GitHub，请重试。</string>
     <string name="perf_session_active_title">游戏模式已启用</string>
     <string name="perf_banner_latency_ok">延迟检测完成：%1$d ms</string>
     <string name="perf_banner_latency_failed">延迟检测失败：网络不可达</string>
@@ -824,4 +823,7 @@
     <string name="about_exec_show_command">查看命令</string>
     <string name="about_exec_none">此手机无可用选项</string>
     <string name="about_exec_turn_on">开启</string>
+    <string name="dashboard_start_without_shizuku">不使用 Shizuku 启动</string>
+    <string name="dashboard_fps_needs_shizuku">连接 Shizuku 以读取 FPS</string>
+    <string name="link_copied">没有可打开的应用，已复制地址</string>
 </resources>

@@ -104,7 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">Приоритет FPS</string>
-    <string name="onboarding_page1_desc">FrameX ставит частоту кадров превыше всего. Модульная система создана для поддержания максимальной частоты обновления экрана.</string>
+    <string name="onboarding_page1_desc">Смотрите настоящий FPS во время игры.</string>
     <string name="onboarding_page2_title">Метрики в реальном времени</string>
     <string name="onboarding_page2_desc">Отслеживайте ключевые показатели устройства, включая нагрузку CPU, RAM и GPU, с одного взгляда, не выходя из игры.</string>
     <string name="onboarding_page3_title">Shizuku или Root</string>
@@ -143,7 +143,6 @@
     <string name="perm_granted_count">%1$d из %2$d</string>
     <string name="perm_why_title">Зачем нужны эти разрешения?</string>
     <string name="perm_why_desc">FrameX считывает системные метрики через Shizuku или Root. Доступ к оверлею позволяет рисовать HUD поверх игры, а уведомления показывают статус. Остальные разрешения открывают функции Игрового режима, такие как «Не беспокоить».</string>
-    <string name="perm_return_dashboard">Вернуться на главную</string>
     <string name="perm_shizuku_not_found">Приложение Shizuku не найдено</string>
     <string name="perm_open_settings_failed">Не удалось открыть этот экран на вашем устройстве</string>
     <string name="perm_start_shizuku_first">Сначала запустите службу Shizuku</string>
@@ -320,7 +319,7 @@
     <string name="gaming_status_suspending_count">Приостановка %1$d фоновых приложений…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">Добавьте хотя бы одну игру в лаунчере игр</string>
+    <string name="perf_toast_add_one_game">Сначала добавьте игру</string>
     <string name="perf_open_system_status">Открыть статус системы</string>
     <string name="perf_req_details">Подробнее</string>
     <string name="perf_req_hide">Скрыть</string>
@@ -494,9 +493,9 @@
     <string name="thermal_chart_power_sub">Слева: Ватты · Справа: % Батареи</string>
     <string name="thermal_chart_soc_temp_title">Температура CPU / SoC (°C)</string>
     <string name="thermal_chart_soc_temp_sub">Шкала 0–100°C</string>
-    <string name="thermal_shizuku_not_running">Служба Shizuku не запущена</string>
+    <string name="thermal_shizuku_not_running">Нет подключения</string>
     <string name="thermal_shizuku_auth_req">Требуется авторизация Shizuku</string>
-    <string name="thermal_shizuku_not_running_desc">Запустите Shizuku через беспроводную отладку или adb для чтения привилегированных термозон CPU/GPU и FPS.</string>
+    <string name="thermal_shizuku_not_running_desc">Подключите Shizuku или root для температур и FPS.</string>
     <string name="thermal_shizuku_auth_req_desc">Авторизуйте FrameX в приложении Shizuku для чтения системной термостатистики и дампов CPU.</string>
     <string name="thermal_shizuku_open">Открыть Shizuku</string>
     <string name="thermal_shizuku_grant">Выдать разрешение</string>
@@ -599,7 +598,7 @@
     <string name="perf_add_games_hint">Выберите приложения для отображения в игровом лаунчере.</string>
     <string name="perf_game_config_title">НАСТРОЙКИ ИГРЫ</string>
     <string name="perf_game_config_boost">Освободить RAM при запуске</string>
-    <string name="perf_game_config_boost_desc">Закрыть запущенные приложения перед игрой</string>
+    <string name="perf_game_config_boost_desc">Закрытые приложения не напоминают до запуска</string>
     <string name="perf_game_config_action">УСКОРИТЬ</string>
     <string name="perf_deploying_title">ПРИМЕНЕНИЕ ОПТИМИЗАЦИЙ</string>
     <string name="perf_deploying_hint">Системные ресурсы перераспределяются для максимальной стабильности и производительности.</string>
@@ -656,7 +655,7 @@
     <string name="about_update_checking">Проверка GitHub…</string>
     <string name="about_update_available">Доступно обновление: v%1$s</string>
     <string name="about_up_to_date">FrameX обновлён (v%1$s)</string>
-    <string name="about_check_failed">Не удалось проверить</string>
+    <string name="about_check_failed">GitHub недоступен. Повторите.</string>
     <string name="perf_session_active_title">Игровой режим активен</string>
     <string name="perf_banner_latency_ok">Проверка задержки завершена: %1$d мс</string>
     <string name="perf_banner_latency_failed">Не удалось проверить задержку: сеть недоступна</string>
@@ -833,4 +832,7 @@
     <string name="about_exec_show_command">Показать команду</string>
     <string name="about_exec_none">Нет доступных опций</string>
     <string name="about_exec_turn_on">Включить</string>
+    <string name="dashboard_start_without_shizuku">Запустить без Shizuku</string>
+    <string name="dashboard_fps_needs_shizuku">Подключите Shizuku для FPS</string>
+    <string name="link_copied">Нечем открыть, адрес скопирован</string>
 </resources>

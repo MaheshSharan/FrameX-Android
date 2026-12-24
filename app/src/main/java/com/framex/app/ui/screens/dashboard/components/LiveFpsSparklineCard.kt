@@ -34,6 +34,8 @@ import com.framex.app.ui.theme.FrameXMotion
 import com.framex.app.ui.theme.FrameXShapes
 import com.framex.app.ui.theme.FrameXSpacing
 
+private const val IDLE_FPS_CEILING = 5
+
 /**
  * Live Metrics section showing strictly the real-time FPS ECG/oscilloscope curve
  * and live FPS readout. CPU, GPU, RAM, and Frame Time cards are excluded per design specification.
@@ -44,6 +46,7 @@ fun LiveFpsSparklineCard(
     fpsHistory: List<Int>,
     stats: FpsStatsSummary = FpsStatsSummary(),
     currentFps: Int = stats.currentFps,
+    showConnectHint: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val lineColor = MaterialTheme.colorScheme.primary
@@ -67,6 +70,14 @@ fun LiveFpsSparklineCard(
     ) + ": $currentFps " + stringResource(R.string.dashboard_fps_unit)
 
     Column(modifier = modifier.fillMaxWidth()) {
+        if (showConnectHint) {
+            Text(
+                text = stringResource(R.string.dashboard_fps_needs_shizuku),
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFF9E9E9E),
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+        }
         // Section Header: White ECG pulse icon, title, and real-time live indicator
         Row(
             modifier = Modifier
@@ -135,7 +146,8 @@ fun LiveFpsSparklineCard(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "$currentFps",
+                        // An idle screen draws a few frames, which is not a frame rate anyone means.
+                        text = if (currentFps > IDLE_FPS_CEILING) "$currentFps" else "\u2014",
                         style = MaterialTheme.typography.displaySmall.copy(
                             fontSize = 38.sp,
                             fontWeight = FontWeight.Black

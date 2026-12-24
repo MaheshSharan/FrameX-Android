@@ -103,7 +103,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS-First Philosophy</string>
-    <string name="onboarding_page1_desc">FrameX prioritizes frame rates above all else. Experience a modular system designed to keep your workflow at maximum refresh rates.</string>
+    <string name="onboarding_page1_desc">See your real FPS while you play.</string>
     <string name="onboarding_page2_title">Real-time Metrics</string>
     <string name="onboarding_page2_desc">Monitor your device\'s core vitals including CPU, RAM, and GPU workloads in a single glance without leaving your game.</string>
     <string name="onboarding_page3_title">Shizuku or Root</string>
@@ -142,7 +142,6 @@
     <string name="perm_granted_count">%1$d of %2$d</string>
     <string name="perm_why_title">Why are these needed?</string>
     <string name="perm_why_desc">FrameX reads system metrics through Shizuku or Root. Overlay access lets it draw the HUD over your game and notifications show its status. The rest unlock Gaming Mode features such as Do Not Disturb.</string>
-    <string name="perm_return_dashboard">Return to Dashboard</string>
     <string name="perm_shizuku_not_found">Shizuku app not found</string>
     <string name="perm_open_settings_failed">Unable to open this screen on your device</string>
     <string name="perm_start_shizuku_first">Start Shizuku service first</string>
@@ -319,7 +318,7 @@
     <string name="gaming_status_suspending_count">Suspending %1$d background apps…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">Kindly add a minimum of one game in game launcher</string>
+    <string name="perf_toast_add_one_game">Add a game first</string>
     <string name="perf_open_system_status">Open System Status</string>
     <string name="perf_req_details">Details</string>
     <string name="perf_req_hide">Hide</string>
@@ -493,9 +492,9 @@
     <string name="thermal_chart_power_sub">Left: Watts · Right: Battery %</string>
     <string name="thermal_chart_soc_temp_title">CPU / SoC Temperature (°C)</string>
     <string name="thermal_chart_soc_temp_sub">0–100°C Scale</string>
-    <string name="thermal_shizuku_not_running">Shizuku Service Not Running</string>
+    <string name="thermal_shizuku_not_running">Not connected</string>
     <string name="thermal_shizuku_auth_req">Shizuku Authorization Required</string>
-    <string name="thermal_shizuku_not_running_desc">Start Shizuku via wireless debugging or adb to read privileged CPU/GPU thermal zones and FPS.</string>
+    <string name="thermal_shizuku_not_running_desc">Connect Shizuku or root to read temperatures and FPS.</string>
     <string name="thermal_shizuku_auth_req_desc">Authorize FrameX in the Shizuku app to read system thermal stats and CPU dumps.</string>
     <string name="thermal_shizuku_open">Open Shizuku</string>
     <string name="thermal_shizuku_grant">Grant Permission</string>
@@ -598,7 +597,7 @@
     <string name="perf_add_games_hint">Select the apps you want to display in the game launcher.</string>
     <string name="perf_game_config_title">GAME CONFIGURATION</string>
     <string name="perf_game_config_boost">Boost RAM on Launch</string>
-    <string name="perf_game_config_boost_desc">Close running apps before the game starts</string>
+    <string name="perf_game_config_boost_desc">Closed apps pause reminders until reopened</string>
     <string name="perf_game_config_action">BOOST</string>
     <string name="perf_deploying_title">DEPLOYING OPTIMIZATIONS</string>
     <string name="perf_deploying_hint">System resources are being reallocated for peak gaming stability and performance.</string>
@@ -655,7 +654,7 @@
     <string name="about_update_checking">Checking GitHub…</string>
     <string name="about_update_available">Update available: v%1$s</string>
     <string name="about_up_to_date">FrameX is up to date (v%1$s)</string>
-    <string name="about_check_failed">Check failed</string>
+    <string name="about_check_failed">Could not reach GitHub. Try again.</string>
     <string name="perf_session_active_title">Gaming Mode Active</string>
     <string name="perf_banner_latency_ok">Latency check complete: %1$d ms</string>
     <string name="perf_banner_latency_failed">Latency check failed: network unreachable</string>
@@ -826,4 +825,7 @@
     <string name="about_exec_show_command">Show command</string>
     <string name="about_exec_none">No options available on this phone</string>
     <string name="about_exec_turn_on">Turn on</string>
+    <string name="dashboard_start_without_shizuku">Start without Shizuku</string>
+    <string name="dashboard_fps_needs_shizuku">Connect Shizuku to read FPS</string>
+    <string name="link_copied">No app can open this, address copied</string>
 </resources>

@@ -104,7 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">Filosofi FPS Utama</string>
-    <string name="onboarding_page1_desc">FrameX memprioritaskan frame rate di atas segalanya. Nikmati sistem modular yang dirancang untuk menjaga alur kerja Anda pada refresh rate maksimal.</string>
+    <string name="onboarding_page1_desc">Lihat FPS asli saat bermain.</string>
     <string name="onboarding_page2_title">Metrik Real-time</string>
     <string name="onboarding_page2_desc">Pantau kondisi inti perangkat termasuk beban CPU, RAM, dan GPU dalam sekali lihat tanpa keluar dari game Anda.</string>
     <string name="onboarding_page3_title">Shizuku atau Root</string>
@@ -143,7 +143,6 @@
     <string name="perm_granted_count">%1$d dari %2$d</string>
     <string name="perm_why_title">Mengapa izin ini diperlukan?</string>
     <string name="perm_why_desc">FrameX membaca metrik sistem melalui Shizuku atau Root. Akses overlay memungkinkannya menggambar HUD di atas game dan notifikasi menampilkan statusnya. Sisanya membuka fitur Mode Game seperti Jangan Ganggu.</string>
-    <string name="perm_return_dashboard">Kembali ke Dasbor</string>
     <string name="perm_shizuku_not_found">Aplikasi Shizuku tidak ditemukan</string>
     <string name="perm_open_settings_failed">Tidak dapat membuka layar ini di perangkat Anda</string>
     <string name="perm_start_shizuku_first">Jalankan layanan Shizuku terlebih dahulu</string>
@@ -320,7 +319,7 @@
     <string name="gaming_status_suspending_count">Menangguhkan %1$d aplikasi latar belakang…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">Tambahkan minimal satu game di peluncur game</string>
+    <string name="perf_toast_add_one_game">Tambahkan game dulu</string>
     <string name="perf_open_system_status">Buka Status Sistem</string>
     <string name="perf_req_details">Detail</string>
     <string name="perf_req_hide">Sembunyikan</string>
@@ -494,9 +493,9 @@
     <string name="thermal_chart_power_sub">Kiri: Watt · Kanan: Baterai (%)</string>
     <string name="thermal_chart_soc_temp_title">Suhu CPU / SoC (°C)</string>
     <string name="thermal_chart_soc_temp_sub">Skala 0–100°C</string>
-    <string name="thermal_shizuku_not_running">Layanan Shizuku Tidak Berjalan</string>
+    <string name="thermal_shizuku_not_running">Tidak terhubung</string>
     <string name="thermal_shizuku_auth_req">Otorisasi Shizuku Diperlukan</string>
-    <string name="thermal_shizuku_not_running_desc">Jalankan Shizuku melalui debugging nirkabel atau adb untuk membaca zona termal CPU/GPU dan FPS istimewa.</string>
+    <string name="thermal_shizuku_not_running_desc">Hubungkan Shizuku atau root untuk suhu dan FPS.</string>
     <string name="thermal_shizuku_auth_req_desc">Otorisasikan FrameX di aplikasi Shizuku untuk membaca statistik termal sistem dan dump CPU.</string>
     <string name="thermal_shizuku_open">Buka Shizuku</string>
     <string name="thermal_shizuku_grant">Berikan Izin</string>
@@ -599,7 +598,7 @@
     <string name="perf_add_games_hint">Pilih aplikasi yang ingin ditampilkan di peluncur game.</string>
     <string name="perf_game_config_title">KONFIGURASI GAME</string>
     <string name="perf_game_config_boost">Boost RAM saat dibuka</string>
-    <string name="perf_game_config_boost_desc">Tutup aplikasi yang berjalan sebelum game dimulai</string>
+    <string name="perf_game_config_boost_desc">Pengingat aplikasi tertutup berhenti sampai dibuka</string>
     <string name="perf_game_config_action">BOOST</string>
     <string name="perf_deploying_title">MENERAPKAN OPTIMALISASI</string>
     <string name="perf_deploying_hint">Sumber daya sistem dialokasikan ulang untuk stabilitas dan performa game maksimal.</string>
@@ -656,7 +655,7 @@
     <string name="about_update_checking">Memeriksa GitHub…</string>
     <string name="about_update_available">Pembaruan tersedia: v%1$s</string>
     <string name="about_up_to_date">FrameX sudah terbaru (v%1$s)</string>
-    <string name="about_check_failed">Pemeriksaan gagal</string>
+    <string name="about_check_failed">GitHub tidak terjangkau. Coba lagi.</string>
     <string name="perf_session_active_title">Mode Gaming aktif</string>
     <string name="perf_banner_latency_ok">Pemeriksaan latensi selesai: %1$d ms</string>
     <string name="perf_banner_latency_failed">Pemeriksaan latensi gagal: jaringan tidak terjangkau</string>
@@ -824,4 +823,7 @@
     <string name="about_exec_show_command">Lihat perintah</string>
     <string name="about_exec_none">Tak ada opsi di ponsel ini</string>
     <string name="about_exec_turn_on">Aktifkan</string>
+    <string name="dashboard_start_without_shizuku">Mulai tanpa Shizuku</string>
+    <string name="dashboard_fps_needs_shizuku">Hubungkan Shizuku untuk FPS</string>
+    <string name="link_copied">Tak ada aplikasi, alamat disalin</string>
 </resources>

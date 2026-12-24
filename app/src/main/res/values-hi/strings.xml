@@ -104,7 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS-प्रथम दर्शन</string>
-    <string name="onboarding_page1_desc">FrameX हर चीज़ से ऊपर फ़्रेम दर को प्राथमिकता देता है। अपने वर्कफ़्लो को अधिकतम रिफ़्रेश दर पर बनाए रखने के लिए डिज़ाइन किए गए मॉड्यूलर सिस्टम का अनुभव करें।</string>
+    <string name="onboarding_page1_desc">खेलते समय असली FPS देखें।</string>
     <string name="onboarding_page2_title">रीयल-टाइम मेट्रिक्स</string>
     <string name="onboarding_page2_desc">अपना गेम छोड़े बिना एक ही नज़र में अपने डिवाइस के मुख्य वाइटल्स जैसे CPU, RAM और GPU वर्कलोड की निगरानी करें।</string>
     <string name="onboarding_page3_title">Shizuku या Root</string>
@@ -143,7 +143,6 @@
     <string name="perm_granted_count">%2$d में से %1$d</string>
     <string name="perm_why_title">इनकी आवश्यकता क्यों है?</string>
     <string name="perm_why_desc">FrameX Shizuku या Root के माध्यम से सिस्टम मेट्रिक्स पढ़ता है। ओवरले एक्सेस इसे आपके गेम के ऊपर HUD दिखाने देता है और सूचनाएं इसकी स्थिति दिखाती हैं। बाकी अनुमतियां DND जैसी गेमिंग मोड सुविधाएं अनलॉक करती हैं।</string>
-    <string name="perm_return_dashboard">डैशबोर्ड पर लौटें</string>
     <string name="perm_shizuku_not_found">Shizuku ऐप नहीं मिला</string>
     <string name="perm_open_settings_failed">आपके डिवाइस पर यह स्क्रीन नहीं खुल सकी</string>
     <string name="perm_start_shizuku_first">पहले Shizuku सेवा शुरू करें</string>
@@ -320,7 +319,7 @@
     <string name="gaming_status_suspending_count">%1$d बैकग्राउंड ऐप्स निलंबित किए जा रहे हैं…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">कृपया गेम लॉन्चर में कम से कम एक गेम जोड़ें</string>
+    <string name="perf_toast_add_one_game">पहले एक गेम जोड़ें</string>
     <string name="perf_open_system_status">सिस्टम स्थिति खोलें</string>
     <string name="perf_req_details">विवरण</string>
     <string name="perf_req_hide">छिपाएं</string>
@@ -494,9 +493,9 @@
     <string name="thermal_chart_power_sub">बाएँ: वॉट · दाएँ: बैटरी %</string>
     <string name="thermal_chart_soc_temp_title">CPU / SoC तापमान (°C)</string>
     <string name="thermal_chart_soc_temp_sub">0–100°C स्केल</string>
-    <string name="thermal_shizuku_not_running">Shizuku सेवा नहीं चल रही है</string>
+    <string name="thermal_shizuku_not_running">कनेक्ट नहीं है</string>
     <string name="thermal_shizuku_auth_req">Shizuku प्राधिकरण आवश्यक है</string>
-    <string name="thermal_shizuku_not_running_desc">विशेषाधिकार प्राप्त CPU/GPU थर्मल ज़ोन और FPS पढ़ने के लिए वायरलेस डिबगिंग या adb के माध्यम से Shizuku शुरू करें।</string>
+    <string name="thermal_shizuku_not_running_desc">तापमान और FPS के लिए Shizuku या रूट जोड़ें।</string>
     <string name="thermal_shizuku_auth_req_desc">सिस्टम थर्मल आँकड़े और CPU डंप पढ़ने के लिए Shizuku ऐप में FrameX को अधिकृत करें।</string>
     <string name="thermal_shizuku_open">Shizuku खोलें</string>
     <string name="thermal_shizuku_grant">अनुमति दें</string>
@@ -599,7 +598,7 @@
     <string name="perf_add_games_hint">वे ऐप्स चुनें जिन्हें गेम लॉन्चर में दिखाना है।</string>
     <string name="perf_game_config_title">गेम कॉन्फ़िगरेशन</string>
     <string name="perf_game_config_boost">लॉन्च पर RAM बूस्ट करें</string>
-    <string name="perf_game_config_boost_desc">गेम शुरू होने से पहले चल रहे ऐप्स बंद करें</string>
+    <string name="perf_game_config_boost_desc">बंद ऐप दोबारा खुलने तक रिमाइंडर नहीं देंगे</string>
     <string name="perf_game_config_action">बूस्ट</string>
     <string name="perf_deploying_title">ऑप्टिमाइज़ेशन लागू हो रहे हैं</string>
     <string name="perf_deploying_hint">अधिकतम गेमिंग स्थिरता और प्रदर्शन के लिए सिस्टम संसाधन पुनः आवंटित हो रहे हैं।</string>
@@ -656,7 +655,7 @@
     <string name="about_update_checking">GitHub जाँचा जा रहा है…</string>
     <string name="about_update_available">अपडेट उपलब्ध: v%1$s</string>
     <string name="about_up_to_date">FrameX अप टू डेट है (v%1$s)</string>
-    <string name="about_check_failed">जाँच विफल</string>
+    <string name="about_check_failed">GitHub से संपर्क नहीं हुआ। फिर कोशिश करें।</string>
     <string name="perf_session_active_title">गेमिंग मोड सक्रिय</string>
     <string name="perf_banner_latency_ok">लेटेंसी जाँच पूरी: %1$d ms</string>
     <string name="perf_banner_latency_failed">लेटेंसी जाँच विफल: नेटवर्क उपलब्ध नहीं</string>
@@ -827,4 +826,7 @@
     <string name="about_exec_show_command">कमांड दिखाएँ</string>
     <string name="about_exec_none">इस फ़ोन पर कोई विकल्प नहीं</string>
     <string name="about_exec_turn_on">चालू करें</string>
+    <string name="dashboard_start_without_shizuku">Shizuku के बिना शुरू करें</string>
+    <string name="dashboard_fps_needs_shizuku">FPS के लिए Shizuku जोड़ें</string>
+    <string name="link_copied">कोई ऐप नहीं खोल सकता, पता कॉपी हुआ</string>
 </resources>

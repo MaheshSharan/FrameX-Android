@@ -104,7 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">فلسفة FPS أولاً</string>
-    <string name="onboarding_page1_desc">يعطي FrameX الأولوية لمعدل الإطارات فوق كل شيء. جرّب نظاماً معيارياً مصمماً للحفاظ على سير عملك بأقصى معدلات تحديث.</string>
+    <string name="onboarding_page1_desc">شاهد معدل الإطارات الحقيقي أثناء اللعب.</string>
     <string name="onboarding_page2_title">مقاييس في الوقت الفعلي</string>
     <string name="onboarding_page2_desc">راقب المؤشرات الحيوية لجهازك بما في ذلك أحمال CPU وRAM وGPU بنظرة واحدة دون مغادرة لعبتك.</string>
     <string name="onboarding_page3_title">Shizuku أو Root</string>
@@ -143,7 +143,6 @@
     <string name="perm_granted_count">%1$d من %2$d</string>
     <string name="perm_why_title">لماذا هذه الأذونات مطلوبة؟</string>
     <string name="perm_why_desc">يقرأ FrameX مقاييس النظام عبر Shizuku أو Root. يتيح الوصول للتراكب رسم الواجهة فوق لعبتك وتعرض الإشعارات حالته. وتفتح البقية ميزات وضع الألعاب مثل DND.</string>
-    <string name="perm_return_dashboard">العودة إلى لوحة التحكم</string>
     <string name="perm_shizuku_not_found">تطبيق Shizuku غير موجود</string>
     <string name="perm_open_settings_failed">تعذر فتح هذه الشاشة على جهازك</string>
     <string name="perm_start_shizuku_first">شغّل خدمة Shizuku أولاً</string>
@@ -320,7 +319,7 @@
     <string name="gaming_status_suspending_count">جارٍ تعليق %1$d من تطبيقات الخلفية…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">يرجى إضافة لعبة واحدة على الأقل في مشغّل الألعاب</string>
+    <string name="perf_toast_add_one_game">أضف لعبة أولاً</string>
     <string name="perf_open_system_status">فتح حالة النظام</string>
     <string name="perf_req_details">التفاصيل</string>
     <string name="perf_req_hide">إخفاء</string>
@@ -494,9 +493,9 @@
     <string name="thermal_chart_power_sub">يسار: واط · يمين: البطارية %</string>
     <string name="thermal_chart_soc_temp_title">حرارة المعالج / SoC (°C)</string>
     <string name="thermal_chart_soc_temp_sub">مقياس 0–100°C</string>
-    <string name="thermal_shizuku_not_running">خدمة Shizuku لا تعمل</string>
+    <string name="thermal_shizuku_not_running">غير متصل</string>
     <string name="thermal_shizuku_auth_req">مطلوب تفويض Shizuku</string>
-    <string name="thermal_shizuku_not_running_desc">شغّل Shizuku عبر تصحيح الأخطاء اللاسلكي أو adb لقراءة المناطق الحرارية المميزة لـ CPU/GPU وFPS.</string>
+    <string name="thermal_shizuku_not_running_desc">صِل Shizuku أو الروت لقراءة الحرارة وFPS.</string>
     <string name="thermal_shizuku_auth_req_desc">فوّض FrameX في تطبيق Shizuku لقراءة إحصائيات النظام الحرارية وتفريغات المعالج.</string>
     <string name="thermal_shizuku_open">فتح Shizuku</string>
     <string name="thermal_shizuku_grant">منح الإذن</string>
@@ -599,7 +598,7 @@
     <string name="perf_add_games_hint">اختر التطبيقات التي تريد عرضها في مشغّل الألعاب.</string>
     <string name="perf_game_config_title">إعدادات اللعبة</string>
     <string name="perf_game_config_boost">تعزيز الذاكرة عند التشغيل</string>
-    <string name="perf_game_config_boost_desc">أغلق التطبيقات العاملة قبل بدء اللعبة</string>
+    <string name="perf_game_config_boost_desc">تتوقف تذكيرات التطبيقات المغلقة حتى تُفتح</string>
     <string name="perf_game_config_action">تعزيز</string>
     <string name="perf_deploying_title">جارٍ تطبيق التحسينات</string>
     <string name="perf_deploying_hint">تُعاد جدولة موارد النظام لتحقيق أفضل ثبات وأداء في الألعاب.</string>
@@ -656,7 +655,7 @@
     <string name="about_update_checking">جارٍ الاتصال بـ GitHub…</string>
     <string name="about_update_available">يتوفر تحديث: v%1$s</string>
     <string name="about_up_to_date">FrameX محدّث (v%1$s)</string>
-    <string name="about_check_failed">فشل التحقق</string>
+    <string name="about_check_failed">تعذر الوصول إلى GitHub. حاول مجددًا.</string>
     <string name="perf_session_active_title">وضع الألعاب نشط</string>
     <string name="perf_banner_latency_ok">اكتمل فحص زمن الاستجابة: %1$d مللي ثانية</string>
     <string name="perf_banner_latency_failed">فشل فحص زمن الاستجابة: الشبكة غير متاحة</string>
@@ -839,4 +838,7 @@
     <string name="about_exec_show_command">عرض الأمر</string>
     <string name="about_exec_none">لا خيارات متاحة على هذا الهاتف</string>
     <string name="about_exec_turn_on">تشغيل</string>
+    <string name="dashboard_start_without_shizuku">البدء بدون Shizuku</string>
+    <string name="dashboard_fps_needs_shizuku">صِل Shizuku لقراءة FPS</string>
+    <string name="link_copied">لا يوجد تطبيق لفتحه، تم نسخ العنوان</string>
 </resources>
