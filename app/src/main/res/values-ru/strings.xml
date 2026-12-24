@@ -641,7 +641,6 @@
     <string name="overlay_mode_compact">Компактный</string>
     <string name="overlay_mode_expanded">Расширенный</string>
     <string name="a11y_overlay_opacity">Прозрачность наложения %1$s</string>
-    <string name="a11y_accent_color">Вариант акцентного цвета %1$d</string>
     <string name="a11y_auto_value_color">Автоцвет значений: окрашивает метрики по текущему FPS</string>
     <string name="a11y_value_color">Цвет значений: %1$s</string>
     <string name="a11y_text_size">Размер текста: %1$s</string>
@@ -803,4 +802,13 @@
     <string name="legal_oem_body">Часть опций работает не везде, рискованные отключены для некоторых брендов.</string>
     <string name="legal_view_web">Открыть в браузере</string>
     <string name="action_close">Закрыть</string>
+    <string name="accent_red">Красный</string>
+    <string name="accent_blue">Синий</string>
+    <string name="accent_green">Зелёный</string>
+    <string name="accent_teal">Бирюзовый</string>
+    <string name="accent_purple">Фиолетовый</string>
+    <string name="accent_amber">Янтарный</string>
+    <string name="perf_search_apps">Поиск приложений</string>
+    <string name="perf_group_games">Игры</string>
+    <string name="perf_group_other">Другие приложения</string>
 </resources>

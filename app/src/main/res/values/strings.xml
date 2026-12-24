@@ -640,7 +640,6 @@
     <string name="overlay_mode_compact">Compact</string>
     <string name="overlay_mode_expanded">Expanded</string>
     <string name="a11y_overlay_opacity">Overlay opacity %1$s</string>
-    <string name="a11y_accent_color">Accent color option %1$d</string>
     <string name="a11y_auto_value_color">Auto Value Color: Dynamically colors metrics based on live FPS performance</string>
     <string name="a11y_value_color">%1$s Value Color</string>
     <string name="a11y_text_size">%1$s text size</string>
@@ -796,4 +795,13 @@
     <string name="legal_oem_body">Some options do nothing on some phones, and risky ones are held back on known brands.</string>
     <string name="legal_view_web">View online</string>
     <string name="action_close">Close</string>
+    <string name="accent_red">Red</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_green">Green</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_purple">Purple</string>
+    <string name="accent_amber">Amber</string>
+    <string name="perf_search_apps">Search apps</string>
+    <string name="perf_group_games">Games</string>
+    <string name="perf_group_other">Other apps</string>
 </resources>

@@ -641,7 +641,6 @@
     <string name="overlay_mode_compact">Compacto</string>
     <string name="overlay_mode_expanded">Expandido</string>
     <string name="a11y_overlay_opacity">Opacidade da sobreposição %1$s</string>
-    <string name="a11y_accent_color">Opção de cor de destaque %1$d</string>
     <string name="a11y_auto_value_color">Cor automática de valores: colore as métricas conforme o desempenho de FPS ao vivo</string>
     <string name="a11y_value_color">Cor do valor: %1$s</string>
     <string name="a11y_text_size">Tamanho do texto %1$s</string>
@@ -800,4 +799,13 @@
     <string name="legal_oem_body">Algumas opções não atuam em certos celulares; as arriscadas são bloqueadas.</string>
     <string name="legal_view_web">Ver online</string>
     <string name="action_close">Fechar</string>
+    <string name="accent_red">Vermelho</string>
+    <string name="accent_blue">Azul</string>
+    <string name="accent_green">Verde</string>
+    <string name="accent_teal">Turquesa</string>
+    <string name="accent_purple">Roxo</string>
+    <string name="accent_amber">Âmbar</string>
+    <string name="perf_search_apps">Buscar apps</string>
+    <string name="perf_group_games">Jogos</string>
+    <string name="perf_group_other">Outros apps</string>
 </resources>

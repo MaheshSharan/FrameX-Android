@@ -33,23 +33,8 @@ import com.framex.app.metrics.METRIC_MODULE_REGISTRY
 import com.framex.app.metrics.MetricModuleId
 import com.framex.app.ui.screens.overlay.ModuleRowState
 
-private fun getModuleCategoryColor(id: MetricModuleId): Color = when (id) {
-    MetricModuleId.FPS -> Color(0xFFFF334B)
-    MetricModuleId.CPU_FREQUENCY -> Color(0xFFF59E0B)
-    MetricModuleId.CPU_CLUSTERS -> Color(0xFF06B6D4)
-    MetricModuleId.RAM_USAGE -> Color(0xFF8B5CF6)
-    MetricModuleId.BATTERY_TEMPERATURE -> Color(0xFF00E5FF)
-    MetricModuleId.THERMAL_MONITOR -> Color(0xFFEF4444)
-    MetricModuleId.BATTERY_LEVEL -> Color(0xFF10B981)
-    MetricModuleId.CLOCK -> Color(0xFF3B82F6)
-    MetricModuleId.SESSION_TIMER -> Color(0xFF6366F1)
-    MetricModuleId.NETWORK_SPEED -> Color(0xFF14B8A6)
-    MetricModuleId.PING -> Color(0xFFEC4899)
-}
-
 /**
- * Interactive row item for a single metric module with category-tinted squircle,
- * title/preview values, capability status badge, explicit [Icon] toggle pill, enable switch, and drag handle.
+ * Interactive row item for a single metric module with its drag handle, title and preview value,, capability status badge, icon toggle and enable switch.
  */
 @Composable
 fun ModuleRow(
@@ -62,7 +47,6 @@ fun ModuleRow(
     dragHandleModifier: Modifier? = null
 ) {
     val info = METRIC_MODULE_REGISTRY.getValue(module.id)
-    val categoryColor = getModuleCategoryColor(module.id)
 
     val borderWidth by animateDpAsState(
         targetValue = if (isDragging) 2.dp else 1.dp,
@@ -88,28 +72,18 @@ fun ModuleRow(
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Leading category squircle (pure visual icon, non-clickable)
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(categoryColor.copy(alpha = 0.15f))
-                .border(
-                    width = 1.dp,
-                    color = categoryColor.copy(alpha = 0.35f),
-                    shape = RoundedCornerShape(12.dp)
-                ),
-            contentAlignment = Alignment.Center
-        ) {
+        // Drag handle first, so the name and value keep the width they need.
+        if (dragHandleModifier != null) {
             Icon(
-                imageVector = info.icon,
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(20.dp)
+                imageVector = Icons.Default.DragIndicator,
+                contentDescription = stringResource(R.string.cd_drag_handle),
+                tint = Color.Gray,
+                modifier = dragHandleModifier
             )
+        } else {
+            Spacer(modifier = Modifier.size(24.dp))
         }
-
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(10.dp))
 
         // Title, capability badge, and preview sample value / explanation
         Column(
@@ -122,7 +96,7 @@ fun ModuleRow(
                     color = Color.White,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
                 )
@@ -224,18 +198,5 @@ fun ModuleRow(
             )
         )
 
-        Spacer(modifier = Modifier.width(6.dp))
-
-        // Drag Handle
-        if (dragHandleModifier != null) {
-            Icon(
-                imageVector = Icons.Default.DragIndicator,
-                contentDescription = stringResource(R.string.cd_drag_handle),
-                tint = Color.Gray,
-                modifier = dragHandleModifier
-            )
-        } else {
-            Spacer(modifier = Modifier.size(24.dp))
-        }
     }
 }

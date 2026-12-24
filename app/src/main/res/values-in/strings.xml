@@ -641,7 +641,6 @@
     <string name="overlay_mode_compact">Ringkas</string>
     <string name="overlay_mode_expanded">Diperluas</string>
     <string name="a11y_overlay_opacity">Opasitas overlay %1$s</string>
-    <string name="a11y_accent_color">Opsi warna aksen %1$d</string>
     <string name="a11y_auto_value_color">Warna nilai otomatis: mewarnai metrik berdasarkan performa FPS langsung</string>
     <string name="a11y_value_color">Warna nilai: %1$s</string>
     <string name="a11y_text_size">Ukuran teks %1$s</string>
@@ -794,4 +793,13 @@
     <string name="legal_oem_body">Sebagian opsi tidak berpengaruh di beberapa ponsel; yang berisiko ditahan.</string>
     <string name="legal_view_web">Lihat online</string>
     <string name="action_close">Tutup</string>
+    <string name="accent_red">Merah</string>
+    <string name="accent_blue">Biru</string>
+    <string name="accent_green">Hijau</string>
+    <string name="accent_teal">Toska</string>
+    <string name="accent_purple">Ungu</string>
+    <string name="accent_amber">Kuning tua</string>
+    <string name="perf_search_apps">Cari aplikasi</string>
+    <string name="perf_group_games">Game</string>
+    <string name="perf_group_other">Aplikasi lain</string>
 </resources>

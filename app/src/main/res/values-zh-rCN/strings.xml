@@ -641,7 +641,6 @@
     <string name="overlay_mode_compact">紧凑</string>
     <string name="overlay_mode_expanded">展开</string>
     <string name="a11y_overlay_opacity">悬浮窗不透明度 %1$s</string>
-    <string name="a11y_accent_color">强调色选项 %1$d</string>
     <string name="a11y_auto_value_color">自动数值颜色：根据实时 FPS 表现为指标着色</string>
     <string name="a11y_value_color">数值颜色：%1$s</string>
     <string name="a11y_text_size">文字大小 %1$s</string>
@@ -794,4 +793,13 @@
     <string name="legal_oem_body">部分选项在某些手机上无效，高风险项在特定品牌上会被禁用。</string>
     <string name="legal_view_web">网页查看</string>
     <string name="action_close">关闭</string>
+    <string name="accent_red">红色</string>
+    <string name="accent_blue">蓝色</string>
+    <string name="accent_green">绿色</string>
+    <string name="accent_teal">青色</string>
+    <string name="accent_purple">紫色</string>
+    <string name="accent_amber">琥珀色</string>
+    <string name="perf_search_apps">搜索应用</string>
+    <string name="perf_group_games">游戏</string>
+    <string name="perf_group_other">其他应用</string>
 </resources>

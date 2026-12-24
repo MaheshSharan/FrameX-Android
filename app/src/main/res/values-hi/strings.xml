@@ -641,7 +641,6 @@
     <string name="overlay_mode_compact">कॉम्पैक्ट</string>
     <string name="overlay_mode_expanded">विस्तृत</string>
     <string name="a11y_overlay_opacity">ओवरले अपारदर्शिता %1$s</string>
-    <string name="a11y_accent_color">एक्सेंट रंग विकल्प %1$d</string>
     <string name="a11y_auto_value_color">ऑटो वैल्यू रंग: लाइव FPS प्रदर्शन के आधार पर मेट्रिक्स को रंगता है</string>
     <string name="a11y_value_color">वैल्यू रंग: %1$s</string>
     <string name="a11y_text_size">टेक्स्ट आकार %1$s</string>
@@ -797,4 +796,13 @@
     <string name="legal_oem_body">कुछ फ़ोन पर कुछ विकल्प काम नहीं करते, और जोखिम वाले रोके जाते हैं।</string>
     <string name="legal_view_web">ऑनलाइन देखें</string>
     <string name="action_close">बंद करें</string>
+    <string name="accent_red">लाल</string>
+    <string name="accent_blue">नीला</string>
+    <string name="accent_green">हरा</string>
+    <string name="accent_teal">टील</string>
+    <string name="accent_purple">बैंगनी</string>
+    <string name="accent_amber">एम्बर</string>
+    <string name="perf_search_apps">ऐप खोजें</string>
+    <string name="perf_group_games">गेम</string>
+    <string name="perf_group_other">अन्य ऐप</string>
 </resources>

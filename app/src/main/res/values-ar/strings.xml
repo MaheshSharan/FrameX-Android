@@ -641,7 +641,6 @@
     <string name="overlay_mode_compact">مدمج</string>
     <string name="overlay_mode_expanded">موسّع</string>
     <string name="a11y_overlay_opacity">شفافية التراكب %1$s</string>
-    <string name="a11y_accent_color">خيار لون التمييز %1$d</string>
     <string name="a11y_auto_value_color">لون القيمة التلقائي: يلوّن المقاييس ديناميكياً بحسب أداء FPS الحي</string>
     <string name="a11y_value_color">لون القيمة: %1$s</string>
     <string name="a11y_text_size">حجم النص %1$s</string>
@@ -809,4 +808,13 @@
     <string name="legal_oem_body">قد لا تعمل بعض الخيارات على بعض الهواتف، وتُحجب الخطرة على علامات معروفة.</string>
     <string name="legal_view_web">عرض على الويب</string>
     <string name="action_close">إغلاق</string>
+    <string name="accent_red">أحمر</string>
+    <string name="accent_blue">أزرق</string>
+    <string name="accent_green">أخضر</string>
+    <string name="accent_teal">أزرق مخضر</string>
+    <string name="accent_purple">بنفسجي</string>
+    <string name="accent_amber">كهرماني</string>
+    <string name="perf_search_apps">ابحث في التطبيقات</string>
+    <string name="perf_group_games">الألعاب</string>
+    <string name="perf_group_other">تطبيقات أخرى</string>
 </resources>

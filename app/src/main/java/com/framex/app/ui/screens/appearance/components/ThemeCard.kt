@@ -3,6 +3,7 @@ package com.framex.app.ui.screens.appearance.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,6 +49,12 @@ import com.framex.app.ui.theme.PresetAccentColors
 // Zero-allocation static gradient for the Auto Value Color swatch
 private val autoDynamicFpsGradient = Brush.sweepGradient(
     listOf(Color(0xFF22C55E), Color(0xFFEAB308), Color(0xFFEF4444), Color(0xFF22C55E))
+)
+
+/** Screen reader names, in the order of the accent presets. */
+private val AccentNames = listOf(
+    R.string.accent_red, R.string.accent_blue, R.string.accent_green,
+    R.string.accent_teal, R.string.accent_purple, R.string.accent_amber
 )
 
 @Composable
@@ -101,14 +108,15 @@ fun ThemeCard(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     accentColors.forEachIndexed { index, color ->
                         val isSelected = selectedColorIndex == index
-                        val accentDescription = stringResource(R.string.a11y_accent_color, index + 1)
+                        val accentDescription = stringResource(AccentNames.getOrElse(index) { R.string.accent_red })
                         Box(
                             modifier = Modifier
-                                .size(48.dp)
+                                .weight(1f)
+                                .aspectRatio(1f)
                                 .clip(CircleShape)
                                 .background(color)
                                 .border(
