@@ -365,7 +365,7 @@ class SessionLogger @Inject constructor(
         private const val WRITER_JOIN_MS = 3_000L
         private const val ROW_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss"
         internal val CSV_UNSAFE = Regex("[,\"\\r\\n]")
-        private const val REQUESTER_KEY = "session_logger"
+        private const val REQUESTER_KEY = SESSION_LOG_REQUESTER
         private const val CHANNEL_CAPACITY = 512
         private const val CHUNK_FLUSH_INTERVAL_MS = 5_000L
         private const val MAX_SESSION_SAMPLES = 3600
