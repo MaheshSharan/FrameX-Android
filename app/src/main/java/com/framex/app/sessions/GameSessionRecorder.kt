@@ -7,6 +7,7 @@ import android.os.SystemClock
 import com.framex.app.gaming.GamingModeEngine
 import com.framex.app.metrics.MetricsEngine
 import com.framex.app.metrics.RecordableMetric
+import com.framex.app.metrics.ScreenState
 import com.framex.app.repository.SettingsRepository
 import com.framex.app.utils.FrameXLog
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -36,7 +37,8 @@ class GameSessionRecorder @Inject constructor(
     private val settings: SettingsRepository,
     private val engine: GamingModeEngine,
     private val metricsEngine: MetricsEngine,
-    private val history: SessionHistoryRepository
+    private val history: SessionHistoryRepository,
+    private val screenState: ScreenState
 ) {
     /** Follows [scope] for as long as it lives; the foreground Gaming Mode service owns it. */
     fun attach(scope: CoroutineScope): Job = scope.launch {
@@ -57,6 +59,8 @@ class GameSessionRecorder @Inject constructor(
         try {
             while (true) {
                 delay(SAMPLE_INTERVAL_MS)
+                // The engine is paused then, so a sample would only repeat a stale reading.
+                if (!screenState.isOn.value) continue
                 // The engine sets the game a moment after the active flag, so it is read per tick.
                 engine.activeGamePackage.value?.let { packageName = it }
                 val state = metricsEngine.metricsState.value

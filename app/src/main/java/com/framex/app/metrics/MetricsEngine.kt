@@ -43,7 +43,8 @@ class MetricsEngine @Inject constructor(
     private val pingMonitor: PingMonitor,
     private val topProcessMonitor: TopProcessMonitor,
     private val settingsRepository: SettingsRepository,
-    private val auditLogRepository: SystemAuditLogRepository
+    private val auditLogRepository: SystemAuditLogRepository,
+    private val screenState: ScreenState
 ) {
     private val _metricsState = MutableStateFlow(MetricsState())
     val metricsState: StateFlow<MetricsState> = _metricsState.asStateFlow()
@@ -99,18 +100,17 @@ class MetricsEngine @Inject constructor(
 
     init {
         engineScope.launch {
-            combine(
+            val overlayModules = combine(
                 _isOverlayActive,
-                settingsRepository.enabledModules,
+                settingsRepository.enabledModules
+            ) { active, persisted -> if (active) persisted else emptySet() }
+            combine(
+                screenState.isOn,
+                overlayModules,
                 screenOverrideRequests,
-                settingsRepository.isGamingModeActiveFlow
-            ) { overlayActive, persistedOverlayMods, requests, gamingActive ->
-                buildSet {
-                    if (overlayActive) addAll(persistedOverlayMods)
-                    requests.values.forEach(::addAll)
-                    if (gamingActive) add(MODULE_THERMAL)
-                }
-            }
+                settingsRepository.isGamingModeActiveFlow,
+                ::activeModules
+            )
                 .distinctUntilChanged()
                 .collect { enabled ->
                     updateActiveCollectors(enabled)
