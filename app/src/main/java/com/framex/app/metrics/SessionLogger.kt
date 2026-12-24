@@ -186,6 +186,13 @@ class SessionLogger @Inject constructor(
         }
     }
 
+    /** Stops recording and returns once the last rows are on disk. */
+    suspend fun stopRecordingAndAwait() {
+        val writer = writerJob
+        stopRecording()
+        writer?.join()
+    }
+
     fun stopRecording() {
         if (!_isRecording.value) return
         _isRecording.value = false

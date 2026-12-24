@@ -150,6 +150,9 @@ class SettingsRepository @Inject constructor(
     suspend fun awaitSettingsLoaded() = appPrefs.awaitLoaded()
     suspend fun flushRecoveryWrites(): Boolean = gaming.flushWrites()
 
+    /** Returns once every queued setting is on disk, for use before the process is killed. */
+    suspend fun flushAllWrites(): Boolean = gaming.flushEverything()
+
     companion object {
         /** Settings backed only by memory, for JVM unit tests that have no DataStore. */
         fun inMemory(): SettingsRepository = SettingsRepository(FrameXPreferenceStore())

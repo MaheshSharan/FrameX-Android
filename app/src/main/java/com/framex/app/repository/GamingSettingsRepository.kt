@@ -145,6 +145,8 @@ class GamingSettingsRepository @Inject constructor(
      */
     suspend fun flushWrites(): Boolean = store.flush(*RECOVERY_KEYS)
 
+    suspend fun flushEverything(): Boolean = store.flush()
+
     fun isGamingModeActive(): Boolean = store.getBoolean(KEY_ACTIVE, false)
 
     fun setGamingModeActive(active: Boolean) {
