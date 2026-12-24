@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.sessionlogs
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.Text
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -80,6 +82,14 @@ private fun SessionLogsListContent(
                 successRate = uiState.successRate,
                 failedCount = uiState.failedCount,
                 onToggleLogging = { onEvent(SessionLogsUiEvent.ToggleLogging(it)) }
+            )
+        }
+
+        item(key = "log_language_note") {
+            Text(
+                text = stringResource(R.string.session_logs_english_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = Color.Gray
             )
         }
 

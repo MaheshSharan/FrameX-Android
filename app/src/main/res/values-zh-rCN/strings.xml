@@ -49,7 +49,7 @@
     <string name="dashboard_metrics_desc">遥测数据</string>
     <string name="dashboard_theme_title">主题</string>
     <string name="dashboard_theme_desc">外观样式</string>
-    <string name="dashboard_performance_title">性能</string>
+    <string name="dashboard_performance_title">游戏模式</string>
     <string name="dashboard_performance_desc">游戏模式</string>
     <string name="dashboard_system_title">系统</string>
     <string name="dashboard_system_ready">就绪</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">实时指标</string>
     <string name="dashboard_realtime">实时</string>
     <string name="dashboard_tools">工具</string>
-    <string name="dashboard_session_logs_title">会话日志</string>
+    <string name="dashboard_session_logs_title">操作日志</string>
     <string name="dashboard_session_logs_desc">查看并导出游戏日志</string>
     <string name="dashboard_recent_sessions">最近会话</string>
     <string name="dashboard_view_all">查看全部</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">玩过的游戏会显示在这里</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">会话日志</string>
+    <string name="session_logs_title">操作日志</string>
     <string name="session_logs_recording_active">正在记录</string>
     <string name="session_logs_recording_paused">记录已暂停</string>
     <string name="session_logs_toggle_desc">实时捕获系统状态转换、Shizuku Shell 操作和硬件优化事件。</string>
@@ -105,10 +105,6 @@
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS 至上理念</string>
     <string name="onboarding_page1_desc">游戏时查看真实帧率。</string>
-    <string name="onboarding_page2_title">实时指标</string>
-    <string name="onboarding_page2_desc">无需离开游戏，一眼即可监控设备的核心状态，包括 CPU、RAM 和 GPU 负载。</string>
-    <string name="onboarding_page3_title">Shizuku 或 Root</string>
-    <string name="onboarding_page3_desc">高级系统级权限让 FrameX 能够收集更深入的 Android 遥测数据。Shizuku 无需 Root；Root 可解锁 CPU 和 GPU 调校。</string>
     <string name="onboarding_essentials_title">设置权限</string>
     <string name="onboarding_essentials_desc">选择 FrameX 读取系统指标的方式，然后允许悬浮窗和通知权限。稍后可在“系统状态”中随时更改。</string>
     <string name="onboarding_page_n_of_m">第 %1$d 页，共 %2$d 页</string>
@@ -227,7 +223,7 @@
     <string name="thermal_export_empty">暂无记录 — 请先开始一次会话</string>
     <string name="thermal_report_clip_label">FrameX 诊断摘要</string>
     <string name="thermal_report_copied">诊断摘要已复制到剪贴板！</string>
-    <string name="performance_title">性能</string>
+    <string name="performance_title">游戏模式</string>
     <string name="view_on_github">在 GitHub 上查看</string>
     <string name="contact_developer">联系开发者</string>
 
@@ -826,4 +822,5 @@
     <string name="dashboard_start_without_shizuku">不使用 Shizuku 启动</string>
     <string name="dashboard_fps_needs_shizuku">连接 Shizuku 以读取 FPS</string>
     <string name="link_copied">没有可打开的应用，已复制地址</string>
+    <string name="session_logs_english_note">日志以英文记录，便于提交问题。</string>
 </resources>

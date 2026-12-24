@@ -49,7 +49,7 @@
     <string name="dashboard_metrics_desc">टेलीमेट्री</string>
     <string name="dashboard_theme_title">थीम</string>
     <string name="dashboard_theme_desc">दिखावट</string>
-    <string name="dashboard_performance_title">प्रदर्शन</string>
+    <string name="dashboard_performance_title">गेमिंग मोड</string>
     <string name="dashboard_performance_desc">गेम मोड</string>
     <string name="dashboard_system_title">सिस्टम</string>
     <string name="dashboard_system_ready">तैयार</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">लाइव मेट्रिक्स</string>
     <string name="dashboard_realtime">रीयल-टाइम</string>
     <string name="dashboard_tools">टूल्स</string>
-    <string name="dashboard_session_logs_title">सत्र लॉग</string>
+    <string name="dashboard_session_logs_title">गतिविधि लॉग</string>
     <string name="dashboard_session_logs_desc">गेमप्ले लॉग देखें और निर्यात करें</string>
     <string name="dashboard_recent_sessions">हाल के सत्र</string>
     <string name="dashboard_view_all">सभी देखें</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">खेले गए गेम यहाँ दिखेंगे</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">सत्र लॉग</string>
+    <string name="session_logs_title">गतिविधि लॉग</string>
     <string name="session_logs_recording_active">रिकॉर्डिंग सक्रिय</string>
     <string name="session_logs_recording_paused">रिकॉर्डिंग रुकी हुई</string>
     <string name="session_logs_toggle_desc">सिस्टम स्थिति परिवर्तन, Shizuku शेल संचालन और हार्डवेयर अनुकूलन ईवेंट को रीयल टाइम में कैप्चर करें।</string>
@@ -105,10 +105,6 @@
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS-प्रथम दर्शन</string>
     <string name="onboarding_page1_desc">खेलते समय असली FPS देखें।</string>
-    <string name="onboarding_page2_title">रीयल-टाइम मेट्रिक्स</string>
-    <string name="onboarding_page2_desc">अपना गेम छोड़े बिना एक ही नज़र में अपने डिवाइस के मुख्य वाइटल्स जैसे CPU, RAM और GPU वर्कलोड की निगरानी करें।</string>
-    <string name="onboarding_page3_title">Shizuku या Root</string>
-    <string name="onboarding_page3_desc">उन्नत सिस्टम-स्तरीय विशेषाधिकार FrameX को गहन Android टेलीमेट्री एकत्र करने देते हैं। Shizuku को Root की आवश्यकता नहीं है; Root CPU और GPU ट्यूनिंग अनलॉक करता है।</string>
     <string name="onboarding_essentials_title">एक्सेस सेट करें</string>
     <string name="onboarding_essentials_desc">चुनें कि FrameX सिस्टम मेट्रिक्स कैसे पढ़ता है, फिर ओवरले और सूचनाओं की अनुमति दें। आप यह सब बाद में सिस्टम स्थिति में बदल सकते हैं।</string>
     <string name="onboarding_page_n_of_m">पृष्ठ %1$d / %2$d</string>
@@ -227,7 +223,7 @@
     <string name="thermal_export_empty">अभी तक कुछ रिकॉर्ड नहीं हुआ — पहले एक सत्र शुरू करें</string>
     <string name="thermal_report_clip_label">FrameX निदान सारांश</string>
     <string name="thermal_report_copied">निदान सारांश क्लिपबोर्ड पर कॉपी किया गया!</string>
-    <string name="performance_title">प्रदर्शन</string>
+    <string name="performance_title">गेमिंग मोड</string>
     <string name="view_on_github">GitHub पर देखें</string>
     <string name="contact_developer">डेवलपर से संपर्क करें</string>
 
@@ -829,4 +825,5 @@
     <string name="dashboard_start_without_shizuku">Shizuku के बिना शुरू करें</string>
     <string name="dashboard_fps_needs_shizuku">FPS के लिए Shizuku जोड़ें</string>
     <string name="link_copied">कोई ऐप नहीं खोल सकता, पता कॉपी हुआ</string>
+    <string name="session_logs_english_note">बग रिपोर्ट के लिए प्रविष्टियाँ अंग्रेज़ी में हैं।</string>
 </resources>

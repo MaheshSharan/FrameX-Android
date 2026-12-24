@@ -118,7 +118,8 @@ fun FrameXNavGraph(
         composable(Screen.Performance.route) {
             PerformanceRoute(
                 onNavigateBack = { navController.safePopBackStack() },
-                onNavigateToPermissions = { navController.navigate(Screen.Permissions.route) }
+                onNavigateToPermissions = { navController.navigate(Screen.Permissions.route) },
+                onNavigateToSettings = { navController.navigate(Screen.About.route) }
             )
         }
         composable(Screen.ThermalDiagnostics.route) {

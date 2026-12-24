@@ -49,7 +49,7 @@
     <string name="dashboard_metrics_desc">Телеметрия</string>
     <string name="dashboard_theme_title">Тема</string>
     <string name="dashboard_theme_desc">Внешний вид</string>
-    <string name="dashboard_performance_title">Производительность</string>
+    <string name="dashboard_performance_title">Игровой режим</string>
     <string name="dashboard_performance_desc">Игровой режим</string>
     <string name="dashboard_system_title">Система</string>
     <string name="dashboard_system_ready">Готово</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">МЕТРИКИ В РЕАЛЬНОМ ВРЕМЕНИ</string>
     <string name="dashboard_realtime">Реальное время</string>
     <string name="dashboard_tools">ИНСТРУМЕНТЫ</string>
-    <string name="dashboard_session_logs_title">Журналы сессий</string>
+    <string name="dashboard_session_logs_title">Журнал действий</string>
     <string name="dashboard_session_logs_desc">Просмотр и экспорт игровых журналов</string>
     <string name="dashboard_recent_sessions">НЕДАВНИЕ СЕССИИ</string>
     <string name="dashboard_view_all">Показать все</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">Здесь появятся ваши игры</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">Журналы сессий</string>
+    <string name="session_logs_title">Журнал действий</string>
     <string name="session_logs_recording_active">ЗАПИСЬ АКТИВНА</string>
     <string name="session_logs_recording_paused">ЗАПИСЬ ПРИОСТАНОВЛЕНА</string>
     <string name="session_logs_toggle_desc">Фиксируйте переходы состояния системы, команды оболочки Shizuku и события оптимизации оборудования в реальном времени.</string>
@@ -105,10 +105,6 @@
     <!-- Onboarding -->
     <string name="onboarding_page1_title">Приоритет FPS</string>
     <string name="onboarding_page1_desc">Смотрите настоящий FPS во время игры.</string>
-    <string name="onboarding_page2_title">Метрики в реальном времени</string>
-    <string name="onboarding_page2_desc">Отслеживайте ключевые показатели устройства, включая нагрузку CPU, RAM и GPU, с одного взгляда, не выходя из игры.</string>
-    <string name="onboarding_page3_title">Shizuku или Root</string>
-    <string name="onboarding_page3_desc">Расширенные системные привилегии позволяют FrameX получать более глубокую телеметрию Android. Shizuku не требует root; Root открывает настройку CPU и GPU.</string>
     <string name="onboarding_essentials_title">Настройка доступа</string>
     <string name="onboarding_essentials_desc">Выберите способ чтения системных метрик для FrameX, затем разрешите оверлей и уведомления. Всё это можно изменить позже в разделе «Статус системы».</string>
     <string name="onboarding_page_n_of_m">Страница %1$d из %2$d</string>
@@ -227,7 +223,7 @@
     <string name="thermal_export_empty">Пока ничего не записано — сначала начните сессию</string>
     <string name="thermal_report_clip_label">Диагностическая сводка FrameX</string>
     <string name="thermal_report_copied">Диагностическая сводка скопирована в буфер обмена!</string>
-    <string name="performance_title">Производительность</string>
+    <string name="performance_title">Игровой режим</string>
     <string name="view_on_github">Открыть на GitHub</string>
     <string name="contact_developer">Связаться с разработчиком</string>
 
@@ -835,4 +831,5 @@
     <string name="dashboard_start_without_shizuku">Запустить без Shizuku</string>
     <string name="dashboard_fps_needs_shizuku">Подключите Shizuku для FPS</string>
     <string name="link_copied">Нечем открыть, адрес скопирован</string>
+    <string name="session_logs_english_note">Записи ведутся на английском для отчётов об ошибках.</string>
 </resources>

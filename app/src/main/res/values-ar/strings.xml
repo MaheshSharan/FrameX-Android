@@ -49,7 +49,7 @@
     <string name="dashboard_metrics_desc">القياس عن بُعد</string>
     <string name="dashboard_theme_title">السمة</string>
     <string name="dashboard_theme_desc">المظهر</string>
-    <string name="dashboard_performance_title">الأداء</string>
+    <string name="dashboard_performance_title">وضع الألعاب</string>
     <string name="dashboard_performance_desc">وضع الألعاب</string>
     <string name="dashboard_system_title">النظام</string>
     <string name="dashboard_system_ready">جاهز</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">المقاييس المباشرة</string>
     <string name="dashboard_realtime">الوقت الفعلي</string>
     <string name="dashboard_tools">الأدوات</string>
-    <string name="dashboard_session_logs_title">سجلات الجلسة</string>
+    <string name="dashboard_session_logs_title">سجل النشاط</string>
     <string name="dashboard_session_logs_desc">عرض وتصدير سجلات اللعب</string>
     <string name="dashboard_recent_sessions">الجلسات الأخيرة</string>
     <string name="dashboard_view_all">عرض الكل</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">تظهر ألعابك هنا</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">سجلات الجلسة</string>
+    <string name="session_logs_title">سجل النشاط</string>
     <string name="session_logs_recording_active">التسجيل نشط</string>
     <string name="session_logs_recording_paused">التسجيل متوقف مؤقتاً</string>
     <string name="session_logs_toggle_desc">التقاط انتقالات حالة النظام وعمليات Shizuku Shell وأحداث تحسين العتاد في الوقت الفعلي.</string>
@@ -105,10 +105,6 @@
     <!-- Onboarding -->
     <string name="onboarding_page1_title">فلسفة FPS أولاً</string>
     <string name="onboarding_page1_desc">شاهد معدل الإطارات الحقيقي أثناء اللعب.</string>
-    <string name="onboarding_page2_title">مقاييس في الوقت الفعلي</string>
-    <string name="onboarding_page2_desc">راقب المؤشرات الحيوية لجهازك بما في ذلك أحمال CPU وRAM وGPU بنظرة واحدة دون مغادرة لعبتك.</string>
-    <string name="onboarding_page3_title">Shizuku أو Root</string>
-    <string name="onboarding_page3_desc">تتيح الصلاحيات المتقدمة على مستوى النظام لـ FrameX جمع قياسات Android أعمق. لا يحتاج Shizuku إلى Root؛ بينما يفتح Root ضبط CPU وGPU.</string>
     <string name="onboarding_essentials_title">إعداد الوصول</string>
     <string name="onboarding_essentials_desc">اختر كيف يقرأ FrameX مقاييس النظام، ثم اسمح بالتراكب والإشعارات. يمكنك تغيير كل ذلك لاحقاً في حالة النظام.</string>
     <string name="onboarding_page_n_of_m">صفحة %1$d من %2$d</string>
@@ -227,7 +223,7 @@
     <string name="thermal_export_empty">لم يتم تسجيل شيء بعد — ابدأ جلسة أولاً</string>
     <string name="thermal_report_clip_label">ملخص تشخيص FrameX</string>
     <string name="thermal_report_copied">تم نسخ ملخص التشخيص إلى الحافظة!</string>
-    <string name="performance_title">الأداء</string>
+    <string name="performance_title">وضع الألعاب</string>
     <string name="view_on_github">عرض على GitHub</string>
     <string name="contact_developer">التواصل مع المطور</string>
 
@@ -841,4 +837,5 @@
     <string name="dashboard_start_without_shizuku">البدء بدون Shizuku</string>
     <string name="dashboard_fps_needs_shizuku">صِل Shizuku لقراءة FPS</string>
     <string name="link_copied">لا يوجد تطبيق لفتحه، تم نسخ العنوان</string>
+    <string name="session_logs_english_note">تُكتب المدخلات بالإنجليزية لتقارير الأخطاء.</string>
 </resources>

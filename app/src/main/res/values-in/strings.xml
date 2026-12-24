@@ -49,7 +49,7 @@
     <string name="dashboard_metrics_desc">Telemetri</string>
     <string name="dashboard_theme_title">Tema</string>
     <string name="dashboard_theme_desc">Tampilan</string>
-    <string name="dashboard_performance_title">Performa</string>
+    <string name="dashboard_performance_title">Mode Game</string>
     <string name="dashboard_performance_desc">Mode Game</string>
     <string name="dashboard_system_title">Sistem</string>
     <string name="dashboard_system_ready">Siap</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">METRIK LANGSUNG</string>
     <string name="dashboard_realtime">Real-time</string>
     <string name="dashboard_tools">ALAT</string>
-    <string name="dashboard_session_logs_title">Log sesi</string>
+    <string name="dashboard_session_logs_title">Log aktivitas</string>
     <string name="dashboard_session_logs_desc">Lihat dan ekspor log bermain</string>
     <string name="dashboard_recent_sessions">SESI TERBARU</string>
     <string name="dashboard_view_all">Lihat semua</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">Game yang dimainkan muncul di sini</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">Log Sesi</string>
+    <string name="session_logs_title">Log aktivitas</string>
     <string name="session_logs_recording_active">PEREKAMAN AKTIF</string>
     <string name="session_logs_recording_paused">PEREKAMAN DIJEDA</string>
     <string name="session_logs_toggle_desc">Rekam transisi status sistem, operasi shell Shizuku, dan peristiwa optimasi perangkat keras secara real-time.</string>
@@ -105,10 +105,6 @@
     <!-- Onboarding -->
     <string name="onboarding_page1_title">Filosofi FPS Utama</string>
     <string name="onboarding_page1_desc">Lihat FPS asli saat bermain.</string>
-    <string name="onboarding_page2_title">Metrik Real-time</string>
-    <string name="onboarding_page2_desc">Pantau kondisi inti perangkat termasuk beban CPU, RAM, dan GPU dalam sekali lihat tanpa keluar dari game Anda.</string>
-    <string name="onboarding_page3_title">Shizuku atau Root</string>
-    <string name="onboarding_page3_desc">Hak akses tingkat sistem lanjutan memungkinkan FrameX mengumpulkan telemetri Android lebih mendalam. Shizuku tanpa root; Root membuka penyetelan CPU dan GPU.</string>
     <string name="onboarding_essentials_title">Atur akses</string>
     <string name="onboarding_essentials_desc">Pilih cara FrameX membaca metrik sistem, lalu izinkan overlay dan notifikasi. Semua ini dapat diubah nanti di Status Sistem.</string>
     <string name="onboarding_page_n_of_m">Halaman %1$d dari %2$d</string>
@@ -227,7 +223,7 @@
     <string name="thermal_export_empty">Belum ada yang tercatat — mulai sesi terlebih dahulu</string>
     <string name="thermal_report_clip_label">Ringkasan Diagnostik FrameX</string>
     <string name="thermal_report_copied">Ringkasan diagnostik disalin ke papan klip!</string>
-    <string name="performance_title">Performa</string>
+    <string name="performance_title">Mode Game</string>
     <string name="view_on_github">Lihat di GitHub</string>
     <string name="contact_developer">Hubungi Pengembang</string>
 
@@ -826,4 +822,5 @@
     <string name="dashboard_start_without_shizuku">Mulai tanpa Shizuku</string>
     <string name="dashboard_fps_needs_shizuku">Hubungkan Shizuku untuk FPS</string>
     <string name="link_copied">Tak ada aplikasi, alamat disalin</string>
+    <string name="session_logs_english_note">Entri ditulis dalam bahasa Inggris untuk laporan bug.</string>
 </resources>

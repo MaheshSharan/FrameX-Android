@@ -49,7 +49,7 @@
     <string name="dashboard_metrics_desc">テレメトリ</string>
     <string name="dashboard_theme_title">テーマ</string>
     <string name="dashboard_theme_desc">外観</string>
-    <string name="dashboard_performance_title">パフォーマンス</string>
+    <string name="dashboard_performance_title">ゲームモード</string>
     <string name="dashboard_performance_desc">ゲームモード</string>
     <string name="dashboard_system_title">システム</string>
     <string name="dashboard_system_ready">準備完了</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">ライブメトリクス</string>
     <string name="dashboard_realtime">リアルタイム</string>
     <string name="dashboard_tools">ツール</string>
-    <string name="dashboard_session_logs_title">セッションログ</string>
+    <string name="dashboard_session_logs_title">操作ログ</string>
     <string name="dashboard_session_logs_desc">ゲームプレイログの表示とエクスポート</string>
     <string name="dashboard_recent_sessions">最近のセッション</string>
     <string name="dashboard_view_all">すべて表示</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">プレイしたゲームがここに表示</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">セッションログ</string>
+    <string name="session_logs_title">操作ログ</string>
     <string name="session_logs_recording_active">記録中</string>
     <string name="session_logs_recording_paused">記録一時停止</string>
     <string name="session_logs_toggle_desc">システム状態の遷移、Shizuku シェル操作、ハードウェア最適化イベントをリアルタイムで記録します。</string>
@@ -105,10 +105,6 @@
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS ファーストの哲学</string>
     <string name="onboarding_page1_desc">プレイ中の実際のFPSを確認。</string>
-    <string name="onboarding_page2_title">リアルタイムメトリクス</string>
-    <string name="onboarding_page2_desc">ゲームを離れることなく、CPU、RAM、GPU の負荷などデバイスの主要バイタルを一目で監視できます。</string>
-    <string name="onboarding_page3_title">Shizuku または Root</string>
-    <string name="onboarding_page3_desc">高度なシステムレベル権限により、FrameX はより深い Android テレメトリを収集できます。Shizuku は Root 不要で、Root は CPU と GPU のチューニングを解放します。</string>
     <string name="onboarding_essentials_title">アクセスを設定</string>
     <string name="onboarding_essentials_desc">FrameX がシステムメトリクスを読み取る方法を選択し、オーバーレイと通知を許可してください。これらは後から「システムステータス」でいつでも変更できます。</string>
     <string name="onboarding_page_n_of_m">ページ %1$d / %2$d</string>
@@ -227,7 +223,7 @@
     <string name="thermal_export_empty">まだ記録がありません — 先にセッションを開始してください</string>
     <string name="thermal_report_clip_label">FrameX 診断サマリー</string>
     <string name="thermal_report_copied">診断サマリーをクリップボードにコピーしました！</string>
-    <string name="performance_title">パフォーマンス</string>
+    <string name="performance_title">ゲームモード</string>
     <string name="view_on_github">GitHub で表示</string>
     <string name="contact_developer">開発者に連絡</string>
 
@@ -826,4 +822,5 @@
     <string name="dashboard_start_without_shizuku">Shizukuなしで開始</string>
     <string name="dashboard_fps_needs_shizuku">FPS表示にはShizukuを接続</string>
     <string name="link_copied">開けるアプリがないためアドレスをコピーしました</string>
+    <string name="session_logs_english_note">ログは不具合報告用に英語で記録されます。</string>
 </resources>

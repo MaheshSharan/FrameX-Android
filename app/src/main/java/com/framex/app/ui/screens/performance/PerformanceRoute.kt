@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun PerformanceRoute(
     onNavigateBack: () -> Unit,
     onNavigateToPermissions: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PerformanceViewModel = hiltViewModel()
 ) {
@@ -66,6 +67,7 @@ fun PerformanceRoute(
         getGameConfigBoostRam = viewModel::getGameConfigBoostRam,
         setGameConfigBoostRam = viewModel::setGameConfigBoostRam,
         onNavigateToPermissions = onNavigateToPermissions,
+        onNavigateToSettings = onNavigateToSettings,
         onNavigateBack = onNavigateBack,
         modifier = modifier,
         listState = listState

@@ -49,7 +49,7 @@
     <string name="dashboard_metrics_desc">Telemetrie</string>
     <string name="dashboard_theme_title">Design</string>
     <string name="dashboard_theme_desc">Erscheinungsbild</string>
-    <string name="dashboard_performance_title">Leistung</string>
+    <string name="dashboard_performance_title">Gaming-Modus</string>
     <string name="dashboard_performance_desc">Spielmodus</string>
     <string name="dashboard_system_title">System</string>
     <string name="dashboard_system_ready">Bereit</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">LIVE-METRIKEN</string>
     <string name="dashboard_realtime">Echtzeit</string>
     <string name="dashboard_tools">WERKZEUGE</string>
-    <string name="dashboard_session_logs_title">Sitzungsprotokolle</string>
+    <string name="dashboard_session_logs_title">Aktivitätsprotokoll</string>
     <string name="dashboard_session_logs_desc">Spielprotokolle ansehen und exportieren</string>
     <string name="dashboard_recent_sessions">LETZTE SITZUNGEN</string>
     <string name="dashboard_view_all">Alle ansehen</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">Gespielte Spiele erscheinen hier</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">Sitzungsprotokolle</string>
+    <string name="session_logs_title">Aktivitätsprotokoll</string>
     <string name="session_logs_recording_active">AUFZEICHNUNG AKTIV</string>
     <string name="session_logs_recording_paused">AUFZEICHNUNG PAUSIERT</string>
     <string name="session_logs_toggle_desc">Systemzustandsübergänge, Shizuku-Shell-Operationen und Hardware-Optimierungsereignisse in Echtzeit erfassen.</string>
@@ -105,10 +105,6 @@
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS-First-Philosophie</string>
     <string name="onboarding_page1_desc">Sieh beim Spielen deine echten FPS.</string>
-    <string name="onboarding_page2_title">Echtzeit-Metriken</string>
-    <string name="onboarding_page2_desc">Überwache die wichtigsten Werte deines Geräts einschließlich CPU-, RAM- und GPU-Auslastung auf einen Blick, ohne dein Spiel zu verlassen.</string>
-    <string name="onboarding_page3_title">Shizuku oder Root</string>
-    <string name="onboarding_page3_desc">Erweiterte Systemberechtigungen ermöglichen FrameX tiefere Android-Telemetrie. Shizuku benötigt kein Root; Root schaltet CPU- und GPU-Tuning frei.</string>
     <string name="onboarding_essentials_title">Zugriff einrichten</string>
     <string name="onboarding_essentials_desc">Wähle aus, wie FrameX Systemmetriken liest, und erlaube Overlay sowie Benachrichtigungen. Du kannst das später im Systemstatus ändern.</string>
     <string name="onboarding_page_n_of_m">Seite %1$d von %2$d</string>
@@ -227,7 +223,7 @@
     <string name="thermal_export_empty">Noch nichts aufgezeichnet — starte zuerst eine Sitzung</string>
     <string name="thermal_report_clip_label">FrameX-Diagnosezusammenfassung</string>
     <string name="thermal_report_copied">Diagnosezusammenfassung in die Zwischenablage kopiert!</string>
-    <string name="performance_title">Leistung</string>
+    <string name="performance_title">Gaming-Modus</string>
     <string name="view_on_github">Auf GitHub ansehen</string>
     <string name="contact_developer">Entwickler kontaktieren</string>
 
@@ -829,4 +825,5 @@
     <string name="dashboard_start_without_shizuku">Ohne Shizuku starten</string>
     <string name="dashboard_fps_needs_shizuku">Shizuku verbinden, um FPS zu lesen</string>
     <string name="link_copied">Keine passende App, Adresse kopiert</string>
+    <string name="session_logs_english_note">Einträge sind für Fehlerberichte auf Englisch.</string>
 </resources>
