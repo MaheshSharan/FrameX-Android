@@ -759,4 +759,9 @@
     <string name="session_kpi_power_avg">Rata-rata daya</string>
     <string name="recent_sessions_metrics_title">Metrik yang direkam</string>
     <string name="recent_sessions_metrics_count">%1$d dari %2$d</string>
+    <string name="overlay_settings_title">PENGATURAN OVERLAY</string>
+    <string name="overlay_tap_collapse_title">Ketuk untuk menciutkan</string>
+    <string name="overlay_tap_collapse_desc">Ciutkan atau bentangkan overlay</string>
+    <string name="overlay_long_press_title">Tekan lama untuk beralih</string>
+    <string name="overlay_long_press_desc">Ubah mode overlay</string>
 </resources>

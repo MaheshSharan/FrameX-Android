@@ -117,7 +117,11 @@ class OverlayManager @Inject constructor(
         val bgColorIndex by settingsRepository.overlayBgColorIndex.collectAsStateWithLifecycle()
         val borderColorIndex by settingsRepository.overlayBorderColorIndex.collectAsStateWithLifecycle()
         val textColorIndex by settingsRepository.overlayTextColorIndex.collectAsStateWithLifecycle()
-        val isCollapsed by _isOverlayCollapsed.collectAsStateWithLifecycle()
+        val tapToCollapse by settingsRepository.overlayTapToCollapse.collectAsStateWithLifecycle()
+        val longPressSwitch by settingsRepository.overlayLongPressSwitch.collectAsStateWithLifecycle()
+        val collapsedByTap by _isOverlayCollapsed.collectAsStateWithLifecycle()
+        // A locked tap must not strand the overlay in its collapsed pill.
+        val isCollapsed = collapsedByTap && tapToCollapse
         val fpsHistory by metricsEngine.fpsHistory.collectAsStateWithLifecycle()
         // Sampled on a timer instead of collected, so a 1 Hz metrics change does not recompose
         // the overlay faster than it can be read; the collapsed pill refreshes more slowly.
@@ -151,7 +155,9 @@ class OverlayManager @Inject constructor(
             onToggleCollapse = { _isOverlayCollapsed.value = !_isOverlayCollapsed.value },
             onDrag = ::dragBy,
             onDragEnd = ::persistPosition,
-            onModeToggle = ::cycleMode
+            onModeToggle = ::cycleMode,
+            tapToCollapse = tapToCollapse,
+            longPressSwitch = longPressSwitch
         )
     }
 
@@ -360,7 +366,9 @@ fun OverlayContent(
     onToggleCollapse: () -> Unit = {},
     onDrag: (Float, Float) -> Unit,
     onDragEnd: () -> Unit = {},
-    onModeToggle: () -> Unit = {}
+    onModeToggle: () -> Unit = {},
+    tapToCollapse: Boolean = true,
+    longPressSwitch: Boolean = true
 ) {
     val haptics = LocalHapticFeedback.current
     com.framex.app.ui.components.OverlayPreviewContent(
@@ -381,15 +389,19 @@ fun OverlayContent(
         fpsHistory = fpsHistory,
         isCollapsed = isCollapsed,
         modifier = Modifier
-            .pointerInput(Unit) {
+            .pointerInput(tapToCollapse, longPressSwitch) {
                 detectTapGestures(
                     onTap = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onToggleCollapse()
+                        if (tapToCollapse) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onToggleCollapse()
+                        }
                     },
                     onLongPress = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onModeToggle()
+                        if (longPressSwitch) {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onModeToggle()
+                        }
                     }
                 )
             }

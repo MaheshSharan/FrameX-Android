@@ -11,7 +11,9 @@ internal data class SettingsSnapshot(
     val seasonalEffects: Boolean,
     val startOnBoot: Boolean,
     val recentSessions: Boolean,
-    val recentSessionMetrics: Set<String>
+    val recentSessionMetrics: Set<String>,
+    val overlayTapToCollapse: Boolean = true,
+    val overlayLongPressSwitch: Boolean = true
 )
 
 internal data class CommonSnapshot(

@@ -57,13 +57,21 @@ class AboutViewModel @Inject constructor(
     private val _capableCommandIds = MutableStateFlow<Set<String>>(emptySet())
     private val _isRescanningDevice = MutableStateFlow(false)
 
-    private val settingsStream = combine(
+    private val baseSettingsStream = combine(
         settingsRepository.autoUpdateCheckEnabled,
         settingsRepository.seasonalEffectsEnabled,
         settingsRepository.startOnBootEnabled,
         settingsRepository.recentSessionsEnabled,
         settingsRepository.recentSessionMetrics
     ) { auto, seasonal, onBoot, recent, metrics -> SettingsSnapshot(auto, seasonal, onBoot, recent, metrics) }
+
+    private val settingsStream = combine(
+        baseSettingsStream,
+        settingsRepository.overlayTapToCollapse,
+        settingsRepository.overlayLongPressSwitch
+    ) { base, tap, longPress ->
+        base.copy(overlayTapToCollapse = tap, overlayLongPressSwitch = longPress)
+    }
 
     private val executionCenterCommonStream = combine(
         _selectedExecutionTab,
@@ -136,6 +144,8 @@ class AboutViewModel @Inject constructor(
             autoUpdateEnabled = settings.autoUpdate,
             seasonalEffectsEnabled = settings.seasonalEffects,
             startOnBootEnabled = settings.startOnBoot,
+            overlayTapToCollapse = settings.overlayTapToCollapse,
+            overlayLongPressSwitch = settings.overlayLongPressSwitch,
             recentSessionsEnabled = settings.recentSessions,
             recentSessionMetrics = settings.recentSessionMetrics,
             isCheckingUpdate = actions.isChecking,
@@ -230,6 +240,10 @@ class AboutViewModel @Inject constructor(
             is AboutUiEvent.SetAutoUpdateCheck -> settingsRepository.setAutoUpdateCheckEnabled(event.enabled)
             is AboutUiEvent.SetSeasonalEffects -> settingsRepository.setSeasonalEffectsEnabled(event.enabled)
             is AboutUiEvent.SetStartOnBoot -> settingsRepository.setStartOnBootEnabled(event.enabled)
+            is AboutUiEvent.SetOverlayTapToCollapse ->
+                settingsRepository.setOverlayTapToCollapse(event.enabled)
+            is AboutUiEvent.SetOverlayLongPressSwitch ->
+                settingsRepository.setOverlayLongPressSwitch(event.enabled)
             is AboutUiEvent.SetRecentSessions -> settingsRepository.setRecentSessionsEnabled(event.enabled)
             is AboutUiEvent.SetRecentSessionMetric -> settingsRepository.setRecentSessionMetric(event.metricId, event.enabled)
             is AboutUiEvent.SelectExecutionCenterTab -> _selectedExecutionTab.value = event.tab

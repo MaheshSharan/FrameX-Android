@@ -765,4 +765,9 @@
     <string name="session_kpi_power_avg">Puissance moy.</string>
     <string name="recent_sessions_metrics_title">Mesures enregistrées</string>
     <string name="recent_sessions_metrics_count">%1$d sur %2$d</string>
+    <string name="overlay_settings_title">RÉGLAGES DE L\'OVERLAY</string>
+    <string name="overlay_tap_collapse_title">Toucher pour réduire</string>
+    <string name="overlay_tap_collapse_desc">Réduire ou agrandir l\'overlay</string>
+    <string name="overlay_long_press_title">Appui long pour changer</string>
+    <string name="overlay_long_press_desc">Changer le mode</string>
 </resources>

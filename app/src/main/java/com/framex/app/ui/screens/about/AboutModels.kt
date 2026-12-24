@@ -20,6 +20,8 @@ data class AboutUiState(
     val autoUpdateEnabled: Boolean = false,
     val seasonalEffectsEnabled: Boolean = true,
     val startOnBootEnabled: Boolean = false,
+    val overlayTapToCollapse: Boolean = true,
+    val overlayLongPressSwitch: Boolean = true,
     val recentSessionsEnabled: Boolean = false,
     val recentSessionMetrics: Set<String> = emptySet(),
     val isCheckingUpdate: Boolean = false,
@@ -50,6 +52,8 @@ sealed interface AboutUiEvent {
     data class SetAutoUpdateCheck(val enabled: Boolean) : AboutUiEvent
     data class SetSeasonalEffects(val enabled: Boolean) : AboutUiEvent
     data class SetStartOnBoot(val enabled: Boolean) : AboutUiEvent
+    data class SetOverlayTapToCollapse(val enabled: Boolean) : AboutUiEvent
+    data class SetOverlayLongPressSwitch(val enabled: Boolean) : AboutUiEvent
     data class SetRecentSessions(val enabled: Boolean) : AboutUiEvent
     data class SetRecentSessionMetric(val metricId: String, val enabled: Boolean) : AboutUiEvent
     data object CheckForUpdates : AboutUiEvent
