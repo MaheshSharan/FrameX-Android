@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.dashboard.components
 
+import com.framex.app.ui.theme.tracking
+import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -10,7 +12,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Security
@@ -93,7 +94,7 @@ fun QuickAccessGrid(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 
@@ -297,7 +298,7 @@ private fun QuickAccessCard(
             Spacer(modifier = Modifier.width(6.dp))
 
             Icon(
-                imageVector = Icons.Default.ChevronRight,
+                imageVector = Icons.AutoMirrored.Filled.NavigateNext,
                 contentDescription = null,
                 tint = Color(0xFF9E9E9E),
                 modifier = Modifier.size(16.dp)

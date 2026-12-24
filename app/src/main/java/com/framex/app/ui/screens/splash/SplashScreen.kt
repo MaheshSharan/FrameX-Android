@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.splash
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -70,7 +71,7 @@ fun SplashScreen(
             color = Color.White.copy(alpha = 0.40f),
             fontSize = 11.5.sp,
             fontWeight = FontWeight.Light,
-            letterSpacing = 1.sp,
+            letterSpacing = tracking(1.sp),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()

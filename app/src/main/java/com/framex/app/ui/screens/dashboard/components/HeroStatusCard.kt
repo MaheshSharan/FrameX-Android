@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.dashboard.components
 
+import com.framex.app.ui.theme.tracking
+import com.framex.app.ui.theme.readingSideGradient
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -148,6 +150,7 @@ fun HeroStatusCard(
             )
         }
 
+        val (scrimStart, scrimEnd) = readingSideGradient()
         // 2. Horizontal gradient scrim: Dark on the left for contrast, transparent on right
         Box(
             modifier = Modifier
@@ -157,7 +160,9 @@ fun HeroStatusCard(
                         0.0f to cardBackground,
                         0.40f to cardBackground.copy(alpha = 0.95f),
                         0.65f to cardBackground.copy(alpha = 0.50f),
-                        1.0f to Color.Transparent
+                        1.0f to Color.Transparent,
+                        startX = scrimStart,
+                        endX = scrimEnd
                     )
                 )
         )
@@ -191,7 +196,7 @@ fun HeroStatusCard(
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF9E9E9E),
-                    letterSpacing = 0.8.sp,
+                    letterSpacing = tracking(0.8.sp),
                     fontSize = 10.sp
                 )
 

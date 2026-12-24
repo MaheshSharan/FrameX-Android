@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.sessionlogs.components
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -104,7 +105,7 @@ private fun RecordingStatusIndicatorRow(
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = if (isLoggingEnabled) Color(0xFF34D399) else Color(0xFF94A3B8),
-                letterSpacing = 0.6.sp
+                letterSpacing = tracking(0.6.sp)
             )
         }
 
@@ -223,7 +224,7 @@ private fun StatTile(
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium,
                 color = Color(0xFF9E9E9E),
-                letterSpacing = 0.3.sp
+                letterSpacing = tracking(0.3.sp)
             )
         }
     }

@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.ui.theme.tracking
 import com.framex.app.ui.components.asString
 import com.framex.app.ui.components.UiText
 import androidx.compose.foundation.BorderStroke
@@ -85,7 +86,7 @@ fun AppUpdatesCard(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 

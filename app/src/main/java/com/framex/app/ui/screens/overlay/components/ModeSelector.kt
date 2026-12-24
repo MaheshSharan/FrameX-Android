@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.overlay.components
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -59,7 +60,7 @@ fun ModeSelector(
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             color = Color.White,
-            letterSpacing = 0.5.sp,
+            letterSpacing = tracking(0.5.sp),
             modifier = Modifier.padding(bottom = 12.dp)
         )
 

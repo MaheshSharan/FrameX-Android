@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.sessiondetail.components
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,7 +55,7 @@ private fun KpiCard(title: String, cells: List<KpiCell>, modifier: Modifier = Mo
         border = BorderStroke(FrameXBorders.ActiveBorderWidth, FrameXBorders.CardStroke)
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
-            Text(text = title, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
+            Text(text = title, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = tracking(0.6.sp))
             cells.chunked(2).forEach { pair ->
                 Spacer(modifier = Modifier.height(12.dp))
                 Row {

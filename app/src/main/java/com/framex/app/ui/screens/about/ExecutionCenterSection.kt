@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.ui.res.stringResource
 import com.framex.app.R
 import androidx.compose.animation.AnimatedVisibility
@@ -94,7 +95,7 @@ fun ExecutionCenterSection(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 

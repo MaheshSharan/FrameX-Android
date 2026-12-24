@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -119,7 +120,7 @@ private fun PlatformItem(
             color = Color.Gray,
             fontSize = 9.sp,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 0.5.sp
+            letterSpacing = tracking(0.5.sp)
         )
         Spacer(modifier = Modifier.height(6.dp))
         Box(

@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
@@ -128,7 +129,7 @@ fun ExperimentalSectionDivider(
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.tertiary,
-                letterSpacing = 0.05.sp
+                letterSpacing = tracking(0.05.sp)
             )
         }
 

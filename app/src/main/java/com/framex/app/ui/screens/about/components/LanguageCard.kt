@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.ui.theme.tracking
+import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +17,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -76,7 +77,7 @@ fun LanguageCard(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 
@@ -116,7 +117,7 @@ fun LanguageCard(modifier: Modifier = Modifier) {
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Default.ChevronRight,
+                        imageVector = Icons.AutoMirrored.Filled.NavigateNext,
                         contentDescription = null,
                         tint = Color.White.copy(alpha = 0.55f)
                     )

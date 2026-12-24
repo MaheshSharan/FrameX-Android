@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.splash.components
 
+import com.framex.app.ui.theme.tracking
 import android.graphics.PathMeasure as AndroidPathMeasure
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -315,7 +316,7 @@ fun SplashAnimatedLogo(
                 color = Color.White.copy(alpha = 0.40f),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                letterSpacing = 2.5.sp
+                letterSpacing = tracking(2.5.sp)
             )
         }
     }

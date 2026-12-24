@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.sections
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -238,7 +239,7 @@ private fun HeroConsoleHeader(
         Text(
             text = stringResource(R.string.perf_engine_header),
             style = MaterialTheme.typography.labelSmall.copy(
-                letterSpacing = 1.2.sp,
+                letterSpacing = tracking(1.2.sp),
                 fontWeight = FontWeight.Bold
             ),
             color = Color.Gray
@@ -300,7 +301,7 @@ private fun ConsoleStatusBadge(
                 text = badgeLabel,
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp
+                    letterSpacing = tracking(0.8.sp)
                 ),
                 color = badgeColor
             )
@@ -393,7 +394,7 @@ private fun HeroActionButton(
                 ),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.5.sp
+                    letterSpacing = tracking(0.5.sp)
                 )
             )
         }

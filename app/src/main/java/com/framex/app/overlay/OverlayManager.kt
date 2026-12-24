@@ -249,7 +249,8 @@ class OverlayManager @Inject constructor(
                     WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
             android.graphics.PixelFormat.RGBA_8888
         ).apply {
-            gravity = Gravity.TOP or Gravity.START
+            // The drag uses physical x values, so the anchor is physical too, in every language.
+            gravity = Gravity.TOP or Gravity.LEFT
             x = savedX
             y = savedY
         }

@@ -1,5 +1,6 @@
 package com.framex.app.ui.components
 
+import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
@@ -296,7 +297,7 @@ private fun CalloutBox(type: String, text: String) {
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 color = accentColor,
-                letterSpacing = 1.sp
+                letterSpacing = tracking(1.sp)
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(

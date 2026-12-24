@@ -3,7 +3,7 @@ package com.framex.app.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBackIosNew
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -63,7 +63,7 @@ fun FrameXTopBar(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     applyStatusBarsPadding: Boolean = true,
-    navigationIcon: ImageVector = Icons.Default.ArrowBackIosNew,
+    navigationIcon: ImageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
     navigationContentDescription: String = stringResource(R.string.action_back),
     actions: (@Composable () -> Unit)? = null
 ) {

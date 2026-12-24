@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.theme.readingSideGradient
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -109,6 +110,7 @@ fun GamingConsoleBackground(
         }
 
         // 2. High-contrast gradient scrim balancing artwork visibility on the right with text clarity on the left.
+        val (scrimStart, scrimEnd) = readingSideGradient()
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -118,7 +120,9 @@ fun GamingConsoleBackground(
                             Color(0xFF0C0D12).copy(alpha = 0.92f),
                             Color(0xFF0C0D12).copy(alpha = 0.75f),
                             Color(0xFF10121A).copy(alpha = 0.45f)
-                        )
+                        ),
+                        startX = scrimStart,
+                        endX = scrimEnd
                     )
                 )
         )

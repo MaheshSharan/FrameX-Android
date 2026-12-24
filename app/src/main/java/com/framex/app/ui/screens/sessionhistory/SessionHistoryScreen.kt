@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.sessionhistory
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -121,7 +122,7 @@ private fun DayHeader(day: LocalDate) {
         color = Color(0xFF9E9E9E),
         fontSize = 11.sp,
         fontWeight = FontWeight.Bold,
-        letterSpacing = 0.8.sp,
+        letterSpacing = tracking(0.8.sp),
         modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 2.dp)
     )
 }

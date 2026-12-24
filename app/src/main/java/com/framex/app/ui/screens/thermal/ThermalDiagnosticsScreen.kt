@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -250,7 +251,7 @@ private fun ThermalSectionHeader(
             color = Color.White,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 0.8.sp
+            letterSpacing = tracking(0.8.sp)
         )
     }
 }

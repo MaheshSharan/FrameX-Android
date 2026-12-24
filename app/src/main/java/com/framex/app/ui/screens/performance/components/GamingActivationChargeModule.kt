@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -168,7 +169,7 @@ fun GamingActivationChargeModule(
                 style = MaterialTheme.typography.bodySmall.copy(
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace,
-                    letterSpacing = 0.8.sp,
+                    letterSpacing = tracking(0.8.sp),
                     fontSize = 11.sp
                 ),
                 color = Color.LightGray

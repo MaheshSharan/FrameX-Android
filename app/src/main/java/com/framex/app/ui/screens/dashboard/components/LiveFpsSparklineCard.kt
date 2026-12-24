@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.dashboard.components
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -84,7 +85,7 @@ fun LiveFpsSparklineCard(
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color.White,
-                    letterSpacing = 0.5.sp
+                    letterSpacing = tracking(0.5.sp)
                 )
             }
 
@@ -129,7 +130,7 @@ fun LiveFpsSparklineCard(
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF9E9E9E),
-                        letterSpacing = 0.5.sp
+                        letterSpacing = tracking(0.5.sp)
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
