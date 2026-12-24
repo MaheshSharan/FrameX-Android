@@ -1,5 +1,10 @@
 package com.framex.app.ui.screens.sessionhistory
 
+import com.framex.app.ui.components.WovenNetBackground
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Box
 import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -51,41 +56,44 @@ fun SessionHistoryScreen(
     var confirmingClear by rememberSaveable { mutableStateOf(false) }
     val groups = remember(sessions) { groupByDay(sessions) }
 
-    Column(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        FrameXTopBar(
-            title = stringResource(R.string.session_history_title),
-            onNavigateBack = onNavigateBack,
-            actions = {
-                IconButton(
-                    onClick = { confirmingClear = true },
-                    enabled = sessions.isNotEmpty(),
-                    modifier = Modifier.size(48.dp)
-                ) {
-                    Icon(
-                        Icons.Outlined.DeleteOutline,
-                        contentDescription = stringResource(R.string.session_history_clear),
-                        tint = if (sessions.isNotEmpty()) Color.White else Color.White.copy(alpha = 0.3f)
-                    )
+    Box(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        SessionHistoryBackdrop()
+        Column(modifier = Modifier.fillMaxSize()) {
+            FrameXTopBar(
+                title = stringResource(R.string.session_history_title),
+                onNavigateBack = onNavigateBack,
+                actions = {
+                    IconButton(
+                        onClick = { confirmingClear = true },
+                        enabled = sessions.isNotEmpty(),
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(
+                            Icons.Outlined.DeleteOutline,
+                            contentDescription = stringResource(R.string.session_history_clear),
+                            tint = if (sessions.isNotEmpty()) Color.White else Color.White.copy(alpha = 0.3f)
+                        )
+                    }
                 }
-            }
-        )
+            )
 
-        LazyColumn(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            if (groups.isEmpty()) {
-                item(key = "empty") { SessionEmptyRow() }
-            }
-            groups.forEach { (day, daySessions) ->
-                item(key = "day_$day") { DayHeader(day) }
-                items(items = daySessions, key = { it.startedAtMs }) { session ->
-                    SessionCompactRow(
-                        session = session,
-                        whenText = formatSessionTime(session.startedAtMs, Locale.getDefault()),
-                        onClick = { onOpenSession(session.startedAtMs) }
-                    )
+            LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (groups.isEmpty()) {
+                    item(key = "empty") { SessionEmptyRow() }
+                }
+                groups.forEach { (day, daySessions) ->
+                    item(key = "day_$day") { DayHeader(day) }
+                    items(items = daySessions, key = { it.startedAtMs }) { session ->
+                        SessionCompactRow(
+                            session = session,
+                            whenText = formatSessionTime(session.startedAtMs, Locale.getDefault()),
+                            onClick = { onOpenSession(session.startedAtMs) }
+                        )
+                    }
                 }
             }
         }
@@ -124,5 +132,18 @@ private fun DayHeader(day: LocalDate) {
         fontWeight = FontWeight.Bold,
         letterSpacing = tracking(0.8.sp),
         modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 2.dp)
+    )
+}
+
+/** The woven pattern the app's cards use, with a soft accent glow, so a short list is not bare. */
+@Composable
+private fun BoxScope.SessionHistoryBackdrop() {
+    val accent = MaterialTheme.colorScheme.primary
+    WovenNetBackground(modifier = Modifier.matchParentSize())
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(280.dp)
+            .background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.14f), Color.Transparent)))
     )
 }
