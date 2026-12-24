@@ -417,7 +417,7 @@ private fun HeroActionButton(
                 )
             )
         }
-    } else if (gamingState is GamingModeState.Error && gamingState.message.contains("Deactivation", ignoreCase = true)) {
+    } else if (gamingState is GamingModeState.Error && gamingState.whileDeactivating) {
         Button(
             onClick = onDeactivate,
             modifier = modifier

@@ -44,7 +44,8 @@ sealed class GamingModeState {
     ) : GamingModeState()
     data object Active : GamingModeState()
     data object Disabling : GamingModeState()
-    data class Error(val message: String) : GamingModeState()
+    /** [whileDeactivating] tells the UI to offer a retry; it must never read [message]. */
+    data class Error(val message: String, val whileDeactivating: Boolean = false) : GamingModeState()
 }
 
 /**
@@ -340,7 +341,8 @@ class GamingModeEngine @Inject constructor(
             } catch (e: Exception) {
                 FrameXLog.e("disableGamingMode failed", e, tag = TAG)
                 _state.value = GamingModeState.Error(
-                    safeString(R.string.gaming_err_deactivate_failed, "Deactivation failed unexpectedly. Tap to retry.")
+                    safeString(R.string.gaming_err_deactivate_failed, "Deactivation failed unexpectedly. Tap to retry."),
+                    whileDeactivating = true
                 )
             }
         }
@@ -354,7 +356,7 @@ class GamingModeEngine @Inject constructor(
     private fun reportDeactivationUnavailable() {
         // Do Not Disturb needs no privileged access, so it is put back even now.
         GamingDnd.restore(context, settingsRepository)
-        _state.value = GamingModeState.Error(deactivationUnavailableMessage())
+        _state.value = GamingModeState.Error(deactivationUnavailableMessage(), whileDeactivating = true)
         GamingNotificationHelper.showRecoveryNotification(context)
     }
 
@@ -389,7 +391,8 @@ class GamingModeEngine @Inject constructor(
                     R.string.gaming_err_deactivate_partial,
                     "Deactivation incomplete: ${remainingSuspended.size} apps still suspended. Tap to retry.",
                     remainingSuspended.size
-                )
+                ),
+                whileDeactivating = true
             )
             GamingNotificationHelper.showRecoveryNotification(context)
             return
