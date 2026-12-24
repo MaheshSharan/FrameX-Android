@@ -825,4 +825,5 @@
     <string name="dashboard_fps_needs_shizuku">Connect Shizuku to read FPS</string>
     <string name="link_copied">No app can open this, address copied</string>
     <string name="session_logs_english_note">Entries are written in English for bug reports.</string>
+    <string name="unsaved_keep">Keep editing</string>
 </resources>

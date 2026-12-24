@@ -826,4 +826,5 @@
     <string name="dashboard_fps_needs_shizuku">FPS के लिए Shizuku जोड़ें</string>
     <string name="link_copied">कोई ऐप नहीं खोल सकता, पता कॉपी हुआ</string>
     <string name="session_logs_english_note">बग रिपोर्ट के लिए प्रविष्टियाँ अंग्रेज़ी में हैं।</string>
+    <string name="unsaved_keep">संपादन जारी रखें</string>
 </resources>

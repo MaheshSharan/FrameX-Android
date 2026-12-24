@@ -1,5 +1,6 @@
 package com.framex.app.ui.components
 
+import com.framex.app.ui.theme.readableOn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -78,7 +79,7 @@ fun FrameXApplyButton(
         interactionSource = interactionSource,
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
-            contentColor = Color.White,
+            contentColor = readableOn(accentColor),
             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
             disabledContentColor = Color.Gray
         ),

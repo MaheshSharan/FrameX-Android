@@ -1,5 +1,6 @@
 package com.framex.app.ui.components
 
+import androidx.compose.foundation.layout.Row
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -33,10 +34,13 @@ fun rememberGuardedBack(hasChanges: Boolean, onApply: () -> Unit, onBack: () -> 
                 }) { Text(stringResource(R.string.unsaved_apply)) }
             },
             dismissButton = {
-                TextButton(onClick = {
-                    asking = false
-                    onBack()
-                }) { Text(stringResource(R.string.unsaved_discard)) }
+                Row {
+                    TextButton(onClick = { asking = false }) { Text(stringResource(R.string.unsaved_keep)) }
+                    TextButton(onClick = {
+                        asking = false
+                        onBack()
+                    }) { Text(stringResource(R.string.unsaved_discard)) }
+                }
             }
         )
     }

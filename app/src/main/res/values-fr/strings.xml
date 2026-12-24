@@ -829,4 +829,5 @@
     <string name="dashboard_fps_needs_shizuku">Connectez Shizuku pour lire les FPS</string>
     <string name="link_copied">Aucune appli, adresse copiée</string>
     <string name="session_logs_english_note">Les entrées sont en anglais pour les rapports de bug.</string>
+    <string name="unsaved_keep">Continuer</string>
 </resources>

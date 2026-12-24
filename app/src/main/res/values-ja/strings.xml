@@ -823,4 +823,5 @@
     <string name="dashboard_fps_needs_shizuku">FPS表示にはShizukuを接続</string>
     <string name="link_copied">開けるアプリがないためアドレスをコピーしました</string>
     <string name="session_logs_english_note">ログは不具合報告用に英語で記録されます。</string>
+    <string name="unsaved_keep">編集を続ける</string>
 </resources>

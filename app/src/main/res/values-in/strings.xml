@@ -823,4 +823,5 @@
     <string name="dashboard_fps_needs_shizuku">Hubungkan Shizuku untuk FPS</string>
     <string name="link_copied">Tak ada aplikasi, alamat disalin</string>
     <string name="session_logs_english_note">Entri ditulis dalam bahasa Inggris untuk laporan bug.</string>
+    <string name="unsaved_keep">Lanjut mengedit</string>
 </resources>

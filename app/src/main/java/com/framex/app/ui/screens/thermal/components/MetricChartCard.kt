@@ -83,119 +83,119 @@ internal fun MetricChartCard(
     footerText: String? = null,
     elapsedAxis: Boolean = false
 ) {
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        val density = LocalDensity.current
-        val strokePaths = remember(seriesList.size) { List(seriesList.size) { Path() } }
-        val fillPaths = remember(seriesList.size) { List(seriesList.size) { Path() } }
-        val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f) }
+    val density = LocalDensity.current
+    val strokePaths = remember(seriesList.size) { List(seriesList.size) { Path() } }
+    val fillPaths = remember(seriesList.size) { List(seriesList.size) { Path() } }
+    val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f) }
 
-        val leftAxisPaint = remember(density) {
-            Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = android.graphics.Color.argb(175, 190, 195, 205)
-                textSize = with(density) { 9.5.sp.toPx() }
-                typeface = Typeface.MONOSPACE
-                textAlign = Paint.Align.LEFT
-            }
+    val leftAxisPaint = remember(density) {
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.argb(175, 190, 195, 205)
+            textSize = with(density) { 9.5.sp.toPx() }
+            typeface = Typeface.MONOSPACE
+            textAlign = Paint.Align.LEFT
         }
-        val rightAxisPaint = remember(density) {
-            Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = android.graphics.Color.argb(175, 190, 195, 205)
-                textSize = with(density) { 9.5.sp.toPx() }
-                typeface = Typeface.MONOSPACE
-                textAlign = Paint.Align.RIGHT
-            }
+    }
+    val rightAxisPaint = remember(density) {
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.argb(175, 190, 195, 205)
+            textSize = with(density) { 9.5.sp.toPx() }
+            typeface = Typeface.MONOSPACE
+            textAlign = Paint.Align.RIGHT
         }
+    }
 
-        // Oldest sample sits on the left, so labels count the age back from "now" on the right.
-        val nowLabel = stringResource(R.string.thermal_axis_now)
-        val durationFormats = rememberDurationFormats()
-        val xLabels = remember(snapshots.size, snapshots.firstOrNull()?.timestampMs, snapshots.lastOrNull()?.timestampMs, nowLabel, durationFormats, elapsedAxis) {
-            val totalSec = if (snapshots.size >= 2) {
-                ((snapshots.last().timestampMs - snapshots.first().timestampMs) / 1000L).toInt().coerceAtLeast(snapshots.size)
+    // Oldest sample sits on the left, so labels count the age back from "now" on the right.
+    val nowLabel = stringResource(R.string.thermal_axis_now)
+    val durationFormats = rememberDurationFormats()
+    val xLabels = remember(snapshots.size, snapshots.firstOrNull()?.timestampMs, snapshots.lastOrNull()?.timestampMs, nowLabel, durationFormats, elapsedAxis) {
+        val totalSec = if (snapshots.size >= 2) {
+            ((snapshots.last().timestampMs - snapshots.first().timestampMs) / 1000L).toInt().coerceAtLeast(snapshots.size)
+        } else {
+            60
+        }
+        List(5) { idx ->
+            if (elapsedAxis) {
+                // A finished session reads from its start, like a recording.
+                formatDurationMinSec((totalSec * idx) / 4, durationFormats)
             } else {
-                60
-            }
-            List(5) { idx ->
-                if (elapsedAxis) {
-                    // A finished session reads from its start, like a recording.
-                    formatDurationMinSec((totalSec * idx) / 4, durationFormats)
-                } else {
-                    val ageSec = (totalSec * (4 - idx)) / 4
-                    if (ageSec == 0) nowLabel else "-" + formatDurationMinSec(ageSec, durationFormats)
-                }
+                val ageSec = (totalSec * (4 - idx)) / 4
+                if (ageSec == 0) nowLabel else "-" + formatDurationMinSec(ageSec, durationFormats)
             }
         }
+    }
 
-        val primarySeries = seriesList.firstOrNull()
-        val unitSuffix = remember(leftYLabels) {
-            val topLabel = leftYLabels.firstOrNull().orEmpty()
-            topLabel.filter { !it.isDigit() && it != '.' && it != '-' }.trim()
-        }
-        val (currentVal, minVal, maxVal) = remember(snapshots, primarySeries) {
-            if (snapshots.isEmpty() || primarySeries == null) {
-                Triple(0, 0, 0)
-            } else {
-                var minV = Float.MAX_VALUE
-                var maxV = Float.MIN_VALUE
-                for (snap in snapshots) {
-                    val v = primarySeries.selector(snap)
-                    if (v < minV) minV = v
-                    if (v > maxV) maxV = v
-                }
-                // A NaN sample means "no reading", and a series with none has no min or max.
-                val curV = primarySeries.selector(snapshots.last()).takeUnless { it.isNaN() } ?: 0f
-                val hasReadings = maxV >= minV
-                Triple(curV.roundToInt(), if (hasReadings) minV.roundToInt() else 0, if (hasReadings) maxV.roundToInt() else 0)
+    val primarySeries = seriesList.firstOrNull()
+    val unitSuffix = remember(leftYLabels) {
+        val topLabel = leftYLabels.firstOrNull().orEmpty()
+        topLabel.filter { !it.isDigit() && it != '.' && it != '-' }.trim()
+    }
+    val (currentVal, minVal, maxVal) = remember(snapshots, primarySeries) {
+        if (snapshots.isEmpty() || primarySeries == null) {
+            Triple(0, 0, 0)
+        } else {
+            var minV = Float.MAX_VALUE
+            var maxV = Float.MIN_VALUE
+            for (snap in snapshots) {
+                val v = primarySeries.selector(snap)
+                if (v < minV) minV = v
+                if (v > maxV) maxV = v
             }
+            // A NaN sample means "no reading", and a series with none has no min or max.
+            val curV = primarySeries.selector(snapshots.last()).takeUnless { it.isNaN() } ?: 0f
+            val hasReadings = maxV >= minV
+            Triple(curV.roundToInt(), if (hasReadings) minV.roundToInt() else 0, if (hasReadings) maxV.roundToInt() else 0)
         }
-        val chartSummary = stringResource(
-            R.string.cd_metric_chart_summary,
-            title,
-            currentVal.toString(),
-            unitSuffix,
-            minVal.toString(),
-            maxVal.toString()
-        )
+    }
+    val chartSummary = stringResource(
+        R.string.cd_metric_chart_summary,
+        title,
+        currentVal.toString(),
+        unitSuffix,
+        minVal.toString(),
+        maxVal.toString()
+    )
 
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics(mergeDescendants = true) {
-                    contentDescription = chartSummary
-                },
-            shape = FrameXShapes.Card,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(FrameXBorders.ActiveBorderWidth, FrameXBorders.CardStroke)
-        ) {
-            Box(modifier = Modifier.fillMaxWidth()) {
-                WovenNetBackground(modifier = Modifier.matchParentSize())
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {
+                contentDescription = chartSummary
+            },
+        shape = FrameXShapes.Card,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(FrameXBorders.ActiveBorderWidth, FrameXBorders.CardStroke)
+    ) {
+        Box(modifier = Modifier.fillMaxWidth()) {
+            WovenNetBackground(modifier = Modifier.matchParentSize())
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = title,
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 13.sp
-                        )
-                        Text(
-                            text = rightSubtitle,
-                            color = Color.Gray,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
+                    Text(
+                        text = title,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp
+                    )
+                    Text(
+                        text = rightSubtitle,
+                        color = Color.Gray,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Canvas(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -310,9 +310,11 @@ internal fun MetricChartCard(
                             )
                         }
                     }
+                }
 
-                    Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(4.dp))
 
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -328,38 +330,39 @@ internal fun MetricChartCard(
                             )
                         }
                     }
+                }
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        seriesList.forEach { s ->
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(7.dp)
-                                        .clip(CircleShape)
-                                        .background(s.color)
-                                )
-                                Spacer(modifier = Modifier.width(5.dp))
-                                Text(s.label, color = Color.LightGray, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                            }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    seriesList.forEach { s ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .size(7.dp)
+                                    .clip(CircleShape)
+                                    .background(s.color)
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text(s.label, color = Color.LightGray, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                         }
                     }
+                }
 
-                    if (!footerText.isNullOrBlank()) {
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = footerText,
-                            color = Color.Gray,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
+                if (!footerText.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = footerText,
+                        color = Color.Gray,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
         }
     }
+
 }

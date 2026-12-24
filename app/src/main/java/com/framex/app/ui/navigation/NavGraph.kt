@@ -41,6 +41,7 @@ sealed class Screen(val route: String) {
     object OverlayCustomization : Screen("overlay_customization")
     object Permissions : Screen("permissions")
     object About : Screen("about")
+    object GamingSettings : Screen("gaming_settings")
     object AboutInfo : Screen("about_info")
     object Performance : Screen("performance")
     object ThermalDiagnostics : Screen("thermal_diagnostics")
@@ -112,6 +113,13 @@ fun FrameXNavGraph(
                 onOpenAbout = { navController.navigate(Screen.AboutInfo.route) }
             )
         }
+        composable(Screen.GamingSettings.route) {
+            AboutRoute(
+                onNavigateBack = { navController.safePopBackStack() },
+                onOpenAbout = { navController.navigate(Screen.AboutInfo.route) },
+                gamingFirst = true
+            )
+        }
         composable(Screen.AboutInfo.route) {
             AboutRoute(onNavigateBack = { navController.safePopBackStack() })
         }
@@ -119,7 +127,7 @@ fun FrameXNavGraph(
             PerformanceRoute(
                 onNavigateBack = { navController.safePopBackStack() },
                 onNavigateToPermissions = { navController.navigate(Screen.Permissions.route) },
-                onNavigateToSettings = { navController.navigate(Screen.About.route) }
+                onNavigateToSettings = { navController.navigate(Screen.GamingSettings.route) }
             )
         }
         composable(Screen.ThermalDiagnostics.route) {

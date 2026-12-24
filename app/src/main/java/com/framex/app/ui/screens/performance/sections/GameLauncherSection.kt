@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.sections
 
+import androidx.compose.material3.IconButton
 import com.framex.app.ui.components.asString
 import com.framex.app.ui.components.UiText
 import androidx.compose.foundation.BorderStroke
@@ -200,7 +201,7 @@ fun GameLauncherSection(
                     Box {
                         Card(
                             modifier = Modifier
-                                .width(180.dp)
+                                .width(220.dp)
                                 .clip(FrameXShapes.Card)
                                 .clickable(role = Role.Button) { onGameConfigClicked(pkg) },
                             shape = FrameXShapes.Card,
@@ -210,7 +211,7 @@ fun GameLauncherSection(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(12.dp),
+                                    .padding(start = 12.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 var iconBitmap by remember(app.packageName) {
@@ -260,32 +261,17 @@ fun GameLauncherSection(
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f)
                                 )
+                                IconButton(onClick = { onRemoveGame(pkg) }, modifier = Modifier.size(48.dp)) {
+                                    Icon(
+                                        imageVector = Icons.Default.Close,
+                                        contentDescription = stringResource(R.string.perf_launcher_remove_cd, app.label),
+                                        tint = Color(0xFF9E9E9E),
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
                             }
                         }
 
-                        // The badge looks small but takes a full-size tap target.
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .offset(x = 14.dp, y = (-14).dp)
-                                .size(48.dp)
-                                .clickable { onRemoveGame(pkg) },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(22.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(0xFF1E1F29))
-                                    .border(1.dp, Color.White.copy(0.12f), CircleShape)
-                            )
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(R.string.perf_launcher_remove_cd, app.label),
-                                tint = Color(0xFFFF5252),
-                                modifier = Modifier.size(12.dp)
-                            )
-                        }
                     }
                 }
             }

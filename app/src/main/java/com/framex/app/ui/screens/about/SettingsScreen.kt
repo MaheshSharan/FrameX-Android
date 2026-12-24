@@ -53,6 +53,7 @@ fun SettingsScreen(
     onNavigateBack: () -> Unit,
     onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
+    gamingFirst: Boolean = false,
     gameFeatures: @Composable () -> Unit = {}
 ) {
     Box(
@@ -67,12 +68,20 @@ fun SettingsScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp)
             ) {
-                GeneralSettings(state, onEvent)
-                Spacer(modifier = Modifier.height(SectionGap))
-                // Hosted by the caller so this screen stays free of view models.
-                gameFeatures()
-                Spacer(modifier = Modifier.height(SectionGap))
-                GamingSettings(state, onEvent)
+                if (gamingFirst) {
+                    // Hosted by the caller so this screen stays free of view models.
+                    gameFeatures()
+                    Spacer(modifier = Modifier.height(SectionGap))
+                    GamingSettings(state, onEvent)
+                    Spacer(modifier = Modifier.height(SectionGap))
+                    GeneralSettings(state, onEvent)
+                } else {
+                    GeneralSettings(state, onEvent)
+                    Spacer(modifier = Modifier.height(SectionGap))
+                    gameFeatures()
+                    Spacer(modifier = Modifier.height(SectionGap))
+                    GamingSettings(state, onEvent)
+                }
                 Spacer(modifier = Modifier.height(SectionGap))
                 AboutRow(onClick = onOpenAbout)
                 Spacer(modifier = Modifier.height(SectionGap).navigationBarsPadding())

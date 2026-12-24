@@ -65,7 +65,10 @@ fun AppearanceScreen(
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 if (maxWidth > maxHeight) {
                     Row(modifier = Modifier.fillMaxSize()) {
-                        Preview(uiState, onEvent, Modifier.weight(1f).padding(start = 24.dp))
+                        Column(modifier = Modifier.weight(1f).padding(start = 24.dp).verticalScroll(rememberScrollState())) {
+                            Preview(uiState, onEvent, Modifier)
+                            Spacer(modifier = Modifier.height(112.dp))
+                        }
                         Options(uiState, onEvent, appThemeContent, Modifier.weight(1f))
                     }
                 } else {

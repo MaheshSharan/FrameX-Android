@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.overlay
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +36,10 @@ import com.framex.app.ui.screens.overlay.components.OverlayPreviewCard
 import com.framex.app.ui.theme.FrameXSpacing
 import com.framex.app.ui.theme.getAccentColor
 
+private val ShortScreenHeight = 640.dp
+private val ShortPreviewHeight = 110.dp
+private val PreviewHeight = 160.dp
+
 /**
  * Pure, stateless screen for overlay appearance and metric module customization.
  */
@@ -69,16 +74,19 @@ fun OverlayCustomizationScreen(
 
             // Side by side when wide, so a landscape phone still has room for the module list.
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                val previewHeight = if (maxHeight < ShortScreenHeight) ShortPreviewHeight else PreviewHeight
                 if (maxWidth > maxHeight) {
                     Row(modifier = Modifier.fillMaxSize()) {
                         Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                            ModeAndPreview(uiState, onEvent, accentColor, fontFamily)
+                            ModeAndPreview(uiState, onEvent, accentColor, fontFamily, previewHeight)
+                            // Room to scroll the preview clear of the Apply bar.
+                            Spacer(modifier = Modifier.height(120.dp))
                         }
                         Column(modifier = Modifier.weight(1f)) { ModuleList(uiState, onEvent, accentColor) }
                     }
                 } else {
                     Column(modifier = Modifier.fillMaxSize()) {
-                        ModeAndPreview(uiState, onEvent, accentColor, fontFamily)
+                        ModeAndPreview(uiState, onEvent, accentColor, fontFamily, previewHeight)
                         ModuleList(uiState, onEvent, accentColor)
                     }
                 }
@@ -110,7 +118,8 @@ private fun ModeAndPreview(
     uiState: OverlayCustomizationUiState,
     onEvent: (OverlayCustomizationUiEvent) -> Unit,
     accentColor: Color,
-    fontFamily: FontFamily?
+    fontFamily: FontFamily?,
+    previewHeight: Dp
 ) {
     // Mode Selector
     ModeSelector(
@@ -126,6 +135,7 @@ private fun ModeAndPreview(
     OverlayPreviewCard(
         modules = uiState.modules,
         selectedMode = uiState.selectedMode,
+        height = previewHeight,
         opacity = uiState.opacity,
         accentColor = accentColor,
         colorIndex = uiState.colorIndex,

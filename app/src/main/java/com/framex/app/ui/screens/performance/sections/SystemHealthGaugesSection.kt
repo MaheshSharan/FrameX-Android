@@ -52,7 +52,8 @@ fun SystemHealthGaugesSection(
         frameTimeMs < 10f -> String.format(Locale.US, "%.1f ms", frameTimeMs)
         else -> "${frameTimeMs.roundToInt()} ms"
     }
-    val ramText = String.format(Locale.US, "%.1f / %.0f GB", ramUsedGb, ramTotalGb)
+    val ramText = String.format(Locale.US, "%.1f GB", ramUsedGb)
+    val ramTotalText = String.format(Locale.US, "/ %.0f GB", ramTotalGb)
 
     Column(modifier = modifier.padding(horizontal = FrameXSpacing.XLarge)) {
         Text(
@@ -72,6 +73,7 @@ fun SystemHealthGaugesSection(
             ReadingTile(
                 label = "RAM",
                 value = ramText,
+                detail = ramTotalText,
                 fraction = ramPercentage / 100f,
                 accent = StatusEmerald,
                 modifier = Modifier.weight(1f)
@@ -127,7 +129,8 @@ private fun ReadingTile(
                         .background(accent)
                 )
             }
-        } else {
+        }
+        if (detail != null || fraction == null) {
             Text(text = detail ?: NO_READING, style = MaterialTheme.typography.labelSmall, color = Color.Gray)
         }
     }

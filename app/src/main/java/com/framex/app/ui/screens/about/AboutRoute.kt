@@ -29,6 +29,7 @@ fun AboutRoute(
     modifier: Modifier = Modifier,
     /** Set on the settings page; null shows the About page. */
     onOpenAbout: (() -> Unit)? = null,
+    gamingFirst: Boolean = false,
     viewModel: AboutViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -90,6 +91,7 @@ fun AboutRoute(
             onNavigateBack = onNavigateBack,
             onOpenAbout = onOpenAbout,
             modifier = modifier,
+            gamingFirst = gamingFirst,
             gameFeatures = { GameFeaturesRoute() }
         )
         return

@@ -1,5 +1,8 @@
 package com.framex.app.ui.screens.overlay.components
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.unit.Dp
 import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,6 +38,7 @@ import com.framex.app.ui.screens.overlay.ModuleRowState
 fun OverlayPreviewCard(
     modules: List<ModuleRowState>,
     selectedMode: String,
+    height: Dp,
     opacity: Float,
     accentColor: Color,
     colorIndex: Int,
@@ -74,7 +78,7 @@ fun OverlayPreviewCard(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(if (selectedMode == "Expanded") 220.dp else 160.dp)
+                .height(height)
                 .clip(RoundedCornerShape(16.dp))
                 .background(Color(0xFF090B10))
                 .background(
@@ -110,22 +114,25 @@ fun OverlayPreviewCard(
                 modules.filter { it.showIcon }.map { it.id.storageKey }.toSet()
             }
 
-            OverlayPreviewContent(
-                config = OverlayDisplayConfig(
-                    mode = selectedMode,
-                    enabledModules = enabledModules,
-                    moduleOrder = moduleOrder,
-                    opacity = opacity,
-                    overlayScale = textScale,
-                    textSize = textSize,
-                    useMonospace = fontFamily == com.framex.app.ui.theme.OverlayMonoFontFamily,
-                    colorIndex = colorIndex,
-                    bgColorIndex = bgColorIndex,
-                    borderColorIndex = borderColorIndex,
-                    textColorIndex = textColorIndex,
-                    enabledModuleIcons = enabledModuleIcons
+            // Expanded mode with many modules is taller than the box, so it scrolls.
+            Box(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                OverlayPreviewContent(
+                    config = OverlayDisplayConfig(
+                        mode = selectedMode,
+                        enabledModules = enabledModules,
+                        moduleOrder = moduleOrder,
+                        opacity = opacity,
+                        overlayScale = textScale,
+                        textSize = textSize,
+                        useMonospace = fontFamily == com.framex.app.ui.theme.OverlayMonoFontFamily,
+                        colorIndex = colorIndex,
+                        bgColorIndex = bgColorIndex,
+                        borderColorIndex = borderColorIndex,
+                        textColorIndex = textColorIndex,
+                        enabledModuleIcons = enabledModuleIcons
+                    )
                 )
-            )
+            }
         }
     }
 }
