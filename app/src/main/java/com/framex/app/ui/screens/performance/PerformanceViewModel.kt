@@ -22,6 +22,7 @@ import com.framex.app.repository.SettingsRepository
 import com.framex.app.privilege.PrivilegeManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -357,19 +358,24 @@ class PerformanceViewModel @Inject constructor(
             _effectChannel.trySend(PerformanceUiEffect.ScrollToGameLauncher)
             return
         }
+        // The service start belongs to the activation, so leaving the screen must not skip it.
         viewModelScope.launch {
-            val currentWhitelist = settingsRepository.gamingModeWhitelist.value
-            gamingModeEngine.enableGamingMode(currentWhitelist)
-            if (gamingModeEngine.state.value == GamingModeState.Active) {
-                gamingServiceController.startGamingService()
+            withContext(NonCancellable) {
+                val currentWhitelist = settingsRepository.gamingModeWhitelist.value
+                gamingModeEngine.enableGamingMode(currentWhitelist)
+                if (gamingModeEngine.state.value == GamingModeState.Active) {
+                    gamingServiceController.startGamingService()
+                }
             }
         }
     }
 
     fun disableGamingMode() {
         viewModelScope.launch {
-            gamingModeEngine.disableGamingMode()
-            gamingServiceController.stopGamingService()
+            withContext(NonCancellable) {
+                gamingModeEngine.disableGamingMode()
+                gamingServiceController.stopGamingService()
+            }
         }
     }
 

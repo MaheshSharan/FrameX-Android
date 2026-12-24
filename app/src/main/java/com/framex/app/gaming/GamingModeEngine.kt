@@ -19,6 +19,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -197,7 +198,8 @@ class GamingModeEngine @Inject constructor(
 
     suspend fun enableGamingMode(
         whitelist: Set<String> = settingsRepository.gamingModeWhitelist.value
-    ) = withContext(Dispatchers.IO) {
+    ) = withContext(Dispatchers.IO + NonCancellable) {
+        // Not cancellable: leaving a screen must never stop a session change half way.
         if (!privilegeManager.isReady.value) {
             fail(R.string.gaming_err_shizuku_unavailable, "Privileged access is not available")
             return@withContext
@@ -207,11 +209,23 @@ class GamingModeEngine @Inject constructor(
                 runActivation(whitelist)
             } catch (e: Exception) {
                 FrameXLog.e("enableGamingMode failed", e, tag = TAG)
-                _state.value = GamingModeState.Error(
-                    e.localizedMessage ?: safeString(R.string.gaming_err_snapshot_failed, "Activation failed")
-                )
+                rollBackFailedActivation(e.localizedMessage)
             }
         }
+    }
+
+    /** Undoes whatever a failed activation already applied, then reports the failure. */
+    private suspend fun rollBackFailedActivation(reason: String?) {
+        try {
+            runDeactivation()
+        } catch (e: Exception) {
+            FrameXLog.e("Rollback of a failed activation also failed", e, tag = TAG)
+        }
+        // An incomplete rollback has already reported itself with a retry.
+        if (_state.value is GamingModeState.Error) return
+        _state.value = GamingModeState.Error(
+            reason ?: safeString(R.string.gaming_err_snapshot_failed, "Activation failed")
+        )
     }
 
     private fun fail(@StringRes resId: Int, fallback: String) {
@@ -329,7 +343,7 @@ class GamingModeEngine @Inject constructor(
         )
     }
 
-    suspend fun disableGamingMode() = withContext(Dispatchers.IO) {
+    suspend fun disableGamingMode() = withContext(Dispatchers.IO + NonCancellable) {
         engineMutex.withLock {
             _state.value = GamingModeState.Disabling
             if (!privilegeManager.awaitReady(READY_WAIT_MS)) {
