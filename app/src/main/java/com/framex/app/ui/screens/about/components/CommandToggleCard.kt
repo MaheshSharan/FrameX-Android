@@ -63,7 +63,7 @@ fun CommandToggleCard(
 ) {
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF14141E)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF0F1015)),
         border = BorderStroke(
             1.dp,
             if (isChecked) statusColor.copy(alpha = 0.35f)
@@ -84,7 +84,7 @@ fun CommandToggleCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            Text(text = description, fontSize = 12.5.sp, color = Color.White.copy(alpha = 0.7f))
+            Text(text = description, fontSize = 13.sp, color = Color.White.copy(alpha = 0.7f))
             CommandDisclosure(commandSummary)
 
             if (footnoteText != null) {
@@ -131,7 +131,7 @@ fun ExperimentalSectionDivider(
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = stringResource(R.string.experimental_header),
-                fontSize = 11.5.sp,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.tertiary,
                 letterSpacing = tracking(0.05.sp)
@@ -142,7 +142,7 @@ fun ExperimentalSectionDivider(
 
         Text(
             text = description,
-            fontSize = 11.5.sp,
+            fontSize = 12.sp,
             color = Color.Gray,
             lineHeight = 16.sp
         )
@@ -190,7 +190,7 @@ private fun CommandToggleHeader(
                     text = statusText,
                     color = statusColor,
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 11.5.sp
+                    fontSize = 12.sp
                 )
             }
         }

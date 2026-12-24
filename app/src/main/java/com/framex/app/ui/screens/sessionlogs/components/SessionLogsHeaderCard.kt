@@ -227,7 +227,7 @@ private fun StatTile(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = label,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,
                 color = Color(0xFF9E9E9E),
                 letterSpacing = tracking(0.3.sp)

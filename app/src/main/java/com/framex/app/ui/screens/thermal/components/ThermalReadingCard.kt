@@ -88,7 +88,7 @@ fun ReadingCard(
                         Text(
                             text = "$arrow ${String.format(Locale.US, "%+.1f°", delta30s)}",
                             color = deltaColor,
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -115,7 +115,7 @@ fun ReadingCard(
                             Text(
                                 text = stringResource(R.string.thermal_avg_format, String.format(Locale.US, "%.1f", avgVal)),
                                 color = Color.White.copy(alpha = 0.65f),
-                                fontSize = 10.sp,
+                                fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
                             )
                         }
@@ -123,7 +123,7 @@ fun ReadingCard(
                             Text(
                                 text = stringResource(R.string.thermal_peak_format, String.format(Locale.US, "%.1f", peakVal)),
                                 color = Color.Gray,
-                                fontSize = 10.sp
+                                fontSize = 11.sp
                             )
                         }
                     }
@@ -214,7 +214,7 @@ fun TopProcessCard(
                         )
                         Text(
                             text = stringResource(R.string.thermal_top_consumers),
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.Gray,
                             modifier = Modifier.padding(bottom = 6.dp)

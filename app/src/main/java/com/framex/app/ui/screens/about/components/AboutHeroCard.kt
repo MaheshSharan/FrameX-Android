@@ -307,7 +307,7 @@ private fun HeroButton(
 
         Text(
             text = title,
-            fontSize = 12.5.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             color = Color.White,
             maxLines = 1,

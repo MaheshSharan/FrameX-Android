@@ -131,7 +131,7 @@ private fun ParentStageRow(
         Text(
             text = stageLabel.uppercase(),
             color = Color.Gray,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = tracking(0.8.sp),
             modifier = Modifier.weight(1f)
@@ -190,7 +190,7 @@ private fun ParentStatusIcon(status: StageStatus) {
     when (status) {
         StageStatus.ACTIVE -> Text("✓", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 11.sp)
         StageStatus.PARTIAL -> Text("−", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, lineHeight = 12.sp)
-        StageStatus.FAILED -> Text("✕", color = FailedRed, fontSize = 10.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
+        StageStatus.FAILED -> Text("✕", color = FailedRed, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
         StageStatus.SKIPPED -> Unit
     }
 }
@@ -356,7 +356,7 @@ private fun ChildOpRow(
             Text(
                 text = raw,
                 color = Color.Gray,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontFamily = FontFamily.Monospace,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -397,7 +397,7 @@ private fun ChildStatusBox(
 private fun ChildStatusIcon(status: OpStatus) {
     when (status) {
         OpStatus.APPLIED -> Text("✓", color = ActiveGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 11.sp)
-        OpStatus.FAILED -> Text("✕", color = FailedRed, fontSize = 10.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
-        OpStatus.SKIPPED -> Text("○", color = SkippedTextGrey, fontSize = 9.sp, fontWeight = FontWeight.Normal, lineHeight = 9.sp)
+        OpStatus.FAILED -> Text("✕", color = FailedRed, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
+        OpStatus.SKIPPED -> Text("○", color = SkippedTextGrey, fontSize = 11.sp, fontWeight = FontWeight.Normal, lineHeight = 9.sp)
     }
 }

@@ -113,7 +113,7 @@ fun ModuleRow(
                             text = stringResource(module.capability.shortBadgeRes),
                             color = Color(0xFFFBBF24),
                             style = MaterialTheme.typography.labelSmall,
-                            fontSize = 9.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1
                         )

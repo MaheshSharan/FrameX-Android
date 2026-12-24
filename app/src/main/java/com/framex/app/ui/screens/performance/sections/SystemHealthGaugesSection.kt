@@ -99,7 +99,7 @@ private fun ReadingTile(
         modifier = modifier
             .semantics(mergeDescendants = true) {}
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFF0F1117))
+            .background(Color(0xFF0F1015))
             .border(1.dp, Color.White.copy(alpha = 0.05f), RoundedCornerShape(16.dp))
             .padding(12.dp)
     ) {

@@ -189,7 +189,7 @@ internal fun MetricChartCard(
                         Text(
                             text = rightSubtitle,
                             color = Color.Gray,
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Medium
                         )
                     }
@@ -323,7 +323,7 @@ internal fun MetricChartCard(
                             Text(
                                 text = tLabel,
                                 color = Color.Gray,
-                                fontSize = 9.sp,
+                                fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
                             )
                         }
@@ -344,7 +344,7 @@ internal fun MetricChartCard(
                                         .background(s.color)
                                 )
                                 Spacer(modifier = Modifier.width(5.dp))
-                                Text(s.label, color = Color.LightGray, fontSize = 10.sp, fontWeight = FontWeight.Medium)
+                                Text(s.label, color = Color.LightGray, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                             }
                         }
                     }
@@ -354,7 +354,7 @@ internal fun MetricChartCard(
                         Text(
                             text = footerText,
                             color = Color.Gray,
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                     }

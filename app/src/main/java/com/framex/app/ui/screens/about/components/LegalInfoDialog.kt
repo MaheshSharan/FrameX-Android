@@ -166,7 +166,7 @@ private fun LicensesDialogContent() {
         Text(
             text = stringResource(R.string.legal_licenses_intro),
             color = Color.White.copy(alpha = 0.85f),
-            fontSize = 12.5.sp,
+            fontSize = 13.sp,
             lineHeight = 17.sp
         )
 
@@ -190,7 +190,7 @@ private fun LicenseLibraryItem(name: String, license: String, copyright: String)
         Column {
             Text(text = name, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
             Spacer(modifier = Modifier.height(2.dp))
-            Text(text = "$license • $copyright", color = Color(0xFFA0A0A0), fontSize = 11.5.sp)
+            Text(text = "$license • $copyright", color = Color(0xFFA0A0A0), fontSize = 12.sp)
         }
     }
 }

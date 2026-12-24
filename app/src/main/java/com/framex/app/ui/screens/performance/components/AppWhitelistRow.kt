@@ -117,7 +117,7 @@ fun AppWhitelistRow(
             Text(
                 text = note ?: app.packageName,
                 color = if (note != null) MaterialTheme.colorScheme.primary else Color.Gray,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )

@@ -294,7 +294,7 @@ private fun CalloutBox(type: String, text: String) {
         Column {
             Text(
                 text = type,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 color = accentColor,
                 letterSpacing = tracking(1.sp)

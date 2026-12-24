@@ -294,19 +294,19 @@ fun LiveFpsSparklineCard(
                             text = "120",
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFF9E9E9E),
-                            fontSize = 10.sp
+                            fontSize = 11.sp
                         )
                         Text(
                             text = "60",
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFF9E9E9E),
-                            fontSize = 10.sp
+                            fontSize = 11.sp
                         )
                         Text(
                             text = "0",
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFF9E9E9E),
-                            fontSize = 10.sp
+                            fontSize = 11.sp
                         )
                     }
                 }

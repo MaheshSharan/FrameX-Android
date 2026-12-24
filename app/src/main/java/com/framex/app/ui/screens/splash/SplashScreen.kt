@@ -69,7 +69,7 @@ fun SplashScreen(
         Text(
             text = stringResource(R.string.splash_powered_by_shizuku),
             color = Color.White.copy(alpha = 0.40f),
-            fontSize = 11.5.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Light,
             letterSpacing = tracking(1.sp),
             modifier = Modifier

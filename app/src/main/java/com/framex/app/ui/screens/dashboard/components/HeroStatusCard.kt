@@ -197,7 +197,7 @@ fun HeroStatusCard(
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF9E9E9E),
                     letterSpacing = tracking(0.8.sp),
-                    fontSize = 10.sp
+                    fontSize = 11.sp
                 )
 
                 Box(
@@ -229,7 +229,7 @@ fun HeroStatusCard(
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = if (uiState.isOverlayRunning) emeraldColor else Color(0xFF9E9E9E),
-                            fontSize = 10.sp
+                            fontSize = 11.sp
                         )
                     }
                 }

@@ -118,7 +118,7 @@ private fun PlatformItem(
         Text(
             text = label,
             color = Color.Gray,
-            fontSize = 9.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = tracking(0.5.sp)
         )

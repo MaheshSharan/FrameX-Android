@@ -131,7 +131,7 @@ private fun FilterPillChip(
             Text(
                 text = count.toString(),
                 fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 color = textCol.copy(alpha = 0.8f),
                 fontWeight = FontWeight.SemiBold
             )

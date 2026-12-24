@@ -146,7 +146,7 @@ fun ModeSelector(
                         text = stringResource(item.descRes),
                         color = descTextColor,
                         style = MaterialTheme.typography.bodySmall,
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         lineHeight = 13.sp,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(horizontal = 2.dp)

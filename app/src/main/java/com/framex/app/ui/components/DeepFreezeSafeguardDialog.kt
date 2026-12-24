@@ -105,7 +105,7 @@ fun DeepFreezeSafeguardDialog(
                 Text(
                     text = "💡 " + stringResource(R.string.deepfreeze_notice_note),
                     color = Color.White.copy(alpha = 0.5f),
-                    fontSize = 11.5.sp,
+                    fontSize = 12.sp,
                     textAlign = TextAlign.Center,
                     lineHeight = 16.sp
                 )

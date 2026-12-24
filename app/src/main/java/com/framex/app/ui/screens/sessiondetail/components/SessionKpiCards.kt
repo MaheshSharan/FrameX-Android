@@ -77,6 +77,6 @@ private fun Cell(cell: KpiCell, modifier: Modifier = Modifier) {
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold
         )
-        Text(text = cell.unit, color = Color(0xFF9E9E9E), fontSize = 10.sp)
+        Text(text = cell.unit, color = Color(0xFF9E9E9E), fontSize = 11.sp)
     }
 }

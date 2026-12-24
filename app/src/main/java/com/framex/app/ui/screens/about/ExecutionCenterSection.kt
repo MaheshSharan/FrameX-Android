@@ -179,7 +179,7 @@ private fun ExecutionCenterHeader(
                     text = stringResource(R.string.about_exec_title),
                     color = Color.White,
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 15.5.sp
+                    fontSize = 16.sp
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
@@ -188,7 +188,7 @@ private fun ExecutionCenterHeader(
                         else R.string.about_exec_collapsed_desc
                     ),
                     color = Color.White.copy(alpha = 0.6f),
-                    fontSize = 12.5.sp
+                    fontSize = 13.sp
                 )
             }
         }

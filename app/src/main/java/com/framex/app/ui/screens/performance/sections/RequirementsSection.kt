@@ -282,7 +282,7 @@ private fun CompactStatusColumnItem(
 
         Text(
             text = subtitle,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
             color = iconColor,
             textAlign = TextAlign.Center,
             maxLines = 2

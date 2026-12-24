@@ -36,7 +36,7 @@ fun SessionLogsEmptyView(
         modifier = modifier
             .fillMaxWidth()
             .clip(EmptyBoxShape)
-            .background(Color(0xFF0D0E13))
+            .background(Color(0xFF0F1015))
             .border(1.dp, Color.White.copy(alpha = 0.05f), EmptyBoxShape)
             .padding(24.dp),
         contentAlignment = Alignment.Center
@@ -68,7 +68,7 @@ fun SessionLogsEmptyView(
             Text(
                 text = description,
                 fontFamily = FontFamily.Monospace,
-                fontSize = 11.5.sp,
+                fontSize = 12.sp,
                 color = Color(0xFF9E9E9E),
                 textAlign = TextAlign.Center,
                 lineHeight = 17.sp,
