@@ -124,6 +124,7 @@ fun PerformanceScreen(
                     gamingState = uiState.gamingState,
                     animatedProgress = animatedProgress,
                     canActivate = canActivate,
+                    onCompleteSetup = onNavigateToPermissions,
                     isActive = isActive,
                     isBusy = isBusy,
                     activeColor = activeColor,

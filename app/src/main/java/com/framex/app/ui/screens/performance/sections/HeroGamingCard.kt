@@ -71,6 +71,7 @@ fun HeroGamingCard(
     primaryRed: Color,
     activeSession: ActiveGamingSession? = null,
     onActivate: () -> Unit,
+    onCompleteSetup: () -> Unit,
     onDeactivate: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -204,6 +205,7 @@ fun HeroGamingCard(
                     activeColor = activeColor,
                     primaryRed = primaryRed,
                     onActivate = onActivate,
+                    onCompleteSetup = onCompleteSetup,
                     onDeactivate = onDeactivate
                 )
             }
@@ -360,6 +362,7 @@ private fun HeroActionButton(
     activeColor: Color,
     primaryRed: Color,
     onActivate: () -> Unit,
+    onCompleteSetup: () -> Unit,
     onDeactivate: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -441,18 +444,16 @@ private fun HeroActionButton(
         }
     } else {
         Button(
-            onClick = onActivate,
-            enabled = canActivate,
+            onClick = if (canActivate) onActivate else onCompleteSetup,
             modifier = modifier
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = FrameXAccessibility.StandardRowHeight),
             shape = buttonShape,
             colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = Color.White,
-                disabledContainerColor = Color.White.copy(alpha = 0.05f),
-                disabledContentColor = Color.Gray
-            )
+                containerColor = if (canActivate) MaterialTheme.colorScheme.primary else Color.Transparent,
+                contentColor = if (canActivate) MaterialTheme.colorScheme.onPrimary else Color.White
+            ),
+            border = if (canActivate) null else BorderStroke(1.dp, Color.White.copy(alpha = 0.3f))
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_play_premium),
