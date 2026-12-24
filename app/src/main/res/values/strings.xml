@@ -96,9 +96,6 @@
     <string name="about_current_version">Current version</string>
     <string name="about_check_updates">Check for updates</string>
     <string name="about_checking_updates">Checking…</string>
-    <string name="splash_checking_updates">Checking for updates…</string>
-    <string name="splash_no_updates_found">No updates found</string>
-    <string name="splash_launching_framex">Launching FrameX…</string>
     <string name="splash_powered_by_shizuku">Powered by Shizuku</string>
 
     <!-- Overlay Preview -->
@@ -804,4 +801,7 @@
     <string name="perf_search_apps">Search apps</string>
     <string name="perf_group_games">Games</string>
     <string name="perf_group_other">Other apps</string>
+    <string name="unsaved_title">Apply your changes?</string>
+    <string name="unsaved_apply">Apply</string>
+    <string name="unsaved_discard">Discard</string>
 </resources>

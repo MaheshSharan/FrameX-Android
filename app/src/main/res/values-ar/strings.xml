@@ -97,9 +97,6 @@
     <string name="about_current_version">الإصدار الحالي</string>
     <string name="about_check_updates">التحقق من التحديثات</string>
     <string name="about_checking_updates">جارٍ التحقق…</string>
-    <string name="splash_checking_updates">جارٍ التحقق من التحديثات…</string>
-    <string name="splash_no_updates_found">لا توجد تحديثات</string>
-    <string name="splash_launching_framex">جارٍ تشغيل FrameX…</string>
     <string name="splash_powered_by_shizuku">مدعوم بواسطة Shizuku</string>
 
     <!-- Overlay Preview -->
@@ -817,4 +814,7 @@
     <string name="perf_search_apps">ابحث في التطبيقات</string>
     <string name="perf_group_games">الألعاب</string>
     <string name="perf_group_other">تطبيقات أخرى</string>
+    <string name="unsaved_title">تطبيق التغييرات؟</string>
+    <string name="unsaved_apply">تطبيق</string>
+    <string name="unsaved_discard">تجاهل</string>
 </resources>

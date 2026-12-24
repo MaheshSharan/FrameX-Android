@@ -97,9 +97,6 @@
     <string name="about_current_version">वर्तमान संस्करण</string>
     <string name="about_check_updates">अपडेट जांचें</string>
     <string name="about_checking_updates">जांच हो रही है…</string>
-    <string name="splash_checking_updates">अपडेट की जांच हो रही है…</string>
-    <string name="splash_no_updates_found">कोई अपडेट नहीं मिला</string>
-    <string name="splash_launching_framex">FrameX लॉन्च हो रहा है…</string>
     <string name="splash_powered_by_shizuku">Shizuku द्वारा संचालित</string>
 
     <!-- Overlay Preview -->
@@ -805,4 +802,7 @@
     <string name="perf_search_apps">ऐप खोजें</string>
     <string name="perf_group_games">गेम</string>
     <string name="perf_group_other">अन्य ऐप</string>
+    <string name="unsaved_title">बदलाव लागू करें?</string>
+    <string name="unsaved_apply">लागू करें</string>
+    <string name="unsaved_discard">छोड़ें</string>
 </resources>

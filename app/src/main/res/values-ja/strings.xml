@@ -97,9 +97,6 @@
     <string name="about_current_version">現在のバージョン</string>
     <string name="about_check_updates">アップデートを確認</string>
     <string name="about_checking_updates">確認中…</string>
-    <string name="splash_checking_updates">アップデートを確認中…</string>
-    <string name="splash_no_updates_found">アップデートはありません</string>
-    <string name="splash_launching_framex">FrameX を起動中…</string>
     <string name="splash_powered_by_shizuku">Powered by Shizuku</string>
 
     <!-- Overlay Preview -->
@@ -802,4 +799,7 @@
     <string name="perf_search_apps">アプリを検索</string>
     <string name="perf_group_games">ゲーム</string>
     <string name="perf_group_other">その他のアプリ</string>
+    <string name="unsaved_title">変更を適用しますか？</string>
+    <string name="unsaved_apply">適用</string>
+    <string name="unsaved_discard">破棄</string>
 </resources>

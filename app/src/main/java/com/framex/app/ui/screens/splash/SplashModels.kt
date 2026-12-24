@@ -15,6 +15,8 @@ data class SplashUiState(
     val isOnboardingCompleted: Boolean = false,
     val autoUpdateEnabled: Boolean = false,
     val isCheckingUpdates: Boolean = false,
+    /** True once the startup update check has ended, or was never wanted. */
+    val isCheckFinished: Boolean = false,
     val updateInfoState: AppUpdateInfo? = null,
     val signatureErrorMessage: String? = null,
     val downloadState: DownloadState = DownloadState.Idle,

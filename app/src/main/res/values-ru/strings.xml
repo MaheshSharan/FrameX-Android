@@ -97,9 +97,6 @@
     <string name="about_current_version">Текущая версия</string>
     <string name="about_check_updates">Проверить обновления</string>
     <string name="about_checking_updates">Проверка…</string>
-    <string name="splash_checking_updates">Проверка обновлений…</string>
-    <string name="splash_no_updates_found">Обновлений не найдено</string>
-    <string name="splash_launching_framex">Запуск FrameX…</string>
     <string name="splash_powered_by_shizuku">На базе Shizuku</string>
 
     <!-- Overlay Preview -->
@@ -811,4 +808,7 @@
     <string name="perf_search_apps">Поиск приложений</string>
     <string name="perf_group_games">Игры</string>
     <string name="perf_group_other">Другие приложения</string>
+    <string name="unsaved_title">Применить изменения?</string>
+    <string name="unsaved_apply">Применить</string>
+    <string name="unsaved_discard">Отменить</string>
 </resources>

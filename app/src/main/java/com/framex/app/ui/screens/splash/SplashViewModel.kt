@@ -38,6 +38,7 @@ class SplashViewModel @Inject constructor(
     private val _isCheckingUpdates = MutableStateFlow(false)
     private val _updateInfoState = MutableStateFlow<AppUpdateInfo?>(null)
 
+    private val _isCheckFinished = MutableStateFlow(false)
     private var hasInitialized = false
     private var hasNavigated = false
 
@@ -45,13 +46,14 @@ class SplashViewModel @Inject constructor(
         settingsRepository.isOnboardingCompleted,
         settingsRepository.autoUpdateCheckEnabled,
         updateRepository.downloadState,
-        combine(_isCheckingUpdates, _updateInfoState) { checking, info -> checking to info },
+        combine(_isCheckingUpdates, _updateInfoState, _isCheckFinished, ::Triple),
         updateCoordinator.state
-    ) { completed, autoUpdate, downloadState, (isChecking, updateInfo), install ->
+    ) { completed, autoUpdate, downloadState, (isChecking, updateInfo, isCheckFinished), install ->
         SplashUiState(
             isOnboardingCompleted = completed,
             autoUpdateEnabled = autoUpdate,
             isCheckingUpdates = isChecking,
+            isCheckFinished = isCheckFinished,
             updateInfoState = updateInfo,
             signatureErrorMessage = install.signatureError,
             downloadState = downloadState,
@@ -146,7 +148,7 @@ class SplashViewModel @Inject constructor(
             val autoUpdate = settingsRepository.autoUpdateCheckEnabled.first()
             if (autoUpdate) {
                 _isCheckingUpdates.value = true
-                val checkJob = withTimeoutOrNull(3000L) {
+                val checkJob = withTimeoutOrNull(UPDATE_CHECK_WAIT_MS) {
                     runCatching { updateRepository.checkForUpdates() }.getOrNull()
                 }
 
@@ -160,6 +162,7 @@ class SplashViewModel @Inject constructor(
                 }
                 _isCheckingUpdates.value = false
             }
+            _isCheckFinished.value = true
 
             // Safety timeout ensures navigation even if UI animation callback stalls.
             delay(5000L)
@@ -183,5 +186,10 @@ class SplashViewModel @Inject constructor(
                 _effectChannel.send(SplashUiEffect.NavigateToOnboarding)
             }
         }
+    }
+
+    private companion object {
+        /** A slow network must not hold the app behind the logo; About can check again. */
+        const val UPDATE_CHECK_WAIT_MS = 1_500L
     }
 }

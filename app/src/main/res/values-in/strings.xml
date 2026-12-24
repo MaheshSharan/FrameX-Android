@@ -97,9 +97,6 @@
     <string name="about_current_version">Versi saat ini</string>
     <string name="about_check_updates">Periksa pembaruan</string>
     <string name="about_checking_updates">Memeriksa…</string>
-    <string name="splash_checking_updates">Memeriksa pembaruan…</string>
-    <string name="splash_no_updates_found">Tidak ada pembaruan</string>
-    <string name="splash_launching_framex">Membuka FrameX…</string>
     <string name="splash_powered_by_shizuku">Didukung oleh Shizuku</string>
 
     <!-- Overlay Preview -->
@@ -802,4 +799,7 @@
     <string name="perf_search_apps">Cari aplikasi</string>
     <string name="perf_group_games">Game</string>
     <string name="perf_group_other">Aplikasi lain</string>
+    <string name="unsaved_title">Terapkan perubahan?</string>
+    <string name="unsaved_apply">Terapkan</string>
+    <string name="unsaved_discard">Buang</string>
 </resources>

@@ -115,7 +115,7 @@ fun SplashAnimatedLogo(
             launch {
                 frameProgress.animateTo(
                     targetValue = 1f,
-                    animationSpec = tween(durationMillis = 650, delayMillis = 100, easing = FrameDrawEasing)
+                    animationSpec = tween(durationMillis = 325, delayMillis = 50, easing = FrameDrawEasing)
                 )
             }
 
@@ -123,7 +123,7 @@ fun SplashAnimatedLogo(
             launch {
                 xProgress.animateTo(
                     targetValue = 1f,
-                    animationSpec = tween(durationMillis = 600, delayMillis = 520, easing = FrameDrawEasing)
+                    animationSpec = tween(durationMillis = 300, delayMillis = 260, easing = FrameDrawEasing)
                 )
             }
 
@@ -131,13 +131,13 @@ fun SplashAnimatedLogo(
             launch {
                 textAlpha.animateTo(
                     targetValue = 1f,
-                    animationSpec = tween(durationMillis = 400, delayMillis = 850, easing = FastOutSlowInEasing)
+                    animationSpec = tween(durationMillis = 200, delayMillis = 425, easing = FastOutSlowInEasing)
                 )
             }
             launch {
                 textOffsetY.animateTo(
                     targetValue = 0f,
-                    animationSpec = tween(durationMillis = 400, delayMillis = 850, easing = FastOutSlowInEasing)
+                    animationSpec = tween(durationMillis = 200, delayMillis = 425, easing = FastOutSlowInEasing)
                 )
             }
 
@@ -145,21 +145,21 @@ fun SplashAnimatedLogo(
             launch {
                 pulseAlpha.animateTo(
                     targetValue = 0.9f,
-                    animationSpec = tween(durationMillis = 280, delayMillis = 1050)
+                    animationSpec = tween(durationMillis = 140, delayMillis = 525)
                 )
                 pulseAlpha.animateTo(
                     targetValue = 0f,
-                    animationSpec = tween(durationMillis = 420)
+                    animationSpec = tween(durationMillis = 210)
                 )
             }
             launch {
                 logoScale.animateTo(
                     targetValue = 1.025f,
-                    animationSpec = tween(durationMillis = 250, delayMillis = 1050)
+                    animationSpec = tween(durationMillis = 125, delayMillis = 525)
                 )
                 logoScale.animateTo(
                     targetValue = 1.0f,
-                    animationSpec = tween(durationMillis = 250)
+                    animationSpec = tween(durationMillis = 125)
                 )
                 onLogoComplete()
             }

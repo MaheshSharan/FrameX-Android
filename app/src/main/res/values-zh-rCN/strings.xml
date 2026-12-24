@@ -97,9 +97,6 @@
     <string name="about_current_version">当前版本</string>
     <string name="about_check_updates">检查更新</string>
     <string name="about_checking_updates">正在检查…</string>
-    <string name="splash_checking_updates">正在检查更新…</string>
-    <string name="splash_no_updates_found">未发现更新</string>
-    <string name="splash_launching_framex">正在启动 FrameX…</string>
     <string name="splash_powered_by_shizuku">由 Shizuku 驱动</string>
 
     <!-- Overlay Preview -->
@@ -802,4 +799,7 @@
     <string name="perf_search_apps">搜索应用</string>
     <string name="perf_group_games">游戏</string>
     <string name="perf_group_other">其他应用</string>
+    <string name="unsaved_title">应用更改吗？</string>
+    <string name="unsaved_apply">应用</string>
+    <string name="unsaved_discard">放弃</string>
 </resources>
