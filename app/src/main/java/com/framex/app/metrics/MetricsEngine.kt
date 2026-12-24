@@ -108,7 +108,10 @@ class MetricsEngine @Inject constructor(
                 screenState.isOn,
                 overlayModules,
                 screenOverrideRequests,
-                settingsRepository.isGamingModeActiveFlow,
+                combine(
+                    settingsRepository.isGamingModeActiveFlow,
+                    settingsRepository.thermalHistoryInGaming
+                ) { gaming, keepHistory -> gaming && keepHistory },
                 ::activeModules
             )
                 .distinctUntilChanged()

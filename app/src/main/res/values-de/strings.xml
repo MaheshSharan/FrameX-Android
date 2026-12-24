@@ -805,4 +805,9 @@
     <string name="unsaved_title">Änderungen übernehmen?</string>
     <string name="unsaved_apply">Übernehmen</string>
     <string name="unsaved_discard">Verwerfen</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_about_row">Über FrameX</string>
+    <string name="thermal_history_section">TEMPERATUR</string>
+    <string name="thermal_history_title">Temperaturverlauf</string>
+    <string name="thermal_history_desc">Diagramme beim Spielen</string>
 </resources>

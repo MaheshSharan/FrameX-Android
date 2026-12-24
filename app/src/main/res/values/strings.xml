@@ -804,4 +804,9 @@
     <string name="unsaved_title">Apply your changes?</string>
     <string name="unsaved_apply">Apply</string>
     <string name="unsaved_discard">Discard</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_about_row">About FrameX</string>
+    <string name="thermal_history_section">THERMAL</string>
+    <string name="thermal_history_title">Thermal history</string>
+    <string name="thermal_history_desc">Graphs while you play</string>
 </resources>

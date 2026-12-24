@@ -811,4 +811,9 @@
     <string name="unsaved_title">Применить изменения?</string>
     <string name="unsaved_apply">Применить</string>
     <string name="unsaved_discard">Отменить</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_about_row">О FrameX</string>
+    <string name="thermal_history_section">НАГРЕВ</string>
+    <string name="thermal_history_title">История температуры</string>
+    <string name="thermal_history_desc">Графики во время игры</string>
 </resources>

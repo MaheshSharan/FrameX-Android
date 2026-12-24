@@ -805,4 +805,9 @@
     <string name="unsaved_title">बदलाव लागू करें?</string>
     <string name="unsaved_apply">लागू करें</string>
     <string name="unsaved_discard">छोड़ें</string>
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_about_row">FrameX के बारे में</string>
+    <string name="thermal_history_section">थर्मल</string>
+    <string name="thermal_history_title">थर्मल इतिहास</string>
+    <string name="thermal_history_desc">खेलते समय ग्राफ़</string>
 </resources>

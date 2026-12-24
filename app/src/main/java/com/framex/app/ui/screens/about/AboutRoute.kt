@@ -22,6 +22,8 @@ import com.framex.app.update.DownloadState
 fun AboutRoute(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Set on the settings page; null shows the About page. */
+    onOpenAbout: (() -> Unit)? = null,
     viewModel: AboutViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -76,6 +78,18 @@ fun AboutRoute(
         }
     }
 
+    if (onOpenAbout != null) {
+        SettingsScreen(
+            state = state,
+            onEvent = viewModel::onEvent,
+            onNavigateBack = onNavigateBack,
+            onOpenAbout = onOpenAbout,
+            modifier = modifier,
+            gameFeatures = { GameFeaturesRoute() }
+        )
+        return
+    }
+
     AboutScreen(
         state = state,
         onEvent = viewModel::onEvent,
@@ -88,7 +102,6 @@ fun AboutRoute(
                 context.startActivity(intent)
             }
         },
-        modifier = modifier,
-        gameFeatures = { GameFeaturesRoute() }
+        modifier = modifier
     )
 }

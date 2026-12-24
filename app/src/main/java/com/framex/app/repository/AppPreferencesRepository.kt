@@ -40,6 +40,9 @@ class AppPreferencesRepository @Inject constructor(
     private val _pureBlackEnabled = MutableStateFlow(store.getBoolean("theme_pure_black", false))
     val pureBlackEnabled: StateFlow<Boolean> = _pureBlackEnabled.asStateFlow()
 
+    private val _thermalHistoryInGaming = MutableStateFlow(store.getBoolean("thermal_history_gaming", true))
+    val thermalHistoryInGaming: StateFlow<Boolean> = _thermalHistoryInGaming.asStateFlow()
+
     // Off by default: it makes the metrics engine read FPS, temperature and battery during a
     // Gaming Mode session, which is work the person should opt into.
     private val _recentSessionsEnabled = MutableStateFlow(
@@ -69,6 +72,7 @@ class AppPreferencesRepository @Inject constructor(
             prefs[booleanPreferencesKey("recent_sessions_enabled")]?.let {
                 _recentSessionsEnabled.value = it
             }
+            prefs[booleanPreferencesKey("thermal_history_gaming")]?.let { _thermalHistoryInGaming.value = it }
             prefs[booleanPreferencesKey("theme_wallpaper_colors")]?.let { _wallpaperColorsEnabled.value = it }
             prefs[booleanPreferencesKey("theme_pure_black")]?.let { _pureBlackEnabled.value = it }
             prefs[booleanPreferencesKey("start_on_boot_enabled")]?.let {
@@ -101,6 +105,11 @@ class AppPreferencesRepository @Inject constructor(
         val updated = if (enabled) _recentSessionMetrics.value + metricId else _recentSessionMetrics.value - metricId
         _recentSessionMetrics.value = updated
         store.putStringSet("recent_session_metrics", updated)
+    }
+
+    fun setThermalHistoryInGaming(enabled: Boolean) {
+        _thermalHistoryInGaming.value = enabled
+        store.putBoolean("thermal_history_gaming", enabled)
     }
 
     fun setWallpaperColorsEnabled(enabled: Boolean) {

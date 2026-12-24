@@ -808,4 +808,9 @@
     <string name="unsaved_title">Aplicar as alterações?</string>
     <string name="unsaved_apply">Aplicar</string>
     <string name="unsaved_discard">Descartar</string>
+    <string name="settings_title">Configurações</string>
+    <string name="settings_about_row">Sobre o FrameX</string>
+    <string name="thermal_history_section">TEMPERATURA</string>
+    <string name="thermal_history_title">Histórico térmico</string>
+    <string name="thermal_history_desc">Gráficos ao jogar</string>
 </resources>

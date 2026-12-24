@@ -32,6 +32,7 @@ sealed class Screen(val route: String) {
     object OverlayCustomization : Screen("overlay_customization")
     object Permissions : Screen("permissions")
     object About : Screen("about")
+    object AboutInfo : Screen("about_info")
     object Performance : Screen("performance")
     object ThermalDiagnostics : Screen("thermal_diagnostics")
     object SessionLogs : Screen("session_logs")
@@ -95,6 +96,12 @@ fun FrameXNavGraph(
             PermissionsRoute(onNavigateBack = { navController.safePopBackStack() })
         }
         composable(Screen.About.route) {
+            AboutRoute(
+                onNavigateBack = { navController.safePopBackStack() },
+                onOpenAbout = { navController.navigate(Screen.AboutInfo.route) }
+            )
+        }
+        composable(Screen.AboutInfo.route) {
             AboutRoute(onNavigateBack = { navController.safePopBackStack() })
         }
         composable(Screen.Performance.route) {

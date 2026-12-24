@@ -802,4 +802,9 @@
     <string name="unsaved_title">変更を適用しますか？</string>
     <string name="unsaved_apply">適用</string>
     <string name="unsaved_discard">破棄</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_about_row">FrameXについて</string>
+    <string name="thermal_history_section">温度</string>
+    <string name="thermal_history_title">温度の履歴</string>
+    <string name="thermal_history_desc">プレイ中もグラフ記録</string>
 </resources>

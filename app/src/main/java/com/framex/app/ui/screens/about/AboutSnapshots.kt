@@ -13,6 +13,7 @@ internal data class SettingsSnapshot(
     val recentSessions: Boolean,
     val recentSessionMetrics: Set<String>,
     val overlayTapToCollapse: Boolean = true,
+    val thermalHistory: Boolean = true,
     val overlayLongPressSwitch: Boolean = true
 )
 

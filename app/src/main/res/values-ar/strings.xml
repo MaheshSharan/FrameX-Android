@@ -817,4 +817,9 @@
     <string name="unsaved_title">تطبيق التغييرات؟</string>
     <string name="unsaved_apply">تطبيق</string>
     <string name="unsaved_discard">تجاهل</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_about_row">حول FrameX</string>
+    <string name="thermal_history_section">الحرارة</string>
+    <string name="thermal_history_title">سجل الحرارة</string>
+    <string name="thermal_history_desc">رسوم أثناء اللعب</string>
 </resources>
