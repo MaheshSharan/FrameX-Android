@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import androidx.compose.material3.minimumInteractiveComponentSize
 import com.framex.app.ui.theme.tracking
 import com.framex.app.ui.screens.thermal.rememberDurationFormats
 import com.framex.app.ui.screens.thermal.targetDisplayLabel
@@ -170,7 +171,7 @@ fun CollapsibleRecorderCard(
                         }
                         IconButton(
                             onClick = onToggleExpand,
-                            modifier = Modifier.size(32.dp)
+                            modifier = Modifier.minimumInteractiveComponentSize().size(32.dp)
                         ) {
                             Icon(
                                 imageVector = if (isExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,

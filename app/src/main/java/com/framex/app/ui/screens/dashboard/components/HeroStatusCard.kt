@@ -309,7 +309,7 @@ fun HeroStatusCard(
                             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
                             modifier = Modifier
                                 .fillMaxWidth(0.68f)
-                                .height(44.dp)
+                                .heightIn(min = 48.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Stop,
@@ -338,7 +338,7 @@ fun HeroStatusCard(
                             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
                             modifier = Modifier
                                 .fillMaxWidth(0.68f)
-                                .height(44.dp)
+                                .heightIn(min = 48.dp)
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_play_premium),
@@ -368,7 +368,7 @@ fun HeroStatusCard(
                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                                 modifier = Modifier
                                     .fillMaxWidth(0.68f)
-                                    .height(44.dp)
+                                    .heightIn(min = 48.dp)
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Settings,

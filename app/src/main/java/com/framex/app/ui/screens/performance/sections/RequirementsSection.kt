@@ -275,7 +275,7 @@ private fun CompactStatusColumnItem(
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
             color = Color.White,
             textAlign = TextAlign.Center,
-            maxLines = 1
+            maxLines = 2
         )
 
         Spacer(modifier = Modifier.height(2.dp))
@@ -285,7 +285,7 @@ private fun CompactStatusColumnItem(
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
             color = iconColor,
             textAlign = TextAlign.Center,
-            maxLines = 1
+            maxLines = 2
         )
     }
 }

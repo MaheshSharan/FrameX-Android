@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.splash.components
 
+import com.framex.app.ui.theme.FrameXMotion
 import com.framex.app.ui.theme.tracking
 import android.graphics.PathMeasure as AndroidPathMeasure
 import androidx.compose.animation.core.Animatable
@@ -50,6 +51,7 @@ fun SplashAnimatedLogo(
     onLogoComplete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val reduceMotion = FrameXMotion.rememberReduceMotion()
     val frameProgress = remember { Animatable(0f) }
     val xProgress = remember { Animatable(0f) }
     val textAlpha = remember { Animatable(0f) }
@@ -111,6 +113,14 @@ fun SplashAnimatedLogo(
     val tanArray = remember { FloatArray(2) }
 
     LaunchedEffect(Unit) {
+        if (reduceMotion) {
+            frameProgress.snapTo(1f)
+            xProgress.snapTo(1f)
+            textAlpha.snapTo(1f)
+            textOffsetY.snapTo(0f)
+            onLogoComplete()
+            return@LaunchedEffect
+        }
         coroutineScope {
             // 1. Draw outer frame
             launch {

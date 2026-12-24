@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.overlay
 
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -223,7 +224,8 @@ private fun ModuleList(
     ReorderableList(
         items = uiState.modules,
         key = { it.id.storageKey },
-        itemHeight = MODULE_ROW_HEIGHT,
+        // One known height for the reorder maths, grown with the font size so text is not cut.
+        itemHeight = MODULE_ROW_HEIGHT * LocalDensity.current.fontScale.coerceAtLeast(1f),
         itemSpacing = MODULE_ROW_SPACING,
         minReorderIndex = 1,
         onMove = { from, to ->
