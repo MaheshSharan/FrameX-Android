@@ -41,8 +41,17 @@ class GamingDeviceReset @Inject constructor(
         return true
     }
 
+    /**
+     * Removes keys written by versions that predate baselines. A recorded baseline means the
+     * running code wrote them and will put the person's own values back, so there is nothing to
+     * clean. Must run before the restore, which clears the baselines.
+     */
     suspend fun performLegacyCleanupIfNeeded(): Boolean {
         if (!settingsRepository.needsLegacySettingsCleanup()) return true
+        if (settingsRepository.getGamingBaselines().isNotEmpty()) {
+            settingsRepository.markLegacySettingsCleanupComplete()
+            return true
+        }
         if (!privilegeManager.isReady.value) return false
 
         FrameXLog.i("Performing one-time legacy settings cleanup", tag = TAG)
@@ -102,8 +111,9 @@ class GamingDeviceReset @Inject constructor(
 
     private suspend fun executeCommandList(commands: List<String>): Boolean {
         if (commands.isEmpty()) return true
-        val exitCode = privilegeManager.execExit(commands.joinToString("; "))
-        return exitCode == 0
+        // A subshell keeps every command running and still reports an earlier failure.
+        val script = commands.joinToString("; ", prefix = "(rc=0; ", postfix = "; exit \$rc)") { "$it || rc=1" }
+        return privilegeManager.execExit(script) == 0
     }
 
     private companion object {
