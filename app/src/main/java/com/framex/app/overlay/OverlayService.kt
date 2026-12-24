@@ -89,17 +89,17 @@ class OverlayService : Service() {
                 Intent.ACTION_SCREEN_OFF -> {
                     overlayManager.onScreenOff()
                     // Keep telemetry engine running if an active session log is recording (Rule 4.1 / Plan 1.1).
-                    if (!sessionLogger.isRecording.value) {
+                    if (sessionLogger.isRecording.value) {
+                        // Only a recording needs the CPU kept awake behind a dark screen.
+                        acquireSamplingWakeLock()
+                    } else {
                         metricsEngine.setOverlayActive(false)
-                        releaseSamplingWakeLock()
                     }
                 }
                 Intent.ACTION_SCREEN_ON -> {
                     overlayManager.onScreenOn()
-                    if (_isRunning.value) {
-                        metricsEngine.setOverlayActive(true)
-                        acquireSamplingWakeLock()
-                    }
+                    releaseSamplingWakeLock()
+                    if (_isRunning.value) metricsEngine.setOverlayActive(true)
                 }
             }
         }
@@ -135,7 +135,6 @@ class OverlayService : Service() {
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
 
-        acquireSamplingWakeLock()
         metricsEngine.setOverlayActive(true)
         overlayManager.showOverlay()
         observeOverlayVisibility()
