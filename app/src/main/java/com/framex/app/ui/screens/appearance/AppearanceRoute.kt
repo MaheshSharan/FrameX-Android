@@ -3,6 +3,7 @@ package com.framex.app.ui.screens.appearance
 import android.widget.Toast
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import com.framex.app.ui.components.rememberGuardedBack
 import androidx.compose.ui.unit.dp
 import com.framex.app.ui.screens.appearance.components.AppThemeCard
 import androidx.compose.runtime.LaunchedEffect
@@ -37,7 +38,11 @@ fun AppearanceRoute(
     AppearanceScreen(
         uiState = uiState,
         onEvent = viewModel::onEvent,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = rememberGuardedBack(
+            hasChanges = uiState.hasChanges,
+            onApply = { viewModel.onEvent(AppearanceUiEvent.SaveChanges) },
+            onBack = onNavigateBack
+        ),
         modifier = modifier,
         appThemeContent = {
             AppThemeCard(

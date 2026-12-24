@@ -2,6 +2,7 @@ package com.framex.app.ui.screens.overlay
 
 import android.widget.Toast
 import androidx.compose.runtime.Composable
+import com.framex.app.ui.components.rememberGuardedBack
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -32,7 +33,11 @@ fun OverlayCustomizationRoute(
     OverlayCustomizationScreen(
         uiState = uiState,
         onEvent = viewModel::onEvent,
-        onNavigateBack = onNavigateBack,
+        onNavigateBack = rememberGuardedBack(
+            hasChanges = uiState.hasChanges,
+            onApply = { viewModel.onEvent(OverlayCustomizationUiEvent.SaveSettings) },
+            onBack = onNavigateBack
+        ),
         modifier = modifier
     )
 }
