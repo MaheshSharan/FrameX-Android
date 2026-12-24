@@ -25,7 +25,10 @@ class GamingCommandRestorer @Inject constructor(
      * key does not exist on this device (#118) — is captured as absent (`null`), not treated as
      * a failure of the batch.
      */
-    suspend fun capture(entries: List<CommandEntry>): Boolean {
+    suspend fun capture(
+        entries: List<CommandEntry>,
+        context: ResolveContext = ResolveContext(null, refreshRateHz = 0)
+    ): Boolean {
         FrameXLog.i("capture() called with ${entries.size} entries: ${entries.map { it.id }}", tag = TAG)
         val pending = entries.filter { it.id !in store.capturedIds() }
         if (pending.isEmpty()) {
@@ -34,10 +37,8 @@ class GamingCommandRestorer @Inject constructor(
         }
         FrameXLog.i("capture(): ${pending.size} pending: ${pending.map { it.id }}", tag = TAG)
 
-        // Only settings keys and fixed shapes are read here, so no rate or game is needed.
-        val resolveless = ResolveContext(null, refreshRateHz = 0)
         val captureLines: List<Pair<CommandEntry, String>> = pending.mapNotNull { entry ->
-            CommandRenderer.captureLine(entry, resolveless)?.let { entry to it }
+            CommandRenderer.captureLine(entry, context)?.let { entry to it }
         }
         val capturable = captureLines.map { it.first }.toSet()
         val noCaptureNeeded = pending.filterNot { it in capturable }
@@ -105,13 +106,32 @@ class GamingCommandRestorer @Inject constructor(
      * and the whole session should be treated as still pending, since there's no way to know what,
      * if anything, succeeded. Any other case clears what it safely can.
      */
-    suspend fun restore(context: ResolveContext): RestoreOutcome {
-        val entries = CommandPlanner.capturedEntries(store.capturedIds())
+    suspend fun restore(context: ResolveContext): RestoreOutcome =
+        restoreEntries(CommandPlanner.capturedEntries(store.capturedIds()), context)
+
+    /**
+     * Undoes only the per-game entries, before a session moves to another game. Their records are
+     * dropped either way, so the next game captures its own values.
+     */
+    suspend fun restorePerGame(context: ResolveContext) {
+        val entries = perGameEntries()
+        if (entries.isEmpty()) return
+        restoreEntries(entries, context)
+        store.clear(entries.map { it.id }.toSet())
+    }
+
+    fun hasPerGameBaselines(): Boolean = perGameEntries().isNotEmpty()
+
+    private fun perGameEntries(): List<CommandEntry> =
+        CommandPlanner.capturedEntries(store.capturedIds()).filter { it.need != Need.NONE }
+
+    private suspend fun restoreEntries(entries: List<CommandEntry>, context: ResolveContext): RestoreOutcome {
         FrameXLog.i("restore(): ${entries.size} captured entries: ${entries.map { it.id }}", tag = TAG)
         if (entries.isEmpty()) return RestoreOutcome(ranAtAll = true, allReverted = true, failedIds = emptyList())
         // Restore.NONE entries (e.g. one-shot RAM trim) have nothing to undo by design — they are
         // always clearable, never a failure.
-        val (noop, undoable) = entries.partition { it.restore == Restore.NONE }
+        // Without its game a per-game entry has nothing to target, so it is dropped, not guessed.
+        val (noop, undoable) = entries.partition { it.restore == Restore.NONE || !context.satisfies(it.need) }
         val runnable = undoable.mapNotNull { entry ->
             CommandRenderer.restore(entry, store.baselineOf(entry.id), context)?.let { entry to it }
         }

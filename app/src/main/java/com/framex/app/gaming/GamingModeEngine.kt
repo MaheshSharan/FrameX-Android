@@ -371,8 +371,8 @@ class GamingModeEngine @Inject constructor(
         timer.log("thermal recovery", t)
 
         t = System.nanoTime()
-        val pkg = _activeGamePackage.value
-        val uid = GamingProcessResolver.uidOf(context, pkg)
+        // A restarted process only knows the game through the saved record.
+        val (pkg, uid) = sessionGame()
         val restoreOutcome = gamingCommandRestorer.restore(resolveContexts.create(pkg, uid))
         timer.log("catalog restore ranAtAll=${restoreOutcome.ranAtAll} allReverted=${restoreOutcome.allReverted}", t)
 
@@ -439,7 +439,8 @@ class GamingModeEngine @Inject constructor(
 
     private fun clearSessionState() {
         clearRecoveryFlags()
-        settingsRepository.setGamingActiveGame(null, null)
+        // A per-game undo that failed is retried later, and only the right package can do it.
+        if (!gamingCommandRestorer.hasPerGameBaselines()) settingsRepository.setGamingActiveGame(null, null)
         _activeGamePackage.value = null
         _isSessionActive.value = false
         _isActive.value = false
@@ -448,13 +449,31 @@ class GamingModeEngine @Inject constructor(
         GamingNotificationHelper.dismissRecoveryNotification(context)
     }
 
-    /** Re-applies the per-game catalog entries now that the real package/uid are known. */
+    /** The game the current or interrupted session belongs to, with its uid. */
+    private fun sessionGame(): Pair<String?, Int?> {
+        val saved = settingsRepository.getGamingActiveGamePackage()
+        val pkg = _activeGamePackage.value ?: saved
+        val uid = settingsRepository.getGamingActiveGameUid().takeIf { pkg == saved }
+        return pkg to (uid ?: GamingProcessResolver.uidOf(context, pkg))
+    }
+
+    /**
+     * Applies the per-game catalog entries to [packageName] during an active session, after
+     * undoing them for any game they were applied to before.
+     */
     suspend fun promoteGamePid(packageName: String) = withContext(Dispatchers.IO) {
         val safePkg = ShellSanitizer.sanitizePackageName(packageName) ?: return@withContext
-        _activeGamePackage.value = safePkg
-        val uid = GamingProcessResolver.uidOf(context, safePkg)
-        settingsRepository.setGamingActiveGame(safePkg, uid)
-        gamingCommandExecutor.promote(resolveContexts.create(safePkg, uid))
+        engineMutex.withLock {
+            if (_state.value !is GamingModeState.Active) return@withLock
+            val (previous, previousUid) = sessionGame()
+            if (previous != null && previous != safePkg) {
+                gamingCommandRestorer.restorePerGame(resolveContexts.create(previous, previousUid))
+            }
+            _activeGamePackage.value = safePkg
+            val uid = GamingProcessResolver.uidOf(context, safePkg)
+            settingsRepository.setGamingActiveGame(safePkg, uid)
+            gamingCommandExecutor.promote(resolveContexts.create(safePkg, uid))
+        }
     }
 
     companion object {
