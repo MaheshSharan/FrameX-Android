@@ -21,7 +21,8 @@ internal object ProcessTreeKiller {
             children.getOrPut(parent) { mutableListOf() }.add(pid)
         }
         val ordered = ArrayList<Int>()
-        val visited = HashSet<Int>()
+        // The root starts as visited so a pid cycle can never list it as its own child.
+        val visited = hashSetOf(rootPid)
         fun visit(pid: Int) {
             for (child in children[pid].orEmpty()) {
                 if (visited.add(child)) {
