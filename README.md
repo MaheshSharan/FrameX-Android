@@ -36,9 +36,10 @@ FrameX displays a fully customizable, low-overhead overlay on top of any applica
 | Category | Telemetry & Features |
 | :--- | :--- |
 | **Real-Time Telemetry** | **FPS** · **CPU Frequencies** · **Thermals** *(CPU/GPU/Skin/NPU/Battery)* · **RAM Usage** · **Network Speed** · **Ping** |
-| **System Optimization** | • **Crash-Safe Snapshots:** Automatic pre-game setting capture & auto-revert on exit<br>• **Process Management:** Background app suspension & Doze CPU whitelisting<br>• **Emergency Safety:** One-swipe reset slider to purge overrides back to stock OS defaults<br>• **Recovery:** One button to restore apps left suspended<br>• **Automatic Gaming Mode:** Optional, turns on with your game and off after you leave |
-| **Session History** | Optional per-game FPS, temperature and power timelines with charts and CSV export (off by default) |
-| **Languages** | English plus 10 others, switchable in the app |
+| **System Optimization** | • **Crash-Safe Snapshots:** Automatic pre-game setting capture & verified restore on exit<br>• **Process Management:** Background app suspension by role & kind, plus Doze whitelisting<br>• **Recovery:** One button to restore apps left suspended<br>• **Automatic Gaming Mode:** Optional, turns on with your game and off after you leave |
+| **Battery & Controls** | • **Screen-Off Pause:** Nothing is read while the screen is off (active session logs keep recording)<br>• **Battery Saver:** Optional toggle that reads only what the overlay shows<br>• **Overlay Controls:** Tap-to-collapse, notification hide/restore, and gesture locks |
+| **Themes & History** | • **OLED Themes:** Pure black & wallpaper-matched colors, themed app icon<br>• **Recent Sessions:** Optional per-game FPS, temperature & power timelines with CSV export (up to 50 local logs)<br>• **Activity Log:** Detailed logs including why Android last closed the app |
+| **Languages** | English plus 10 others, switchable in Settings |
 
 ---
 
@@ -64,9 +65,9 @@ FrameX displays a fully customizable, low-overhead overlay on top of any applica
   <tr>
     <td align="center"><img src="docs/assets/ui/overlay_config.jpeg" width="150"/><br/><sub><b>Overlay Config</b></sub></td>
     <td align="center"><img src="docs/assets/ui/appearance_settings.jpeg" width="150"/><br/><sub><b>Appearance Settings</b></sub></td>
-    <td align="center"><img src="docs/assets/ui/perfomance.jpeg" width="150"/><br/><sub><b>Performance Mode</b></sub></td>
+    <td align="center"><img src="docs/assets/ui/perfomance.jpeg" width="150"/><br/><sub><b>Gaming Mode</b></sub></td>
     <td align="center"><img src="docs/assets/ui/thermal.jpeg" width="150"/><br/><sub><b>Thermal Diagnostics</b></sub></td>
-    <td align="center"><img src="docs/assets/ui/about-legal.jpeg" width="150"/><br/><sub><b>About & Legal</b></sub></td>
+    <td align="center"><img src="docs/assets/ui/about-legal.jpeg" width="150"/><br/><sub><b>Settings & Legal</b></sub></td>
   </tr>
 </table>
 
@@ -141,7 +142,7 @@ With Shizuku or root connected, **Set up everything** (System Status or onboardi
 - **No ads** — ever
 - All data stays on-device
 
-[Full Privacy Policy](https://maheshsharan.github.io/FrameX-Android/privacy-policy)
+[Website](https://maheshsharan.github.io/FrameX-Android/) · [Privacy Policy](https://maheshsharan.github.io/FrameX-Android/privacy-policy) · [Support](https://maheshsharan.github.io/FrameX-Android/support)
 
 ---
 

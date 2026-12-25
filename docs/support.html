@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>Support &amp; Troubleshooting — FrameX</title>
+  <meta name="description" content="Support and troubleshooting guide for FrameX on Android.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./" aria-label="FrameX home">
+        <svg class="brand-mark" viewBox="80 80 864 864" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M410.0 512.0 L245.0 676.0 L245.0 778.0 L365.0 778.0 L512.0 618.0 L659.0 778.0 L778.0 778.0 L778.0 676.0 L618.0 512.0 L778.0 348.0 L778.0 246.0 L659.0 246.0 L512.0 403.0 L365.0 246.0 L245.0 246.0 L245.0 348.0ZM512.0 476.2 L680.7 296.0 L728.0 296.0 L728.0 327.6 L548.1 512.0 L728.0 696.4 L728.0 728.0 L681.0 728.0 L512.0 544.1 L343.0 728.0 L295.0 728.0 L295.0 696.8 L480.9 512.0 L295.0 327.2 L295.0 296.0 L343.3 296.0ZM921.0 921.0 L921.0 103.0 L103.0 103.0 L103.0 921.0ZM308.0 487.0 L153.0 487.0 L153.0 152.0 L871.0 152.0 L871.0 871.0 L153.0 871.0 L153.0 537.0 L308.0 537.0Z"/>
+        </svg>
+        <span>FrameX</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-mobile" href="./#features">Features</a>
+        <a class="hide-mobile" href="./#screenshots">Screenshots</a>
+        <a href="privacy-policy">Privacy</a>
+        <a class="hide-mobile" href="support" aria-current="page">Support</a>
+        <a class="nav-cta" data-download-cta href="https://github.com/MaheshSharan/FrameX-Android/releases/latest">Download v1.7.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="container-prose">
+      <h1>Support &amp; Troubleshooting</h1>
+      <p class="doc-meta">
+        Need help with FrameX? Start here, then <a href="https://github.com/MaheshSharan/FrameX-Android/issues">open a GitHub issue</a> if the problem persists.
+      </p>
+
+      <h2>Before opening an issue</h2>
+      <ol>
+        <li>Update to the <a href="https://github.com/MaheshSharan/FrameX-Android/releases/latest">latest FrameX release</a> when possible.</li>
+        <li>Search existing <a href="https://github.com/MaheshSharan/FrameX-Android/issues">GitHub issues</a> for the same problem.</li>
+        <li>Reproduce the issue and note the shortest reliable steps.</li>
+        <li>Never share passwords, tokens, account info, IMEI/serial numbers, or location data.</li>
+      </ol>
+
+      <h2>What to include in a bug report</h2>
+      <ul>
+        <li>FrameX version</li>
+        <li>Device manufacturer and model</li>
+        <li>Android version and ROM / OS skin</li>
+        <li>Affected feature (Overlay, Gaming Mode, Thermal Diagnostics, etc.)</li>
+        <li>Actual vs. expected behavior and reproduction steps</li>
+        <li>Screenshots or exported Activity log when relevant</li>
+      </ul>
+
+      <h2>Common questions</h2>
+      <h3>FPS shows unavailable or 0</h3>
+      <p>Compositor FPS requires Shizuku (or root) running and authorized in <strong>System Status</strong>. You can still start the overlay without Shizuku for non-privileged metrics.</p>
+
+      <h3>Apps stuck suspended after a crash</h3>
+      <p>Use the <strong>Restore suspended apps</strong> recovery action on the Gaming Mode screen. FrameX verifies restores and keeps recovery state on disk before making changes.</p>
+
+      <h3>Thermal diagnostics show "Unavailable"</h3>
+      <p>Some vendor kernels restrict thermal zone reads. Open an issue with your device model, SoC, Android/ROM version, and the output of <code>adb shell dumpsys thermalservice</code>.</p>
+
+      <h2>Security issues</h2>
+      <p>Do not disclose security vulnerabilities in public GitHub issues. Use GitHub's private security advisory reporting flow instead.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0;">Copyright &copy; 2026 MaheshSharan · Licensed under <a href="https://github.com/MaheshSharan/FrameX-Android/blob/main/LICENSE" style="text-decoration:underline;">GPL-3.0 or later</a>.</p>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="privacy-policy">Privacy Policy</a>
+        <a href="https://github.com/MaheshSharan/FrameX-Android/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/MaheshSharan/FrameX-Android">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="version.js" defer></script>
+</body>
+</html>

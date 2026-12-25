@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>Privacy Policy — FrameX</title>
+  <meta name="description" content="Privacy policy for the FrameX Android application.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./" aria-label="FrameX home">
+        <svg class="brand-mark" viewBox="80 80 864 864" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M410.0 512.0 L245.0 676.0 L245.0 778.0 L365.0 778.0 L512.0 618.0 L659.0 778.0 L778.0 778.0 L778.0 676.0 L618.0 512.0 L778.0 348.0 L778.0 246.0 L659.0 246.0 L512.0 403.0 L365.0 246.0 L245.0 246.0 L245.0 348.0ZM512.0 476.2 L680.7 296.0 L728.0 296.0 L728.0 327.6 L548.1 512.0 L728.0 696.4 L728.0 728.0 L681.0 728.0 L512.0 544.1 L343.0 728.0 L295.0 728.0 L295.0 696.8 L480.9 512.0 L295.0 327.2 L295.0 296.0 L343.3 296.0ZM921.0 921.0 L921.0 103.0 L103.0 103.0 L103.0 921.0ZM308.0 487.0 L153.0 487.0 L153.0 152.0 L871.0 152.0 L871.0 871.0 L153.0 871.0 L153.0 537.0 L308.0 537.0Z"/>
+        </svg>
+        <span>FrameX</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-mobile" href="./#features">Features</a>
+        <a class="hide-mobile" href="./#screenshots">Screenshots</a>
+        <a href="privacy-policy" aria-current="page">Privacy</a>
+        <a class="hide-mobile" href="support">Support</a>
+        <a class="nav-cta" data-download-cta href="https://github.com/MaheshSharan/FrameX-Android/releases/latest">Download v1.7.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="container-prose">
+      <h1>Privacy Policy — FrameX</h1>
+      <p class="doc-meta">
+        <strong>Effective date:</strong> December 25, 2026 &nbsp;·&nbsp;
+        <strong>App:</strong> FrameX – FPS Meter &amp; Performance Overlay &nbsp;·&nbsp;
+        <strong>Developer:</strong> MaheshSharan &nbsp;·&nbsp;
+        <a href="https://github.com/MaheshSharan/FrameX-Android/issues">Contact via GitHub Issues</a>
+      </p>
+
+      <h2>Summary</h2>
+      <p>FrameX does not collect, transmit, or share any personal data. There are no accounts, no analytics, and no tracking of any kind.</p>
+
+      <h2>Data Collection</h2>
+      <p>FrameX <strong>does not</strong> collect:</p>
+      <ul>
+        <li>Personal information (name, email, phone number)</li>
+        <li>Device identifiers or advertising IDs</li>
+        <li>Location data</li>
+        <li>Usage statistics or analytics</li>
+        <li>Crash reports sent to external servers</li>
+      </ul>
+
+      <h2>Data Storage</h2>
+      <p>All user preferences (overlay position, appearance settings, enabled metrics, and Gaming Mode whitelist) are stored <strong>locally on your device</strong>. If you turn on Recent sessions, FrameX also stores the game name and performance readings of each session on your device, keeping at most 50. Nothing leaves your device unless you share it yourself.</p>
+
+      <h2>Permissions Explained</h2>
+      <p>If you choose <strong>Set up everything</strong>, FrameX uses Shizuku or root to grant itself only the permissions you tick. It never grants anything to another app, and you can revoke each one in Android settings.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Permission</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Draw over other apps</td><td>Display the performance overlay on top of games and apps.</td></tr>
+            <tr><td>Foreground service</td><td>Keep the overlay running while the screen is on.</td></tr>
+            <tr><td>Wake lock</td><td>Prevent CPU sleep during an active recording session.</td></tr>
+            <tr><td>Request ignore battery optimizations</td><td>Survive aggressive OEM background-kill policies.</td></tr>
+            <tr><td>Receive boot completed</td><td>Restart the overlay after a reboot if you enable it, or after an app update.</td></tr>
+            <tr><td>Accessibility service (optional)</td><td>Detects which app window is in front so Automatic Gaming Mode can start and stop. It cannot read screen content, and nothing is stored or sent.</td></tr>
+            <tr><td>Notification access (optional)</td><td>Dismisses non-essential notifications during Gaming Mode. Notification content is not stored or sent.</td></tr>
+            <tr><td>Internet</td><td>Measures network latency (ping to <code>8.8.8.8</code>, Google Public DNS), checks GitHub for new FrameX releases, and downloads updates you choose to install. No personal or browsing data is transmitted.</td></tr>
+            <tr><td>Install and delete packages</td><td>Hands a downloaded FrameX update to the system installer, and uninstalls a debug build that conflicts with the release signature.</td></tr>
+            <tr><td>Query all packages</td><td>Lists installed apps and games so you can choose what to protect or suspend.</td></tr>
+            <tr><td>Access notification policy</td><td>Required to toggle Do Not Disturb mode during Gaming Mode sessions.</td></tr>
+            <tr><td>Foreground service (Special Use)</td><td>Ensures Gaming Mode stays active on Android 14+ devices.</td></tr>
+            <tr><td>Post notifications (Android 13+)</td><td>Shows session status and quick overlay controls in the notification shade.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Shizuku</h2>
+      <p>FrameX uses the <a href="https://github.com/RikkaApps/Shizuku">Shizuku API</a> to access system telemetry (frame timing, CPU frequency, RAM) without requiring root. Shizuku is a separate application developed by RikkaApps.</p>
+      <ul>
+        <li>FrameX does not transmit data via Shizuku.</li>
+        <li>FrameX is not affiliated with Shizuku or RikkaApps.</li>
+        <li>Shizuku's own privacy practices are governed by its <a href="https://github.com/RikkaApps/Shizuku">documentation</a>.</li>
+      </ul>
+
+      <h2>Third-Party Services</h2>
+      <p>FrameX uses <strong>no</strong> third-party analytics SDKs, advertising networks, or tracking services. No SDK from Google Analytics, Firebase, Crashlytics, Amplitude, Mixpanel, or similar services is included.</p>
+
+      <h2>Children</h2>
+      <p>FrameX does not knowingly collect data from children or anyone. It collects no data at all.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>If this policy is updated, the new version will be published at this URL with a revised effective date. Significant changes will also be noted in the app's release notes.</p>
+
+      <h2>Contact</h2>
+      <p>For any privacy-related questions, please <a href="https://github.com/MaheshSharan/FrameX-Android/issues">open an issue</a> on the GitHub repository.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0;">Copyright &copy; 2026 MaheshSharan · Licensed under <a href="https://github.com/MaheshSharan/FrameX-Android/blob/main/LICENSE" style="text-decoration:underline;">GPL-3.0 or later</a>.</p>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="support">Support</a>
+        <a href="https://github.com/MaheshSharan/FrameX-Android/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/MaheshSharan/FrameX-Android">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="version.js" defer></script>
+</body>
+</html>
