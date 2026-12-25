@@ -173,8 +173,9 @@ private fun LicensesDialogContent() {
         LicenseLibraryItem("Jetpack Compose & Material 3", "Apache License 2.0", "Google LLC")
         LicenseLibraryItem("Kotlin & Coroutines", "Apache License 2.0", "JetBrains s.r.o.")
         LicenseLibraryItem("Hilt & Dagger Dependency Injection", "Apache License 2.0", "Google LLC")
-        LicenseLibraryItem("Shizuku System Framework", "Apache License 2.0", "RikkaApps")
+        LicenseLibraryItem("Shizuku System Framework", "MIT License", "RikkaApps")
         LicenseLibraryItem("AndroidX Core & DataStore", "Apache License 2.0", "The Android Open Source Project")
+        LicenseLibraryItem("JetBrains Mono font", "SIL Open Font License 1.1", "The JetBrains Mono Project Authors")
     }
 }
 
