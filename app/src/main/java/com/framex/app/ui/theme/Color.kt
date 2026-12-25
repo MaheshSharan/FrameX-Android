@@ -15,6 +15,10 @@ val StatusEmerald = Color(0xFF10B981)
 val StatusAmber = Color(0xFFF59E0B)
 val StatusRed = Color(0xFFEF4444)
 
+// Memory in the live cards
+val MemoryViolet = Color(0xFF8B5CF6)
+val MemoryVioletDeep = Color(0xFF6D44D6)
+
 // Muted generic colors for Appearance screen:
 val MutedBlue = Color(0xFF60A5FA)
 val MutedGreen = Color(0xFF34D399)

@@ -152,19 +152,19 @@ class PerformanceViewModel @Inject constructor(
 
     val autoModeEnabled: StateFlow<Boolean> = settingsRepository.autoGameModeEnabled
 
-    private val loadSamples = LoadHistory()
+    val fpsHistory: StateFlow<List<Int>> = metricsEngine.fpsHistory
 
-    /** The last minute of load, sampled once a second and only while the screen collects it. */
-    val loadHistory: StateFlow<List<LoadSample>> = flow {
+    private val cpuRecorder = CpuMinuteRecorder()
+
+    /** The last minute of processor load, sampled only while the screen collects it. */
+    val cpuMinute: StateFlow<CpuMinute> = flow {
         while (true) {
-            val metrics = metricsEngine.metricsState.value
-            if (metrics.cpuPercentage != null || metrics.ramTotalGb > 0f) {
-                val sample = LoadSample(metrics.cpuPercentage, metrics.ramUsedGb, metrics.ramTotalGb)
-                emit(loadSamples.add(sample, SystemClock.elapsedRealtime()))
+            metricsEngine.metricsState.value.cpuPercentage?.let { percent ->
+                emit(cpuRecorder.add(percent, SystemClock.elapsedRealtime()))
             }
-            delay(LOAD_SAMPLE_MS)
+            delay(CPU_SAMPLE_MS)
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), CpuMinute())
 
     val uiState: StateFlow<PerformanceUiState> = combine(
         shizukuAndGamingStream,
@@ -493,7 +493,7 @@ class PerformanceViewModel @Inject constructor(
     }
 
     private companion object {
-        const val LOAD_SAMPLE_MS = 1_000L
+        const val CPU_SAMPLE_MS = 1_000L
         const val POLLING_REQUESTER = "performance_screen"
     }
 }

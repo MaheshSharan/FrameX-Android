@@ -52,7 +52,8 @@ fun PerformanceScreen(
     onNavigateToPermissions: () -> Unit,
     onNavigateToSettings: () -> Unit,
     autoModeEnabled: Boolean,
-    loadHistory: List<LoadSample>,
+    cpuMinute: CpuMinute,
+    fpsHistory: List<Int>,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState()
@@ -152,7 +153,11 @@ fun PerformanceScreen(
 
             // Live load of the device
             item(key = "live_performance_section") {
-                LivePerformanceSection(metrics = uiState.metricsState, history = loadHistory)
+                LivePerformanceSection(
+                    metrics = uiState.metricsState,
+                    cpuMinute = cpuMinute,
+                    fpsHistory = fpsHistory
+                )
                 Spacer(modifier = Modifier.height(24.dp))
             }
 

@@ -537,8 +537,6 @@
     <string name="perf_swipe_reset_done">重置完成</string>
     <string name="perf_swipe_done">完成</string>
     <string name="perf_live_performance">实时性能</string>
-    <string name="perf_frame_time_title">帧时间</string>
-    <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">游戏启动器</string>
     <string name="perf_launcher_add">添加游戏</string>
     <string name="perf_launcher_empty_title">启动器中暂无游戏</string>
@@ -826,7 +824,5 @@
     <string name="unsaved_keep">继续编辑</string>
     <string name="auto_mode_on">开</string>
     <string name="auto_mode_off">关</string>
-    <string name="perf_last_minute">最近 60 秒</string>
-    <string name="perf_seconds_ago">%1$d 秒前</string>
-    <string name="cd_load_trace">最近一分钟的 CPU 和内存。CPU 介于百分之 %1$d 到 %2$d。</string>
+    <string name="cd_load_trace">最近一分钟的 CPU，从百分之 %1$d 到 %2$d。</string>
 </resources>

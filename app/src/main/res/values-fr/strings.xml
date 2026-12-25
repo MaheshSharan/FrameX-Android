@@ -537,8 +537,6 @@
     <string name="perf_swipe_reset_done">RÉINITIALISÉ</string>
     <string name="perf_swipe_done">TERMINÉ</string>
     <string name="perf_live_performance">Performances en direct</string>
-    <string name="perf_frame_time_title">Temps d\'image</string>
-    <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Lanceur de jeux</string>
     <string name="perf_launcher_add">Ajouter un jeu</string>
     <string name="perf_launcher_empty_title">Aucun jeu ajouté au lanceur</string>
@@ -832,7 +830,5 @@
     <string name="unsaved_keep">Continuer</string>
     <string name="auto_mode_on">Activé</string>
     <string name="auto_mode_off">Désactivé</string>
-    <string name="perf_last_minute">60 dernières s</string>
-    <string name="perf_seconds_ago">il y a %1$d s</string>
-    <string name="cd_load_trace">CPU et RAM sur la dernière minute. CPU entre %1$d et %2$d pour cent.</string>
+    <string name="cd_load_trace">CPU sur la dernière minute, de %1$d à %2$d pour cent.</string>
 </resources>

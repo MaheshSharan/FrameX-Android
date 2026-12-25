@@ -537,8 +537,6 @@
     <string name="perf_swipe_reset_done">रीसेट पूर्ण</string>
     <string name="perf_swipe_done">पूर्ण</string>
     <string name="perf_live_performance">लाइव परफॉर्मेंस</string>
-    <string name="perf_frame_time_title">फ़्रेम टाइम</string>
-    <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">गेम लॉन्चर</string>
     <string name="perf_launcher_add">गेम जोड़ें</string>
     <string name="perf_launcher_empty_title">लॉन्चर में कोई गेम नहीं जोड़ा गया</string>
@@ -829,7 +827,5 @@
     <string name="unsaved_keep">संपादन जारी रखें</string>
     <string name="auto_mode_on">चालू</string>
     <string name="auto_mode_off">बंद</string>
-    <string name="perf_last_minute">पिछले 60 से.</string>
-    <string name="perf_seconds_ago">%1$d से. पहले</string>
-    <string name="cd_load_trace">पिछले मिनट का CPU और RAM। CPU %1$d से %2$d प्रतिशत के बीच रहा।</string>
+    <string name="cd_load_trace">पिछले मिनट का CPU, %1$d से %2$d प्रतिशत।</string>
 </resources>

@@ -61,7 +61,8 @@ fun PerformanceRoute(
         }
     }
 
-    val loadHistory by viewModel.loadHistory.collectAsStateWithLifecycle()
+    val cpuMinute by viewModel.cpuMinute.collectAsStateWithLifecycle()
+    val fpsHistory by viewModel.fpsHistory.collectAsStateWithLifecycle()
     val autoModeEnabled by viewModel.autoModeEnabled.collectAsStateWithLifecycle()
 
     PerformanceScreen(
@@ -72,7 +73,8 @@ fun PerformanceRoute(
         onNavigateToPermissions = onNavigateToPermissions,
         onNavigateToSettings = onNavigateToSettings,
         autoModeEnabled = autoModeEnabled,
-        loadHistory = loadHistory,
+        cpuMinute = cpuMinute,
+        fpsHistory = fpsHistory,
         onNavigateBack = onNavigateBack,
         modifier = modifier,
         listState = listState
