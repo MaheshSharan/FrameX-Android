@@ -62,7 +62,7 @@
     <string name="dashboard_realtime">リアルタイム</string>
     <string name="dashboard_tools">ツール</string>
     <string name="dashboard_session_logs_title">操作ログ</string>
-    <string name="dashboard_session_logs_desc">ゲームプレイログの表示とエクスポート</string>
+    <string name="dashboard_session_logs_desc">表示と書き出し</string>
     <string name="dashboard_recent_sessions">最近のセッション</string>
     <string name="dashboard_view_all">すべて表示</string>
     <string name="dashboard_no_recent_sessions">最近のセッションはありません</string>

@@ -62,7 +62,7 @@
     <string name="dashboard_realtime">रीयल-टाइम</string>
     <string name="dashboard_tools">टूल्स</string>
     <string name="dashboard_session_logs_title">गतिविधि लॉग</string>
-    <string name="dashboard_session_logs_desc">गेमप्ले लॉग देखें और निर्यात करें</string>
+    <string name="dashboard_session_logs_desc">देखें और निर्यात करें</string>
     <string name="dashboard_recent_sessions">हाल के सत्र</string>
     <string name="dashboard_view_all">सभी देखें</string>
     <string name="dashboard_no_recent_sessions">कोई हालिया सत्र नहीं</string>

@@ -62,7 +62,7 @@
     <string name="dashboard_realtime">Echtzeit</string>
     <string name="dashboard_tools">WERKZEUGE</string>
     <string name="dashboard_session_logs_title">Aktivitätsprotokoll</string>
-    <string name="dashboard_session_logs_desc">Spielprotokolle ansehen und exportieren</string>
+    <string name="dashboard_session_logs_desc">Ansehen und exportieren</string>
     <string name="dashboard_recent_sessions">LETZTE SITZUNGEN</string>
     <string name="dashboard_view_all">Alle ansehen</string>
     <string name="dashboard_no_recent_sessions">Keine letzten Sitzungen</string>

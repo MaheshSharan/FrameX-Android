@@ -62,7 +62,7 @@
     <string name="dashboard_realtime">الوقت الفعلي</string>
     <string name="dashboard_tools">الأدوات</string>
     <string name="dashboard_session_logs_title">سجل النشاط</string>
-    <string name="dashboard_session_logs_desc">عرض وتصدير سجلات اللعب</string>
+    <string name="dashboard_session_logs_desc">عرض وتصدير</string>
     <string name="dashboard_recent_sessions">الجلسات الأخيرة</string>
     <string name="dashboard_view_all">عرض الكل</string>
     <string name="dashboard_no_recent_sessions">لا توجد جلسات حديثة</string>

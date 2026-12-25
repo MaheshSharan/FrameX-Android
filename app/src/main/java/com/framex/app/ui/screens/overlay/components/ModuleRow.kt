@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.overlay.components
 
+import com.framex.app.ui.components.DragHandlePadding
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -96,7 +98,13 @@ fun ModuleRow(
                 modifier = dragHandleModifier
             )
         } else {
-            Spacer(modifier = Modifier.size(24.dp))
+            // Same slot as a handle, so the pinned row's icon and text line up with the rest.
+            Icon(
+                imageVector = Icons.Default.PushPin,
+                contentDescription = null,
+                tint = Color.Gray,
+                modifier = Modifier.padding(DragHandlePadding)
+            )
         }
         Spacer(modifier = Modifier.width(4.dp))
         ModuleIcon(icon = info.icon, color = getModuleCategoryColor(module.id))

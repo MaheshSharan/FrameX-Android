@@ -62,7 +62,7 @@
     <string name="dashboard_realtime">Real-time</string>
     <string name="dashboard_tools">ALAT</string>
     <string name="dashboard_session_logs_title">Log aktivitas</string>
-    <string name="dashboard_session_logs_desc">Lihat dan ekspor log bermain</string>
+    <string name="dashboard_session_logs_desc">Lihat dan ekspor</string>
     <string name="dashboard_recent_sessions">SESI TERBARU</string>
     <string name="dashboard_view_all">Lihat semua</string>
     <string name="dashboard_no_recent_sessions">Tidak Ada Sesi Terbaru</string>
