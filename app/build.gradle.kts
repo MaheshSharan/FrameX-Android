@@ -15,6 +15,7 @@ android {
         targetSdk = 34
         versionCode = 37
         versionName = "1.6.2"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
@@ -88,6 +89,20 @@ android {
     }
 }
 
+// -PtestKind=unit or -PtestKind=integration runs one kind; without it, both run.
+tasks.withType<Test>().configureEach {
+    val kind = providers.gradleProperty("testKind").orNull
+    inputs.property("testKind", kind.orEmpty())
+    filter {
+        when (kind) {
+            null -> Unit
+            "unit" -> excludeTestsMatching("*IntegrationTest")
+            "integration" -> includeTestsMatching("*IntegrationTest")
+            else -> throw GradleException("testKind must be unit or integration, not $kind")
+        }
+    }
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -122,6 +137,10 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
+
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

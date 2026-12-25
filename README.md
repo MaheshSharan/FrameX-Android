@@ -90,6 +90,24 @@ cd FrameX-Android
 ./gradlew assembleDebug
 ```
 
+### Checks
+
+```bash
+# Lint
+./gradlew lint
+python config/check_size_limits.py
+sh config/check_privilege_boundary.sh
+
+# Unit tests
+./gradlew testDebugUnitTest -PtestKind=unit
+
+# Integration tests (*IntegrationTest; need a POSIX shell, such as Git for Windows)
+./gradlew testDebugUnitTest -PtestKind=integration
+
+# End-to-end smoke test (needs a running emulator or device)
+./gradlew connectedDebugAndroidTest
+```
+
 ---
 
 ## Permissions

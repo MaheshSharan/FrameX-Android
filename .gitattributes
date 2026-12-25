@@ -10,3 +10,6 @@
 # Binary files should be left untouched
 *.jar           binary
 
+
+# Shell scripts run by sh, also on Windows checkouts
+*.sh            text eol=lf
