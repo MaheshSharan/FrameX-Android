@@ -3,6 +3,7 @@
 ## 1.6.3
 
 ### Fixed
+- **Reordering overlay modules** no longer sticks or leaves gaps when dragging through a long list.
 - **Refresh Rate Lock** now uses your screen's highest rate instead of 60 Hz.
 - **Automatic Gaming Mode** applies per-game settings and saves Recent sessions.
 - **Restore** keeps your own display and per-game settings, and the retry button shows in every language.
