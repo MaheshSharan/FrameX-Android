@@ -7,7 +7,7 @@ import com.framex.app.metrics.MetricModuleId
 import com.framex.app.metrics.MetricReadStatus
 import com.framex.app.metrics.toCapability
 
-/** Exact rendered height every module row must occupy — see ReorderableList contract. */
+/** Exact rendered height every module row must occupy — the reorder maths relies on it. */
 val MODULE_ROW_HEIGHT = 84.dp
 
 /** Vertical gap below each module row. */

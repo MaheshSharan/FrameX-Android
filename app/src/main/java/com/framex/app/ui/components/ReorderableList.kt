@@ -1,208 +1,108 @@
 package com.framex.app.ui.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyItemScope
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.Spring
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.framex.app.R
 import kotlin.math.roundToInt
+import androidx.compose.runtime.key as identity
 
-/** Content-space distance from the viewport edge, in px, that triggers autoscroll while held. */
-private const val AUTO_SCROLL_EDGE_ZONE_PX = 150f
+/** Padding around the drag handle; anything standing in for a handle needs the same to align. */
+val DragHandlePadding = 8.dp
 
-/** How often the autoscroll loop advances while active, in milliseconds. */
-private const val AUTO_SCROLL_TICK_MS = 16L
-
-/** Extra invisible padding added around the drag handle to make it easier to grab reliably. */
-private val DRAG_HANDLE_TOUCH_PADDING = 8.dp
+private val AutoScrollSpeed = 600.dp
+private const val EDGE_ZONE_ITEM_SHARE = 0.75f
+private const val NANOS_PER_SECOND = 1_000_000_000f
 
 /**
- * Tracks the drag gesture parameters and calculates slot indexes and offsets Authoritatively,
- * factoring in both item height and item spacing to prevent drift and visual jumping.
+ * Where the dragged row is, in the coordinates of the list's content. The row follows the finger
+ * and auto-scroll through [move], and swaps places whenever it is over another slot.
  */
-private class UniformReorderState(
-    private val lazyListState: LazyListState,
-    private val coroutineScope: CoroutineScope,
+internal class ReorderState(
+    private val slotPx: Float,
+    private val minIndex: Int,
     private val itemCount: () -> Int,
-    private val itemHeightPx: Float,
-    private val itemSpacingPx: Float,
-    private val topContentPaddingPx: Float,
-    private val minReorderIndex: Int,
-    private val onMoveState: State<(from: Int, to: Int) -> Unit>
+    private val onMove: (from: Int, to: Int) -> Unit
 ) {
-    /** Index of the row currently being dragged, or null when no drag is in progress. */
-    var draggingIndex by mutableStateOf<Int?>(null)
+    var draggingKey by mutableStateOf<Any?>(null)
+        private set
+    var draggedTop by mutableFloatStateOf(0f)
         private set
 
-    /**
-     * Visual pixel offset to apply, via `graphicsLayer { translationY = ... }`, to whichever row
-     * currently sits at [draggingIndex] — the gap between where the gesture wants that row's
-     * center to be and where it's naturally laid out at its current slot.
-     */
-    var dragOffsetPx by mutableFloatStateOf(0f)
+    /** How far the finger itself has moved, which tells auto-scroll which edge is meant. */
+    var travelled = 0f
         private set
 
-    /** Authoritative content-space Y (unaffected by scroll) of the dragged row's center. */
-    private var draggedCenterContentSpace = 0f
+    // Updated with each swap, so it never waits for the new list to be composed.
+    private var index = 0
 
-    private var autoScrollSpeed = 0f
-    private var autoScrollJob: Job? = null
-
-    private val slotHeightPx: Float
-        get() = itemHeightPx + itemSpacingPx
-
-    fun onDragStart(index: Int) {
-        if (index < minReorderIndex) return
-        draggingIndex = index
-        draggedCenterContentSpace = topContentPaddingPx + index * slotHeightPx + itemHeightPx / 2
-        dragOffsetPx = 0f
-        autoScrollSpeed = 0f
+    fun start(key: Any, from: Int) {
+        if (draggingKey != null || from < minIndex) return
+        draggingKey = key
+        index = from
+        travelled = 0f
+        draggedTop = from * slotPx
     }
 
-    fun onDrag(deltaY: Float) {
-        if (draggingIndex == null) return
-        draggedCenterContentSpace += deltaY
-        
-        // Clamp draggedCenterContentSpace within valid bounds of the list to prevent card from flying off-screen
-        val count = itemCount()
-        if (count > 0) {
-            val minIndex = minReorderIndex.coerceIn(0, count - 1)
-            val minCenter = topContentPaddingPx + minIndex * slotHeightPx + itemHeightPx / 2
-            val maxCenter = topContentPaddingPx + (count - 1) * slotHeightPx + itemHeightPx / 2
-            draggedCenterContentSpace = draggedCenterContentSpace.coerceIn(minCenter, maxCenter)
-        }
-
-        recomputeSlotAndOffset()
-        recomputeAutoScrollSpeed()
-        ensureAutoScrollLoopRunning()
+    fun drag(delta: Float) {
+        travelled += delta
+        move(delta)
     }
 
-    /** Ends the drag. The only place [draggingIndex] is ever cleared — no other code path resets it. */
-    fun onDragEnd() {
-        autoScrollJob?.cancel()
-        autoScrollJob = null
-        draggingIndex = null
-        dragOffsetPx = 0f
-        draggedCenterContentSpace = 0f
-        autoScrollSpeed = 0f
-    }
-
-    private fun recomputeSlotAndOffset() {
-        val current = draggingIndex ?: return
-        val count = itemCount()
-        if (count == 0) return
-
-        val minIndex = minReorderIndex.coerceIn(0, count - 1)
-        val targetIndex = ((draggedCenterContentSpace - topContentPaddingPx - itemHeightPx / 2) / slotHeightPx)
-            .roundToInt()
-            .coerceIn(minIndex, count - 1)
-
-        if (targetIndex != current) {
-            onMoveState.value(current, targetIndex)
-            draggingIndex = targetIndex
-        }
-
-        val settledIndex = draggingIndex ?: return
-        val naturalCenter = topContentPaddingPx + settledIndex * slotHeightPx + itemHeightPx / 2
-        dragOffsetPx = draggedCenterContentSpace - naturalCenter
-    }
-
-    private fun currentScrollOffsetPx(): Float {
-        val firstIndex = lazyListState.firstVisibleItemIndex
-        val firstOffset = lazyListState.firstVisibleItemScrollOffset
-        return if (firstIndex == 0) {
-            firstOffset.toFloat()
-        } else {
-            topContentPaddingPx + firstIndex * slotHeightPx + firstOffset
+    fun move(delta: Float) {
+        val last = itemCount() - 1
+        if (draggingKey == null || last < minIndex) return
+        draggedTop = (draggedTop + delta).coerceIn(minIndex * slotPx, last * slotPx)
+        val target = (draggedTop / slotPx).roundToInt().coerceIn(minIndex, last)
+        if (target != index) {
+            onMove(index, target)
+            index = target
         }
     }
 
-    private fun recomputeAutoScrollSpeed() {
-        val viewportY = draggedCenterContentSpace - currentScrollOffsetPx()
-        val viewportHeight = lazyListState.layoutInfo.viewportSize.height.toFloat()
-
-        autoScrollSpeed = when {
-            viewportY < AUTO_SCROLL_EDGE_ZONE_PX && lazyListState.canScrollBackward -> {
-                val ratio = (AUTO_SCROLL_EDGE_ZONE_PX - viewportY) / AUTO_SCROLL_EDGE_ZONE_PX
-                val speed = 3f + (22f * ratio.coerceIn(0f, 1f))
-                -speed
-            }
-            viewportY > viewportHeight - AUTO_SCROLL_EDGE_ZONE_PX && lazyListState.canScrollForward -> {
-                val distFromEdge = viewportY - (viewportHeight - AUTO_SCROLL_EDGE_ZONE_PX)
-                val ratio = distFromEdge / AUTO_SCROLL_EDGE_ZONE_PX
-                val speed = 3f + (22f * ratio.coerceIn(0f, 1f))
-                speed
-            }
-            else -> 0f
-        }
-    }
-
-    /**
-     * Autoscroll runs dynamically based on proportional speed. Swapping continues as list scrolls.
-     */
-    private fun ensureAutoScrollLoopRunning() {
-        if (autoScrollJob?.isActive == true) return
-        autoScrollJob = coroutineScope.launch {
-            while (isActive && draggingIndex != null) {
-                if (autoScrollSpeed != 0f) {
-                    val consumed = lazyListState.scrollBy(autoScrollSpeed)
-                    if (consumed != 0f) {
-                        draggedCenterContentSpace += consumed
-                        recomputeSlotAndOffset()
-                        recomputeAutoScrollSpeed()
-                    } else {
-                        autoScrollSpeed = 0f
-                    }
-                }
-                delay(AUTO_SCROLL_TICK_MS)
-            }
-        }
+    fun end() {
+        draggingKey = null
     }
 }
 
 /**
- * A [LazyColumn] of fixed-height rows that can be reordered by dragging a designated handle.
- * Includes placement animations for non-dragged rows and is fully spacing-aware.
+ * A scrolling column of fixed-height rows that are reordered by dragging a handle. Every row
+ * stays composed, so a drag cannot be lost when a row leaves the screen; keep the list short.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun <T> ReorderableList(
     items: List<T>,
@@ -213,107 +113,162 @@ fun <T> ReorderableList(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     itemSpacing: Dp = 0.dp,
     minReorderIndex: Int = 0,
-    itemContent: @Composable LazyItemScope.(item: T, dragHandleModifier: Modifier?, isDragging: Boolean) -> Unit
+    itemContent: @Composable (item: T, dragHandleModifier: Modifier?, isDragging: Boolean) -> Unit
 ) {
     val density = LocalDensity.current
-    val itemHeightPx = with(density) { itemHeight.toPx() }
-    val itemSpacingPx = with(density) { itemSpacing.toPx() }
-    val topContentPaddingPx = with(density) { contentPadding.calculateTopPadding().toPx() }
-
-    val lazyListState = rememberLazyListState()
-    val coroutineScope = rememberCoroutineScope()
-    val onMoveState = rememberUpdatedState(onMove)
+    // Rounded exactly as the layout rounds it, or positions drift by a pixel a row.
+    val slotPx = with(density) { (itemHeight + itemSpacing).roundToPx() }.toFloat()
     val latestItems = rememberUpdatedState(items)
-
-    val reorderState = remember(lazyListState, coroutineScope, itemHeightPx, itemSpacingPx, topContentPaddingPx, minReorderIndex) {
-        UniformReorderState(
-            lazyListState = lazyListState,
-            coroutineScope = coroutineScope,
-            itemCount = { latestItems.value.size },
-            itemHeightPx = itemHeightPx,
-            itemSpacingPx = itemSpacingPx,
-            topContentPaddingPx = topContentPaddingPx,
-            minReorderIndex = minReorderIndex,
-            onMoveState = onMoveState
-        )
+    val latestOnMove = rememberUpdatedState(onMove)
+    val state = remember(slotPx, minReorderIndex) {
+        ReorderState(slotPx, minReorderIndex, { latestItems.value.size }) { from, to ->
+            latestOnMove.value(from, to)
+        }
     }
+    val scrollState = rememberScrollState()
+    var viewportPx by remember { mutableIntStateOf(0) }
 
-    val moveUpText = stringResource(R.string.action_move_up)
-    val moveDownText = stringResource(R.string.action_move_down)
+    AutoScroll(
+        state = state,
+        scroll = { scrollState.scrollBy(it) },
+        // The bottom padding is covered by whatever floats over the list, so it is not an edge.
+        rowTopOnScreen = { state.draggedTop + with(density) { contentPadding.calculateTopPadding().toPx() } - scrollState.value },
+        visibleHeight = { viewportPx - with(density) { contentPadding.calculateBottomPadding().toPx() } },
+        itemHeightPx = with(density) { itemHeight.toPx() }
+    )
 
-    LazyColumn(
-        state = lazyListState,
-        modifier = modifier,
-        contentPadding = contentPadding
+    Column(
+        modifier = modifier
+            .onSizeChanged { viewportPx = it.height }
+            .verticalScroll(scrollState)
+            .padding(contentPadding)
     ) {
-        itemsIndexed(items, key = { _, item -> key(item) }) { index, item ->
-            val latestIndex = rememberUpdatedState(index)
-            val isDragging = reorderState.draggingIndex == index
-            val offsetPx = if (isDragging) reorderState.dragOffsetPx else 0f
-
-            val dragScale by animateFloatAsState(
-                targetValue = if (isDragging) 1.025f else 1.0f,
-                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                label = "reorderDragScale"
-            )
-            val dragElevation by animateDpAsState(
-                targetValue = if (isDragging) 8.dp else 0.dp,
-                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                label = "reorderDragElevation"
-            )
-
-            val handleModifier = if (index >= minReorderIndex) {
-                Modifier
-                    .padding(DRAG_HANDLE_TOUCH_PADDING)
-                    .pointerInput(key(item)) {
-                        detectDragGestures(
-                            onDragStart = { reorderState.onDragStart(latestIndex.value) },
-                            onDragEnd = { reorderState.onDragEnd() },
-                            onDragCancel = { reorderState.onDragEnd() },
-                            onDrag = { change, dragAmount ->
-                                change.consume()
-                                reorderState.onDrag(dragAmount.y)
-                            }
-                        )
-                    }
-            } else {
-                null
-            }
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(itemHeight + itemSpacing)
-                    .padding(bottom = itemSpacing)
-                    .then(if (isDragging) Modifier else Modifier.animateItemPlacement())
-                    .graphicsLayer {
-                        translationY = offsetPx
-                        scaleX = dragScale
-                        scaleY = dragScale
-                        shadowElevation = dragElevation.toPx()
-                    }
-                    .zIndex(if (isDragging) 2f else 0f)
-                    .semantics {
-                        val actions = mutableListOf<CustomAccessibilityAction>()
-                        if (index > minReorderIndex) {
-                            actions.add(CustomAccessibilityAction(moveUpText) {
-                                onMove(index, index - 1)
-                                true
-                            })
-                        }
-                        if (index < items.size - 1) {
-                            actions.add(CustomAccessibilityAction(moveDownText) {
-                                onMove(index, index + 1)
-                                true
-                            })
-                        }
-                        if (actions.isNotEmpty()) {
-                            customActions = actions
-                        }
-                    }
-            ) {
-                itemContent(item, handleModifier, isDragging)
+        items.forEachIndexed { index, item ->
+            val itemKey = key(item)
+            identity(itemKey) {
+                ReorderableRow(
+                    state = state,
+                    itemKey = itemKey,
+                    index = index,
+                    lastIndex = items.lastIndex,
+                    minIndex = minReorderIndex,
+                    slotPx = slotPx,
+                    onMove = onMove,
+                    modifier = Modifier.fillMaxWidth().height(itemHeight + itemSpacing).padding(bottom = itemSpacing)
+                ) { handle, isDragging -> itemContent(item, handle, isDragging) }
             }
         }
+    }
+}
+
+/** Scrolls while the dragged row is held near an edge, at the same speed on every screen. */
+@Composable
+private fun AutoScroll(
+    state: ReorderState,
+    scroll: suspend (Float) -> Float,
+    rowTopOnScreen: () -> Float,
+    visibleHeight: () -> Float,
+    itemHeightPx: Float
+) {
+    val speed = with(LocalDensity.current) { AutoScrollSpeed.toPx() }
+    // Lives only while a row is being dragged, and reads the latest geometry every frame.
+    LaunchedEffect(state.draggingKey) {
+        if (state.draggingKey == null) return@LaunchedEffect
+        var last = withFrameNanos { it }
+        while (true) {
+            val now = withFrameNanos { it }
+            val seconds = (now - last) / NANOS_PER_SECOND
+            last = now
+            val visible = visibleHeight()
+            val zone = minOf(itemHeightPx * EDGE_ZONE_ITEM_SHARE, visible / 3f)
+            val pull = edgePull(rowTopOnScreen() + itemHeightPx / 2f, visible, zone, state.travelled)
+            if (pull != 0f) state.move(scroll(pull * speed * seconds))
+        }
+    }
+}
+
+/**
+ * From -1 to 1: how hard the row's [center] pushes on an edge. A row only scrolls towards the
+ * way the finger has moved, so grabbing one near an edge does not start scrolling.
+ */
+internal fun edgePull(center: Float, visible: Float, zone: Float, travelled: Float): Float = when {
+    zone <= 0f -> 0f
+    travelled < 0f && center < zone -> -((zone - center) / zone).coerceAtMost(1f)
+    travelled > 0f && center > visible - zone -> ((center - visible + zone) / zone).coerceAtMost(1f)
+    else -> 0f
+}
+
+@Composable
+private fun ReorderableRow(
+    state: ReorderState,
+    itemKey: Any,
+    index: Int,
+    lastIndex: Int,
+    minIndex: Int,
+    slotPx: Float,
+    onMove: (from: Int, to: Int) -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (dragHandleModifier: Modifier?, isDragging: Boolean) -> Unit
+) {
+    val isDragging = state.draggingKey == itemKey
+    val latestIndex = rememberUpdatedState(index)
+    // Neighbours glide to their new slot, and a released row settles into its own.
+    val position = animateFloatAsState(
+        targetValue = if (isDragging) state.draggedTop else index * slotPx,
+        animationSpec = if (isDragging) snap() else spring(stiffness = Spring.StiffnessMediumLow),
+        label = "rowPosition"
+    )
+    val scale by animateFloatAsState(
+        targetValue = if (isDragging) 1.025f else 1.0f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "reorderDragScale"
+    )
+    val elevation by animateDpAsState(
+        targetValue = if (isDragging) 8.dp else 0.dp,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "reorderDragElevation"
+    )
+    val handle = if (index >= minIndex) {
+        // The gesture comes before the padding, so the padding is part of the touch target.
+        Modifier
+            .pointerInput(state, itemKey) {
+                detectDragGestures(
+                    onDragStart = { state.start(itemKey, latestIndex.value) },
+                    onDragEnd = { state.end() },
+                    onDragCancel = { state.end() },
+                    onDrag = { change, amount ->
+                        change.consume()
+                        state.drag(amount.y)
+                    }
+                )
+            }
+            .padding(DragHandlePadding)
+    } else {
+        null
+    }
+    val moveUp = stringResource(R.string.action_move_up)
+    val moveDown = stringResource(R.string.action_move_down)
+
+    Box(
+        modifier = modifier
+            .graphicsLayer {
+                // Measured from the slot this row is composed in, so a late list cannot jump it.
+                val top = if (state.draggingKey == itemKey) state.draggedTop else position.value
+                translationY = top - index * slotPx
+                scaleX = scale
+                scaleY = scale
+                shadowElevation = elevation.toPx()
+            }
+            .zIndex(if (isDragging) 2f else 0f)
+            .semantics {
+                val actions = mutableListOf<CustomAccessibilityAction>()
+                if (index > minIndex) actions.add(CustomAccessibilityAction(moveUp) { onMove(index, index - 1); true })
+                if (index in minIndex until lastIndex) {
+                    actions.add(CustomAccessibilityAction(moveDown) { onMove(index, index + 1); true })
+                }
+                if (actions.isNotEmpty()) customActions = actions
+            }
+    ) {
+        content(handle, isDragging)
     }
 }
