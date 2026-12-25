@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>FrameX — Real-time FPS meter &amp; performance overlay for Android</title>
+  <meta name="description" content="Open-source Android performance overlay with SurfaceFlinger FPS metering, thermal diagnostics, and crash-safe Gaming Mode. Rootless via Shizuku or with root.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./" aria-label="FrameX home">
+        <svg class="brand-mark" viewBox="80 80 864 864" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M410.0 512.0 L245.0 676.0 L245.0 778.0 L365.0 778.0 L512.0 618.0 L659.0 778.0 L778.0 778.0 L778.0 676.0 L618.0 512.0 L778.0 348.0 L778.0 246.0 L659.0 246.0 L512.0 403.0 L365.0 246.0 L245.0 246.0 L245.0 348.0ZM512.0 476.2 L680.7 296.0 L728.0 296.0 L728.0 327.6 L548.1 512.0 L728.0 696.4 L728.0 728.0 L681.0 728.0 L512.0 544.1 L343.0 728.0 L295.0 728.0 L295.0 696.8 L480.9 512.0 L295.0 327.2 L295.0 296.0 L343.3 296.0ZM921.0 921.0 L921.0 103.0 L103.0 103.0 L103.0 921.0ZM308.0 487.0 L153.0 487.0 L153.0 152.0 L871.0 152.0 L871.0 871.0 L153.0 871.0 L153.0 537.0 L308.0 537.0Z"/>
+        </svg>
+        <span>FrameX</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-mobile" href="#capabilities">Capabilities</a>
+        <a class="hide-mobile" href="#screenshots">Interface</a>
+        <a href="privacy-policy">Privacy</a>
+        <a class="hide-mobile" href="support">Support</a>
+        <a class="nav-cta" data-download-cta href="https://github.com/MaheshSharan/FrameX-Android/releases/latest">Download v1.7.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-version" data-latest-version>v1.7.0</span>
+            <span>Open source · GPL-3.0+</span>
+          </p>
+          <h1>Frame-level clarity for Android gaming.</h1>
+          <p class="hero-lead">
+            Live compositor FPS, multi-sensor thermal diagnostics, and crash-safe Gaming Mode in a single low-overhead overlay. Rootless through Shizuku, or full tuning with root.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/MaheshSharan/FrameX-Android/releases/latest">Download APK</a>
+            <a class="btn btn-secondary" href="https://github.com/MaheshSharan/FrameX-Android">Source on GitHub</a>
+          </div>
+          <div class="meta-row" aria-label="Requirements summary">
+            <span>API 26+</span>
+            <span>Shizuku / Root</span>
+            <span>11 languages</span>
+            <span>Zero tracking</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mascot-card" id="mascotCard">
+            <img src="assets/mascot.png" alt="FrameX mecha-wolf mascot with crimson crosshair frame brackets" width="618" height="745" draggable="false">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 — Capabilities</span>
+            <h2>Built like a profiler, not a booster.</h2>
+          </div>
+          <p>Every tweak checks device support first, captures your baseline, and restores what it changes when you exit.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-item featured span-7">
+            <div>
+              <div class="bento-top">
+                <span class="bento-index">FPS / OVERLAY</span>
+                <span class="bento-pill fps">SurfaceFlinger</span>
+              </div>
+              <h3>Compositor-level FPS metering</h3>
+              <p>Reads frame timing directly from <code>SurfaceFlinger --timestats</code> with automatic fallback on newer ROMs. Displays live FPS, CPU clocks, RAM, thermals, network speed, and ping — with tap-to-collapse, notification hide, and gesture locks.</p>
+            </div>
+            <div class="spec-line">
+              <span><strong>Game hooks:</strong> None</span>
+              <span><strong>Screen-off reads:</strong> Paused</span>
+              <span><strong>No-Shizuku overlay:</strong> Supported</span>
+            </div>
+          </article>
+
+          <article class="bento-item span-5">
+            <div>
+              <div class="bento-top">
+                <span class="bento-index">THERMALS</span>
+                <span class="bento-pill temp">Multi-sensor</span>
+              </div>
+              <h3>Thermal studio &amp; CSV export</h3>
+              <p>Tracks CPU, GPU, skin, NPU, and battery sensors alongside throttling status and synchronized timelines. Gap-aware charts never fake missing readings as zero.</p>
+            </div>
+            <div class="spec-line">
+              <span><strong>Export:</strong> CSV</span>
+              <span><strong>Source:</strong> IThermalService</span>
+            </div>
+          </article>
+
+          <article class="bento-item span-5">
+            <div>
+              <div class="bento-top">
+                <span class="bento-index">SAFETY</span>
+                <span class="bento-pill safe">Verified restore</span>
+              </div>
+              <h3>Crash-safe Gaming Mode</h3>
+              <p>Writes recovery state to disk before applying changes. Suspends background apps by role and kind, never touches core OS services, and includes one-tap recovery for stuck apps.</p>
+            </div>
+            <div class="spec-line">
+              <span><strong>Snapshots:</strong> Pre-game</span>
+              <span><strong>DND:</strong> Restored</span>
+            </div>
+          </article>
+
+          <article class="bento-item span-7">
+            <div>
+              <div class="bento-top">
+                <span class="bento-index">AUTOMATION / BATTERY</span>
+                <span class="bento-pill ram">Event-driven</span>
+              </div>
+              <h3>Automatic Gaming Mode &amp; Battery Saver</h3>
+              <p>Opt-in Accessibility trigger starts Gaming Mode when a chosen game opens and restores your phone when you leave — zero background polling and no persistent watchdog notification. Pair with Battery Saver to read only active overlay metrics.</p>
+            </div>
+            <div class="spec-line">
+              <span><strong>Polling:</strong> 0 Hz idle</span>
+              <span><strong>Recent sessions:</strong> Up to 50 local</span>
+              <span><strong>Privacy:</strong> 100% on-device</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 — Access Modes</span>
+            <h2>Shizuku or Root — your choice.</h2>
+          </div>
+          <p>Grant only the permissions you tick in one step via <strong>Set up everything</strong>.</p>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">No backend</th>
+                <th scope="col">Shizuku (ADB / Sui)</th>
+                <th scope="col">Root (Magisk / KernelSU)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Overlay window, RAM, clock, network &amp; ping</td>
+                <td class="status-yes">Supported</td>
+                <td class="status-yes">Supported</td>
+                <td class="status-yes">Supported</td>
+              </tr>
+              <tr>
+                <td>Live SurfaceFlinger FPS &amp; frame pacing</td>
+                <td class="status-no">—</td>
+                <td class="status-yes">Supported</td>
+                <td class="status-yes">Supported</td>
+              </tr>
+              <tr>
+                <td>Thermal diagnostics (CPU / GPU / skin / NPU)</td>
+                <td class="status-no">—</td>
+                <td class="status-yes">Supported</td>
+                <td class="status-yes">Supported</td>
+              </tr>
+              <tr>
+                <td>Gaming Mode &amp; verified app suspension</td>
+                <td class="status-no">—</td>
+                <td class="status-yes">Supported</td>
+                <td class="status-yes">Supported</td>
+              </tr>
+              <tr>
+                <td>CPU governor &amp; GPU tuning controls</td>
+                <td class="status-no">—</td>
+                <td class="status-no">—</td>
+                <td class="status-yes">Root only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 — Interface</span>
+            <h2>Built dark for OLED screens.</h2>
+          </div>
+          <p>Pure black and wallpaper-matched themes, themed app icon, separate Settings and About screens, and 11 languages.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="shot">
+            <div class="shot-frame" tabindex="0" aria-label="Dashboard screenshot, scroll to view more"><img src="assets/ui/dash-setup-done.jpeg" alt="FrameX dashboard showing live system status" loading="lazy" width="1080" height="2396"></div>
+            <figcaption>Dashboard</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame" tabindex="0" aria-label="Gaming Mode screenshot, scroll to view more"><img src="assets/ui/perfomance.jpeg" alt="FrameX Gaming Mode screen with live metrics" loading="lazy" width="1080" height="5023"></div>
+            <figcaption>Gaming Mode</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame" tabindex="0" aria-label="Overlay Config screenshot, scroll to view more"><img src="assets/ui/overlay_config.jpeg" alt="FrameX overlay module configuration" loading="lazy" width="1080" height="2641"></div>
+            <figcaption>Overlay Config</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame" tabindex="0" aria-label="Thermal Studio screenshot, scroll to view more"><img src="assets/ui/thermal.jpeg" alt="FrameX thermal diagnostics screen" loading="lazy" width="1080" height="2876"></div>
+            <figcaption>Thermal Studio</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame" tabindex="0" aria-label="Appearance screenshot, scroll to view more"><img src="assets/ui/appearance_settings.jpeg" alt="FrameX appearance and theme settings" loading="lazy" width="1080" height="3816"></div>
+            <figcaption>Appearance</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0;">Copyright &copy; 2026 MaheshSharan · Licensed under <a href="https://github.com/MaheshSharan/FrameX-Android/blob/main/LICENSE" style="text-decoration:underline;">GPL-3.0 or later</a>.</p>
+      <div class="footer-links">
+        <a href="privacy-policy">Privacy Policy</a>
+        <a href="support">Support</a>
+        <a href="https://github.com/MaheshSharan/FrameX-Android/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/RikkaApps/Shizuku">Shizuku</a>
+        <a href="https://github.com/MaheshSharan/FrameX-Android">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="version.js" defer></script>
+  <script>
+    (() => {
+      const card = document.getElementById("mascotCard");
+      if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      let targetX = 0, targetY = 0;
+      let currentX = 0, currentY = 0;
+      let hovering = false;
+      let rafId = null;
+
+      const animate = () => {
+        const t = performance.now() * 0.001;
+        const idleX = Math.sin(t * 0.7) * 4;
+        const idleY = Math.cos(t * 0.55) * 6;
+        const goalX = hovering ? targetX : idleX;
+        const goalY = hovering ? targetY : idleY;
+
+        currentX += (goalX - currentX) * 0.1;
+        currentY += (goalY - currentY) * 0.1;
+
+        card.style.setProperty("--rx", `${currentX.toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${currentY.toFixed(2)}deg`);
+
+        rafId = requestAnimationFrame(animate);
+      };
+
+      card.addEventListener("pointerenter", () => {
+        hovering = true;
+      });
+
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        targetY = (px - 0.5) * 26;
+        targetX = (0.5 - py) * 22;
+      });
+
+      card.addEventListener("pointerleave", () => {
+        hovering = false;
+      });
+
+      rafId = requestAnimationFrame(animate);
+      window.addEventListener("pagehide", () => {
+        if (rafId) cancelAnimationFrame(rafId);
+      });
+    })();
+  </script>
+</body>
+</html>

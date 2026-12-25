@@ -6,7 +6,7 @@ description: Privacy policy for the FrameX Android application
 
 # Privacy Policy — FrameX
 
-**Effective date:** December 22, 2026  
+**Effective date:** December 25, 2026  
 **App:** FrameX – FPS Meter & Performance Overlay  
 **Developer:** MaheshSharan  
 **Contact:** [Open a GitHub issue](https://github.com/MaheshSharan/FrameX-Android/issues)
