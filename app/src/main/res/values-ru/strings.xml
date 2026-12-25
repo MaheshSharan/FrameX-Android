@@ -62,7 +62,7 @@
     <string name="dashboard_realtime">Реальное время</string>
     <string name="dashboard_tools">ИНСТРУМЕНТЫ</string>
     <string name="dashboard_session_logs_title">Журнал действий</string>
-    <string name="dashboard_session_logs_desc">Просмотр и экспорт игровых журналов</string>
+    <string name="dashboard_session_logs_desc">Просмотр и экспорт</string>
     <string name="dashboard_recent_sessions">НЕДАВНИЕ СЕССИИ</string>
     <string name="dashboard_view_all">Показать все</string>
     <string name="dashboard_no_recent_sessions">Нет недавних сессий</string>

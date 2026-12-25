@@ -62,7 +62,7 @@
     <string name="dashboard_realtime">Temps réel</string>
     <string name="dashboard_tools">OUTILS</string>
     <string name="dashboard_session_logs_title">Journal d’activité</string>
-    <string name="dashboard_session_logs_desc">Afficher et exporter les journaux de jeu</string>
+    <string name="dashboard_session_logs_desc">Voir et exporter</string>
     <string name="dashboard_recent_sessions">SESSIONS RÉCENTES</string>
     <string name="dashboard_view_all">Tout voir</string>
     <string name="dashboard_no_recent_sessions">Aucune session récente</string>

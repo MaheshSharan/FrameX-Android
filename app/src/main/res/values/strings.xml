@@ -61,7 +61,7 @@
     <string name="dashboard_realtime">Real-time</string>
     <string name="dashboard_tools">TOOLS</string>
     <string name="dashboard_session_logs_title">Activity log</string>
-    <string name="dashboard_session_logs_desc">View and export gameplay logs</string>
+    <string name="dashboard_session_logs_desc">View and export</string>
     <string name="dashboard_recent_sessions">RECENT SESSIONS</string>
     <string name="dashboard_view_all">View all</string>
     <string name="dashboard_no_recent_sessions">No Recent Sessions</string>
