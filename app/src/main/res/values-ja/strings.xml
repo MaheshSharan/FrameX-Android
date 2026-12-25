@@ -826,4 +826,7 @@
     <string name="unsaved_keep">編集を続ける</string>
     <string name="auto_mode_on">オン</string>
     <string name="auto_mode_off">オフ</string>
+    <string name="perf_last_minute">直近60秒</string>
+    <string name="perf_seconds_ago">%1$d秒前</string>
+    <string name="cd_load_trace">直近1分のCPUとRAM。CPUは%1$d～%2$dパーセント。</string>
 </resources>

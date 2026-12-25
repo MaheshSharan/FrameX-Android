@@ -841,4 +841,7 @@
     <string name="unsaved_keep">متابعة التعديل</string>
     <string name="auto_mode_on">مفعّل</string>
     <string name="auto_mode_off">متوقف</string>
+    <string name="perf_last_minute">آخر 60 ث</string>
+    <string name="perf_seconds_ago">قبل %1$d ث</string>
+    <string name="cd_load_trace">المعالج والذاكرة خلال الدقيقة الأخيرة. تراوح المعالج بين %1$d و%2$d بالمئة.</string>
 </resources>

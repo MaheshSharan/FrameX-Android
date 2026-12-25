@@ -829,4 +829,7 @@
     <string name="unsaved_keep">संपादन जारी रखें</string>
     <string name="auto_mode_on">चालू</string>
     <string name="auto_mode_off">बंद</string>
+    <string name="perf_last_minute">पिछले 60 से.</string>
+    <string name="perf_seconds_ago">%1$d से. पहले</string>
+    <string name="cd_load_trace">पिछले मिनट का CPU और RAM। CPU %1$d से %2$d प्रतिशत के बीच रहा।</string>
 </resources>

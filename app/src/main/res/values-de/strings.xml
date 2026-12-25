@@ -829,4 +829,7 @@
     <string name="unsaved_keep">Weiter bearbeiten</string>
     <string name="auto_mode_on">An</string>
     <string name="auto_mode_off">Aus</string>
+    <string name="perf_last_minute">letzte 60 s</string>
+    <string name="perf_seconds_ago">vor %1$d s</string>
+    <string name="cd_load_trace">CPU und RAM der letzten Minute. CPU zwischen %1$d und %2$d Prozent.</string>
 </resources>

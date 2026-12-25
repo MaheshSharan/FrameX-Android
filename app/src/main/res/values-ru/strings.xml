@@ -835,4 +835,7 @@
     <string name="unsaved_keep">Продолжить</string>
     <string name="auto_mode_on">Вкл.</string>
     <string name="auto_mode_off">Выкл.</string>
+    <string name="perf_last_minute">за 60 с</string>
+    <string name="perf_seconds_ago">%1$d с назад</string>
+    <string name="cd_load_trace">ЦП и ОЗУ за последнюю минуту. ЦП от %1$d до %2$d процентов.</string>
 </resources>

@@ -39,7 +39,7 @@ import com.framex.app.ui.screens.performance.sections.SuspendedAppsSection
 import com.framex.app.ui.screens.performance.sections.SystemAppsSection
 import com.framex.app.ui.screens.performance.sections.HeroGamingCard
 import com.framex.app.ui.screens.performance.sections.RequirementsSection
-import com.framex.app.ui.screens.performance.sections.SystemHealthGaugesSection
+import com.framex.app.ui.screens.performance.sections.LivePerformanceSection
 import com.framex.app.ui.theme.FrameXSpacing
 import com.framex.app.ui.theme.StatusGreen
 
@@ -52,6 +52,7 @@ fun PerformanceScreen(
     onNavigateToPermissions: () -> Unit,
     onNavigateToSettings: () -> Unit,
     autoModeEnabled: Boolean,
+    loadHistory: List<LoadSample>,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState()
@@ -97,12 +98,6 @@ fun PerformanceScreen(
         animationSpec = tween(300),
         label = "progress"
     )
-
-    val ramPercentage = if (uiState.metricsState.ramTotalGb > 0f) {
-        (uiState.metricsState.ramUsedGb / uiState.metricsState.ramTotalGb * 100f).coerceIn(0f, 100f)
-    } else {
-        0f
-    }
 
     Box(
         modifier = modifier
@@ -155,15 +150,9 @@ fun PerformanceScreen(
                 Spacer(modifier = Modifier.height(24.dp))
             }
 
-            // System Health Gauges
-            item(key = "system_health_gauges_section") {
-                SystemHealthGaugesSection(
-                    ramPercentage = ramPercentage,
-                    cpuPercentage = uiState.metricsState.cpuPercentage?.toFloat(),
-                    ramUsedGb = uiState.metricsState.ramUsedGb,
-                    ramTotalGb = uiState.metricsState.ramTotalGb,
-                    fps = uiState.metricsState.fps
-                )
+            // Live load of the device
+            item(key = "live_performance_section") {
+                LivePerformanceSection(metrics = uiState.metricsState, history = loadHistory)
                 Spacer(modifier = Modifier.height(24.dp))
             }
 

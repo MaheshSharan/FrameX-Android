@@ -826,4 +826,7 @@
     <string name="unsaved_keep">Lanjut mengedit</string>
     <string name="auto_mode_on">Aktif</string>
     <string name="auto_mode_off">Nonaktif</string>
+    <string name="perf_last_minute">60 dtk terakhir</string>
+    <string name="perf_seconds_ago">%1$d dtk lalu</string>
+    <string name="cd_load_trace">CPU dan RAM satu menit terakhir. CPU antara %1$d dan %2$d persen.</string>
 </resources>

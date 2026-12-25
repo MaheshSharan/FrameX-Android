@@ -61,6 +61,7 @@ fun PerformanceRoute(
         }
     }
 
+    val loadHistory by viewModel.loadHistory.collectAsStateWithLifecycle()
     val autoModeEnabled by viewModel.autoModeEnabled.collectAsStateWithLifecycle()
 
     PerformanceScreen(
@@ -71,6 +72,7 @@ fun PerformanceRoute(
         onNavigateToPermissions = onNavigateToPermissions,
         onNavigateToSettings = onNavigateToSettings,
         autoModeEnabled = autoModeEnabled,
+        loadHistory = loadHistory,
         onNavigateBack = onNavigateBack,
         modifier = modifier,
         listState = listState

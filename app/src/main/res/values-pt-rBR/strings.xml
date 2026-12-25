@@ -832,4 +832,7 @@
     <string name="unsaved_keep">Continuar editando</string>
     <string name="auto_mode_on">Ativado</string>
     <string name="auto_mode_off">Desativado</string>
+    <string name="perf_last_minute">últimos 60 s</string>
+    <string name="perf_seconds_ago">há %1$d s</string>
+    <string name="cd_load_trace">CPU e RAM no último minuto. CPU entre %1$d e %2$d por cento.</string>
 </resources>

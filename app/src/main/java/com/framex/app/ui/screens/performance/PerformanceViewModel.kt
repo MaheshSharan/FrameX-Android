@@ -1,6 +1,7 @@
 package com.framex.app.ui.screens.performance
 
 import com.framex.app.ui.components.UiText
+import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.R
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -149,6 +151,20 @@ class PerformanceViewModel @Inject constructor(
     }
 
     val autoModeEnabled: StateFlow<Boolean> = settingsRepository.autoGameModeEnabled
+
+    private val loadSamples = LoadHistory()
+
+    /** The last minute of load, sampled once a second and only while the screen collects it. */
+    val loadHistory: StateFlow<List<LoadSample>> = flow {
+        while (true) {
+            val metrics = metricsEngine.metricsState.value
+            if (metrics.cpuPercentage != null || metrics.ramTotalGb > 0f) {
+                val sample = LoadSample(metrics.cpuPercentage, metrics.ramUsedGb, metrics.ramTotalGb)
+                emit(loadSamples.add(sample, SystemClock.elapsedRealtime()))
+            }
+            delay(LOAD_SAMPLE_MS)
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
 
     val uiState: StateFlow<PerformanceUiState> = combine(
         shizukuAndGamingStream,
@@ -477,6 +493,7 @@ class PerformanceViewModel @Inject constructor(
     }
 
     private companion object {
+        const val LOAD_SAMPLE_MS = 1_000L
         const val POLLING_REQUESTER = "performance_screen"
     }
 }
