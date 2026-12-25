@@ -804,9 +804,6 @@
     <string name="unsaved_discard">Отменить</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_about_row">О FrameX</string>
-    <string name="thermal_history_section">НАГРЕВ</string>
-    <string name="thermal_history_title">История температуры</string>
-    <string name="thermal_history_desc">Графики во время игры</string>
     <string name="sensor_needs_shizuku">Нужен Shizuku</string>
     <string name="sensor_restricted">Ограничено</string>
     <string name="sensor_unavailable">Недоступно</string>
@@ -834,4 +831,7 @@
     <string name="auto_mode_on">Вкл.</string>
     <string name="auto_mode_off">Выкл.</string>
     <string name="cd_load_trace">ЦП за последнюю минуту, от %1$d до %2$d процентов.</string>
+    <string name="battery_saver_section">БАТАРЕЯ</string>
+    <string name="battery_saver_title">Энергосбережение</string>
+    <string name="battery_saver_desc">Меньше расход</string>
 </resources>

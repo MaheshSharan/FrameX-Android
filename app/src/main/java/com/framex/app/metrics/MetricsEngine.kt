@@ -78,6 +78,16 @@ class MetricsEngine @Inject constructor(
         _isOverlayActive.value = active
     }
 
+    private val overlayView = MutableStateFlow(OverlayView())
+
+    fun setOverlayHidden(hidden: Boolean) {
+        overlayView.update { it.copy(hidden = hidden) }
+    }
+
+    fun setOverlayCollapsed(collapsed: Boolean) {
+        overlayView.update { it.copy(collapsed = collapsed) }
+    }
+
     fun resetSessionTimer() {
         sessionStartTimeMs = SystemClock.elapsedRealtime()
         _metricsState.update { it.copy(sessionElapsedSec = 0L) }
@@ -100,18 +110,23 @@ class MetricsEngine @Inject constructor(
 
     init {
         engineScope.launch {
-            val overlayModules = combine(
+            val overlay = combine(
                 _isOverlayActive,
-                settingsRepository.enabledModules
-            ) { active, persisted -> if (active) persisted else emptySet() }
+                settingsRepository.enabledModules,
+                settingsRepository.moduleOrder,
+                overlayView,
+                settingsRepository.batterySaver
+            ) { active, enabled, order, view, saver ->
+                if (active) overlayModules(enabled, order, view, saver) else emptySet()
+            }
             combine(
                 screenState.isOn,
-                overlayModules,
+                overlay,
                 screenOverrideRequests,
                 combine(
                     settingsRepository.isGamingModeActiveFlow,
-                    settingsRepository.thermalHistoryInGaming
-                ) { gaming, keepHistory -> gaming && keepHistory },
+                    settingsRepository.batterySaver
+                ) { gaming, saver -> gaming && !saver },
                 ::activeModules
             )
                 .distinctUntilChanged()

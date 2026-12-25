@@ -795,9 +795,6 @@
     <string name="unsaved_discard">Buang</string>
     <string name="settings_title">Setelan</string>
     <string name="settings_about_row">Tentang FrameX</string>
-    <string name="thermal_history_section">TERMAL</string>
-    <string name="thermal_history_title">Riwayat suhu</string>
-    <string name="thermal_history_desc">Grafik saat bermain</string>
     <string name="sensor_needs_shizuku">Perlu Shizuku</string>
     <string name="sensor_restricted">Dibatasi</string>
     <string name="sensor_unavailable">Tidak tersedia</string>
@@ -825,4 +822,7 @@
     <string name="auto_mode_on">Aktif</string>
     <string name="auto_mode_off">Nonaktif</string>
     <string name="cd_load_trace">CPU satu menit terakhir, dari %1$d sampai %2$d persen.</string>
+    <string name="battery_saver_section">BATERAI</string>
+    <string name="battery_saver_title">Penghemat baterai</string>
+    <string name="battery_saver_desc">Lebih hemat daya</string>
 </resources>

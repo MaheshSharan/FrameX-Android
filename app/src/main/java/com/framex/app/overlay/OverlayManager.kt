@@ -1,5 +1,6 @@
 package com.framex.app.overlay
 
+import androidx.compose.runtime.LaunchedEffect
 import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
@@ -124,6 +125,8 @@ class OverlayManager @Inject constructor(
         val collapsedByTap by _isOverlayCollapsed.collectAsStateWithLifecycle()
         // A locked tap must not strand the overlay in its collapsed pill.
         val isCollapsed = collapsedByTap && tapToCollapse
+        // Battery saver reads less while only the collapsed pill is showing.
+        LaunchedEffect(isCollapsed) { metricsEngine.setOverlayCollapsed(isCollapsed) }
         val fpsHistory by metricsEngine.fpsHistory.collectAsStateWithLifecycle()
         // Sampled on a timer instead of collected, so a 1 Hz metrics change does not recompose
         // the overlay faster than it can be read; the collapsed pill refreshes more slowly.
@@ -270,6 +273,7 @@ class OverlayManager @Inject constructor(
             windowManager.removeView(view)
             overlayLifecycleOwner?.pause()
             _isTemporarilyHidden.value = true
+            metricsEngine.setOverlayHidden(true)
             _isOverlayVisible.value = false
             auditLogRepository.addLog("Overlay: Temporarily Hidden", "Sampling service remains active", LogStatus.INFO)
         } catch (e: Exception) {
@@ -286,6 +290,7 @@ class OverlayManager @Inject constructor(
             windowManager.addView(view, params)
             overlayLifecycleOwner?.resume()
             _isTemporarilyHidden.value = false
+            metricsEngine.setOverlayHidden(false)
             _isOverlayVisible.value = true
             auditLogRepository.addLog("Overlay: Restored", "Existing sampling session retained", LogStatus.SUCCESS)
         } catch (e: Exception) {
@@ -308,6 +313,7 @@ class OverlayManager @Inject constructor(
         dragAccumulatorY = 0f
         _isOverlayVisible.value = false
         _isTemporarilyHidden.value = false
+        metricsEngine.setOverlayHidden(false)
         metricsEngine.setOverlayActive(false)
         auditLogRepository.addLog("Overlay: Hidden", "Overlay removed from WindowManager", LogStatus.INFO)
         metricsEngine.resetSessionTimer()
