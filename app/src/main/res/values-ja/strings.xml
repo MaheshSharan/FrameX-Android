@@ -795,9 +795,6 @@
     <string name="unsaved_discard">破棄</string>
     <string name="settings_title">設定</string>
     <string name="settings_about_row">FrameXについて</string>
-    <string name="thermal_history_section">温度</string>
-    <string name="thermal_history_title">温度の履歴</string>
-    <string name="thermal_history_desc">プレイ中もグラフ記録</string>
     <string name="sensor_needs_shizuku">Shizukuが必要</string>
     <string name="sensor_restricted">制限あり</string>
     <string name="sensor_unavailable">利用不可</string>
@@ -825,4 +822,7 @@
     <string name="auto_mode_on">オン</string>
     <string name="auto_mode_off">オフ</string>
     <string name="cd_load_trace">直近1分のCPU、%1$d～%2$dパーセント。</string>
+    <string name="battery_saver_section">バッテリー</string>
+    <string name="battery_saver_title">バッテリーセーバー</string>
+    <string name="battery_saver_desc">消費電力を抑える</string>
 </resources>

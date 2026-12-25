@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about
 
+import com.framex.app.ui.screens.about.components.BatterySaverCard
 import com.framex.app.ui.seasonal.FrameXLogo
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.BorderStroke
@@ -19,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.NavigateNext
-import androidx.compose.material.icons.filled.DeviceThermostat
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -40,7 +40,6 @@ import com.framex.app.ui.screens.about.components.OverlaySettingsCard
 import com.framex.app.ui.screens.about.components.RecentSessionsCard
 import com.framex.app.ui.screens.about.components.SeasonalEffectsCard
 import com.framex.app.ui.screens.about.components.StartOnBootCard
-import com.framex.app.ui.screens.about.components.ToggleSettingCard
 import com.framex.app.ui.seasonal.SeasonalConfig
 import com.framex.app.ui.theme.FrameXSpacing
 
@@ -101,6 +100,11 @@ private fun GeneralSettings(state: AboutUiState, onEvent: (AboutUiEvent) -> Unit
         onToggle = { onEvent(AboutUiEvent.SetStartOnBoot(it)) }
     )
     Spacer(modifier = Modifier.height(SectionGap))
+    BatterySaverCard(
+        enabled = state.batterySaverEnabled,
+        onToggle = { onEvent(AboutUiEvent.SetBatterySaver(it)) }
+    )
+    Spacer(modifier = Modifier.height(SectionGap))
     OverlaySettingsCard(
         tapToCollapse = state.overlayTapToCollapse,
         longPressSwitch = state.overlayLongPressSwitch,
@@ -123,15 +127,6 @@ private fun GamingSettings(state: AboutUiState, onEvent: (AboutUiEvent) -> Unit)
         selectedMetricIds = state.recentSessionMetrics,
         onToggle = { onEvent(AboutUiEvent.SetRecentSessions(it)) },
         onToggleMetric = { id, on -> onEvent(AboutUiEvent.SetRecentSessionMetric(id, on)) }
-    )
-    Spacer(modifier = Modifier.height(SectionGap))
-    ToggleSettingCard(
-        sectionTitleRes = R.string.thermal_history_section,
-        titleRes = R.string.thermal_history_title,
-        descriptionRes = R.string.thermal_history_desc,
-        icon = Icons.Default.DeviceThermostat,
-        enabled = state.thermalHistoryInGaming,
-        onToggle = { onEvent(AboutUiEvent.SetThermalHistory(it)) }
     )
     Spacer(modifier = Modifier.height(SectionGap))
     ExecutionCenterSection(state = state, onEvent = onEvent)
