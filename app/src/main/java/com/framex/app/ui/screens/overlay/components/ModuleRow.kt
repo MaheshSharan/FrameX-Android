@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -32,6 +33,20 @@ import com.framex.app.R
 import com.framex.app.metrics.METRIC_MODULE_REGISTRY
 import com.framex.app.metrics.MetricModuleId
 import com.framex.app.ui.screens.overlay.ModuleRowState
+
+private fun getModuleCategoryColor(id: MetricModuleId): Color = when (id) {
+    MetricModuleId.FPS -> Color(0xFFFF334B)
+    MetricModuleId.CPU_FREQUENCY -> Color(0xFFF59E0B)
+    MetricModuleId.CPU_CLUSTERS -> Color(0xFF06B6D4)
+    MetricModuleId.RAM_USAGE -> Color(0xFF8B5CF6)
+    MetricModuleId.BATTERY_TEMPERATURE -> Color(0xFF00E5FF)
+    MetricModuleId.THERMAL_MONITOR -> Color(0xFFEF4444)
+    MetricModuleId.BATTERY_LEVEL -> Color(0xFF10B981)
+    MetricModuleId.CLOCK -> Color(0xFF3B82F6)
+    MetricModuleId.SESSION_TIMER -> Color(0xFF6366F1)
+    MetricModuleId.NETWORK_SPEED -> Color(0xFF14B8A6)
+    MetricModuleId.PING -> Color(0xFFEC4899)
+}
 
 /**
  * Interactive row item for a single metric module with its drag handle, title and preview value,, capability status badge, icon toggle and enable switch.
@@ -83,6 +98,8 @@ fun ModuleRow(
         } else {
             Spacer(modifier = Modifier.size(24.dp))
         }
+        Spacer(modifier = Modifier.width(4.dp))
+        ModuleIcon(icon = info.icon, color = getModuleCategoryColor(module.id))
         Spacer(modifier = Modifier.width(10.dp))
 
         // Title, capability badge, and preview sample value / explanation
@@ -139,7 +156,7 @@ fun ModuleRow(
             )
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(2.dp))
 
         // Dedicated Eye Icon Toggle Button (eye when visible, crossed eye when hidden)
         val isIconActive = module.showIcon
@@ -184,7 +201,7 @@ fun ModuleRow(
             }
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(2.dp))
 
         // Module Enable / Disable Switch
         val moduleName = if (info.displayNameRes != 0) stringResource(info.displayNameRes) else info.displayName
@@ -200,5 +217,21 @@ fun ModuleRow(
             )
         )
 
+    }
+}
+
+/** Tells the modules apart at a glance; small, so long names keep their room. */
+@Composable
+private fun ModuleIcon(icon: ImageVector, color: Color) {
+    val shape = RoundedCornerShape(10.dp)
+    Box(
+        modifier = Modifier
+            .size(34.dp)
+            .clip(shape)
+            .background(color.copy(alpha = 0.15f))
+            .border(1.dp, color.copy(alpha = 0.35f), shape),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(imageVector = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
     }
 }
