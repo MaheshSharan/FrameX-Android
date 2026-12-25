@@ -161,26 +161,7 @@ class SessionLogger @Inject constructor(
         val stop = CompletableDeferred<Unit>().also { stopSignal = it }
         _isRecording.value = true
 
-        // Producer: non-blocking O(1) offer into ring-buffered channel on each new snapshot
-        collectorJob = ioScope.launch {
-            var lastSeenTimestamp = startMs - 1L
-            metricsEngine.snapshotHistory.collect { history ->
-                val latest = history.lastOrNull() ?: return@collect
-                if (latest.timestampMs > lastSeenTimestamp) {
-                    lastSeenTimestamp = latest.timestampMs
-                    channel.trySend(latest)
-                    // The full copy is only made while a screen is showing the recording.
-                    val snapshotCopy = synchronized(bufferLock) {
-                        if (recordedBuffer.size >= MAX_SESSION_SAMPLES) {
-                            recordedBuffer.removeFirst()
-                        }
-                        recordedBuffer.add(latest)
-                        if (_recordedSnapshots.subscriptionCount.value > 0) recordedBuffer.toList() else null
-                    }
-                    if (snapshotCopy != null) _recordedSnapshots.value = snapshotCopy
-                }
-            }
-        }
+        collectorJob = ioScope.launch { collectSnapshots(startMs, channel) }
 
         // Consumer: writes crash-safe header immediately and flushes chunks every 5 seconds
         writerJob = ioScope.launch {
@@ -188,6 +169,24 @@ class SessionLogger @Inject constructor(
             val metadata = buildMetadataHeader(customConfig, startMs)
             _lastMetadata.value = metadata
             writeSessionStream(file, metadata, channel, stop)
+        }
+    }
+
+    /** Offers each new snapshot to the writer without blocking, and keeps it for the screens. */
+    private suspend fun collectSnapshots(startMs: Long, channel: Channel<MetricsEngine.MetricsSnapshot>) {
+        var lastSeenTimestamp = startMs - 1L
+        metricsEngine.snapshotHistory.collect { history ->
+            val latest = history.lastOrNull() ?: return@collect
+            if (latest.timestampMs <= lastSeenTimestamp) return@collect
+            lastSeenTimestamp = latest.timestampMs
+            channel.trySend(latest)
+            // The full copy is only made while a screen is showing the recording.
+            val snapshotCopy = synchronized(bufferLock) {
+                if (recordedBuffer.size >= MAX_SESSION_SAMPLES) recordedBuffer.removeFirst()
+                recordedBuffer.add(latest)
+                if (_recordedSnapshots.subscriptionCount.value > 0) recordedBuffer.toList() else null
+            }
+            if (snapshotCopy != null) _recordedSnapshots.value = snapshotCopy
         }
     }
 
