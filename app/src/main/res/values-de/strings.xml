@@ -769,7 +769,7 @@
     <string name="legal_privacy_subtitle">Umgang mit deinen Daten</string>
     <string name="legal_terms_title">Bedingungen und Grenzen</string>
     <string name="legal_terms_subtitle">Vor der Nutzung</string>
-    <string name="legal_licenses_intro">FrameX steht unter der MIT-Lizenz und nutzt:</string>
+    <string name="legal_licenses_intro">FrameX steht unter der GPL-3.0-Lizenz und nutzt:</string>
     <string name="legal_no_data">Keine Datensammlung</string>
     <string name="legal_no_data_body">FrameX sammelt, sendet oder verkauft keine persönlichen Daten, Standorte oder Analysen.</string>
     <string name="legal_local">Auf deinem Gerät</string>
@@ -777,7 +777,7 @@
     <string name="legal_telemetry">Privilegierter Zugriff</string>
     <string name="legal_telemetry_body">Shizuku oder Root liest Leistungsdaten und setzt aktivierte Optionen um.</string>
     <string name="legal_as_is">Ohne Gewähr</string>
-    <string name="legal_as_is_body">FrameX wird ohne Gewährleistung unter der MIT-Lizenz bereitgestellt.</string>
+    <string name="legal_as_is_body">FrameX wird ohne Gewährleistung unter der GPL-3.0-Lizenz bereitgestellt.</string>
     <string name="legal_privileged">Änderungen am System</string>
     <string name="legal_privileged_body">Tuning ändert Systemeinstellungen. FrameX sichert die alten Werte und stellt sie wieder her.</string>
     <string name="legal_oem">Je nach Hersteller</string>

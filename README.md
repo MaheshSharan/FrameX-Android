@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Kotlin-1.9-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin"/>
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"/>
+    <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="License"/>
   </a>
 </p>
 
@@ -141,4 +141,8 @@ A small number of metrics depend on data some device vendors don't expose. See [
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright (C) 2026 MaheshSharan
+
+FrameX is free software, licensed under the GNU General Public License, version 3 or later. See [LICENSE](LICENSE). If you distribute a modified version, you must publish its source under the same licence.
+
+Releases up to 1.6.2 were published under the MIT License and remain available under it.

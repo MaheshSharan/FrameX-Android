@@ -766,7 +766,7 @@
     <string name="legal_privacy_subtitle">Cara data ditangani</string>
     <string name="legal_terms_title">Ketentuan dan batasan</string>
     <string name="legal_terms_subtitle">Sebelum memakai FrameX</string>
-    <string name="legal_licenses_intro">FrameX berlisensi MIT dan memakai pustaka ini:</string>
+    <string name="legal_licenses_intro">FrameX berlisensi GPL-3.0 dan memakai pustaka ini:</string>
     <string name="legal_no_data">Tanpa pengumpulan data</string>
     <string name="legal_no_data_body">FrameX tidak mengumpulkan, mengirim, atau menjual data pribadi, lokasi, atau analitik.</string>
     <string name="legal_local">Disimpan di ponsel</string>
@@ -774,7 +774,7 @@
     <string name="legal_telemetry">Akses istimewa</string>
     <string name="legal_telemetry_body">Shizuku atau root membaca performa dan menerapkan opsi yang Anda aktifkan.</string>
     <string name="legal_as_is">Apa adanya</string>
-    <string name="legal_as_is_body">FrameX tanpa jaminan di bawah Lisensi MIT.</string>
+    <string name="legal_as_is_body">FrameX tanpa jaminan di bawah Lisensi GPL-3.0.</string>
     <string name="legal_privileged">Perubahan pada sistem</string>
     <string name="legal_privileged_body">Penyetelan mengubah setelan sistem. FrameX menyimpan dan memulihkan nilai lama.</string>
     <string name="legal_oem">Tiap merek berbeda</string>

@@ -766,7 +766,7 @@
     <string name="legal_privacy_subtitle">データの取り扱い</string>
     <string name="legal_terms_title">利用条件と制限</string>
     <string name="legal_terms_subtitle">ご利用の前に</string>
-    <string name="legal_licenses_intro">FrameXはMITライセンスで、次のライブラリを使用します：</string>
+    <string name="legal_licenses_intro">FrameXはGPL-3.0ライセンスで、次のライブラリを使用します：</string>
     <string name="legal_no_data">データ収集なし</string>
     <string name="legal_no_data_body">個人情報、位置情報、解析データを収集・送信・販売しません。</string>
     <string name="legal_local">端末内に保存</string>
@@ -774,7 +774,7 @@
     <string name="legal_telemetry">特権アクセス</string>
     <string name="legal_telemetry_body">Shizukuまたはrootは性能データの取得と有効化した設定の適用に使います。</string>
     <string name="legal_as_is">現状のまま提供</string>
-    <string name="legal_as_is_body">MITライセンスに基づき無保証で提供されます。</string>
+    <string name="legal_as_is_body">GPL-3.0ライセンスに基づき無保証で提供されます。</string>
     <string name="legal_privileged">システムの変更</string>
     <string name="legal_privileged_body">調整はシステム設定を変更します。以前の値は保存し復元します。</string>
     <string name="legal_oem">機種による違い</string>

@@ -769,7 +769,7 @@
     <string name="legal_privacy_subtitle">आपके डेटा का उपयोग</string>
     <string name="legal_terms_title">शर्तें और सीमाएँ</string>
     <string name="legal_terms_subtitle">उपयोग से पहले</string>
-    <string name="legal_licenses_intro">FrameX MIT लाइसेंस में है और इन लाइब्रेरी पर बना है:</string>
+    <string name="legal_licenses_intro">FrameX GPL-3.0 लाइसेंस में है और इन लाइब्रेरी पर बना है:</string>
     <string name="legal_no_data">कोई डेटा संग्रह नहीं</string>
     <string name="legal_no_data_body">FrameX निजी डेटा, स्थान या एनालिटिक्स एकत्र, भेजता या बेचता नहीं है।</string>
     <string name="legal_local">आपके फ़ोन पर</string>
@@ -777,7 +777,7 @@
     <string name="legal_telemetry">विशेष एक्सेस</string>
     <string name="legal_telemetry_body">Shizuku या रूट प्रदर्शन डेटा पढ़ता है और चालू विकल्प लागू करता है।</string>
     <string name="legal_as_is">जैसा है वैसा</string>
-    <string name="legal_as_is_body">FrameX MIT लाइसेंस के तहत बिना वारंटी के है।</string>
+    <string name="legal_as_is_body">FrameX GPL-3.0 लाइसेंस के तहत बिना वारंटी के है।</string>
     <string name="legal_privileged">सिस्टम में बदलाव</string>
     <string name="legal_privileged_body">ट्यूनिंग सिस्टम सेटिंग्स बदलती है। FrameX पुराने मान सहेजकर बहाल करता है।</string>
     <string name="legal_oem">हर फ़ोन अलग है</string>

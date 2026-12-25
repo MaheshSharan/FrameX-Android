@@ -781,7 +781,7 @@
     <string name="legal_privacy_subtitle">كيفية التعامل مع بياناتك</string>
     <string name="legal_terms_title">الشروط والقيود</string>
     <string name="legal_terms_subtitle">قبل استخدام FrameX</string>
-    <string name="legal_licenses_intro">FrameX مرخّص برخصة MIT ويعتمد على هذه المكتبات:</string>
+    <string name="legal_licenses_intro">FrameX مرخّص برخصة GPL-3.0 ويعتمد على هذه المكتبات:</string>
     <string name="legal_no_data">لا جمع للبيانات</string>
     <string name="legal_no_data_body">لا يجمع FrameX البيانات الشخصية أو الموقع أو التحليلات ولا يرسلها أو يبيعها.</string>
     <string name="legal_local">مخزّنة على هاتفك</string>
@@ -789,7 +789,7 @@
     <string name="legal_telemetry">الوصول المميّز</string>
     <string name="legal_telemetry_body">يُستخدم Shizuku أو الروت لقراءة بيانات الأداء وتطبيق الخيارات التي تفعّلها.</string>
     <string name="legal_as_is">يُقدَّم كما هو</string>
-    <string name="legal_as_is_body">يأتي FrameX دون أي ضمان بموجب رخصة MIT.</string>
+    <string name="legal_as_is_body">يأتي FrameX دون أي ضمان بموجب رخصة GPL-3.0.</string>
     <string name="legal_privileged">تغييرات على نظامك</string>
     <string name="legal_privileged_body">تغيّر خيارات الضبط إعدادات النظام. يحفظ FrameX القيم السابقة ويستعيدها.</string>
     <string name="legal_oem">تختلف الهواتف</string>

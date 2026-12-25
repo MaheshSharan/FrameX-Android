@@ -775,7 +775,7 @@
     <string name="legal_privacy_subtitle">Как обрабатываются данные</string>
     <string name="legal_terms_title">Условия и ограничения</string>
     <string name="legal_terms_subtitle">Перед использованием</string>
-    <string name="legal_licenses_intro">FrameX распространяется по лицензии MIT и использует:</string>
+    <string name="legal_licenses_intro">FrameX распространяется по лицензии GPL-3.0 и использует:</string>
     <string name="legal_no_data">Без сбора данных</string>
     <string name="legal_no_data_body">FrameX не собирает, не передаёт и не продаёт личные данные, местоположение и аналитику.</string>
     <string name="legal_local">Хранится на телефоне</string>
@@ -783,7 +783,7 @@
     <string name="legal_telemetry">Привилегированный доступ</string>
     <string name="legal_telemetry_body">Shizuku или root читают показатели и применяют включённые опции.</string>
     <string name="legal_as_is">Как есть</string>
-    <string name="legal_as_is_body">FrameX поставляется без гарантий по лицензии MIT.</string>
+    <string name="legal_as_is_body">FrameX поставляется без гарантий по лицензии GPL-3.0.</string>
     <string name="legal_privileged">Изменения системы</string>
     <string name="legal_privileged_body">Тонкая настройка меняет параметры системы. FrameX сохраняет и восстанавливает прежние значения.</string>
     <string name="legal_oem">Зависит от производителя</string>

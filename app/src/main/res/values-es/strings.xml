@@ -772,7 +772,7 @@
     <string name="legal_privacy_subtitle">Cómo se tratan tus datos</string>
     <string name="legal_terms_title">Términos y limitaciones</string>
     <string name="legal_terms_subtitle">Antes de usar FrameX</string>
-    <string name="legal_licenses_intro">FrameX usa licencia MIT y estas bibliotecas:</string>
+    <string name="legal_licenses_intro">FrameX usa licencia GPL-3.0 y estas bibliotecas:</string>
     <string name="legal_no_data">Sin recopilación de datos</string>
     <string name="legal_no_data_body">FrameX no recopila, envía ni vende datos personales, ubicación ni analíticas.</string>
     <string name="legal_local">Guardado en tu teléfono</string>
@@ -780,7 +780,7 @@
     <string name="legal_telemetry">Acceso privilegiado</string>
     <string name="legal_telemetry_body">Shizuku o root leen el rendimiento y aplican lo que actives.</string>
     <string name="legal_as_is">Se ofrece tal cual</string>
-    <string name="legal_as_is_body">FrameX se ofrece sin garantía bajo licencia MIT.</string>
+    <string name="legal_as_is_body">FrameX se ofrece sin garantía bajo licencia GPL-3.0.</string>
     <string name="legal_privileged">Cambios en tu sistema</string>
     <string name="legal_privileged_body">Los ajustes cambian el sistema. FrameX guarda los valores previos y los restaura.</string>
     <string name="legal_oem">Cada fabricante es distinto</string>

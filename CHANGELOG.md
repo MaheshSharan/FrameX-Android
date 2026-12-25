@@ -22,6 +22,7 @@
 - **Performance** is now **Gaming** on the home screen and **Gaming Mode** inside, and Session logs is now **Activity log**.
 - Faster start-up and one intro page.
 - **Write Settings permission removed.**
+- **Licence changed to GPL-3.0 or later.** Releases up to 1.6.2 stay MIT.
 
 ## 1.6.2
 
