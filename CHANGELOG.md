@@ -24,6 +24,9 @@
 - **Write Settings permission removed.**
 - **Licence changed to GPL-3.0 or later.** Releases up to 1.6.2 stay MIT.
 
+### Removed
+- **Swipe to reset device defaults.** Gaming Mode already restores your settings when it ends. Closes #155.
+
 ## 1.6.2
 
 ### Fixed

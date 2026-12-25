@@ -532,9 +532,6 @@
     <string name="perf_swipe_check_ping">ПРОВЕДИТЕ ДЛЯ ПРОВЕРКИ PING</string>
     <string name="perf_swipe_checking">ПРОВЕРКА…</string>
     <string name="perf_swipe_checked">ПРОВЕРЕНО</string>
-    <string name="perf_swipe_reset_defaults">ПРОВЕДИТЕ ДЛЯ СБРОСА НАСТРОЕК</string>
-    <string name="perf_swipe_resetting">СБРОС…</string>
-    <string name="perf_swipe_reset_done">СБРОС ВЫПОЛНЕН</string>
     <string name="perf_swipe_done">ГОТОВО</string>
     <string name="perf_live_performance">Живая производительность</string>
     <string name="perf_launcher_title">Игровой лаунчер</string>
@@ -653,9 +650,6 @@
     <string name="perf_session_active_title">Игровой режим активен</string>
     <string name="perf_banner_latency_ok">Проверка задержки завершена: %1$d мс</string>
     <string name="perf_banner_latency_failed">Не удалось проверить задержку: сеть недоступна</string>
-    <string name="perf_banner_reset_generic">Исходные значения не удалось восстановить точно; применён общий сброс</string>
-    <string name="perf_banner_reset_ok">Настройки устройства возвращены к значениям до сессии</string>
-    <string name="perf_banner_reset_partial">Сброс устройства выполнен частично</string>
     <string name="discovery_battery_title">Без ограничений батареи</string>
     <string name="discovery_battery_subtitle">Поддерживает работу FrameX и Shizuku в долгих игровых сессиях.</string>
     <string name="discovery_battery_step1">О приложении → Батарея</string>

@@ -532,9 +532,6 @@
     <string name="perf_swipe_check_ping">DESLIZA PARA COMPROBAR PING</string>
     <string name="perf_swipe_checking">COMPROBANDO…</string>
     <string name="perf_swipe_checked">COMPROBADO</string>
-    <string name="perf_swipe_reset_defaults">DESLIZA PARA RESTABLECER VALORES</string>
-    <string name="perf_swipe_resetting">RESTABLECIENDO…</string>
-    <string name="perf_swipe_reset_done">RESTABLECIDO</string>
     <string name="perf_swipe_done">LISTO</string>
     <string name="perf_live_performance">Rendimiento en vivo</string>
     <string name="perf_launcher_title">Lanzador de juegos</string>
@@ -653,9 +650,6 @@
     <string name="perf_session_active_title">Modo Juego activo</string>
     <string name="perf_banner_latency_ok">Comprobación de latencia completa: %1$d ms</string>
     <string name="perf_banner_latency_failed">Error en la latencia: red inaccesible</string>
-    <string name="perf_banner_reset_generic">No se pudieron restaurar los valores originales con precisión; se aplicó un restablecimiento genérico</string>
-    <string name="perf_banner_reset_ok">Ajustes del dispositivo restablecidos a los valores previos a la sesión</string>
-    <string name="perf_banner_reset_partial">Restablecimiento del dispositivo completado parcialmente</string>
     <string name="discovery_battery_title">Batería sin restricciones</string>
     <string name="discovery_battery_subtitle">Mantiene FrameX y Shizuku activos durante sesiones largas.</string>
     <string name="discovery_battery_step1">Info de la app → Batería</string>

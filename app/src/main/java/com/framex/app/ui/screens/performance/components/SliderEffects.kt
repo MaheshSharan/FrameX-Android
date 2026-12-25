@@ -34,14 +34,6 @@ object SliderEffects {
                 endColor = Color(0xFF34D399),
                 thumbColor = Color(0xFF34D399)
             )
-
-            // Reset Defaults: Amber / Warm Sun
-            val ResetDefaults = SliderPalette(
-                startColor = Color(0xFFD97706),
-                midColor = Color(0xFFF59E0B),
-                endColor = Color(0xFFFBBF24),
-                thumbColor = Color(0xFFFBBF24)
-            )
         }
     }
 

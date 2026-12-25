@@ -532,9 +532,6 @@
     <string name="perf_swipe_check_ping">GESER UNTUK CEK PING</string>
     <string name="perf_swipe_checking">MEMERIKSA…</string>
     <string name="perf_swipe_checked">DIPERIKSA</string>
-    <string name="perf_swipe_reset_defaults">GESER UNTUK RESET DEFAULT PERANGKAT</string>
-    <string name="perf_swipe_resetting">MERESET…</string>
-    <string name="perf_swipe_reset_done">RESET SELESAI</string>
     <string name="perf_swipe_done">SELESAI</string>
     <string name="perf_live_performance">Performa Langsung</string>
     <string name="perf_launcher_title">Peluncur Game</string>
@@ -653,9 +650,6 @@
     <string name="perf_session_active_title">Mode Gaming aktif</string>
     <string name="perf_banner_latency_ok">Pemeriksaan latensi selesai: %1$d ms</string>
     <string name="perf_banner_latency_failed">Pemeriksaan latensi gagal: jaringan tidak terjangkau</string>
-    <string name="perf_banner_reset_generic">Nilai asli tidak dapat dipulihkan dengan tepat; reset umum diterapkan</string>
-    <string name="perf_banner_reset_ok">Pengaturan perangkat dikembalikan ke nilai sebelum sesi</string>
-    <string name="perf_banner_reset_partial">Reset perangkat selesai sebagian</string>
     <string name="discovery_battery_title">Baterai tanpa batasan</string>
     <string name="discovery_battery_subtitle">Menjaga FrameX dan Shizuku tetap aktif selama sesi game yang panjang.</string>
     <string name="discovery_battery_step1">Info aplikasi → Baterai</string>

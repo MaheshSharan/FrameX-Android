@@ -532,9 +532,6 @@
     <string name="perf_swipe_check_ping">اسحب لفحص Ping</string>
     <string name="perf_swipe_checking">جاري الفحص…</string>
     <string name="perf_swipe_checked">تم الفحص</string>
-    <string name="perf_swipe_reset_defaults">اسحب لإعادة تعيين افتراضيات الجهاز</string>
-    <string name="perf_swipe_resetting">جاري إعادة التعيين…</string>
-    <string name="perf_swipe_reset_done">تمت إعادة التعيين</string>
     <string name="perf_swipe_done">تم</string>
     <string name="perf_live_performance">الأداء المباشر</string>
     <string name="perf_launcher_title">مشغل الألعاب</string>
@@ -653,9 +650,6 @@
     <string name="perf_session_active_title">وضع الألعاب نشط</string>
     <string name="perf_banner_latency_ok">اكتمل فحص زمن الاستجابة: %1$d مللي ثانية</string>
     <string name="perf_banner_latency_failed">فشل فحص زمن الاستجابة: الشبكة غير متاحة</string>
-    <string name="perf_banner_reset_generic">تعذّرت استعادة القيم الأصلية بدقة؛ تم تطبيق إعادة ضبط عامة بدلاً من ذلك</string>
-    <string name="perf_banner_reset_ok">تمت إعادة إعدادات الجهاز إلى قيمها قبل الجلسة</string>
-    <string name="perf_banner_reset_partial">اكتملت إعادة ضبط الجهاز جزئياً</string>
     <string name="discovery_battery_title">بطارية بلا قيود</string>
     <string name="discovery_battery_subtitle">يُبقي FrameX وShizuku يعملان خلال جلسات الألعاب الطويلة.</string>
     <string name="discovery_battery_step1">معلومات التطبيق ← البطارية</string>

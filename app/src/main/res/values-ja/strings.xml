@@ -532,9 +532,6 @@
     <string name="perf_swipe_check_ping">スワイプして Ping を確認</string>
     <string name="perf_swipe_checking">確認中…</string>
     <string name="perf_swipe_checked">確認済み</string>
-    <string name="perf_swipe_reset_defaults">スワイプしてデフォルトにリセット</string>
-    <string name="perf_swipe_resetting">リセット中…</string>
-    <string name="perf_swipe_reset_done">リセット完了</string>
     <string name="perf_swipe_done">完了</string>
     <string name="perf_live_performance">ライブパフォーマンス</string>
     <string name="perf_launcher_title">ゲームランチャー</string>
@@ -653,9 +650,6 @@
     <string name="perf_session_active_title">ゲームモード有効</string>
     <string name="perf_banner_latency_ok">遅延チェック完了: %1$d ms</string>
     <string name="perf_banner_latency_failed">遅延チェック失敗: ネットワークに接続できません</string>
-    <string name="perf_banner_reset_generic">元の値を正確に復元できなかったため、汎用のリセットを適用しました</string>
-    <string name="perf_banner_reset_ok">端末の設定をセッション前の値に戻しました</string>
-    <string name="perf_banner_reset_partial">端末のリセットは一部のみ完了しました</string>
     <string name="discovery_battery_title">バッテリー制限なし</string>
     <string name="discovery_battery_subtitle">長時間のゲーム中も FrameX と Shizuku を動作させ続けます。</string>
     <string name="discovery_battery_step1">アプリ情報 → バッテリー</string>
