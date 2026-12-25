@@ -531,9 +531,6 @@
     <string name="perf_swipe_check_ping">SWIPE TO CHECK PING</string>
     <string name="perf_swipe_checking">CHECKING…</string>
     <string name="perf_swipe_checked">CHECKED</string>
-    <string name="perf_swipe_reset_defaults">SWIPE TO RESET DEVICE DEFAULTS</string>
-    <string name="perf_swipe_resetting">RESETTING…</string>
-    <string name="perf_swipe_reset_done">RESET DONE</string>
     <string name="perf_swipe_done">DONE</string>
     <string name="perf_live_performance">Live Performance</string>
     <string name="perf_launcher_title">Game Launcher</string>
@@ -652,9 +649,6 @@
     <string name="perf_session_active_title">Gaming Mode Active</string>
     <string name="perf_banner_latency_ok">Latency check complete: %1$d ms</string>
     <string name="perf_banner_latency_failed">Latency check failed: network unreachable</string>
-    <string name="perf_banner_reset_generic">Original values could not be restored precisely; a generic reset was applied instead</string>
-    <string name="perf_banner_reset_ok">Device settings reset to their values before the session</string>
-    <string name="perf_banner_reset_partial">Device reset partially completed</string>
     <string name="discovery_battery_title">Unrestricted battery</string>
     <string name="discovery_battery_subtitle">Keeps FrameX and Shizuku alive during long gaming sessions.</string>
     <string name="discovery_battery_step1">App Info → Battery</string>

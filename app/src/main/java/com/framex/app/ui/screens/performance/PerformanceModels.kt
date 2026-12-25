@@ -60,8 +60,6 @@ data class PerformanceUiState(
     val showRamResult: Boolean = false,
     val isOptimizingNet: Boolean = false,
     val showPingResult: Boolean = false,
-    val isResettingDefaults: Boolean = false,
-    val showResetResult: Boolean = false,
     val activeLatencyDiagnostic: Int? = null,
 
     /** Apps Android reports as suspended; offered for restore when no session runs. */
@@ -119,7 +117,6 @@ sealed interface PerformanceUiEvent {
 
     data object BoostRam : PerformanceUiEvent
     data object CheckPing : PerformanceUiEvent
-    data object ResetDefaults : PerformanceUiEvent
     data object RestoreSuspendedApps : PerformanceUiEvent
 
     data object RefreshInstalledApps : PerformanceUiEvent
@@ -181,8 +178,6 @@ data class ActionStateGroup(
     val showRamResult: Boolean,
     val isOptimizingNet: Boolean,
     val showPingResult: Boolean,
-    val isResettingDefaults: Boolean,
-    val showResetResult: Boolean,
     val activeLatencyDiagnostic: Int?
 )
 

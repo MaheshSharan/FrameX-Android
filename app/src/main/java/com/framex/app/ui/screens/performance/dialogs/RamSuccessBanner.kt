@@ -23,7 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val FailureMessages = setOf(R.string.perf_banner_latency_failed, R.string.perf_banner_reset_partial)
+private val FailureMessages = setOf(R.string.perf_banner_latency_failed)
 
 @Composable
 fun BoxScope.RamSuccessBanner(bannerText: UiText?) {

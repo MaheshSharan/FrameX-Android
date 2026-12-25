@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.R
 import com.framex.app.gaming.AppInfo
-import com.framex.app.gaming.GamingDeviceReset
 import com.framex.app.gaming.GamingModeEngine
 import com.framex.app.gaming.GamingModeState
 import com.framex.app.gaming.GamingServiceController
@@ -24,7 +23,6 @@ import com.framex.app.privilege.PrivilegeManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
-import com.framex.app.gaming.ResetOutcome
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,7 +46,6 @@ class PerformanceViewModel @Inject constructor(
     private val permissionsManager: PermissionsManager,
     private val executionLedger: ExecutionLedger,
     private val gamingServiceController: GamingServiceController,
-    private val gamingDeviceReset: GamingDeviceReset,
     private val suspendedAppsRecovery: SuspendedAppsRecovery,
     private val ramBooster: RamBooster,
     private val cpuRecorder: CpuMinuteRecorder
@@ -73,8 +70,6 @@ class PerformanceViewModel @Inject constructor(
     private val _showRamResult = MutableStateFlow(false)
     private val _isOptimizingNet = MutableStateFlow(false)
     private val _showPingResult = MutableStateFlow(false)
-    private val _isResettingDefaults = MutableStateFlow(false)
-    private val _showResetResult = MutableStateFlow(false)
     private val _activeLatencyDiagnostic = MutableStateFlow<Int?>(null)
 
     private val _suspendedAppsCount = MutableStateFlow(0)
@@ -132,11 +127,9 @@ class PerformanceViewModel @Inject constructor(
 
     private val actionStateStream = combine(
         combine(_isBoostingRam, _showRamResult, _isOptimizingNet) { bRam, sRam, oNet -> Triple(bRam, sRam, oNet) },
-        combine(_showPingResult, _isResettingDefaults, _showResetResult, _activeLatencyDiagnostic) { sPing, rDef, sReset, lat ->
-            Tuple4(sPing, rDef, sReset, lat)
-        }
-    ) { (bRam, sRam, oNet), (sPing, rDef, sReset, lat) ->
-        ActionStateGroup(bRam, sRam, oNet, sPing, rDef, sReset, lat)
+        combine(_showPingResult, _activeLatencyDiagnostic, ::Pair)
+    ) { (bRam, sRam, oNet), (sPing, lat) ->
+        ActionStateGroup(bRam, sRam, oNet, sPing, lat)
     }
 
     private val dialogStateStream = combine(
@@ -205,8 +198,6 @@ class PerformanceViewModel @Inject constructor(
             showRamResult = inter.actions.showRamResult,
             isOptimizingNet = inter.actions.isOptimizingNet,
             showPingResult = inter.actions.showPingResult,
-            isResettingDefaults = inter.actions.isResettingDefaults,
-            showResetResult = inter.actions.showResetResult,
             activeLatencyDiagnostic = inter.actions.activeLatencyDiagnostic,
             suspendedAppsCount = inter.recovery.suspendedAppsCount,
             isRestoringSuspended = inter.recovery.isRestoring,
@@ -275,7 +266,6 @@ class PerformanceViewModel @Inject constructor(
             is PerformanceUiEvent.LaunchGame -> launchGameWithOptimizations(event.packageName)
             PerformanceUiEvent.BoostRam -> boostRamAction()
             PerformanceUiEvent.CheckPing -> checkPingAction()
-            PerformanceUiEvent.ResetDefaults -> resetDefaultsAction()
             PerformanceUiEvent.RestoreSuspendedApps -> restoreSuspendedApps()
             PerformanceUiEvent.RefreshInstalledApps -> loadUserApps()
             is PerformanceUiEvent.SetAddGameSheetVisible -> _showAddGameSheet.value = event.visible
@@ -457,39 +447,8 @@ class PerformanceViewModel @Inject constructor(
         }
     }
 
-    private fun resetDefaultsAction() {
-        viewModelScope.launch {
-            _isResettingDefaults.value = true
-            val outcome = withContext(NonCancellable) { endSessionAndReset() }
-            _isResettingDefaults.value = false
-            _showResetResult.value = true
-            _bannerMessage.value = when {
-                outcome.usedLegacyFallback ->
-                    UiText.Res(R.string.perf_banner_reset_generic)
-                outcome.success -> UiText.Res(R.string.perf_banner_reset_ok)
-                else -> UiText.Res(R.string.perf_banner_reset_partial)
-            }
-            delay(2500)
-            _showResetResult.value = false
-            delay(300)
-            _bannerMessage.value = null
-        }
-    }
-
     suspend fun measureNetworkLatency(): Int? =
         PerformanceUtils.measureNetworkLatency(privilegeManager)
-
-    /** A reset under a live session would pull its changes out from under it, so it ends first. */
-    private suspend fun endSessionAndReset(): ResetOutcome {
-        val hadSession = settingsRepository.getGamingBaselines().isNotEmpty()
-        if (gamingModeEngine.state.value != GamingModeState.Idle) {
-            gamingModeEngine.disableGamingMode()
-            gamingServiceController.stopGamingService()
-        }
-        return gamingModeEngine.runExclusive {
-            gamingDeviceReset.resetToDeviceDefaults(forceReset = true, sessionRestored = hadSession)
-        }
-    }
 
     private companion object {
         const val CPU_SAMPLE_MS = 1_000L
