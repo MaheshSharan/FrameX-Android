@@ -2,7 +2,6 @@ package com.framex.app.gaming
 
 import android.content.Context
 import com.framex.app.privilege.PrivilegeManager
-import com.framex.app.privilege.SuspendOutcome
 import com.framex.app.repository.SettingsRepository
 import com.framex.app.utils.FrameXLog
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -62,7 +61,9 @@ class BackgroundAppSuspender @Inject constructor(
             return SuspendStep.RecordNotSaved
         }
 
-        val (result, refused) = suspendInBatches(candidates)
+        val (result, refused) = suspendInBatches(candidates, BATCH_SIZE) {
+            privilegeManager.suspendPackages(it, suspended = true)
+        }
         val failed = result?.failedPackages?.toSet().orEmpty()
         val reported = if (result != null) candidates.filter { it !in failed }.toSet() else emptySet()
         // A lost or failed report line must not drop an app that Android now holds suspended,
@@ -82,23 +83,6 @@ class BackgroundAppSuspender @Inject constructor(
         )
         settings.setGamingAffectedPackages(held)
         return SuspendStep.Done(held)
-    }
-
-    /**
-     * Each batch has its own shell deadline. The second value holds the apps Android refused: a
-     * batch with no success at all may simply have timed out, so it proves nothing.
-     */
-    private suspend fun suspendInBatches(candidates: List<String>): Pair<SuspendOutcome?, Set<String>> {
-        val batches = candidates.chunked(BATCH_SIZE).map {
-            it to privilegeManager.suspendPackages(it, suspended = true)
-        }
-        if (batches.all { it.second == null }) return null to emptySet()
-        val failed = batches.flatMap { (batch, outcome) -> outcome?.failedPackages ?: batch }
-        val refused = batches.mapNotNull { it.second }
-            .filter { it.successCount > 0 }
-            .flatMap { it.failedPackages }
-            .toSet()
-        return SuspendOutcome(failed, batches.sumOf { it.second?.successCount ?: 0 }) to refused
     }
 
     private companion object {

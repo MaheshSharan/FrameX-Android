@@ -150,7 +150,7 @@ class SessionLogger @Inject constructor(
         val fileTag = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(startMs)
         val file = File(dir, "framex_session_$fileTag.csv")
         activeSessionFile = file
-        deleteOldRecordings(dir, keep = file)
+        SessionLogFiles.deleteOldRecordings(dir, keep = file, maxKept = MAX_KEPT_RECORDINGS)
 
         val channel = Channel<MetricsEngine.MetricsSnapshot>(
             capacity = CHANNEL_CAPACITY,
@@ -197,15 +197,6 @@ class SessionLogger @Inject constructor(
         writer?.join()
     }
 
-    /** Keeps the newest recordings so they cannot grow without limit. */
-    private fun deleteOldRecordings(dir: File, keep: File) {
-        dir.listFiles().orEmpty()
-            .filter { it != keep }
-            .sortedByDescending { it.lastModified() }
-            .drop(MAX_KEPT_RECORDINGS - 1)
-            .forEach { if (!it.delete()) FrameXLog.w("Could not delete an old recording: ${it.name}") }
-    }
-
     fun stopRecording() {
         if (!_isRecording.value) return
         _isRecording.value = false
@@ -244,7 +235,7 @@ class SessionLogger @Inject constructor(
                     }
                     if (chunkBuffer.isNotEmpty()) {
                         for (snap in chunkBuffer) {
-                            writer.write(formatCsvRow(dateFormat, snap))
+                            writer.write(SessionLogFiles.formatRow(dateFormat, snap))
                         }
                         writer.flush()
                     }
@@ -254,7 +245,7 @@ class SessionLogger @Inject constructor(
                 // Drain any remaining items after stopRecording() closes the channel
                 while (true) {
                     val remaining = channel.tryReceive().getOrNull() ?: break
-                    writer.write(formatCsvRow(dateFormat, remaining))
+                    writer.write(SessionLogFiles.formatRow(dateFormat, remaining))
                 }
                 writer.flush()
             }
@@ -279,40 +270,6 @@ class SessionLogger @Inject constructor(
                 "thermal_cpu_c,thermal_gpu_c,thermal_npu_c,thermal_skin_c,thermal_status,is_throttling," +
                 "top_process,top_process_cpu_percent\n"
         )
-    }
-
-    private fun formatCsvRow(
-        fmt: SimpleDateFormat,
-        snap: MetricsEngine.MetricsSnapshot
-    ): String {
-        val s = snap.state
-        return buildString(192) {
-            append(fmt.format(snap.timestampMs)).append(',')
-            append(s.fps).append(',')
-            append(s.frameTimeMs).append(',')
-            append(s.jankyFrames).append(',')
-            append(s.cpuMhz).append(',')
-            append(s.cpuPercentage ?: "").append(',')
-            append(s.cpuClusterEffMhz ?: 0).append(',')
-            append(s.cpuClusterPerfMhz ?: 0).append(',')
-            append(s.cpuClusterUltraMhz ?: 0).append(',')
-            append(String.format(Locale.US, "%.2f", s.ramUsedGb)).append(',')
-            append(String.format(Locale.US, "%.2f", s.ramTotalGb)).append(',')
-            append(String.format(Locale.US, "%.1f", s.batteryTempC)).append(',')
-            append(s.batteryLevel).append(',')
-            append(String.format(Locale.US, "%.2f", s.powerWatts)).append(',')
-            append(String.format(Locale.US, "%.1f", s.networkRxKbps)).append(',')
-            append(String.format(Locale.US, "%.1f", s.networkTxKbps)).append(',')
-            append(s.pingMs).append(',')
-            append(String.format(Locale.US, "%.1f", s.thermalCpuC)).append(',')
-            append(String.format(Locale.US, "%.1f", s.thermalGpuC)).append(',')
-            append(String.format(Locale.US, "%.1f", s.thermalNpuC)).append(',')
-            append(String.format(Locale.US, "%.1f", s.thermalSkinC)).append(',')
-            append(s.thermalStatus).append(',')
-            append(s.isThrottling).append(',')
-            append(s.topProcessName.orEmpty().replace(CSV_UNSAFE, ";")).append(',')
-            append(String.format(Locale.US, "%.1f", s.topProcessCpuPercent)).append('\n')
-        }
     }
 
     private fun lastExitReason(): String? {
@@ -360,17 +317,8 @@ class SessionLogger @Inject constructor(
         }
         val dir = File(context.filesDir, LOG_DIR).apply { mkdirs() }
         val target = File(dir, "${active?.nameWithoutExtension ?: "framex_session"}_export.csv")
-        if (active != null && copyCompleteRows(active, target)) return@withContext target
+        if (active != null && SessionLogFiles.copyCompleteRows(active, target)) return@withContext target
         writeMemoryExport(target)
-    }
-
-    /** Copies up to the last full line; the writer may have flushed half of the newest row. */
-    private fun copyCompleteRows(source: File, target: File): Boolean {
-        val bytes = runCatching { source.readBytes() }.getOrNull() ?: return false
-        val end = bytes.lastIndexOf('\n'.code.toByte())
-        if (end < 0) return false
-        target.writeBytes(bytes.copyOf(end + 1))
-        return true
     }
 
     private fun writeMemoryExport(target: File): File? {
@@ -385,7 +333,7 @@ class SessionLogger @Inject constructor(
         BufferedWriter(OutputStreamWriter(FileOutputStream(target, false), Charsets.UTF_8), WRITER_BUFFER_BYTES)
             .use { writer ->
                 writeCrashSafeHeader(writer, meta)
-                for (snap in snapshots) writer.write(formatCsvRow(dateFormat, snap))
+                for (snap in snapshots) writer.write(SessionLogFiles.formatRow(dateFormat, snap))
             }
         return target
     }
@@ -397,7 +345,6 @@ class SessionLogger @Inject constructor(
         private const val WRITER_BUFFER_BYTES = 8192
         private const val WRITER_JOIN_MS = 3_000L
         private const val ROW_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss"
-        internal val CSV_UNSAFE = Regex("[,\"\\r\\n]")
         private const val REQUESTER_KEY = SESSION_LOG_REQUESTER
         private const val CHANNEL_CAPACITY = 512
         private const val CHUNK_FLUSH_INTERVAL_MS = 5_000L
