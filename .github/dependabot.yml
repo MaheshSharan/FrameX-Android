@@ -2,12 +2,19 @@ version: 2
 updates:
   # Keeps the commit-SHA pins in the workflows current. One PR per month.
   - package-ecosystem: github-actions
-    directory: /
+    # "/" covers the workflows only, so composite actions are listed as well.
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: monthly
     groups:
       actions:
         patterns: ["*"]
+    # gradle/actions v6 caches through a proprietary component.
+    ignore:
+      - dependency-name: "gradle/actions*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gradle
     directory: /
