@@ -16,6 +16,9 @@ jobs:
   verify:
     name: Verify
     uses: ./.github/workflows/ci.yml
+    with:
+      # The publish job builds the signed release APK.
+      skip-release-build: true
 
   publish:
     name: Build, sign and publish
