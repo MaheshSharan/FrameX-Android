@@ -50,7 +50,8 @@ class PerformanceViewModel @Inject constructor(
     private val gamingServiceController: GamingServiceController,
     private val gamingDeviceReset: GamingDeviceReset,
     private val suspendedAppsRecovery: SuspendedAppsRecovery,
-    private val ramBooster: RamBooster
+    private val ramBooster: RamBooster,
+    private val cpuRecorder: CpuMinuteRecorder
 ) : ViewModel() {
 
     private val _effectChannel = Channel<PerformanceUiEffect>(Channel.BUFFERED)
@@ -153,8 +154,6 @@ class PerformanceViewModel @Inject constructor(
     val autoModeEnabled: StateFlow<Boolean> = settingsRepository.autoGameModeEnabled
 
     val fpsHistory: StateFlow<List<Int>> = metricsEngine.fpsHistory
-
-    private val cpuRecorder = CpuMinuteRecorder()
 
     /** The last minute of processor load, sampled only while the screen collects it. */
     val cpuMinute: StateFlow<CpuMinute> = flow {

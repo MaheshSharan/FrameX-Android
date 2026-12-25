@@ -3,9 +3,8 @@ package com.framex.app.ui.screens.performance.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,32 +32,40 @@ import com.framex.app.ui.theme.FrameXMotion
 
 private const val DEGREES_PER_SECOND = 360f / SECONDS_PER_MINUTE
 private const val TICK_MS = 350
-private const val OLDEST_ALPHA = 0.16f
+private const val OLDEST_ALPHA = 0.4f
+private const val UNLIT_ALPHA = 0.22f
+
+/** Length of a spoke the hand has never reached, so the ring looks whole from the start. */
+private const val UNLIT_LOAD = 45f
 
 /** Share of the dial radius where the spokes start; the figure sits inside it. */
 private const val INNER_SHARE = 0.56f
 
 /**
- * A minute is a dial: the hand passes one mark a second and writes the load there as a spoke, so
- * a full turn is the last sixty seconds and the oldest marks fade just ahead of the hand.
+ * A minute is a dial: the hand passes one mark a second and lights a spoke as long as the load.
+ * The whole ring is always there; spokes the hand has not reached in this run stay unlit.
  */
 @Composable
 fun CpuClockCard(minute: CpuMinute, modifier: Modifier = Modifier) {
-    val latest = minute.loads.lastOrNull()
     LiveCard(modifier) {
-        LiveCardLabel("CPU", Modifier.align(Alignment.TopStart).padding(LiveCardPadding))
-        Box(
-            modifier = Modifier.align(Alignment.Center).padding(top = 14.dp).size(122.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Dial(minute, Modifier.matchParentSize())
+        Dial(minute, Modifier.matchParentSize().padding(12.dp))
+        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = latest?.let { "$it%" } ?: NO_READING,
+                text = minute.latest?.let { "$it%" } ?: NO_READING,
                 // Sized with the dial, not the font setting, so it always fits inside the ring.
-                fontSize = with(LocalDensity.current) { 19.dp.toSp() },
+                fontSize = with(LocalDensity.current) { 18.dp.toSp() },
+                lineHeight = with(LocalDensity.current) { 20.dp.toSp() },
                 style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
+                maxLines = 1
+            )
+            Text(
+                text = "CPU",
+                fontSize = with(LocalDensity.current) { 11.dp.toSp() },
+                lineHeight = with(LocalDensity.current) { 13.dp.toSp() },
+                style = MaterialTheme.typography.labelMedium,
+                color = Color(0xFFB0B0B0),
                 maxLines = 1
             )
         }
@@ -73,20 +80,28 @@ private fun Dial(minute: CpuMinute, modifier: Modifier) {
     val tick = remember(minute, reduceMotion) { Animatable(if (reduceMotion) 1f else 0f) }
     // Moves the hand on to the newest mark, then leaves it still until the next second.
     LaunchedEffect(tick) { tick.animateTo(1f, tween(TICK_MS, easing = FrameXMotion.StandardEasing)) }
-    val description = stringResource(R.string.cd_load_trace, minute.loads.minOrNull() ?: 0, minute.loads.maxOrNull() ?: 0)
+    val recent = remember(minute) { minute.loads.filterIndexed { slot, _ -> minute.isLit(slot) }.filterNotNull() }
+    val description = stringResource(R.string.cd_load_trace, recent.minOrNull() ?: 0, recent.maxOrNull() ?: 0)
 
     Canvas(modifier.semantics { contentDescription = description }) {
         val radius = size.minDimension / 2f
         for (slot in 0 until SECONDS_PER_MINUTE) {
-            val load = minute.loadAt(slot)
             val age = minute.ageOf(slot)
-            val growth = if (age == 0) tick.value else 1f
-            val alpha = 1f - age / (SECONDS_PER_MINUTE - 1f) * (1f - OLDEST_ALPHA)
+            val resting = minute.loads[slot]?.toFloat() ?: UNLIT_LOAD
             rotate(slot * DEGREES_PER_SECOND) {
-                if (load == null) drawMark(radius) else drawSpoke(radius, load * growth, accent, alpha)
+                if (minute.isLit(slot)) {
+                    val fade = 1f - age / (SECONDS_PER_MINUTE - 1f) * (1f - OLDEST_ALPHA)
+                    // The newest spoke brightens with the hand instead of popping in.
+                    val alpha = if (age == 0) UNLIT_ALPHA + (fade - UNLIT_ALPHA) * tick.value else fade
+                    drawSpoke(radius, resting, accent, alpha)
+                    drawSecondMark(radius, alpha)
+                } else {
+                    drawSpoke(radius, resting, accent, UNLIT_ALPHA)
+                    drawSecondMark(radius, UNLIT_ALPHA)
+                }
             }
         }
-        if (minute.loads.isNotEmpty()) {
+        if (minute.litCount > 0) {
             rotate((minute.newestSlot - 1 + tick.value) * DEGREES_PER_SECOND) { drawHand(radius) }
         }
     }
@@ -105,16 +120,23 @@ private fun DrawScope.drawSpoke(radius: Float, load: Float, color: Color, alpha:
     )
 }
 
-/** A second the hand has not reached yet. */
-private fun DrawScope.drawMark(radius: Float) {
+/** The fixed inner ring of the dial, one mark per second. */
+private fun DrawScope.drawSecondMark(radius: Float, alpha: Float) {
     val width = 2.dp.toPx()
-    drawCircle(Color.White.copy(alpha = 0.14f), width / 2f, Offset(center.x, center.y - radius * INNER_SHARE - width / 2f))
+    val length = 6.dp.toPx()
+    drawRoundRect(
+        color = Color.White,
+        topLeft = Offset(center.x - width / 2f, center.y - radius * INNER_SHARE + 3.dp.toPx()),
+        size = Size(width, length),
+        cornerRadius = CornerRadius(width / 2f),
+        alpha = alpha * 0.7f
+    )
 }
 
 private fun DrawScope.drawHand(radius: Float) {
     drawLine(
         color = Color.White,
-        start = Offset(center.x, center.y - radius * INNER_SHARE + 5.dp.toPx()),
+        start = Offset(center.x, center.y - radius * INNER_SHARE + 9.dp.toPx()),
         end = Offset(center.x, center.y - radius),
         strokeWidth = 1.5.dp.toPx(),
         cap = StrokeCap.Round
