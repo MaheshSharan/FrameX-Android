@@ -532,9 +532,6 @@
     <string name="perf_swipe_check_ping">पिंग जांचने के लिए स्वाइप करें</string>
     <string name="perf_swipe_checking">जांच हो रही है…</string>
     <string name="perf_swipe_checked">जांचा गया</string>
-    <string name="perf_swipe_reset_defaults">डिवाइस डिफ़ॉल्ट रीसेट करने के लिए स्वाइप करें</string>
-    <string name="perf_swipe_resetting">रीसेट हो रहा है…</string>
-    <string name="perf_swipe_reset_done">रीसेट पूर्ण</string>
     <string name="perf_swipe_done">पूर्ण</string>
     <string name="perf_live_performance">लाइव परफॉर्मेंस</string>
     <string name="perf_launcher_title">गेम लॉन्चर</string>
@@ -653,9 +650,6 @@
     <string name="perf_session_active_title">गेमिंग मोड सक्रिय</string>
     <string name="perf_banner_latency_ok">लेटेंसी जाँच पूरी: %1$d ms</string>
     <string name="perf_banner_latency_failed">लेटेंसी जाँच विफल: नेटवर्क उपलब्ध नहीं</string>
-    <string name="perf_banner_reset_generic">मूल मान सटीक रूप से बहाल नहीं हो सके; इसके बजाय सामान्य रीसेट लागू किया गया</string>
-    <string name="perf_banner_reset_ok">डिवाइस सेटिंग्स सत्र से पहले के मानों पर रीसेट हो गईं</string>
-    <string name="perf_banner_reset_partial">डिवाइस रीसेट आंशिक रूप से पूरा हुआ</string>
     <string name="discovery_battery_title">बैटरी बिना प्रतिबंध</string>
     <string name="discovery_battery_subtitle">लंबे गेमिंग सत्रों में FrameX और Shizuku को चालू रखता है।</string>
     <string name="discovery_battery_step1">ऐप जानकारी → बैटरी</string>

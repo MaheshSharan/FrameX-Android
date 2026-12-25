@@ -532,9 +532,6 @@
     <string name="perf_swipe_check_ping">WISCHEN FÜR PING-CHECK</string>
     <string name="perf_swipe_checking">PRÜFE…</string>
     <string name="perf_swipe_checked">GEPRÜFT</string>
-    <string name="perf_swipe_reset_defaults">WISCHEN FÜR GERÄTE-STANDARDS</string>
-    <string name="perf_swipe_resetting">ZURÜCKSETZEN…</string>
-    <string name="perf_swipe_reset_done">ZURÜCKGESETZT</string>
     <string name="perf_swipe_done">FERTIG</string>
     <string name="perf_live_performance">Live-Leistung</string>
     <string name="perf_launcher_title">Spiel-Launcher</string>
@@ -653,9 +650,6 @@
     <string name="perf_session_active_title">Spielmodus aktiv</string>
     <string name="perf_banner_latency_ok">Latenzprüfung abgeschlossen: %1$d ms</string>
     <string name="perf_banner_latency_failed">Latenzprüfung fehlgeschlagen: Netzwerk nicht erreichbar</string>
-    <string name="perf_banner_reset_generic">Die ursprünglichen Werte konnten nicht genau wiederhergestellt werden; stattdessen wurde ein allgemeines Zurücksetzen angewendet</string>
-    <string name="perf_banner_reset_ok">Geräteeinstellungen auf die Werte vor der Sitzung zurückgesetzt</string>
-    <string name="perf_banner_reset_partial">Zurücksetzen des Geräts teilweise abgeschlossen</string>
     <string name="discovery_battery_title">Uneingeschränkter Akku</string>
     <string name="discovery_battery_subtitle">Hält FrameX und Shizuku in langen Spielsitzungen am Leben.</string>
     <string name="discovery_battery_step1">App-Info → Akku</string>

@@ -3,7 +3,6 @@ package com.framex.app.ui.screens.performance.sections
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.RestoreFromTrash
 import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,11 +21,8 @@ fun OptimizationSlidersSection(
     showRamResult: Boolean,
     isOptimizingNet: Boolean,
     showPingResult: Boolean,
-    isResettingDefaults: Boolean,
-    showResetResult: Boolean,
     onBoostRam: () -> Unit,
     onCheckPing: () -> Unit,
-    onResetDefaults: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.padding(horizontal = 24.dp)) {
@@ -57,19 +53,6 @@ fun OptimizationSlidersSection(
             busyText = stringResource(R.string.perf_swipe_checking),
             resultText = stringResource(R.string.perf_swipe_checked),
             onActivated = onCheckPing
-        )
-
-        Spacer(modifier = Modifier.height(14.dp))
-
-        SwipeToActivate(
-            text = stringResource(R.string.perf_swipe_reset_defaults),
-            icon = Icons.Default.RestoreFromTrash,
-            palette = SliderEffects.SliderPalette.ResetDefaults,
-            isBusy = isResettingDefaults,
-            showResult = showResetResult,
-            busyText = stringResource(R.string.perf_swipe_resetting),
-            resultText = stringResource(R.string.perf_swipe_reset_done),
-            onActivated = onResetDefaults
         )
 
         Spacer(modifier = Modifier.height(24.dp))

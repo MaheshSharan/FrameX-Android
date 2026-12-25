@@ -532,9 +532,6 @@
     <string name="perf_swipe_check_ping">滑动以检测延迟</string>
     <string name="perf_swipe_checking">检测中…</string>
     <string name="perf_swipe_checked">已检测</string>
-    <string name="perf_swipe_reset_defaults">滑动以恢复设备默认</string>
-    <string name="perf_swipe_resetting">重置中…</string>
-    <string name="perf_swipe_reset_done">重置完成</string>
     <string name="perf_swipe_done">完成</string>
     <string name="perf_live_performance">实时性能</string>
     <string name="perf_launcher_title">游戏启动器</string>
@@ -653,9 +650,6 @@
     <string name="perf_session_active_title">游戏模式已启用</string>
     <string name="perf_banner_latency_ok">延迟检测完成：%1$d ms</string>
     <string name="perf_banner_latency_failed">延迟检测失败：网络不可达</string>
-    <string name="perf_banner_reset_generic">无法精确恢复原始值，已改为应用通用重置</string>
-    <string name="perf_banner_reset_ok">设备设置已恢复为会话前的值</string>
-    <string name="perf_banner_reset_partial">设备重置部分完成</string>
     <string name="discovery_battery_title">电池无限制</string>
     <string name="discovery_battery_subtitle">在长时间游戏中保持 FrameX 和 Shizuku 运行。</string>
     <string name="discovery_battery_step1">应用信息 → 电池</string>

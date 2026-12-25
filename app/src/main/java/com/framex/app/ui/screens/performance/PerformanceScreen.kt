@@ -168,11 +168,8 @@ fun PerformanceScreen(
                     showRamResult = uiState.showRamResult,
                     isOptimizingNet = uiState.isOptimizingNet,
                     showPingResult = uiState.showPingResult,
-                    isResettingDefaults = uiState.isResettingDefaults,
-                    showResetResult = uiState.showResetResult,
                     onBoostRam = { onEvent(PerformanceUiEvent.BoostRam) },
-                    onCheckPing = { onEvent(PerformanceUiEvent.CheckPing) },
-                    onResetDefaults = { onEvent(PerformanceUiEvent.ResetDefaults) }
+                    onCheckPing = { onEvent(PerformanceUiEvent.CheckPing) }
                 )
             }
 
