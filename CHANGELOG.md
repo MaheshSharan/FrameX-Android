@@ -14,7 +14,7 @@
 - **Set up everything:** grant permissions in one step with Shizuku or root, and connect from onboarding.
 - **Settings screen**, separate from About, with overlay gesture switches. Closes #167.
 - **Themes:** pure black and wallpaper colours.
-- **Thermal history** switch for Gaming Mode. It stays on by default.
+- **Battery saver** (off by default): reads only what the overlay shows and keeps no thermal history during Gaming Mode.
 - **Game search** and start the overlay without Shizuku.
 
 ### Changed

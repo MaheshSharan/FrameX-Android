@@ -791,9 +791,6 @@
     <string name="unsaved_discard">Discard</string>
     <string name="settings_title">Settings</string>
     <string name="settings_about_row">About FrameX</string>
-    <string name="thermal_history_section">THERMAL</string>
-    <string name="thermal_history_title">Thermal history</string>
-    <string name="thermal_history_desc">Graphs while you play</string>
     <string name="sensor_needs_shizuku">Needs Shizuku</string>
     <string name="sensor_restricted">Restricted</string>
     <string name="sensor_unavailable">Unavailable</string>
@@ -821,4 +818,7 @@
     <string name="auto_mode_on">On</string>
     <string name="auto_mode_off">Off</string>
     <string name="cd_load_trace">CPU over the last minute, from %1$d to %2$d percent.</string>
+    <string name="battery_saver_section">BATTERY</string>
+    <string name="battery_saver_title">Battery saver</string>
+    <string name="battery_saver_desc">Uses less power</string>
 </resources>

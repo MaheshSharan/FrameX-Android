@@ -804,9 +804,6 @@
     <string name="unsaved_discard">تجاهل</string>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_about_row">حول FrameX</string>
-    <string name="thermal_history_section">الحرارة</string>
-    <string name="thermal_history_title">سجل الحرارة</string>
-    <string name="thermal_history_desc">رسوم أثناء اللعب</string>
     <string name="sensor_needs_shizuku">يتطلب Shizuku</string>
     <string name="sensor_restricted">مقيّد</string>
     <string name="sensor_unavailable">غير متاح</string>
@@ -834,4 +831,7 @@
     <string name="auto_mode_on">مفعّل</string>
     <string name="auto_mode_off">متوقف</string>
     <string name="cd_load_trace">المعالج خلال الدقيقة الأخيرة، من %1$d إلى %2$d بالمئة.</string>
+    <string name="battery_saver_section">البطارية</string>
+    <string name="battery_saver_title">توفير البطارية</string>
+    <string name="battery_saver_desc">يستهلك طاقة أقل</string>
 </resources>

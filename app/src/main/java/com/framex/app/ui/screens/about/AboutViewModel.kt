@@ -68,9 +68,9 @@ class AboutViewModel @Inject constructor(
         baseSettingsStream,
         settingsRepository.overlayTapToCollapse,
         settingsRepository.overlayLongPressSwitch,
-        settingsRepository.thermalHistoryInGaming
-    ) { base, tap, longPress, thermalHistory ->
-        base.copy(overlayTapToCollapse = tap, overlayLongPressSwitch = longPress, thermalHistory = thermalHistory)
+        settingsRepository.batterySaver
+    ) { base, tap, longPress, batterySaver ->
+        base.copy(overlayTapToCollapse = tap, overlayLongPressSwitch = longPress, batterySaver = batterySaver)
     }
 
     private val executionCenterCommonStream = combine(
@@ -143,7 +143,7 @@ class AboutViewModel @Inject constructor(
             seasonalEffectsEnabled = settings.seasonalEffects,
             startOnBootEnabled = settings.startOnBoot,
             overlayTapToCollapse = settings.overlayTapToCollapse,
-            thermalHistoryInGaming = settings.thermalHistory,
+            batterySaverEnabled = settings.batterySaver,
             overlayLongPressSwitch = settings.overlayLongPressSwitch,
             recentSessionsEnabled = settings.recentSessions,
             recentSessionMetrics = settings.recentSessionMetrics,
@@ -238,7 +238,7 @@ class AboutViewModel @Inject constructor(
             is AboutUiEvent.SetAutoUpdateCheck -> settingsRepository.setAutoUpdateCheckEnabled(event.enabled)
             is AboutUiEvent.SetSeasonalEffects -> settingsRepository.setSeasonalEffectsEnabled(event.enabled)
             is AboutUiEvent.SetStartOnBoot -> settingsRepository.setStartOnBootEnabled(event.enabled)
-            is AboutUiEvent.SetThermalHistory -> settingsRepository.setThermalHistoryInGaming(event.enabled)
+            is AboutUiEvent.SetBatterySaver -> settingsRepository.setBatterySaver(event.enabled)
             is AboutUiEvent.SetOverlayTapToCollapse ->
                 settingsRepository.setOverlayTapToCollapse(event.enabled)
             is AboutUiEvent.SetOverlayLongPressSwitch ->

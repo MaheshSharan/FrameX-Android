@@ -133,8 +133,8 @@ class SettingsRepository @Inject constructor(
     val autoUpdateCheckEnabled: StateFlow<Boolean> get() = appPrefs.autoUpdateCheckEnabled
     val seasonalEffectsEnabled: StateFlow<Boolean> get() = appPrefs.seasonalEffectsEnabled
     val startOnBootEnabled: StateFlow<Boolean> get() = appPrefs.startOnBootEnabled
-    val thermalHistoryInGaming: StateFlow<Boolean> get() = appPrefs.thermalHistoryInGaming
-    fun setThermalHistoryInGaming(enabled: Boolean) = appPrefs.setThermalHistoryInGaming(enabled)
+    val batterySaver: StateFlow<Boolean> get() = appPrefs.batterySaver
+    fun setBatterySaver(enabled: Boolean) = appPrefs.setBatterySaver(enabled)
     val wallpaperColorsEnabled: StateFlow<Boolean> get() = appPrefs.wallpaperColorsEnabled
     val pureBlackEnabled: StateFlow<Boolean> get() = appPrefs.pureBlackEnabled
     fun setWallpaperColorsEnabled(enabled: Boolean) = appPrefs.setWallpaperColorsEnabled(enabled)

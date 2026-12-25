@@ -792,9 +792,6 @@
     <string name="unsaved_discard">छोड़ें</string>
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_about_row">FrameX के बारे में</string>
-    <string name="thermal_history_section">थर्मल</string>
-    <string name="thermal_history_title">थर्मल इतिहास</string>
-    <string name="thermal_history_desc">खेलते समय ग्राफ़</string>
     <string name="sensor_needs_shizuku">Shizuku ज़रूरी</string>
     <string name="sensor_restricted">प्रतिबंधित</string>
     <string name="sensor_unavailable">उपलब्ध नहीं</string>
@@ -822,4 +819,7 @@
     <string name="auto_mode_on">चालू</string>
     <string name="auto_mode_off">बंद</string>
     <string name="cd_load_trace">पिछले मिनट का CPU, %1$d से %2$d प्रतिशत।</string>
+    <string name="battery_saver_section">बैटरी</string>
+    <string name="battery_saver_title">बैटरी सेवर</string>
+    <string name="battery_saver_desc">कम बिजली खर्च</string>
 </resources>

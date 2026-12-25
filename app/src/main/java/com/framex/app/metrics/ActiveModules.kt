@@ -17,3 +17,22 @@ internal fun activeModules(
         if (gamingActive) add(MODULE_THERMAL)
     }
 }
+
+/** How much of the overlay the person can currently see. */
+internal data class OverlayView(val hidden: Boolean = false, val collapsed: Boolean = false)
+
+/**
+ * The modules the overlay needs. Battery saver reads only what is on screen: nothing while it is
+ * temporarily hidden, and only the one value the collapsed pill shows.
+ */
+internal fun overlayModules(
+    enabled: Set<String>,
+    order: List<String>,
+    view: OverlayView,
+    batterySaver: Boolean
+): Set<String> = when {
+    !batterySaver -> enabled
+    view.hidden -> emptySet()
+    view.collapsed -> setOfNotNull(order.firstOrNull { it in enabled })
+    else -> enabled
+}

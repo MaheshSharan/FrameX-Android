@@ -789,9 +789,6 @@
     <string name="unsaved_discard">放弃</string>
     <string name="settings_title">设置</string>
     <string name="settings_about_row">关于 FrameX</string>
-    <string name="thermal_history_section">温度</string>
-    <string name="thermal_history_title">温度历史</string>
-    <string name="thermal_history_desc">游戏时记录曲线</string>
     <string name="sensor_needs_shizuku">需要 Shizuku</string>
     <string name="sensor_restricted">受限</string>
     <string name="sensor_unavailable">不可用</string>
@@ -819,4 +816,7 @@
     <string name="auto_mode_on">开</string>
     <string name="auto_mode_off">关</string>
     <string name="cd_load_trace">最近一分钟的 CPU，从百分之 %1$d 到 %2$d。</string>
+    <string name="battery_saver_section">电池</string>
+    <string name="battery_saver_title">省电模式</string>
+    <string name="battery_saver_desc">降低耗电</string>
 </resources>

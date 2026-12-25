@@ -15,7 +15,7 @@ data class AboutUiState(
     val seasonalEffectsEnabled: Boolean = true,
     val startOnBootEnabled: Boolean = false,
     val overlayTapToCollapse: Boolean = true,
-    val thermalHistoryInGaming: Boolean = true,
+    val batterySaverEnabled: Boolean = false,
     val overlayLongPressSwitch: Boolean = true,
     val recentSessionsEnabled: Boolean = false,
     val recentSessionMetrics: Set<String> = emptySet(),
@@ -47,7 +47,7 @@ sealed interface AboutUiEvent {
     data class SetSeasonalEffects(val enabled: Boolean) : AboutUiEvent
     data class SetStartOnBoot(val enabled: Boolean) : AboutUiEvent
     data class SetOverlayTapToCollapse(val enabled: Boolean) : AboutUiEvent
-    data class SetThermalHistory(val enabled: Boolean) : AboutUiEvent
+    data class SetBatterySaver(val enabled: Boolean) : AboutUiEvent
     data class SetOverlayLongPressSwitch(val enabled: Boolean) : AboutUiEvent
     data class SetRecentSessions(val enabled: Boolean) : AboutUiEvent
     data class SetRecentSessionMetric(val metricId: String, val enabled: Boolean) : AboutUiEvent
