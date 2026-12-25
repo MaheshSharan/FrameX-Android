@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.dashboard.components
 
+import com.framex.app.ui.theme.tracking
+import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -60,7 +61,7 @@ fun RecentSessionsSection(
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color.White,
-                    letterSpacing = 0.5.sp
+                    letterSpacing = tracking(0.5.sp)
                 )
             }
             if (sessions.isNotEmpty()) ViewAllButton(onViewAll)
@@ -101,6 +102,6 @@ private fun ViewAllButton(onClick: () -> Unit) {
             color = Color(0xFF9E9E9E)
         )
         Spacer(modifier = Modifier.width(2.dp))
-        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF9E9E9E), modifier = Modifier.size(14.dp))
+        Icon(Icons.AutoMirrored.Filled.NavigateNext, contentDescription = null, tint = Color(0xFF9E9E9E), modifier = Modifier.size(14.dp))
     }
 }

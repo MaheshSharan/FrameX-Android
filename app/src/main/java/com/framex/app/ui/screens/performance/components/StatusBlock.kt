@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.components
 
+import com.framex.app.ui.components.quietClickable
+import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
@@ -58,7 +60,7 @@ private val ActiveGreen = Color(0xFF10B981)
 private val PartialAmber = Color(0xFFF59E0B)
 private val FailedRed = Color(0xFFEF4444)
 private val FailedTextRed = Color(0xFFF87171)
-private val SkippedGrey = Color(0xFF6B7280)
+private val SkippedGrey = Color(0xFF9E9E9E)
 private val SkippedTextGrey = Color(0xFF9CA3AF)
 private val AppliedTextWhite = Color(0xFFE2E8F0)
 private val ContainerBg = Color.White.copy(alpha = 0.02f)
@@ -116,8 +118,7 @@ private fun ParentStageRow(
             .fillMaxWidth()
             .defaultMinSize(minHeight = 44.dp)
             .clip(RowClipShape)
-            .clickable(
-                role = Role.Button,
+            .quietClickable(
                 onClickLabel = if (isExpanded) stringResource(R.string.perf_stage_collapse, stageLabel) else stringResource(R.string.perf_stage_expand, stageLabel)
             ) { onToggleExpand() }
             .padding(vertical = 6.dp, horizontal = 4.dp),
@@ -130,9 +131,9 @@ private fun ParentStageRow(
         Text(
             text = stageLabel.uppercase(),
             color = Color.Gray,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.8.sp,
+            letterSpacing = tracking(0.8.sp),
             modifier = Modifier.weight(1f)
         )
 
@@ -189,7 +190,7 @@ private fun ParentStatusIcon(status: StageStatus) {
     when (status) {
         StageStatus.ACTIVE -> Text("✓", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 11.sp)
         StageStatus.PARTIAL -> Text("−", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, lineHeight = 12.sp)
-        StageStatus.FAILED -> Text("✕", color = FailedRed, fontSize = 10.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
+        StageStatus.FAILED -> Text("✕", color = FailedRed, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
         StageStatus.SKIPPED -> Unit
     }
 }
@@ -288,8 +289,7 @@ private fun DetailMoreToggle(
             .padding(start = 24.dp)
             .defaultMinSize(minHeight = 40.dp)
             .clip(RowClipShape)
-            .clickable(
-                role = Role.Button,
+            .quietClickable(
                 onClickLabel = if (isExpanded) stringResource(R.string.perf_hide_details) else stringResource(R.string.perf_show_details),
                 onClick = onToggle
             )
@@ -318,8 +318,7 @@ private fun ChildOpRow(
             .padding(start = 24.dp)
             .defaultMinSize(minHeight = 32.dp)
             .clip(RowClipShape)
-            .clickable(
-                role = Role.Button,
+            .quietClickable(
                 onClickLabel = if (showRawCommand) stringResource(R.string.perf_hide_raw) else stringResource(R.string.perf_show_raw)
             ) {
                 showRawCommand = !showRawCommand
@@ -355,7 +354,7 @@ private fun ChildOpRow(
             Text(
                 text = raw,
                 color = Color.Gray,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontFamily = FontFamily.Monospace,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -396,7 +395,7 @@ private fun ChildStatusBox(
 private fun ChildStatusIcon(status: OpStatus) {
     when (status) {
         OpStatus.APPLIED -> Text("✓", color = ActiveGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 11.sp)
-        OpStatus.FAILED -> Text("✕", color = FailedRed, fontSize = 10.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
-        OpStatus.SKIPPED -> Text("○", color = SkippedTextGrey, fontSize = 9.sp, fontWeight = FontWeight.Normal, lineHeight = 9.sp)
+        OpStatus.FAILED -> Text("✕", color = FailedRed, fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
+        OpStatus.SKIPPED -> Text("○", color = SkippedTextGrey, fontSize = 11.sp, fontWeight = FontWeight.Normal, lineHeight = 9.sp)
     }
 }

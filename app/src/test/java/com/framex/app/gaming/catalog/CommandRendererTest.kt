@@ -115,15 +115,41 @@ class CommandRendererTest {
     }
 
     @Test
-    fun phantomProcOverrideHasNoCaptureAndRestoresViaFixedRevert() {
+    fun phantomProcOverrideRestoresAnEarlierLimitOrDeletesItsOwn() {
         val entry = GamingCommandCatalog.entries.first {
             (it.target as? CommandTarget.ServiceCommand)?.stableId == "phantom_proc_max_override"
         }
-        assertNull(CommandRenderer.captureLine(entry))
+        assertNotNull(CommandRenderer.captureLine(entry))
+        assertEquals(
+            "device_config put activity_manager max_phantom_processes 64",
+            CommandRenderer.restore(entry, "64", running)
+        )
         assertEquals(
             "device_config delete activity_manager max_phantom_processes",
             CommandRenderer.restore(entry, null, running)
         )
+    }
+
+    @Test
+    fun allowlistEntryThePersonAlreadyHadIsLeftAlone() {
+        val entry = serviceEntry("network_deviceidle_whitelist")
+        assertEquals("true", CommandRenderer.restore(entry, "1", running))
+        assertEquals("cmd deviceidle whitelist -com.game.app", CommandRenderer.restore(entry, "0", running))
+    }
+
+    @Test
+    fun standbyBucketGoesBackToTheCapturedNumber() {
+        val entry = serviceEntry("cpu_priority_standby_bucket")
+        assertEquals("am set-standby-bucket --user 0 com.game.app 30", CommandRenderer.restore(entry, "30", running))
+        assertEquals(
+            "am set-standby-bucket --user 0 com.game.app working_set",
+            CommandRenderer.restore(entry, "Unknown command", running)
+        )
+    }
+
+    @Test
+    fun exemptStandbyBucketIsLeftToTheSystem() {
+        assertEquals("true", CommandRenderer.restore(serviceEntry("cpu_priority_standby_bucket"), "5", running))
     }
 
     @Test

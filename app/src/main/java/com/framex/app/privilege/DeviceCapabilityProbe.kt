@@ -172,19 +172,26 @@ class DeviceCapabilityProbe @Inject constructor(
         if (stableId == "phantom_proc_max_override" && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             return "echo \"$RESULT_PREFIX$id|0|0\""
         }
-        val riskyCheck = if (stableId == "fixed_performance_mode") {
-            "; rout=\$(cmd power is-fixed-performance-mode-enabled 2>&1); " +
-                "if echo \"\$rout\" | grep -qiE 'not found|unknown command|exception'; then risky=1; else risky=0; fi"
-        } else {
-            "; risky=0"
-        }
+        if (stableId == "fixed_performance_mode") return fixedPerformanceProbe(id)
+        val riskyCheck = "; risky=0"
         val dry = DRY_RUN_COMMANDS[stableId] ?: return "echo \"$RESULT_PREFIX$id|0|0\""
         return "out=\$($dry 2>&1)$riskyCheck; " +
             "if echo \"\$out\" | grep -qiE 'not found|unknown command|no such|permission denied|securityexception'; " +
             "then echo \"$RESULT_PREFIX$id|0|0|\$risky\"; else echo \"$RESULT_PREFIX$id|1|1|\$risky\"; fi"
     }
 
+    /**
+     * AOSP can only set this mode, never read it, so support is read from the service's help.
+     * It stays risky on vivo and iQOO, where forcing it can lock the display to 60 Hz.
+     */
+    private fun fixedPerformanceProbe(id: String): String {
+        val risky = if (Build.MANUFACTURER.orEmpty().lowercase() in LOCKING_VENDORS) 1 else 0
+        return "if cmd power help 2>&1 | grep -q 'set-fixed-performance-mode-enabled'; " +
+            "then echo \"$RESULT_PREFIX$id|1|1|$risky\"; else echo \"$RESULT_PREFIX$id|0|0|$risky\"; fi"
+    }
+
     private companion object {
+        val LOCKING_VENDORS = setOf("vivo", "iqoo")
         const val TAG = "DeviceCapabilityProbe"
         const val RESULT_PREFIX = "FXP|"
         const val PROBE_TIMEOUT_MS = 20_000L
@@ -200,8 +207,7 @@ class DeviceCapabilityProbe @Inject constructor(
             "network_restrict_bg_whitelist" to "cmd netpolicy list restrict-background-whitelist",
             "network_deviceidle_whitelist" to "cmd deviceidle whitelist",
             "network_deviceidle_force_idle" to "cmd deviceidle get deep",
-            "phantom_proc_max_override" to "device_config get activity_manager max_phantom_processes",
-            "fixed_performance_mode" to "cmd power is-fixed-performance-mode-enabled"
+            "phantom_proc_max_override" to "device_config get activity_manager max_phantom_processes"
         )
     }
 }

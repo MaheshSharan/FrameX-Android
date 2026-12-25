@@ -4,13 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -42,7 +39,8 @@ fun PermissionsScreen(
     onEvent: (PermissionsUiEvent) -> Unit,
     onGrantPermission: (AppPermission) -> Unit,
     onLaunchShizuku: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    setupContent: @Composable () -> Unit = {}
 ) {
     Box(
         modifier = modifier
@@ -120,6 +118,8 @@ fun PermissionsScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
+                setupContent()
+
                 // Permissions List
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     uiState.items.forEach { item ->
@@ -166,44 +166,9 @@ fun PermissionsScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(110.dp))
+                Spacer(modifier = Modifier.height(24.dp).navigationBarsPadding())
             }
         }
 
-        // Bottom Return Button
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background.copy(alpha = 0.95f))
-                .navigationBarsPadding()
-                .padding(24.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Button(
-                onClick = onNavigateBack,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (uiState.isReady) MaterialTheme.colorScheme.primary else Color.White.copy(0.1f),
-                    contentColor = if (uiState.isReady) Color.White else Color.Gray
-                ),
-                shape = CircleShape,
-                modifier = Modifier
-                    .widthIn(max = FrameXSpacing.MaxContentWidth)
-                    .fillMaxWidth()
-                    .defaultMinSize(minHeight = 56.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.perm_return_dashboard),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Icon(
-                    imageVector = if (uiState.isReady) Icons.Default.Check else Icons.Default.Lock,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-        }
     }
 }

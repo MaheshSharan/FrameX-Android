@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -84,7 +85,7 @@ fun CreatorCard(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 
@@ -165,7 +166,7 @@ private fun CreatorProfileHeader(
             ) {
                 Text(
                     text = "@MaheshSharan",
-                    fontSize = 13.5.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = Color.White,
                     modifier = Modifier.padding(top = 4.dp)
@@ -292,14 +293,14 @@ private fun BuyMeACoffeeSection(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.about_creator_scan_title),
-                    fontSize = 13.5.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(
                     text = stringResource(R.string.about_creator_scan_desc),
-                    fontSize = 11.5.sp,
+                    fontSize = 12.sp,
                     color = Color(0xFFA0A0A0),
                     lineHeight = 15.sp
                 )

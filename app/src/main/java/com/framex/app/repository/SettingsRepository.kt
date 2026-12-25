@@ -77,6 +77,7 @@ class SettingsRepository @Inject constructor(
         gaming.setGamingWhitelistApp(packageName, whitelisted)
     fun getUnsuspendablePackages(): Set<String> = gaming.getUnsuspendablePackages()
     fun addUnsuspendablePackages(packages: Set<String>) = gaming.addUnsuspendablePackages(packages)
+    fun clearUnsuspendablePackages() = gaming.clearUnsuspendablePackages()
     fun setRoleOverride(packageName: String, allowSuspend: Boolean) =
         gaming.setRoleOverride(packageName, allowSuspend)
     fun setRememberLiveAppChoices(remember: Boolean) = gaming.setRememberLiveAppChoices(remember)
@@ -132,6 +133,12 @@ class SettingsRepository @Inject constructor(
     val autoUpdateCheckEnabled: StateFlow<Boolean> get() = appPrefs.autoUpdateCheckEnabled
     val seasonalEffectsEnabled: StateFlow<Boolean> get() = appPrefs.seasonalEffectsEnabled
     val startOnBootEnabled: StateFlow<Boolean> get() = appPrefs.startOnBootEnabled
+    val thermalHistoryInGaming: StateFlow<Boolean> get() = appPrefs.thermalHistoryInGaming
+    fun setThermalHistoryInGaming(enabled: Boolean) = appPrefs.setThermalHistoryInGaming(enabled)
+    val wallpaperColorsEnabled: StateFlow<Boolean> get() = appPrefs.wallpaperColorsEnabled
+    val pureBlackEnabled: StateFlow<Boolean> get() = appPrefs.pureBlackEnabled
+    fun setWallpaperColorsEnabled(enabled: Boolean) = appPrefs.setWallpaperColorsEnabled(enabled)
+    fun setPureBlackEnabled(enabled: Boolean) = appPrefs.setPureBlackEnabled(enabled)
     val recentSessionsEnabled: StateFlow<Boolean> get() = appPrefs.recentSessionsEnabled
     val recentSessionMetrics: StateFlow<Set<String>> get() = appPrefs.recentSessionMetrics
 
@@ -148,6 +155,9 @@ class SettingsRepository @Inject constructor(
 
     suspend fun awaitSettingsLoaded() = appPrefs.awaitLoaded()
     suspend fun flushRecoveryWrites(): Boolean = gaming.flushWrites()
+
+    /** Returns once every queued setting is on disk, for use before the process is killed. */
+    suspend fun flushAllWrites(): Boolean = gaming.flushEverything()
 
     companion object {
         /** Settings backed only by memory, for JVM unit tests that have no DataStore. */

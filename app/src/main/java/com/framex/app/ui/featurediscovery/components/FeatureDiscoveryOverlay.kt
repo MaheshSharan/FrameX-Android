@@ -259,7 +259,7 @@ private fun SetupGuideModal(
                             shape = RoundedCornerShape(14.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = Color.White
+                                contentColor = MaterialTheme.colorScheme.onPrimary
                             )
                         ) {
                             Text(
@@ -295,7 +295,7 @@ private fun SetupStepRow(index: Int, text: String) {
         ) {
             Text(
                 text = "$index",
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.tertiary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold
             )

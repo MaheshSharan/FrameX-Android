@@ -139,7 +139,7 @@ class SuspendCandidateResolver @Inject constructor(
             .map { app ->
                 val label = runCatching { pm.getApplicationLabel(app).toString() }
                     .getOrDefault(app.packageName.substringAfterLast('.'))
-                AppInfo(packageName = app.packageName, label = label)
+                AppInfo(app.packageName, label, isGame = app.category == ApplicationInfo.CATEGORY_GAME)
             }
             .sortedBy { it.label.lowercase() }
     }

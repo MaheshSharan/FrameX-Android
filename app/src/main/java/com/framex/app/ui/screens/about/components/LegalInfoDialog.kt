@@ -34,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,26 +45,26 @@ import com.framex.app.R
 private val DialogBackground = Color(0xFF111218)
 
 enum class LegalDialogType(
-    val title: String,
-    val subtitle: String,
+    @StringRes val titleRes: Int,
+    @StringRes val subtitleRes: Int,
     val webUrl: String,
     val iconRes: Int
 ) {
     OPEN_SOURCE_LICENSES(
-        title = "Open Source Licenses",
-        subtitle = "Third-party libraries and licenses",
+        titleRes = R.string.legal_licenses_title,
+        subtitleRes = R.string.legal_licenses_subtitle,
         webUrl = "https://github.com/MaheshSharan/FrameX-Android/blob/main/LICENSE",
         iconRes = R.drawable.ic_doc_text
     ),
     PRIVACY_POLICY(
-        title = "Privacy Policy",
-        subtitle = "How we handle your data",
+        titleRes = R.string.legal_privacy_title,
+        subtitleRes = R.string.legal_privacy_subtitle,
         webUrl = "https://maheshsharan.github.io/FrameX-Android/privacy-policy",
         iconRes = R.drawable.ic_shield_check
     ),
     TERMS_OF_SERVICE(
-        title = "Terms of Service",
-        subtitle = "Usage terms and conditions",
+        titleRes = R.string.legal_terms_title,
+        subtitleRes = R.string.legal_terms_subtitle,
         webUrl = "https://github.com/MaheshSharan/FrameX-Android/blob/main/KNOWN_LIMITATIONS.md",
         iconRes = R.drawable.ic_doc_text
     )
@@ -144,13 +146,13 @@ private fun LegalDialogHeader(type: LegalDialogType) {
 
         Column {
             Text(
-                text = type.title,
+                text = stringResource(type.titleRes),
                 color = Color.White,
                 fontWeight = FontWeight.Bold,
                 fontSize = 17.sp
             )
             Text(
-                text = type.subtitle,
+                text = stringResource(type.subtitleRes),
                 color = Color(0xFFA0A0A0),
                 fontSize = 12.sp
             )
@@ -162,17 +164,18 @@ private fun LegalDialogHeader(type: LegalDialogType) {
 private fun LicensesDialogContent() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = "FrameX is built on open source technologies. The primary third-party libraries and frameworks include:",
+            text = stringResource(R.string.legal_licenses_intro),
             color = Color.White.copy(alpha = 0.85f),
-            fontSize = 12.5.sp,
+            fontSize = 13.sp,
             lineHeight = 17.sp
         )
 
         LicenseLibraryItem("Jetpack Compose & Material 3", "Apache License 2.0", "Google LLC")
         LicenseLibraryItem("Kotlin & Coroutines", "Apache License 2.0", "JetBrains s.r.o.")
         LicenseLibraryItem("Hilt & Dagger Dependency Injection", "Apache License 2.0", "Google LLC")
-        LicenseLibraryItem("Shizuku System Framework", "Apache License 2.0", "RikkaApps")
+        LicenseLibraryItem("Shizuku System Framework", "MIT License", "RikkaApps")
         LicenseLibraryItem("AndroidX Core & DataStore", "Apache License 2.0", "The Android Open Source Project")
+        LicenseLibraryItem("JetBrains Mono font", "SIL Open Font License 1.1", "The JetBrains Mono Project Authors")
     }
 }
 
@@ -188,7 +191,7 @@ private fun LicenseLibraryItem(name: String, license: String, copyright: String)
         Column {
             Text(text = name, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
             Spacer(modifier = Modifier.height(2.dp))
-            Text(text = "$license • $copyright", color = Color(0xFFA0A0A0), fontSize = 11.5.sp)
+            Text(text = "$license • $copyright", color = Color(0xFFA0A0A0), fontSize = 12.sp)
         }
     }
 }
@@ -197,16 +200,16 @@ private fun LicenseLibraryItem(name: String, license: String, copyright: String)
 private fun PrivacyPolicyDialogContent() {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         PolicyPoint(
-            title = "Zero Data Collection",
-            body = "FrameX does not collect, record, transmit, or monetize any personal information, location data, or device analytics."
+            title = stringResource(R.string.legal_no_data),
+            body = stringResource(R.string.legal_no_data_body)
         )
         PolicyPoint(
-            title = "100% Local Device Storage",
-            body = "Your custom overlay positions, appearance preferences, and game whitelists are stored strictly on-device in DataStore."
+            title = stringResource(R.string.legal_local),
+            body = stringResource(R.string.legal_local_body)
         )
         PolicyPoint(
-            title = "Hardware & Privileged Telemetry",
-            body = "System permissions and Shizuku Binder access are used exclusively to query real-time FPS, CPU/GPU frequencies, and thermal metrics during active gameplay."
+            title = stringResource(R.string.legal_telemetry),
+            body = stringResource(R.string.legal_telemetry_body)
         )
     }
 }
@@ -224,16 +227,16 @@ private fun PolicyPoint(title: String, body: String) {
 private fun TermsOfServiceDialogContent() {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         PolicyPoint(
-            title = "As-Is Open-Source Toolkit",
-            body = "FrameX is provided \"AS IS\" under the Apache License 2.0. Users have full control over hardware optimization toggles."
+            title = stringResource(R.string.legal_as_is),
+            body = stringResource(R.string.legal_as_is_body)
         )
         PolicyPoint(
-            title = "Privileged Access Disclaimers",
-            body = "Advanced tuning features operate via privileged ADB/Shizuku APIs. FrameX includes atomic baseline recovery routines to revert all modified system settings upon session end."
+            title = stringResource(R.string.legal_privileged),
+            body = stringResource(R.string.legal_privileged_body)
         )
         PolicyPoint(
-            title = "OEM Compatibility",
-            body = "Vendor overrides are selectively guarded by brand diagnostics to prevent unverified overrides on sensitive hardware configurations."
+            title = stringResource(R.string.legal_oem),
+            body = stringResource(R.string.legal_oem_body)
         )
     }
 }
@@ -254,7 +257,7 @@ private fun LegalDialogActions(
             shape = RoundedCornerShape(12.dp),
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.20f))
         ) {
-            Text(text = "Close", color = Color.White, fontSize = 13.sp)
+            Text(text = stringResource(R.string.action_close), color = Color.White, fontSize = 13.sp)
         }
 
         Button(
@@ -269,11 +272,11 @@ private fun LegalDialogActions(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                 contentDescription = null,
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(15.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(text = "View Web", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Text(text = stringResource(R.string.legal_view_web), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
         }
     }
 }

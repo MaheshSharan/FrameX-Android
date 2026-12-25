@@ -47,7 +47,7 @@ fun SessionLogEntryCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(LogCardShape)
-            .background(Color(0xFF0D0E13))
+            .background(Color(0xFF0F1015))
             .border(1.dp, Color.White.copy(alpha = 0.06f), LogCardShape)
             .clickable(
                 onClickLabel = copyLabel,
@@ -104,7 +104,7 @@ private fun LogEntryHeaderRow(
                 Text(
                     text = status.tag,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = status.color
                 )
@@ -122,8 +122,8 @@ private fun LogEntryHeaderRow(
         Text(
             text = formattedTime,
             fontFamily = FontFamily.Monospace,
-            fontSize = 10.5.sp,
-            color = Color(0xFF64748B)
+            fontSize = 11.sp,
+            color = Color(0xFF9E9E9E)
         )
     }
 }

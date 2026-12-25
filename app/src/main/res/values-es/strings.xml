@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">Telemetría</string>
     <string name="dashboard_theme_title">Tema</string>
     <string name="dashboard_theme_desc">Apariencia</string>
-    <string name="dashboard_performance_title">Rendimiento</string>
-    <string name="dashboard_performance_desc">Modo juego</string>
+    <string name="dashboard_performance_title">Juegos</string>
+    <string name="dashboard_performance_desc">Potencia juegos</string>
     <string name="dashboard_system_title">Sistema</string>
     <string name="dashboard_system_ready">Listo</string>
     <string name="dashboard_system_setup_needed">Requiere configuración</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">MÉTRICAS EN VIVO</string>
     <string name="dashboard_realtime">Tiempo real</string>
     <string name="dashboard_tools">HERRAMIENTAS</string>
-    <string name="dashboard_session_logs_title">Registros de sesión</string>
+    <string name="dashboard_session_logs_title">Registro de actividad</string>
     <string name="dashboard_session_logs_desc">Ver y exportar registros de juego</string>
     <string name="dashboard_recent_sessions">SESIONES RECIENTES</string>
     <string name="dashboard_view_all">Ver todo</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">Tus partidas aparecen aquí</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">Registros de sesión</string>
+    <string name="session_logs_title">Registro de actividad</string>
     <string name="session_logs_recording_active">GRABACIÓN ACTIVA</string>
     <string name="session_logs_recording_paused">GRABACIÓN EN PAUSA</string>
     <string name="session_logs_toggle_desc">Captura transiciones de estado del sistema, operaciones de shell de Shizuku y eventos de optimización de hardware en tiempo real.</string>
@@ -97,9 +97,6 @@
     <string name="about_current_version">Versión actual</string>
     <string name="about_check_updates">Buscar actualizaciones</string>
     <string name="about_checking_updates">Buscando…</string>
-    <string name="splash_checking_updates">Buscando actualizaciones…</string>
-    <string name="splash_no_updates_found">No se encontraron actualizaciones</string>
-    <string name="splash_launching_framex">Iniciando FrameX…</string>
     <string name="splash_powered_by_shizuku">Impulsado por Shizuku</string>
 
     <!-- Overlay Preview -->
@@ -107,11 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">Filosofía FPS primero</string>
-    <string name="onboarding_page1_desc">FrameX prioriza la tasa de fotogramas por encima de todo. Disfruta de un sistema modular diseñado para mantener tu flujo a la máxima tasa de refresco.</string>
-    <string name="onboarding_page2_title">Métricas en tiempo real</string>
-    <string name="onboarding_page2_desc">Supervisa los indicadores clave de tu dispositivo, incluidas cargas de CPU, RAM y GPU de un vistazo sin salir de tu juego.</string>
-    <string name="onboarding_page3_title">Shizuku o Root</string>
-    <string name="onboarding_page3_desc">Los privilegios avanzados a nivel de sistema permiten a FrameX recopilar telemetría más profunda de Android. Shizuku no requiere root; Root desbloquea el ajuste de CPU y GPU.</string>
+    <string name="onboarding_page1_desc">Ve tus FPS reales mientras juegas.</string>
     <string name="onboarding_essentials_title">Configurar acceso</string>
     <string name="onboarding_essentials_desc">Elige cómo FrameX lee las métricas del sistema y luego permite la superposición y las notificaciones. Puedes cambiar todo esto más tarde en Estado del sistema.</string>
     <string name="onboarding_page_n_of_m">Página %1$d de %2$d</string>
@@ -136,8 +129,6 @@
     <string name="perm_battery_disable">Desactivar</string>
     <string name="perm_notifications_title">Notificaciones</string>
     <string name="perm_notifications_desc">Muestra el estado de la superposición y alertas de recuperación del Modo Juego</string>
-    <string name="perm_write_settings_title">Modificar ajustes del sistema</string>
-    <string name="perm_write_settings_desc">Necesario para alternar brillo automático y rotación</string>
     <string name="perm_dnd_title">Acceso a No molestar</string>
     <string name="perm_dnd_desc">Permite al Modo Juego silenciar llamadas y alertas mientras juegas</string>
     <string name="perm_listener_title">Acceso a notificaciones</string>
@@ -148,7 +139,6 @@
     <string name="perm_granted_count">%1$d de %2$d</string>
     <string name="perm_why_title">¿Por qué son necesarios?</string>
     <string name="perm_why_desc">FrameX lee las métricas del sistema mediante Shizuku o Root. El acceso de superposición le permite dibujar el HUD sobre tu juego y las notificaciones muestran su estado. El resto desbloquea funciones del Modo Juego como No molestar.</string>
-    <string name="perm_return_dashboard">Volver al panel</string>
     <string name="perm_shizuku_not_found">App Shizuku no encontrada</string>
     <string name="perm_open_settings_failed">No se pudo abrir esta pantalla en tu dispositivo</string>
     <string name="perm_start_shizuku_first">Inicia el servicio Shizuku primero</string>
@@ -233,7 +223,7 @@
     <string name="thermal_export_empty">Aún no hay nada grabado — inicia una sesión primero</string>
     <string name="thermal_report_clip_label">Resumen de diagnóstico FrameX</string>
     <string name="thermal_report_copied">¡Resumen de diagnóstico copiado al portapapeles!</string>
-    <string name="performance_title">Rendimiento</string>
+    <string name="performance_title">Modo de juego</string>
     <string name="view_on_github">Ver en GitHub</string>
     <string name="contact_developer">Contactar al desarrollador</string>
 
@@ -325,7 +315,7 @@
     <string name="gaming_status_suspending_count">Suspendiendo %1$d apps en segundo plano…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">Por favor, añade al menos un juego en el lanzador de juegos</string>
+    <string name="perf_toast_add_one_game">Añade un juego primero</string>
     <string name="perf_open_system_status">Abrir Estado del sistema</string>
     <string name="perf_req_details">Detalles</string>
     <string name="perf_req_hide">Ocultar</string>
@@ -336,9 +326,6 @@
     <string name="perf_req_privilege">Privilegio</string>
     <string name="perf_req_privilege_ok">Conectado mediante el modo de privilegios seleccionado</string>
     <string name="perf_req_privilege_missing">Sin conexión. Abre Estado del sistema para solucionarlo</string>
-    <string name="perf_req_write_settings">Modificar ajustes</string>
-    <string name="perf_req_write_settings_ok">Autorizado para modificar brillo y rotación</string>
-    <string name="perf_req_write_settings_missing">Necesario para anulaciones de brillo y rotación</string>
     <string name="perf_req_dnd">Política DND</string>
     <string name="perf_req_dnd_ok">Puede silenciar notificaciones mediante DND</string>
     <string name="perf_req_dnd_missing">Necesario para activar No molestar al jugar</string>
@@ -347,8 +334,6 @@
     <string name="perf_req_listener_missing">Opcional: cancela notificaciones que omiten DND</string>
     <string name="perf_state_connected">Conectado</string>
     <string name="perf_state_offline">Desconectado</string>
-    <string name="perf_state_authorized">Autorizado</string>
-    <string name="perf_state_denied">Denegado</string>
     <string name="perf_state_available">Disponible</string>
     <string name="perf_state_missing">Falta</string>
     <string name="perf_state_active">Activo</string>
@@ -362,7 +347,6 @@
     <string name="thermal_window_all">Todo</string>
     <string name="cd_timeline_window_label">Intervalo de tiempo</string>
     <string name="cd_metric_chart_summary">Gráfico de %1$s, actual %2$s %3$s, mínimo %4$s %3$s, máximo %5$s %3$s</string>
-    <string name="cd_gauge_summary">Indicador de %1$s, actual %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">Detección automática de juegos FrameX</string>
@@ -384,7 +368,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">IDIOMA</string>
     <string name="language_picker_title">Idioma de la app</string>
-    <string name="language_system_default">Predeterminado del sistema (Español)</string>
+    <string name="language_system_default">Predeterminado del sistema</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">Buscar actualizaciones automáticamente</string>
@@ -430,8 +414,6 @@
     <string name="about_exec_collapsed_desc">Gestiona comandos de optimización individuales</string>
     <string name="about_exec_collapse">Contraer</string>
     <string name="about_exec_expand">Expandir</string>
-    <string name="about_exec_tab_common">Comunes</string>
-    <string name="about_exec_tab_generic">Genéricos</string>
     <string name="about_exec_thermal_title">Omitir limitación térmica</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">Omitir la seguridad térmica evita la reducción de frecuencia de CPU/GPU cuando aumenta el calor, lo que puede elevar la temperatura del dispositivo y el desgaste del hardware a largo plazo.</string>
@@ -465,7 +447,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• Minimiza la latencia táctil y optimiza el despacho del digitalizador</string>
     <string name="about_exec_touch_on">Tacto de baja latencia</string>
     <string name="about_exec_touch_off">Filtrado táctil predeterminado</string>
-    <string name="about_exec_footer_note">Anulaciones de sistema de bajo nivel y cgroup. Seguro para uso estándar.</string>
+    <string name="about_exec_footer_note">El resultado varía según el móvil.</string>
     <string name="about_exec_rescan">Reescanear dispositivo</string>
 
     <!-- Overlay Metric Modules -->
@@ -507,9 +489,9 @@
     <string name="thermal_chart_power_sub">Izq.: Vatios · Der.: Batería (%)</string>
     <string name="thermal_chart_soc_temp_title">Temperatura CPU / SoC (°C)</string>
     <string name="thermal_chart_soc_temp_sub">Escala 0–100°C</string>
-    <string name="thermal_shizuku_not_running">Servicio Shizuku no iniciado</string>
+    <string name="thermal_shizuku_not_running">Sin conexión</string>
     <string name="thermal_shizuku_auth_req">Autorización de Shizuku requerida</string>
-    <string name="thermal_shizuku_not_running_desc">Inicia Shizuku mediante depuración inalámbrica o adb para leer zonas térmicas privilegiadas de CPU/GPU y FPS.</string>
+    <string name="thermal_shizuku_not_running_desc">Conecta Shizuku o root para ver temperaturas y FPS.</string>
     <string name="thermal_shizuku_auth_req_desc">Autoriza a FrameX en la app Shizuku para leer estadísticas térmicas del sistema y volcados de CPU.</string>
     <string name="thermal_shizuku_open">Abrir Shizuku</string>
     <string name="thermal_shizuku_grant">Conceder permiso</string>
@@ -555,9 +537,6 @@
     <string name="perf_swipe_reset_done">RESTABLECIDO</string>
     <string name="perf_swipe_done">LISTO</string>
     <string name="perf_live_performance">Rendimiento en vivo</string>
-    <string name="perf_real_time">Tiempo real</string>
-    <string name="perf_frame_time_title">Tiempo de fotograma</string>
-    <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Lanzador de juegos</string>
     <string name="perf_launcher_add">Añadir juego</string>
     <string name="perf_launcher_empty_title">Sin juegos en el lanzador</string>
@@ -613,7 +592,7 @@
     <string name="perf_add_games_hint">Selecciona las apps que quieres mostrar en el lanzador de juegos.</string>
     <string name="perf_game_config_title">CONFIGURACIÓN DEL JUEGO</string>
     <string name="perf_game_config_boost">Optimizar RAM al iniciar</string>
-    <string name="perf_game_config_boost_desc">Cerrar apps en ejecución antes de iniciar el juego</string>
+    <string name="perf_game_config_boost_desc">Las apps cerradas no avisan hasta abrirlas</string>
     <string name="perf_game_config_action">IMPULSAR</string>
     <string name="perf_deploying_title">APLICANDO OPTIMIZACIONES</string>
     <string name="perf_deploying_hint">Se reasignan los recursos del sistema para lograr la máxima estabilidad y rendimiento.</string>
@@ -650,7 +629,6 @@
     <string name="overlay_mode_compact">Compacto</string>
     <string name="overlay_mode_expanded">Expandido</string>
     <string name="a11y_overlay_opacity">Opacidad de la superposición %1$s</string>
-    <string name="a11y_accent_color">Opción de color de acento %1$d</string>
     <string name="a11y_auto_value_color">Color automático de valores: colorea las métricas según el rendimiento de FPS en vivo</string>
     <string name="a11y_value_color">Color de valor: %1$s</string>
     <string name="a11y_text_size">Tamaño de texto %1$s</string>
@@ -671,7 +649,7 @@
     <string name="about_update_checking">Consultando GitHub…</string>
     <string name="about_update_available">Actualización disponible: v%1$s</string>
     <string name="about_up_to_date">FrameX está actualizado (v%1$s)</string>
-    <string name="about_check_failed">Error al comprobar</string>
+    <string name="about_check_failed">No se pudo conectar con GitHub. Reintenta.</string>
     <string name="perf_session_active_title">Modo Juego activo</string>
     <string name="perf_banner_latency_ok">Comprobación de latencia completa: %1$d ms</string>
     <string name="perf_banner_latency_failed">Error en la latencia: red inaccesible</string>
@@ -770,4 +748,87 @@
     <string name="overlay_tap_collapse_desc">Contraer o expandir superposición</string>
     <string name="overlay_long_press_title">Mantener para cambiar</string>
     <string name="overlay_long_press_desc">Cambiar el modo</string>
+    <string name="update_saved_to_downloads">Actualización guardada en Descargas</string>
+    <string name="update_save_failed">No se pudo guardar. Descárgala desde GitHub.</string>
+    <string name="perm_setup_all_title">Configurar todo</string>
+    <string name="perm_setup_dialog_title">Permitir acceso</string>
+    <string name="perm_setup_dialog_note">Solo se activa lo marcado. Puedes revocarlo en los ajustes de Android.</string>
+    <string name="perm_setup_confirm">Permitir selección (%1$d)</string>
+    <string name="perm_setup_select_all">Seleccionar todo</string>
+    <string name="perm_setup_done">Listo</string>
+    <string name="perm_setup_granted">Concedido</string>
+    <string name="perm_setup_open">Abrir</string>
+    <string name="perm_setup_restricted">¿En gris? Info de la app, menú, Permitir ajustes restringidos.</string>
+    <string name="perm_setup_vendor">Xiaomi: activa depuración USB (ajustes de seguridad). OPPO, OnePlus: desactiva el control de permisos.</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="theme_app_section">TEMA DE LA APP</string>
+    <string name="theme_pure_black_title">Negro puro</string>
+    <string name="theme_pure_black_desc">Ahorra en pantallas OLED</string>
+    <string name="theme_wallpaper_title">Colores del fondo</string>
+    <string name="theme_wallpaper_desc">Como tu teléfono</string>
+    <string name="legal_licenses_title">Licencias de código abierto</string>
+    <string name="legal_licenses_subtitle">Bibliotecas que usa FrameX</string>
+    <string name="legal_privacy_title">Política de privacidad</string>
+    <string name="legal_privacy_subtitle">Cómo se tratan tus datos</string>
+    <string name="legal_terms_title">Términos y limitaciones</string>
+    <string name="legal_terms_subtitle">Antes de usar FrameX</string>
+    <string name="legal_licenses_intro">FrameX usa licencia GPL-3.0 y estas bibliotecas:</string>
+    <string name="legal_no_data">Sin recopilación de datos</string>
+    <string name="legal_no_data_body">FrameX no recopila, envía ni vende datos personales, ubicación ni analíticas.</string>
+    <string name="legal_local">Guardado en tu teléfono</string>
+    <string name="legal_local_body">Ajustes, juegos e historial se quedan en este dispositivo.</string>
+    <string name="legal_telemetry">Acceso privilegiado</string>
+    <string name="legal_telemetry_body">Shizuku o root leen el rendimiento y aplican lo que actives.</string>
+    <string name="legal_as_is">Se ofrece tal cual</string>
+    <string name="legal_as_is_body">FrameX se ofrece sin garantía bajo licencia GPL-3.0.</string>
+    <string name="legal_privileged">Cambios en tu sistema</string>
+    <string name="legal_privileged_body">Los ajustes cambian el sistema. FrameX guarda los valores previos y los restaura.</string>
+    <string name="legal_oem">Cada fabricante es distinto</string>
+    <string name="legal_oem_body">Algunas opciones no actúan en ciertos móviles; las arriesgadas se bloquean en marcas conocidas.</string>
+    <string name="legal_view_web">Ver en la web</string>
+    <string name="action_close">Cerrar</string>
+    <string name="accent_red">Rojo</string>
+    <string name="accent_blue">Azul</string>
+    <string name="accent_green">Verde</string>
+    <string name="accent_teal">Turquesa</string>
+    <string name="accent_purple">Morado</string>
+    <string name="accent_amber">Ámbar</string>
+    <string name="perf_search_apps">Buscar apps</string>
+    <string name="perf_group_games">Juegos</string>
+    <string name="perf_group_other">Otras apps</string>
+    <string name="unsaved_title">¿Aplicar los cambios?</string>
+    <string name="unsaved_apply">Aplicar</string>
+    <string name="unsaved_discard">Descartar</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_about_row">Acerca de FrameX</string>
+    <string name="thermal_history_section">TEMPERATURA</string>
+    <string name="thermal_history_title">Historial térmico</string>
+    <string name="thermal_history_desc">Gráficas mientras juegas</string>
+    <string name="sensor_needs_shizuku">Requiere Shizuku</string>
+    <string name="sensor_restricted">Restringido</string>
+    <string name="sensor_unavailable">No disponible</string>
+    <string name="sensor_parse_failed">Ilegible</string>
+    <string name="sensor_waiting">Esperando…</string>
+    <string name="sensor_no_process">Sin datos de procesos</string>
+    <string name="sensor_details_title">Detalles de sensores</string>
+    <string name="a11y_open_item">Abrir %1$s</string>
+    <string name="about_exec_thermal_plain">Mantiene la velocidad con calor</string>
+    <string name="about_exec_ram_plain">Libera memoria antes de jugar</string>
+    <string name="about_exec_ppk_plain">Los juegos conservan sus procesos</string>
+    <string name="about_exec_cpu_plain">Tu juego mantiene la máxima prioridad</string>
+    <string name="about_exec_fixed_plain">Mantiene estable el procesador</string>
+    <string name="about_exec_net_plain">Mantiene el juego conectado</string>
+    <string name="about_exec_refresh_plain">Mantiene la tasa más alta</string>
+    <string name="about_exec_touch_plain">Respuesta táctil más rápida</string>
+    <string name="about_exec_show_command">Ver comando</string>
+    <string name="about_exec_none">No hay opciones en este teléfono</string>
+    <string name="about_exec_turn_on">Activar</string>
+    <string name="dashboard_start_without_shizuku">Iniciar sin Shizuku</string>
+    <string name="dashboard_fps_needs_shizuku">Conecta Shizuku para ver FPS</string>
+    <string name="link_copied">Ninguna app lo abre, dirección copiada</string>
+    <string name="session_logs_english_note">Las entradas están en inglés para reportar errores.</string>
+    <string name="unsaved_keep">Seguir editando</string>
+    <string name="auto_mode_on">Activado</string>
+    <string name="auto_mode_off">Desactivado</string>
+    <string name="cd_load_trace">CPU del último minuto, de %1$d a %2$d por ciento.</string>
 </resources>

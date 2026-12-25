@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.sections
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -22,7 +23,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -67,11 +67,6 @@ private fun requirements(privilegeReady: Boolean, permissions: Map<AppPermission
     Requirement(
         R.string.perf_req_privilege, R.string.perf_state_connected, R.string.perf_state_offline,
         R.string.perf_req_privilege_ok, R.string.perf_req_privilege_missing, privilegeReady
-    ),
-    Requirement(
-        R.string.perf_req_write_settings, R.string.perf_state_authorized, R.string.perf_state_denied,
-        R.string.perf_req_write_settings_ok, R.string.perf_req_write_settings_missing,
-        permissions[AppPermission.WRITE_SETTINGS] == true
     ),
     Requirement(
         R.string.perf_req_dnd, R.string.perf_state_available, R.string.perf_state_missing,
@@ -132,7 +127,7 @@ fun RequirementsSection(
                 )
                 Spacer(modifier = Modifier.width(2.dp))
                 Icon(
-                    imageVector = Icons.Default.KeyboardArrowRight,
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
                     tint = Color.Gray,
                     modifier = Modifier.size(16.dp)
@@ -280,17 +275,17 @@ private fun CompactStatusColumnItem(
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
             color = Color.White,
             textAlign = TextAlign.Center,
-            maxLines = 1
+            maxLines = 2
         )
 
         Spacer(modifier = Modifier.height(2.dp))
 
         Text(
             text = subtitle,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
             color = iconColor,
             textAlign = TextAlign.Center,
-            maxLines = 1
+            maxLines = 2
         )
     }
 }

@@ -25,33 +25,21 @@ import com.framex.app.ui.components.SignatureMismatchDialog
 import com.framex.app.ui.components.UpdateDialog
 import com.framex.app.ui.screens.about.components.AboutHeroCard
 import com.framex.app.ui.screens.about.components.AppUpdatesCard
-import com.framex.app.ui.screens.about.components.CrashDiagnosticsCard
 import com.framex.app.ui.screens.about.components.CreatorCard
-import com.framex.app.ui.screens.about.components.LanguageCard
 import com.framex.app.ui.screens.about.components.LegalDialogType
 import com.framex.app.ui.screens.about.components.LegalInfoDialog
 import com.framex.app.ui.screens.about.components.LegalListCard
 import com.framex.app.ui.screens.about.components.PrivacyCommitmentCard
-import com.framex.app.ui.screens.about.components.OverlaySettingsCard
-import com.framex.app.ui.screens.about.components.SeasonalEffectsCard
-import com.framex.app.ui.screens.about.components.RecentSessionsCard
-import com.framex.app.ui.screens.about.components.StartOnBootCard
-import com.framex.app.ui.seasonal.SeasonalConfig
 import com.framex.app.ui.theme.FrameXSpacing
 
-/**
- * About & Legal root screen.
- * Contains Hero section, Application Updates, Creator info,
- * Hardware Optimizations, Execution Center, and Legal resources with in-app dialogs.
- */
+/** Who made FrameX, its updates, privacy and legal information. */
 @Composable
 fun AboutScreen(
     state: AboutUiState,
     onEvent: (AboutUiEvent) -> Unit,
     onNavigateBack: () -> Unit,
     onOpenUrl: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    gameFeatures: @Composable () -> Unit = {}
+    modifier: Modifier = Modifier
 ) {
     var activeLegalDialog by remember { mutableStateOf<LegalDialogType?>(null) }
 
@@ -99,52 +87,6 @@ fun AboutScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Hosted by the caller so this screen stays free of view models.
-                gameFeatures()
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                LanguageCard()
-
-                Spacer(modifier = Modifier.height(24.dp))
-                StartOnBootCard(
-                    enabled = state.startOnBootEnabled,
-                    onToggle = { onEvent(AboutUiEvent.SetStartOnBoot(it)) }
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-                OverlaySettingsCard(
-                    tapToCollapse = state.overlayTapToCollapse,
-                    longPressSwitch = state.overlayLongPressSwitch,
-                    onTapToCollapse = { onEvent(AboutUiEvent.SetOverlayTapToCollapse(it)) },
-                    onLongPressSwitch = { onEvent(AboutUiEvent.SetOverlayLongPressSwitch(it)) }
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-                RecentSessionsCard(
-                    enabled = state.recentSessionsEnabled,
-                    selectedMetricIds = state.recentSessionMetrics,
-                    onToggle = { onEvent(AboutUiEvent.SetRecentSessions(it)) },
-                    onToggleMetric = { id, on -> onEvent(AboutUiEvent.SetRecentSessionMetric(id, on)) }
-                )
-
-                if (SeasonalConfig.isChristmasSeason()) {
-                    Spacer(modifier = Modifier.height(24.dp))
-                    SeasonalEffectsCard(
-                        enabled = state.seasonalEffectsEnabled,
-                        onToggle = { onEvent(AboutUiEvent.SetSeasonalEffects(it)) }
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                ExecutionCenterSection(
-                    state = state,
-                    onEvent = onEvent
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
                 PrivacyCommitmentCard()
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -152,14 +94,6 @@ fun AboutScreen(
                 LegalListCard(
                     onSelectLegalItem = { type -> activeLegalDialog = type }
                 )
-
-                if (state.hasCrashLog) {
-                    Spacer(modifier = Modifier.height(24.dp))
-                    CrashDiagnosticsCard(
-                        onShareCrashLog = { onEvent(AboutUiEvent.ShareCrashLog) },
-                        onClearCrashLog = { onEvent(AboutUiEvent.ClearCrashLog) }
-                    )
-                }
 
                 Spacer(modifier = Modifier.height(36.dp))
                 Spacer(modifier = Modifier.navigationBarsPadding())

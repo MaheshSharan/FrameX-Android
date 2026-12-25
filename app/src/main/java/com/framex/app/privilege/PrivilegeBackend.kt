@@ -31,8 +31,6 @@ interface PrivilegeBackend {
 
     suspend fun suspendPackages(packages: List<String>, suspended: Boolean): SuspendOutcome?
 
-    /** Returns how many packages were changed. */
-    suspend fun setAppOpMode(packages: List<String>, opCode: Int, mode: Int): Int
 
     companion object {
         const val DEFAULT_TIMEOUT_MS = 10_000L

@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.dialogs
 
+import com.framex.app.R
+import androidx.compose.material.icons.filled.Warning
 import com.framex.app.ui.components.asString
 import com.framex.app.ui.components.UiText
 import androidx.compose.animation.*
@@ -21,8 +23,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+private val FailureMessages = setOf(R.string.perf_banner_latency_failed, R.string.perf_banner_reset_partial)
+
 @Composable
 fun BoxScope.RamSuccessBanner(bannerText: UiText?) {
+    // Told apart by resource, never by the translated text.
+    val failed = bannerText is UiText.Res && bannerText.id in FailureMessages
+    val tint = if (failed) Color(0xFFF59E0B) else Color(0xFF10B981)
     AnimatedVisibility(
         visible = bannerText != null,
         enter = fadeIn() + scaleIn(initialScale = 0.9f),
@@ -34,16 +41,16 @@ fun BoxScope.RamSuccessBanner(bannerText: UiText?) {
         Card(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.dp, Color(0xFF10B981).copy(0.3f))
+            border = BorderStroke(1.dp, tint.copy(0.3f))
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    Icons.Default.CheckCircle,
+                    if (failed) Icons.Default.Warning else Icons.Default.CheckCircle,
                     contentDescription = null,
-                    tint = Color(0xFF10B981),
+                    tint = tint,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))

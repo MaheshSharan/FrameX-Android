@@ -1,5 +1,8 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.components.quietClickable
+import androidx.compose.material3.minimumInteractiveComponentSize
+import com.framex.app.ui.theme.tracking
 import com.framex.app.ui.screens.thermal.rememberDurationFormats
 import com.framex.app.ui.screens.thermal.targetDisplayLabel
 import androidx.compose.ui.res.stringResource
@@ -93,7 +96,7 @@ fun CollapsibleRecorderCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable(onClick = onToggleExpand),
+                        .quietClickable(onClick = onToggleExpand),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -169,7 +172,7 @@ fun CollapsibleRecorderCard(
                         }
                         IconButton(
                             onClick = onToggleExpand,
-                            modifier = Modifier.size(32.dp)
+                            modifier = Modifier.minimumInteractiveComponentSize().size(32.dp)
                         ) {
                             Icon(
                                 imageVector = if (isExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
@@ -194,7 +197,7 @@ fun CollapsibleRecorderCard(
                             color = Color.White,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.5.sp
+                            letterSpacing = tracking(0.5.sp)
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
@@ -226,7 +229,7 @@ fun CollapsibleRecorderCard(
                             color = Color.White,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.5.sp
+                            letterSpacing = tracking(0.5.sp)
                         )
                         Spacer(modifier = Modifier.height(8.dp))
 

@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.ui.theme.tracking
+import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -69,7 +70,7 @@ fun LegalListCard(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 
@@ -129,7 +130,7 @@ private fun LegalListItem(
             .heightIn(min = 64.dp)
             .clickable(
                 role = Role.Button,
-                onClickLabel = "Open $title",
+                onClickLabel = stringResource(R.string.a11y_open_item, title),
                 onClick = onClick
             )
             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -175,7 +176,7 @@ private fun LegalListItem(
         }
 
         Icon(
-            imageVector = Icons.Default.ChevronRight,
+            imageVector = Icons.AutoMirrored.Filled.NavigateNext,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.40f),
             modifier = Modifier.size(20.dp)

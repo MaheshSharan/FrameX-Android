@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.ui.theme.tracking
 import com.framex.app.ui.components.asString
 import com.framex.app.ui.components.UiText
 import androidx.compose.foundation.BorderStroke
@@ -85,7 +86,7 @@ fun AppUpdatesCard(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 
@@ -208,7 +209,7 @@ private fun VersionCheckRow(
                 Text(
                     text = statusMessage.asString(),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.tertiary,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -219,14 +220,14 @@ private fun VersionCheckRow(
             enabled = !isCheckingUpdate,
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = Color.White
+                contentColor = MaterialTheme.colorScheme.onPrimary
             ),
             shape = FrameXShapes.Large,
             modifier = Modifier.fillMaxWidth().heightIn(min = FrameXAccessibility.MinTouchTarget)
         ) {
             if (isCheckingUpdate) {
                 CircularProgressIndicator(
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(18.dp),
                     strokeWidth = 2.dp
                 )

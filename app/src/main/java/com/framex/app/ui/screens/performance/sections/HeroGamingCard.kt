@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.sections
 
+import com.framex.app.ui.screens.performance.components.AutoModeRow
+import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -71,7 +73,10 @@ fun HeroGamingCard(
     primaryRed: Color,
     activeSession: ActiveGamingSession? = null,
     onActivate: () -> Unit,
+    onCompleteSetup: () -> Unit,
     onDeactivate: () -> Unit,
+    autoModeEnabled: Boolean,
+    onOpenAutoMode: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -204,8 +209,12 @@ fun HeroGamingCard(
                     activeColor = activeColor,
                     primaryRed = primaryRed,
                     onActivate = onActivate,
+                    onCompleteSetup = onCompleteSetup,
                     onDeactivate = onDeactivate
                 )
+
+                Spacer(modifier = Modifier.height(FrameXSpacing.Small))
+                AutoModeRow(enabled = autoModeEnabled, onClick = onOpenAutoMode)
             }
         }
     }
@@ -236,7 +245,7 @@ private fun HeroConsoleHeader(
         Text(
             text = stringResource(R.string.perf_engine_header),
             style = MaterialTheme.typography.labelSmall.copy(
-                letterSpacing = 1.2.sp,
+                letterSpacing = tracking(1.2.sp),
                 fontWeight = FontWeight.Bold
             ),
             color = Color.Gray
@@ -298,7 +307,7 @@ private fun ConsoleStatusBadge(
                 text = badgeLabel,
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp
+                    letterSpacing = tracking(0.8.sp)
                 ),
                 color = badgeColor
             )
@@ -360,6 +369,7 @@ private fun HeroActionButton(
     activeColor: Color,
     primaryRed: Color,
     onActivate: () -> Unit,
+    onCompleteSetup: () -> Unit,
     onDeactivate: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -390,7 +400,7 @@ private fun HeroActionButton(
                 ),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.5.sp
+                    letterSpacing = tracking(0.5.sp)
                 )
             )
         }
@@ -417,7 +427,7 @@ private fun HeroActionButton(
                 )
             )
         }
-    } else if (gamingState is GamingModeState.Error && gamingState.message.contains("Deactivation", ignoreCase = true)) {
+    } else if (gamingState is GamingModeState.Error && gamingState.whileDeactivating) {
         Button(
             onClick = onDeactivate,
             modifier = modifier
@@ -441,18 +451,16 @@ private fun HeroActionButton(
         }
     } else {
         Button(
-            onClick = onActivate,
-            enabled = canActivate,
+            onClick = if (canActivate) onActivate else onCompleteSetup,
             modifier = modifier
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = FrameXAccessibility.StandardRowHeight),
             shape = buttonShape,
             colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = Color.White,
-                disabledContainerColor = Color.White.copy(alpha = 0.05f),
-                disabledContentColor = Color.Gray
-            )
+                containerColor = if (canActivate) MaterialTheme.colorScheme.primary else Color.Transparent,
+                contentColor = if (canActivate) MaterialTheme.colorScheme.onPrimary else Color.White
+            ),
+            border = if (canActivate) null else BorderStroke(1.dp, Color.White.copy(alpha = 0.3f))
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_play_premium),

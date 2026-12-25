@@ -1,5 +1,8 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.components.quietClickable
+import androidx.compose.ui.res.stringResource
+import com.framex.app.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -35,14 +38,14 @@ fun ThermalDetailsSection(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onToggleExpand() },
+                    .quietClickable { onToggleExpand() },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.DeveloperBoard, contentDescription = null, tint = Color(0xFFA78BFA), modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(10.dp))
-                    Text("Sensor Details & Provenance", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text(stringResource(R.string.sensor_details_title), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 }
                 Icon(
                     if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
@@ -55,10 +58,11 @@ fun ThermalDetailsSection(
                 Spacer(modifier = Modifier.height(12.dp))
                 HorizontalDivider(color = Color.White.copy(0.08f))
                 Spacer(modifier = Modifier.height(12.dp))
-                SensorDetailRow("CPU Thermal", if (metricsState.hasThermalCpu) "HAL 2.0 / sysfs zone" else "Unavailable", metricsState.hasThermalCpu)
-                SensorDetailRow("GPU Thermal", if (metricsState.hasThermalGpu) "HAL 2.0 / sysfs zone" else "Unavailable", metricsState.hasThermalGpu)
-                SensorDetailRow("Skin Thermal", if (metricsState.hasThermalSkin) "HAL 2.0 / sysfs skin zone" else "Unavailable", metricsState.hasThermalSkin)
-                SensorDetailRow("Battery Thermal", "Android Battery Manager (Intent)", metricsState.batteryTempC > 0f)
+                val unavailable = stringResource(R.string.sensor_unavailable)
+                SensorDetailRow(stringResource(R.string.thermal_card_cpu), if (metricsState.hasThermalCpu) "HAL 2.0 / sysfs zone" else unavailable, metricsState.hasThermalCpu)
+                SensorDetailRow(stringResource(R.string.thermal_card_gpu), if (metricsState.hasThermalGpu) "HAL 2.0 / sysfs zone" else unavailable, metricsState.hasThermalGpu)
+                SensorDetailRow(stringResource(R.string.thermal_card_skin), if (metricsState.hasThermalSkin) "HAL 2.0 / sysfs skin zone" else unavailable, metricsState.hasThermalSkin)
+                SensorDetailRow(stringResource(R.string.thermal_card_battery), "Android Battery Manager (Intent)", metricsState.batteryTempC > 0f)
             }
         }
     }

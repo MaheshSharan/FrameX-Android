@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.appearance
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,7 +37,8 @@ fun AppearanceScreen(
     uiState: AppearanceUiState,
     onEvent: (AppearanceUiEvent) -> Unit,
     onNavigateBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    appThemeContent: @Composable () -> Unit = {}
 ) {
     val accentColors = PresetAccentColors
     val currentAccent = accentColors.getOrElse(uiState.colorIndex) { Color.White }
@@ -58,66 +61,23 @@ fun AppearanceScreen(
                 onNavigateBack = onNavigateBack
             )
 
-            // Pinned preview: only the options below it scroll.
-            AppearancePreviewCard(
-                uiState = uiState,
-                onCycleBackground = { onEvent(AppearanceUiEvent.CyclePreviewBackground) },
-                modifier = Modifier.padding(horizontal = 24.dp)
-            )
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Scrollable options
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp)
-            ) {
-                // Visibility / Opacity
-                OpacityCard(
-                    opacity = uiState.opacity,
-                    colorIndex = uiState.colorIndex,
-                    onOpacityChange = { onEvent(AppearanceUiEvent.SetOpacity(it)) }
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Container Background & Border
-                ContainerStyleCard(
-                    selectedBgColorIndex = uiState.bgColorIndex,
-                    selectedBorderColorIndex = uiState.borderColorIndex,
-                    accentColorIndex = uiState.colorIndex,
-                    onBgColorSelect = { onEvent(AppearanceUiEvent.SetBgColorIndex(it)) },
-                    onBorderColorSelect = { onEvent(AppearanceUiEvent.SetBorderColorIndex(it)) }
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Typography & Scale
-                TypographyCard(
-                    textSizeIndex = uiState.textSize,
-                    scale = uiState.scale,
-                    useMonospace = uiState.useMonospace,
-                    accentColorIndex = uiState.colorIndex,
-                    onTextSizeSelect = { onEvent(AppearanceUiEvent.SetTextSize(it)) },
-                    onScaleChange = { onEvent(AppearanceUiEvent.SetScale(it)) },
-                    onMonospaceToggle = { onEvent(AppearanceUiEvent.SetMonospace(it)) }
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Theme Colors & Alerts
-                ThemeCard(
-                    selectedColorIndex = uiState.colorIndex,
-                    selectedTextColorIndex = uiState.textColorIndex,
-                    cpuHotWarning = uiState.cpuHotWarning,
-                    onColorSelect = { onEvent(AppearanceUiEvent.SetColorIndex(it)) },
-                    onTextColorSelect = { onEvent(AppearanceUiEvent.SetTextColorIndex(it)) },
-                    onCpuHotWarningToggle = { onEvent(AppearanceUiEvent.SetCpuHotWarning(it)) }
-                )
-
-                Spacer(modifier = Modifier.height(112.dp)) // Extra clearance for sticky button
+            // Side by side when wide, so a landscape phone still has room for the options.
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                if (maxWidth > maxHeight) {
+                    Row(modifier = Modifier.fillMaxSize()) {
+                        Column(modifier = Modifier.weight(1f).padding(start = 24.dp).verticalScroll(rememberScrollState())) {
+                            Preview(uiState, onEvent, Modifier)
+                            Spacer(modifier = Modifier.height(112.dp))
+                        }
+                        Options(uiState, onEvent, appThemeContent, Modifier.weight(1f))
+                    }
+                } else {
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        Preview(uiState, onEvent, Modifier.padding(horizontal = 24.dp))
+                        Spacer(modifier = Modifier.height(20.dp))
+                        Options(uiState, onEvent, appThemeContent)
+                    }
+                }
             }
         }
 
@@ -140,5 +100,76 @@ fun AppearanceScreen(
                 modifier = Modifier.widthIn(max = FrameXSpacing.MaxContentWidth)
             )
         }
+    }
+}
+
+@Composable
+private fun Preview(uiState: AppearanceUiState, onEvent: (AppearanceUiEvent) -> Unit, modifier: Modifier) {
+    AppearancePreviewCard(
+        uiState = uiState,
+        onCycleBackground = { onEvent(AppearanceUiEvent.CyclePreviewBackground) },
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun Options(
+    uiState: AppearanceUiState,
+    onEvent: (AppearanceUiEvent) -> Unit,
+    appThemeContent: @Composable () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp)
+    ) {
+        appThemeContent()
+
+        // Visibility / Opacity
+        OpacityCard(
+            opacity = uiState.opacity,
+            colorIndex = uiState.colorIndex,
+            onOpacityChange = { onEvent(AppearanceUiEvent.SetOpacity(it)) }
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Container Background & Border
+        ContainerStyleCard(
+            selectedBgColorIndex = uiState.bgColorIndex,
+            selectedBorderColorIndex = uiState.borderColorIndex,
+            accentColorIndex = uiState.colorIndex,
+            onBgColorSelect = { onEvent(AppearanceUiEvent.SetBgColorIndex(it)) },
+            onBorderColorSelect = { onEvent(AppearanceUiEvent.SetBorderColorIndex(it)) }
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Typography & Scale
+        TypographyCard(
+            textSizeIndex = uiState.textSize,
+            scale = uiState.scale,
+            useMonospace = uiState.useMonospace,
+            accentColorIndex = uiState.colorIndex,
+            onTextSizeSelect = { onEvent(AppearanceUiEvent.SetTextSize(it)) },
+            onScaleChange = { onEvent(AppearanceUiEvent.SetScale(it)) },
+            onMonospaceToggle = { onEvent(AppearanceUiEvent.SetMonospace(it)) }
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Theme Colors & Alerts
+        ThemeCard(
+            selectedColorIndex = uiState.colorIndex,
+            selectedTextColorIndex = uiState.textColorIndex,
+            cpuHotWarning = uiState.cpuHotWarning,
+            onColorSelect = { onEvent(AppearanceUiEvent.SetColorIndex(it)) },
+            onTextColorSelect = { onEvent(AppearanceUiEvent.SetTextColorIndex(it)) },
+            onCpuHotWarningToggle = { onEvent(AppearanceUiEvent.SetCpuHotWarning(it)) }
+        )
+
+        Spacer(modifier = Modifier.height(112.dp)) // Extra clearance for sticky button
     }
 }

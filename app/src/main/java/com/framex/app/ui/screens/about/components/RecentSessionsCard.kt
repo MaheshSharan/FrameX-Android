@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.about.components
 
+import com.framex.app.ui.components.quietClickable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +68,7 @@ fun RecentSessionsCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = FrameXAccessibility.MinTouchTarget)
-                    .clickable(role = Role.Button) { expanded = !expanded },
+                    .quietClickable { expanded = !expanded },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(

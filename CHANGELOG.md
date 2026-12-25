@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.6.3
+
+### Fixed
+- **Refresh Rate Lock** now uses your screen's highest rate instead of 60 Hz.
+- **Automatic Gaming Mode** applies per-game settings and saves Recent sessions.
+- **Restore** keeps your own display and per-game settings, and the retry button shows in every language.
+- **Suspended apps.** A slow phone no longer marks apps as impossible to suspend.
+- **Stability** fixes for leaving a screen mid-change, Exit App, updates, the overlay and the Gaming Mode notification.
+- **Right-to-left, landscape, contrast and screen reader** problems.
+
+### Added
+- **Set up everything:** grant permissions in one step with Shizuku or root, and connect from onboarding.
+- **Settings screen**, separate from About, with overlay gesture switches. Closes #167.
+- **Themes:** pure black and wallpaper colours.
+- **Thermal history** switch for Gaming Mode. It stays on by default.
+- **Game search** and start the overlay without Shizuku.
+
+### Changed
+- **Nothing is read while the screen is off**, which saves battery. An active session log keeps recording. Closes #164.
+- **Performance** is now **Gaming** on the home screen and **Gaming Mode** inside, and Session logs is now **Activity log**.
+- Faster start-up and one intro page.
+- **Write Settings permission removed.**
+- **Licence changed to GPL-3.0 or later.** Releases up to 1.6.2 stay MIT.
+
 ## 1.6.2
 
 ### Fixed

@@ -24,7 +24,6 @@ class AboutStateTest {
         assertNull(state.updateInfoState)
         assertNull(state.signatureErrorMessage)
         assertEquals(DownloadState.Idle, state.downloadState)
-        assertEquals(ExecutionCenterTab.COMMON, state.selectedExecutionTab)
         assertFalse(state.disableThermalThrottling)
         assertTrue(state.ramCachePreTrimEnabled)
         assertTrue(state.disablePhantomProcKiller)
@@ -58,7 +57,6 @@ class AboutStateTest {
             isCheckingUpdate = true,
             statusMessage = UiText.Raw("Update available"),
             updateInfoState = mockUpdate,
-            selectedExecutionTab = ExecutionCenterTab.GENERIC,
             disableThermalThrottling = true,
             fixedPerformanceMode = true,
             capableCommandIds = setOf("service:thermal_override"),
@@ -73,7 +71,6 @@ class AboutStateTest {
         assertTrue(updated.isCheckingUpdate)
         assertEquals(UiText.Raw("Update available"), updated.statusMessage)
         assertEquals(mockUpdate, updated.updateInfoState)
-        assertEquals(ExecutionCenterTab.GENERIC, updated.selectedExecutionTab)
         assertTrue(updated.disableThermalThrottling)
         assertTrue(updated.fixedPerformanceMode)
         assertEquals(setOf("service:thermal_override"), updated.capableCommandIds)

@@ -61,8 +61,8 @@ internal class GamingRecoveryCoordinator(
 
         if (ready) {
             FrameXLog.w("Recovering interrupted Gaming Mode session via the selected privilege backend", tag = TAG)
-            disable()
             legacyCleanup()
+            disable()
         } else {
             GamingNotificationHelper.showRecoveryNotification(context)
         }
@@ -77,8 +77,8 @@ internal class GamingRecoveryCoordinator(
         triedRecordedBackend = true
         FrameXLog.w("Recovering Gaming Mode through recorded backend ${recorded.key}", tag = TAG)
         val recovered = privilegeManager.runWithBackend(recorded) {
-            disable()
             legacyCleanup()
+            disable()
             true
         }
         if (recovered != true || settingsRepository.isGamingModeActive()) {

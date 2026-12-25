@@ -1,5 +1,14 @@
 package com.framex.app.ui.screens.about.components
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
@@ -38,6 +47,8 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun CommandToggleCard(
     title: String,
+    /** What it does, in plain words. */
+    description: String,
     commandSummary: String,
     statusText: String,
     statusColor: Color,
@@ -52,7 +63,7 @@ fun CommandToggleCard(
 ) {
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF14141E)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF0F1015)),
         border = BorderStroke(
             1.dp,
             if (isChecked) statusColor.copy(alpha = 0.35f)
@@ -73,13 +84,8 @@ fun CommandToggleCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            Text(
-                text = commandSummary,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.5.sp,
-                color = Color.White.copy(alpha = 0.5f),
-                lineHeight = 15.sp
-            )
+            Text(text = description, fontSize = 13.sp, color = Color.White.copy(alpha = 0.7f))
+            CommandDisclosure(commandSummary)
 
             if (footnoteText != null) {
                 Spacer(modifier = Modifier.height(6.dp))
@@ -125,10 +131,10 @@ fun ExperimentalSectionDivider(
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = stringResource(R.string.experimental_header),
-                fontSize = 11.5.sp,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-                letterSpacing = 0.05.sp
+                color = MaterialTheme.colorScheme.tertiary,
+                letterSpacing = tracking(0.05.sp)
             )
         }
 
@@ -136,7 +142,7 @@ fun ExperimentalSectionDivider(
 
         Text(
             text = description,
-            fontSize = 11.5.sp,
+            fontSize = 12.sp,
             color = Color.Gray,
             lineHeight = 16.sp
         )
@@ -184,12 +190,13 @@ private fun CommandToggleHeader(
                     text = statusText,
                     color = statusColor,
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 11.5.sp
+                    fontSize = 12.sp
                 )
             }
         }
 
         Switch(
+            modifier = Modifier.semantics { contentDescription = title },
             checked = isChecked,
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
@@ -222,6 +229,24 @@ private fun CommandWarningBox(warningText: String) {
             text = warningText,
             color = Color(0xFFFCA5A5),
             fontSize = 11.sp,
+            lineHeight = 15.sp
+        )
+    }
+}
+
+/** The shell command stays available, without being the first thing people read. */
+@Composable
+private fun CommandDisclosure(command: String) {
+    var shown by rememberSaveable { mutableStateOf(false) }
+    TextButton(onClick = { shown = !shown }, contentPadding = PaddingValues(0.dp)) {
+        Text(stringResource(R.string.about_exec_show_command), fontSize = 11.sp, color = Color.Gray)
+    }
+    if (shown) {
+        Text(
+            text = command,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 11.sp,
+            color = Color.White.copy(alpha = 0.6f),
             lineHeight = 15.sp
         )
     }

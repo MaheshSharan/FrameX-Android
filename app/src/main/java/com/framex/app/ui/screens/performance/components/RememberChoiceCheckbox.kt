@@ -48,7 +48,7 @@ fun RememberChoiceCheckbox(
             Text(
                 text = stringResource(R.string.perf_remember_app_choices_hint),
                 color = Color.Gray,
-                fontSize = 10.sp
+                fontSize = 11.sp
             )
         }
     }

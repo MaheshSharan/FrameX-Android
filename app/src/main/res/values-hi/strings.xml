@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">टेलीमेट्री</string>
     <string name="dashboard_theme_title">थीम</string>
     <string name="dashboard_theme_desc">दिखावट</string>
-    <string name="dashboard_performance_title">प्रदर्शन</string>
-    <string name="dashboard_performance_desc">गेम मोड</string>
+    <string name="dashboard_performance_title">गेमिंग</string>
+    <string name="dashboard_performance_desc">गेम बूस्ट</string>
     <string name="dashboard_system_title">सिस्टम</string>
     <string name="dashboard_system_ready">तैयार</string>
     <string name="dashboard_system_setup_needed">सेटअप आवश्यक</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">लाइव मेट्रिक्स</string>
     <string name="dashboard_realtime">रीयल-टाइम</string>
     <string name="dashboard_tools">टूल्स</string>
-    <string name="dashboard_session_logs_title">सत्र लॉग</string>
+    <string name="dashboard_session_logs_title">गतिविधि लॉग</string>
     <string name="dashboard_session_logs_desc">गेमप्ले लॉग देखें और निर्यात करें</string>
     <string name="dashboard_recent_sessions">हाल के सत्र</string>
     <string name="dashboard_view_all">सभी देखें</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">खेले गए गेम यहाँ दिखेंगे</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">सत्र लॉग</string>
+    <string name="session_logs_title">गतिविधि लॉग</string>
     <string name="session_logs_recording_active">रिकॉर्डिंग सक्रिय</string>
     <string name="session_logs_recording_paused">रिकॉर्डिंग रुकी हुई</string>
     <string name="session_logs_toggle_desc">सिस्टम स्थिति परिवर्तन, Shizuku शेल संचालन और हार्डवेयर अनुकूलन ईवेंट को रीयल टाइम में कैप्चर करें।</string>
@@ -97,9 +97,6 @@
     <string name="about_current_version">वर्तमान संस्करण</string>
     <string name="about_check_updates">अपडेट जांचें</string>
     <string name="about_checking_updates">जांच हो रही है…</string>
-    <string name="splash_checking_updates">अपडेट की जांच हो रही है…</string>
-    <string name="splash_no_updates_found">कोई अपडेट नहीं मिला</string>
-    <string name="splash_launching_framex">FrameX लॉन्च हो रहा है…</string>
     <string name="splash_powered_by_shizuku">Shizuku द्वारा संचालित</string>
 
     <!-- Overlay Preview -->
@@ -107,11 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS-प्रथम दर्शन</string>
-    <string name="onboarding_page1_desc">FrameX हर चीज़ से ऊपर फ़्रेम दर को प्राथमिकता देता है। अपने वर्कफ़्लो को अधिकतम रिफ़्रेश दर पर बनाए रखने के लिए डिज़ाइन किए गए मॉड्यूलर सिस्टम का अनुभव करें।</string>
-    <string name="onboarding_page2_title">रीयल-टाइम मेट्रिक्स</string>
-    <string name="onboarding_page2_desc">अपना गेम छोड़े बिना एक ही नज़र में अपने डिवाइस के मुख्य वाइटल्स जैसे CPU, RAM और GPU वर्कलोड की निगरानी करें।</string>
-    <string name="onboarding_page3_title">Shizuku या Root</string>
-    <string name="onboarding_page3_desc">उन्नत सिस्टम-स्तरीय विशेषाधिकार FrameX को गहन Android टेलीमेट्री एकत्र करने देते हैं। Shizuku को Root की आवश्यकता नहीं है; Root CPU और GPU ट्यूनिंग अनलॉक करता है।</string>
+    <string name="onboarding_page1_desc">खेलते समय असली FPS देखें।</string>
     <string name="onboarding_essentials_title">एक्सेस सेट करें</string>
     <string name="onboarding_essentials_desc">चुनें कि FrameX सिस्टम मेट्रिक्स कैसे पढ़ता है, फिर ओवरले और सूचनाओं की अनुमति दें। आप यह सब बाद में सिस्टम स्थिति में बदल सकते हैं।</string>
     <string name="onboarding_page_n_of_m">पृष्ठ %1$d / %2$d</string>
@@ -136,8 +129,6 @@
     <string name="perm_battery_disable">अक्षम करें</string>
     <string name="perm_notifications_title">सूचनाएं</string>
     <string name="perm_notifications_desc">ओवरले स्थिति और गेमिंग मोड रिकवरी अलर्ट दिखाता है</string>
-    <string name="perm_write_settings_title">सिस्टम सेटिंग्स लिखें</string>
-    <string name="perm_write_settings_desc">ऑटो-ब्राइटनेस &amp; रोटेशन टॉगल करने के लिए आवश्यक</string>
     <string name="perm_dnd_title">परेशान न करें (DND) एक्सेस</string>
     <string name="perm_dnd_desc">गेम खेलते समय गेमिंग मोड को कॉल और अलर्ट म्यूट करने देता है</string>
     <string name="perm_listener_title">सूचना लिसनर</string>
@@ -148,7 +139,6 @@
     <string name="perm_granted_count">%2$d में से %1$d</string>
     <string name="perm_why_title">इनकी आवश्यकता क्यों है?</string>
     <string name="perm_why_desc">FrameX Shizuku या Root के माध्यम से सिस्टम मेट्रिक्स पढ़ता है। ओवरले एक्सेस इसे आपके गेम के ऊपर HUD दिखाने देता है और सूचनाएं इसकी स्थिति दिखाती हैं। बाकी अनुमतियां DND जैसी गेमिंग मोड सुविधाएं अनलॉक करती हैं।</string>
-    <string name="perm_return_dashboard">डैशबोर्ड पर लौटें</string>
     <string name="perm_shizuku_not_found">Shizuku ऐप नहीं मिला</string>
     <string name="perm_open_settings_failed">आपके डिवाइस पर यह स्क्रीन नहीं खुल सकी</string>
     <string name="perm_start_shizuku_first">पहले Shizuku सेवा शुरू करें</string>
@@ -233,7 +223,7 @@
     <string name="thermal_export_empty">अभी तक कुछ रिकॉर्ड नहीं हुआ — पहले एक सत्र शुरू करें</string>
     <string name="thermal_report_clip_label">FrameX निदान सारांश</string>
     <string name="thermal_report_copied">निदान सारांश क्लिपबोर्ड पर कॉपी किया गया!</string>
-    <string name="performance_title">प्रदर्शन</string>
+    <string name="performance_title">गेमिंग मोड</string>
     <string name="view_on_github">GitHub पर देखें</string>
     <string name="contact_developer">डेवलपर से संपर्क करें</string>
 
@@ -325,7 +315,7 @@
     <string name="gaming_status_suspending_count">%1$d बैकग्राउंड ऐप्स निलंबित किए जा रहे हैं…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">कृपया गेम लॉन्चर में कम से कम एक गेम जोड़ें</string>
+    <string name="perf_toast_add_one_game">पहले एक गेम जोड़ें</string>
     <string name="perf_open_system_status">सिस्टम स्थिति खोलें</string>
     <string name="perf_req_details">विवरण</string>
     <string name="perf_req_hide">छिपाएं</string>
@@ -336,9 +326,6 @@
     <string name="perf_req_privilege">विशेषाधिकार</string>
     <string name="perf_req_privilege_ok">चयनित विशेषाधिकार मोड के माध्यम से कनेक्टेड</string>
     <string name="perf_req_privilege_missing">कनेक्ट नहीं है। इसे ठीक करने के लिए सिस्टम स्थिति खोलें</string>
-    <string name="perf_req_write_settings">सेटिंग्स लिखें</string>
-    <string name="perf_req_write_settings_ok">ब्राइटनेस &amp; रोटेशन बदलने के लिए अधिकृत</string>
-    <string name="perf_req_write_settings_missing">कस्टम ब्राइटनेस/रोटेट ओवरराइड के लिए आवश्यक</string>
     <string name="perf_req_dnd">DND नीति</string>
     <string name="perf_req_dnd_ok">DND के माध्यम से सूचनाएं दबा सकता है</string>
     <string name="perf_req_dnd_missing">गेमिंग के दौरान परेशान न करें सक्षम करने के लिए आवश्यक</string>
@@ -347,8 +334,6 @@
     <string name="perf_req_listener_missing">वैकल्पिक: DND को बायपास करने वाली सूचनाओं को रद्द करता है</string>
     <string name="perf_state_connected">कनेक्टेड</string>
     <string name="perf_state_offline">ऑफ़लाइन</string>
-    <string name="perf_state_authorized">अधिकृत</string>
-    <string name="perf_state_denied">अस्वीकृत</string>
     <string name="perf_state_available">उपलब्ध</string>
     <string name="perf_state_missing">अनुपस्थित</string>
     <string name="perf_state_active">सक्रिय</string>
@@ -362,7 +347,6 @@
     <string name="thermal_window_all">सभी</string>
     <string name="cd_timeline_window_label">समयरेखा अवधि</string>
     <string name="cd_metric_chart_summary">%1$s चार्ट, वर्तमान %2$s %3$s, न्यूनतम %4$s %3$s, अधिकतम %5$s %3$s</string>
-    <string name="cd_gauge_summary">%1$s गेज, वर्तमान %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">FrameX ऑटो गेमिंग पहचान</string>
@@ -384,7 +368,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">भाषा</string>
     <string name="language_picker_title">ऐप भाषा</string>
-    <string name="language_system_default">सिस्टम डिफ़ॉल्ट (अंग्रेज़ी)</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">अपडेट स्वतः जांचें</string>
@@ -430,8 +414,6 @@
     <string name="about_exec_collapsed_desc">व्यक्तिगत ऑप्टिमाइज़ेशन कमांड प्रबंधित करें</string>
     <string name="about_exec_collapse">समेटें</string>
     <string name="about_exec_expand">विस्तार करें</string>
-    <string name="about_exec_tab_common">सामान्य</string>
-    <string name="about_exec_tab_generic">जेनेरिक</string>
     <string name="about_exec_thermal_title">थर्मल थ्रॉटलिंग बायपास करें</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">थर्मल सुरक्षा को बायपास करने से गर्मी बढ़ने पर CPU/GPU डाउनक्लॉकिंग रुक जाती है, जिससे डिवाइस का तापमान और दीर्घकालिक हार्डवेयर घिसाव बढ़ सकता है।</string>
@@ -465,7 +447,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• टच लेटेंसी कम करता है और डिजिटाइज़र डिस्पैच को अनुकूलित करता है</string>
     <string name="about_exec_touch_on">लो लेटेंसी टच</string>
     <string name="about_exec_touch_off">डिफ़ॉल्ट टच फ़िल्टरिंग</string>
-    <string name="about_exec_footer_note">निम्न-स्तरीय सिस्टम और cgroup ओवरराइड। मानक संचालन के लिए सुरक्षित।</string>
+    <string name="about_exec_footer_note">असर हर फ़ोन पर अलग होता है।</string>
     <string name="about_exec_rescan">डिवाइस पुनः स्कैन करें</string>
 
     <!-- Overlay Metric Modules -->
@@ -507,9 +489,9 @@
     <string name="thermal_chart_power_sub">बाएँ: वॉट · दाएँ: बैटरी %</string>
     <string name="thermal_chart_soc_temp_title">CPU / SoC तापमान (°C)</string>
     <string name="thermal_chart_soc_temp_sub">0–100°C स्केल</string>
-    <string name="thermal_shizuku_not_running">Shizuku सेवा नहीं चल रही है</string>
+    <string name="thermal_shizuku_not_running">कनेक्ट नहीं है</string>
     <string name="thermal_shizuku_auth_req">Shizuku प्राधिकरण आवश्यक है</string>
-    <string name="thermal_shizuku_not_running_desc">विशेषाधिकार प्राप्त CPU/GPU थर्मल ज़ोन और FPS पढ़ने के लिए वायरलेस डिबगिंग या adb के माध्यम से Shizuku शुरू करें।</string>
+    <string name="thermal_shizuku_not_running_desc">तापमान और FPS के लिए Shizuku या रूट जोड़ें।</string>
     <string name="thermal_shizuku_auth_req_desc">सिस्टम थर्मल आँकड़े और CPU डंप पढ़ने के लिए Shizuku ऐप में FrameX को अधिकृत करें।</string>
     <string name="thermal_shizuku_open">Shizuku खोलें</string>
     <string name="thermal_shizuku_grant">अनुमति दें</string>
@@ -555,9 +537,6 @@
     <string name="perf_swipe_reset_done">रीसेट पूर्ण</string>
     <string name="perf_swipe_done">पूर्ण</string>
     <string name="perf_live_performance">लाइव परफॉर्मेंस</string>
-    <string name="perf_real_time">रीयल-टाइम</string>
-    <string name="perf_frame_time_title">फ़्रेम टाइम</string>
-    <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">गेम लॉन्चर</string>
     <string name="perf_launcher_add">गेम जोड़ें</string>
     <string name="perf_launcher_empty_title">लॉन्चर में कोई गेम नहीं जोड़ा गया</string>
@@ -613,7 +592,7 @@
     <string name="perf_add_games_hint">वे ऐप्स चुनें जिन्हें गेम लॉन्चर में दिखाना है।</string>
     <string name="perf_game_config_title">गेम कॉन्फ़िगरेशन</string>
     <string name="perf_game_config_boost">लॉन्च पर RAM बूस्ट करें</string>
-    <string name="perf_game_config_boost_desc">गेम शुरू होने से पहले चल रहे ऐप्स बंद करें</string>
+    <string name="perf_game_config_boost_desc">बंद ऐप दोबारा खुलने तक रिमाइंडर नहीं देंगे</string>
     <string name="perf_game_config_action">बूस्ट</string>
     <string name="perf_deploying_title">ऑप्टिमाइज़ेशन लागू हो रहे हैं</string>
     <string name="perf_deploying_hint">अधिकतम गेमिंग स्थिरता और प्रदर्शन के लिए सिस्टम संसाधन पुनः आवंटित हो रहे हैं।</string>
@@ -650,7 +629,6 @@
     <string name="overlay_mode_compact">कॉम्पैक्ट</string>
     <string name="overlay_mode_expanded">विस्तृत</string>
     <string name="a11y_overlay_opacity">ओवरले अपारदर्शिता %1$s</string>
-    <string name="a11y_accent_color">एक्सेंट रंग विकल्प %1$d</string>
     <string name="a11y_auto_value_color">ऑटो वैल्यू रंग: लाइव FPS प्रदर्शन के आधार पर मेट्रिक्स को रंगता है</string>
     <string name="a11y_value_color">वैल्यू रंग: %1$s</string>
     <string name="a11y_text_size">टेक्स्ट आकार %1$s</string>
@@ -671,7 +649,7 @@
     <string name="about_update_checking">GitHub जाँचा जा रहा है…</string>
     <string name="about_update_available">अपडेट उपलब्ध: v%1$s</string>
     <string name="about_up_to_date">FrameX अप टू डेट है (v%1$s)</string>
-    <string name="about_check_failed">जाँच विफल</string>
+    <string name="about_check_failed">GitHub से संपर्क नहीं हुआ। फिर कोशिश करें।</string>
     <string name="perf_session_active_title">गेमिंग मोड सक्रिय</string>
     <string name="perf_banner_latency_ok">लेटेंसी जाँच पूरी: %1$d ms</string>
     <string name="perf_banner_latency_failed">लेटेंसी जाँच विफल: नेटवर्क उपलब्ध नहीं</string>
@@ -767,4 +745,87 @@
     <string name="overlay_tap_collapse_desc">ओवरले समेटें या फैलाएँ</string>
     <string name="overlay_long_press_title">बदलने के लिए दबाए रखें</string>
     <string name="overlay_long_press_desc">ओवरले मोड बदलें</string>
+    <string name="update_saved_to_downloads">अपडेट आपके डाउनलोड फ़ोल्डर में सहेजा गया</string>
+    <string name="update_save_failed">अपडेट सहेजा नहीं जा सका। GitHub से डाउनलोड करें।</string>
+    <string name="perm_setup_all_title">सब कुछ सेट करें</string>
+    <string name="perm_setup_dialog_title">एक्सेस दें</string>
+    <string name="perm_setup_dialog_note">केवल चुने गए विकल्प चालू होंगे। Android सेटिंग्स में रद्द कर सकते हैं।</string>
+    <string name="perm_setup_confirm">चुने हुए दें (%1$d)</string>
+    <string name="perm_setup_select_all">सभी चुनें</string>
+    <string name="perm_setup_done">हो गया</string>
+    <string name="perm_setup_granted">मिल गया</string>
+    <string name="perm_setup_open">खोलें</string>
+    <string name="perm_setup_restricted">धूसर दिख रहा है? ऐप जानकारी, मेनू, प्रतिबंधित सेटिंग्स की अनुमति दें।</string>
+    <string name="perm_setup_vendor">Xiaomi: USB डिबगिंग (सुरक्षा सेटिंग्स) चालू करें। OPPO, OnePlus: अनुमति निगरानी बंद करें।</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="theme_app_section">ऐप थीम</string>
+    <string name="theme_pure_black_title">शुद्ध काला</string>
+    <string name="theme_pure_black_desc">OLED पर बैटरी बचाए</string>
+    <string name="theme_wallpaper_title">वॉलपेपर रंग</string>
+    <string name="theme_wallpaper_desc">फ़ोन से मेल</string>
+    <string name="legal_licenses_title">ओपन सोर्स लाइसेंस</string>
+    <string name="legal_licenses_subtitle">FrameX की लाइब्रेरी</string>
+    <string name="legal_privacy_title">गोपनीयता नीति</string>
+    <string name="legal_privacy_subtitle">आपके डेटा का उपयोग</string>
+    <string name="legal_terms_title">शर्तें और सीमाएँ</string>
+    <string name="legal_terms_subtitle">उपयोग से पहले</string>
+    <string name="legal_licenses_intro">FrameX GPL-3.0 लाइसेंस में है और इन लाइब्रेरी पर बना है:</string>
+    <string name="legal_no_data">कोई डेटा संग्रह नहीं</string>
+    <string name="legal_no_data_body">FrameX निजी डेटा, स्थान या एनालिटिक्स एकत्र, भेजता या बेचता नहीं है।</string>
+    <string name="legal_local">आपके फ़ोन पर</string>
+    <string name="legal_local_body">सेटिंग्स, गेम सूची और इतिहास इसी डिवाइस पर रहते हैं।</string>
+    <string name="legal_telemetry">विशेष एक्सेस</string>
+    <string name="legal_telemetry_body">Shizuku या रूट प्रदर्शन डेटा पढ़ता है और चालू विकल्प लागू करता है।</string>
+    <string name="legal_as_is">जैसा है वैसा</string>
+    <string name="legal_as_is_body">FrameX GPL-3.0 लाइसेंस के तहत बिना वारंटी के है।</string>
+    <string name="legal_privileged">सिस्टम में बदलाव</string>
+    <string name="legal_privileged_body">ट्यूनिंग सिस्टम सेटिंग्स बदलती है। FrameX पुराने मान सहेजकर बहाल करता है।</string>
+    <string name="legal_oem">हर फ़ोन अलग है</string>
+    <string name="legal_oem_body">कुछ फ़ोन पर कुछ विकल्प काम नहीं करते, और जोखिम वाले रोके जाते हैं।</string>
+    <string name="legal_view_web">ऑनलाइन देखें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="accent_red">लाल</string>
+    <string name="accent_blue">नीला</string>
+    <string name="accent_green">हरा</string>
+    <string name="accent_teal">टील</string>
+    <string name="accent_purple">बैंगनी</string>
+    <string name="accent_amber">एम्बर</string>
+    <string name="perf_search_apps">ऐप खोजें</string>
+    <string name="perf_group_games">गेम</string>
+    <string name="perf_group_other">अन्य ऐप</string>
+    <string name="unsaved_title">बदलाव लागू करें?</string>
+    <string name="unsaved_apply">लागू करें</string>
+    <string name="unsaved_discard">छोड़ें</string>
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_about_row">FrameX के बारे में</string>
+    <string name="thermal_history_section">थर्मल</string>
+    <string name="thermal_history_title">थर्मल इतिहास</string>
+    <string name="thermal_history_desc">खेलते समय ग्राफ़</string>
+    <string name="sensor_needs_shizuku">Shizuku ज़रूरी</string>
+    <string name="sensor_restricted">प्रतिबंधित</string>
+    <string name="sensor_unavailable">उपलब्ध नहीं</string>
+    <string name="sensor_parse_failed">पढ़ा नहीं गया</string>
+    <string name="sensor_waiting">प्रतीक्षा…</string>
+    <string name="sensor_no_process">प्रोसेस डेटा नहीं</string>
+    <string name="sensor_details_title">सेंसर विवरण</string>
+    <string name="a11y_open_item">%1$s खोलें</string>
+    <string name="about_exec_thermal_plain">फ़ोन गर्म होने पर भी गति बनाए</string>
+    <string name="about_exec_ram_plain">खेलने से पहले मेमोरी खाली करे</string>
+    <string name="about_exec_ppk_plain">गेम के बैकग्राउंड प्रोसेस चलते रहें</string>
+    <string name="about_exec_cpu_plain">आपके गेम को सबसे ऊँची प्राथमिकता</string>
+    <string name="about_exec_fixed_plain">प्रोसेसर की गति स्थिर रखे</string>
+    <string name="about_exec_net_plain">निष्क्रिय होने पर भी गेम ऑनलाइन</string>
+    <string name="about_exec_refresh_plain">सबसे ऊँचा रिफ़्रेश रेट बनाए</string>
+    <string name="about_exec_touch_plain">तेज़ टच प्रतिक्रिया</string>
+    <string name="about_exec_show_command">कमांड दिखाएँ</string>
+    <string name="about_exec_none">इस फ़ोन पर कोई विकल्प नहीं</string>
+    <string name="about_exec_turn_on">चालू करें</string>
+    <string name="dashboard_start_without_shizuku">Shizuku के बिना शुरू करें</string>
+    <string name="dashboard_fps_needs_shizuku">FPS के लिए Shizuku जोड़ें</string>
+    <string name="link_copied">कोई ऐप नहीं खोल सकता, पता कॉपी हुआ</string>
+    <string name="session_logs_english_note">बग रिपोर्ट के लिए प्रविष्टियाँ अंग्रेज़ी में हैं।</string>
+    <string name="unsaved_keep">संपादन जारी रखें</string>
+    <string name="auto_mode_on">चालू</string>
+    <string name="auto_mode_off">बंद</string>
+    <string name="cd_load_trace">पिछले मिनट का CPU, %1$d से %2$d प्रतिशत।</string>
 </resources>

@@ -1,12 +1,13 @@
 package com.framex.app.ui.screens.dashboard.components
 
+import com.framex.app.ui.theme.tracking
+import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Build
@@ -55,7 +56,7 @@ fun ToolsSection(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 
@@ -87,7 +88,7 @@ fun ToolsSection(
             ToolCard(
                 title = stringResource(R.string.dashboard_session_logs_title),
                 subtitle = stringResource(R.string.dashboard_session_logs_desc),
-                iconContainerColor = Color(0xFF64748B).copy(alpha = 0.16f),
+                iconContainerColor = Color(0xFF9E9E9E).copy(alpha = 0.16f),
                 iconContentColor = Color(0xFF94A3B8),
                 onClick = onNavigateToSessionLogs,
                 modifier = Modifier
@@ -168,9 +169,9 @@ private fun ToolCard(
             Spacer(modifier = Modifier.width(6.dp))
 
             Icon(
-                imageVector = Icons.Default.ChevronRight,
+                imageVector = Icons.AutoMirrored.Filled.NavigateNext,
                 contentDescription = null,
-                tint = Color(0xFF616161),
+                tint = Color(0xFF9E9E9E),
                 modifier = Modifier.size(16.dp)
             )
         }

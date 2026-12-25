@@ -39,7 +39,9 @@ fun OnboardingScreen(
     onGrantPermission: (AppPermission) -> Unit,
     onFinishOnboarding: () -> Unit,
     modifier: Modifier = Modifier,
-    pages: List<OnboardingPage> = DefaultOnboardingPages
+    pages: List<OnboardingPage> = DefaultOnboardingPages,
+    onLaunchShizuku: () -> Unit = {},
+    setupContent: @Composable () -> Unit = {}
 ) {
     val totalPages = pages.size + 1
     val pagerState = rememberPagerState(pageCount = { totalPages })
@@ -90,7 +92,9 @@ fun OnboardingScreen(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Box(
+                        // Capped so the text stays on screen in landscape.
                         modifier = Modifier
+                            .widthIn(max = 280.dp)
                             .fillMaxWidth(0.85f)
                             .aspectRatio(1f)
                             .padding(8.dp),
@@ -131,7 +135,10 @@ fun OnboardingScreen(
                 OnboardingEssentialsPage(
                     uiState = uiState,
                     onSelectMode = { onEvent(OnboardingUiEvent.SelectMode(it)) },
-                    onGrantPermission = onGrantPermission
+                    onGrantPermission = onGrantPermission,
+                    onLaunchShizuku = onLaunchShizuku,
+                    onRequestAccess = { onEvent(OnboardingUiEvent.RequestPrivilegeAccess) },
+                    setupContent = setupContent
                 )
             }
         }

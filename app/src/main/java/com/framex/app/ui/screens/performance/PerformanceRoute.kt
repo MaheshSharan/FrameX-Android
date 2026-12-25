@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun PerformanceRoute(
     onNavigateBack: () -> Unit,
     onNavigateToPermissions: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PerformanceViewModel = hiltViewModel()
 ) {
@@ -60,12 +61,20 @@ fun PerformanceRoute(
         }
     }
 
+    val cpuMinute by viewModel.cpuMinute.collectAsStateWithLifecycle()
+    val fpsHistory by viewModel.fpsHistory.collectAsStateWithLifecycle()
+    val autoModeEnabled by viewModel.autoModeEnabled.collectAsStateWithLifecycle()
+
     PerformanceScreen(
         uiState = uiState,
         onEvent = viewModel::onEvent,
         getGameConfigBoostRam = viewModel::getGameConfigBoostRam,
         setGameConfigBoostRam = viewModel::setGameConfigBoostRam,
         onNavigateToPermissions = onNavigateToPermissions,
+        onNavigateToSettings = onNavigateToSettings,
+        autoModeEnabled = autoModeEnabled,
+        cpuMinute = cpuMinute,
+        fpsHistory = fpsHistory,
         onNavigateBack = onNavigateBack,
         modifier = modifier,
         listState = listState

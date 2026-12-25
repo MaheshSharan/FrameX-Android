@@ -7,7 +7,6 @@ import androidx.compose.material.icons.filled.DoNotDisturbOn
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.Settings
 import com.framex.app.R
 import com.framex.app.permissions.AppPermission
 
@@ -23,10 +22,6 @@ fun AppPermission.toItem(isGranted: Boolean): PermissionItem = when (this) {
     AppPermission.BATTERY_OPT -> PermissionItem(
         this, R.string.perm_battery_title, R.string.perm_battery_desc, Icons.Default.BatteryFull, isGranted,
         actionTextRes = R.string.perm_battery_disable
-    )
-    AppPermission.WRITE_SETTINGS -> PermissionItem(
-        this, R.string.perm_write_settings_title, R.string.perm_write_settings_desc,
-        Icons.Default.Settings, isGranted
     )
     AppPermission.DND -> PermissionItem(
         this, R.string.perm_dnd_title, R.string.perm_dnd_desc, Icons.Default.DoNotDisturbOn, isGranted

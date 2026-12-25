@@ -1,6 +1,7 @@
 package com.framex.app.ui.screens.performance
 
 import com.framex.app.ui.components.UiText
+import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.R
@@ -22,12 +23,15 @@ import com.framex.app.repository.SettingsRepository
 import com.framex.app.privilege.PrivilegeManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import com.framex.app.gaming.ResetOutcome
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -46,7 +50,8 @@ class PerformanceViewModel @Inject constructor(
     private val gamingServiceController: GamingServiceController,
     private val gamingDeviceReset: GamingDeviceReset,
     private val suspendedAppsRecovery: SuspendedAppsRecovery,
-    private val ramBooster: RamBooster
+    private val ramBooster: RamBooster,
+    private val cpuRecorder: CpuMinuteRecorder
 ) : ViewModel() {
 
     private val _effectChannel = Channel<PerformanceUiEffect>(Channel.BUFFERED)
@@ -145,6 +150,20 @@ class PerformanceViewModel @Inject constructor(
     private val recoveryStream = combine(_suspendedAppsCount, _isRestoringSuspended) { count, restoring ->
         RecoveryStateGroup(count, restoring)
     }
+
+    val autoModeEnabled: StateFlow<Boolean> = settingsRepository.autoGameModeEnabled
+
+    val fpsHistory: StateFlow<List<Int>> = metricsEngine.fpsHistory
+
+    /** The last minute of processor load, sampled only while the screen collects it. */
+    val cpuMinute: StateFlow<CpuMinute> = flow {
+        while (true) {
+            metricsEngine.metricsState.value.cpuPercentage?.let { percent ->
+                emit(cpuRecorder.add(percent, SystemClock.elapsedRealtime()))
+            }
+            delay(CPU_SAMPLE_MS)
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), CpuMinute())
 
     val uiState: StateFlow<PerformanceUiState> = combine(
         shizukuAndGamingStream,
@@ -357,19 +376,24 @@ class PerformanceViewModel @Inject constructor(
             _effectChannel.trySend(PerformanceUiEffect.ScrollToGameLauncher)
             return
         }
+        // The service start belongs to the activation, so leaving the screen must not skip it.
         viewModelScope.launch {
-            val currentWhitelist = settingsRepository.gamingModeWhitelist.value
-            gamingModeEngine.enableGamingMode(currentWhitelist)
-            if (gamingModeEngine.state.value == GamingModeState.Active) {
-                gamingServiceController.startGamingService()
+            withContext(NonCancellable) {
+                val currentWhitelist = settingsRepository.gamingModeWhitelist.value
+                gamingModeEngine.enableGamingMode(currentWhitelist)
+                if (gamingModeEngine.state.value == GamingModeState.Active) {
+                    gamingServiceController.startGamingService()
+                }
             }
         }
     }
 
     fun disableGamingMode() {
         viewModelScope.launch {
-            gamingModeEngine.disableGamingMode()
-            gamingServiceController.stopGamingService()
+            withContext(NonCancellable) {
+                gamingModeEngine.disableGamingMode()
+                gamingServiceController.stopGamingService()
+            }
         }
     }
 
@@ -436,7 +460,7 @@ class PerformanceViewModel @Inject constructor(
     private fun resetDefaultsAction() {
         viewModelScope.launch {
             _isResettingDefaults.value = true
-            val outcome = resetToDeviceDefaults()
+            val outcome = withContext(NonCancellable) { endSessionAndReset() }
             _isResettingDefaults.value = false
             _showResetResult.value = true
             _bannerMessage.value = when {
@@ -455,10 +479,20 @@ class PerformanceViewModel @Inject constructor(
     suspend fun measureNetworkLatency(): Int? =
         PerformanceUtils.measureNetworkLatency(privilegeManager)
 
-    suspend fun resetToDeviceDefaults() =
-        gamingDeviceReset.resetToDeviceDefaults(forceReset = true)
+    /** A reset under a live session would pull its changes out from under it, so it ends first. */
+    private suspend fun endSessionAndReset(): ResetOutcome {
+        val hadSession = settingsRepository.getGamingBaselines().isNotEmpty()
+        if (gamingModeEngine.state.value != GamingModeState.Idle) {
+            gamingModeEngine.disableGamingMode()
+            gamingServiceController.stopGamingService()
+        }
+        return gamingModeEngine.runExclusive {
+            gamingDeviceReset.resetToDeviceDefaults(forceReset = true, sessionRestored = hadSession)
+        }
+    }
 
     private companion object {
+        const val CPU_SAMPLE_MS = 1_000L
         const val POLLING_REQUESTER = "performance_screen"
     }
 }

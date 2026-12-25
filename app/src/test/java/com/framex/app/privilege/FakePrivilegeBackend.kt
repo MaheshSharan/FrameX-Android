@@ -53,7 +53,6 @@ internal class FakePrivilegeBackend(
     override suspend fun suspendPackages(packages: List<String>, suspended: Boolean): SuspendOutcome? =
         suspendHandler?.invoke(packages, suspended)
 
-    override suspend fun setAppOpMode(packages: List<String>, opCode: Int, mode: Int): Int = 0
 
     companion object {
         const val CPU_KEY = "__cpu__"

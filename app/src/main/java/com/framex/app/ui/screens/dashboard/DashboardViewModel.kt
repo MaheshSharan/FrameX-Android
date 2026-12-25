@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.dashboard
 
+import com.framex.app.permissions.AppPermission
 import com.framex.app.sessions.SessionHistoryRepository
 import com.framex.app.repository.SettingsRepository
 import androidx.lifecycle.ViewModel
@@ -53,6 +54,10 @@ class DashboardViewModel @Inject constructor(
         )
     }
     .flowOn(Dispatchers.Default)
+    .combine(combine(permissionsManager.status, privilegeManager.isReady, ::Pair)) { state, (status, connected) ->
+        val essentials = AppPermission.ESSENTIAL.all { status[it] == true }
+        state.copy(isPrivilegeReady = connected, canStartWithoutPrivilege = essentials && !connected)
+    }
     .combine(
         combine(settingsRepository.recentSessionsEnabled, sessionHistory.sessions) { enabled, sessions ->
             if (enabled) sessions.take(RECENT_SESSIONS_SHOWN) else null

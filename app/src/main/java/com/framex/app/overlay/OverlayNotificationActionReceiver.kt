@@ -13,6 +13,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import com.framex.app.gaming.GamingModeService
+import com.framex.app.metrics.SessionLogger
 import javax.inject.Inject
 
 /**
@@ -36,6 +39,9 @@ class OverlayNotificationActionReceiver : BroadcastReceiver() {
 
     @Inject
     lateinit var settingsRepository: SettingsRepository
+
+    @Inject
+    lateinit var sessionLogger: SessionLogger
 
     override fun onReceive(context: Context, intent: Intent) {
         val now = android.os.SystemClock.elapsedRealtime()
@@ -120,6 +126,12 @@ class OverlayNotificationActionReceiver : BroadcastReceiver() {
                 if (GamingModeEngine.isActive.value) {
                     gamingModeEngine.disableGamingMode()
                 }
+                context.stopService(Intent(context, GamingModeService::class.java))
+                // Killing the process drops anything still queued, so write it out first.
+                withTimeoutOrNull(EXIT_FLUSH_TIMEOUT_MS) {
+                    sessionLogger.stopRecordingAndAwait()
+                    settingsRepository.flushAllWrites()
+                }
             } catch (e: Exception) {
                 FrameXLog.e("Failed to deactivate Gaming Mode during Exit App", e)
             } finally {
@@ -137,6 +149,7 @@ class OverlayNotificationActionReceiver : BroadcastReceiver() {
         const val ACTION_EXIT_APP = "com.framex.app.ACTION_NOTIF_EXIT_APP"
 
         private const val DEBOUNCE_WINDOW_MS = 500L
+        private const val EXIT_FLUSH_TIMEOUT_MS = 3_000L
         @Volatile private var lastActionElapsedMs = 0L
     }
 }

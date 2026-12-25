@@ -6,5 +6,6 @@ import androidx.compose.runtime.Immutable
 @Immutable
 data class AppInfo(
     val packageName: String,
-    val label: String
+    val label: String,
+    val isGame: Boolean = false
 )

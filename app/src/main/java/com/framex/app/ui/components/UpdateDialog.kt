@@ -1,5 +1,6 @@
 package com.framex.app.ui.components
 
+import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
@@ -78,7 +79,7 @@ fun UpdateDialog(
                     ) {
                         Text(
                             text = "v${updateInfo.versionName}",
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.tertiary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -128,7 +129,7 @@ fun UpdateDialog(
                                     text = "${(downloadState.progress * 100).toInt()}%",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = MaterialTheme.colorScheme.tertiary
                                 )
                             }
                             LinearProgressIndicator(
@@ -137,7 +138,7 @@ fun UpdateDialog(
                                     .fillMaxWidth()
                                     .height(6.dp)
                                     .clip(CircleShape),
-                                color = MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.tertiary,
                                 trackColor = Color.White.copy(0.1f)
                             )
                         }
@@ -152,7 +153,7 @@ fun UpdateDialog(
                             CircularProgressIndicator(
                                 modifier = Modifier.size(14.dp),
                                 strokeWidth = 2.dp,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.tertiary
                             )
                             Text(
                                 text = stringResource(R.string.update_dialog_verifying),
@@ -202,7 +203,7 @@ fun UpdateDialog(
                             enabled = downloadState !is DownloadState.VerifyingSha,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = Color.White
+                                contentColor = MaterialTheme.colorScheme.onPrimary
                             )
                         ) {
                             Text(stringResource(R.string.update_dialog_install), fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -293,10 +294,10 @@ private fun CalloutBox(type: String, text: String) {
         Column {
             Text(
                 text = type,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 color = accentColor,
-                letterSpacing = 1.sp
+                letterSpacing = tracking(1.sp)
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
@@ -318,7 +319,7 @@ private fun RenderMarkdownLine(line: String) {
                 text = parseMarkdownInline(trimmed.removePrefix("### ")),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.padding(top = 4.dp)
             )
         }
@@ -342,7 +343,7 @@ private fun RenderMarkdownLine(line: String) {
         }
         trimmed.startsWith("* ") || trimmed.startsWith("- ") -> {
             Row(modifier = Modifier.padding(start = 4.dp)) {
-                Text("• ", color = MaterialTheme.colorScheme.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text("• ", color = MaterialTheme.colorScheme.tertiary, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 Text(
                     text = parseMarkdownInline(trimmed.substring(2)),
                     fontSize = 12.sp,

@@ -141,7 +141,7 @@ fun SessionSummaryMatrixCard(
                 Text(
                     text = sessionTimestamp,
                     color = Color.Gray,
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -179,7 +179,7 @@ fun SessionSummaryMatrixCard(
                 KpiMetricCell(
                     badge = "JITTER",
                     value = String.format(Locale.US, "%.1f%%", kpiSummary.jitterPercent),
-                    unit = "FPS",
+                    unit = "",
                     valueColor = if (kpiSummary.jitterPercent >= ThermalThresholds.JITTER_WARN_PERCENT) Color(0xFFEF4444) else Color.White,
                     modifier = Modifier.weight(1f)
                 )
@@ -240,7 +240,7 @@ private fun KpiMetricCell(
         Text(
             text = badge,
             color = Color.Gray,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -255,7 +255,7 @@ private fun KpiMetricCell(
         Text(
             text = unit,
             color = Color.Gray,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Medium
         )
     }

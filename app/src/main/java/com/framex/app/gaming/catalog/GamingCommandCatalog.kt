@@ -6,6 +6,27 @@ import com.framex.app.gaming.ledger.Stage
 
 private fun fixed(value: String): (ResolveContext) -> String = { value }
 
+private val SETTABLE_RESTRICTION_LEVELS =
+    setOf("unrestricted", "adaptive_bucket", "restricted_bucket", "background_restricted")
+
+private const val EXEMPTED_BUCKET = 5
+private val SETTABLE_BUCKETS = 10..50
+
+/**
+ * `am get-standby-bucket` prints a number. A battery-exempt app reads as a bucket the shell
+ * cannot set, and the system returns it there by itself, so nothing is written for it.
+ */
+private fun restoreStandbyBucket(pkg: String, previous: String?): String {
+    val bucket = previous?.toIntOrNull()
+    if (bucket == EXEMPTED_BUCKET) return "true"
+    val target = bucket?.takeIf { it in SETTABLE_BUCKETS }?.toString() ?: "working_set"
+    return "am set-standby-bucket --user 0 $pkg $target"
+}
+
+/** Removes an allowlist entry only when FrameX added it; "0" or unknown means it did. */
+private fun removeUnlessListed(previousMatches: String?, remove: String): String =
+    if (previousMatches == null || previousMatches == "0") remove else "true"
+
 /**
  * Every command FrameX can run during a gaming-mode session, migrated from the former
  * Vivo/iQOO vendor catalog and the bespoke `GenericGamingOptimizer` path onto one engine. Each
@@ -69,7 +90,11 @@ object GamingCommandCatalog {
             target = CommandTarget.ServiceCommand(
                 stableId = "cpu_priority_bg_restriction",
                 activate = { "cmd activity set-bg-restriction-level --user 0 ${it.packageOrDefault} unrestricted" },
-                fixedRevert = { "cmd activity set-bg-restriction-level --user 0 ${it.packageOrDefault} adaptive_bucket" }
+                capture = { "cmd activity get-bg-restriction-level --user 0 ${it.packageOrDefault} 2>/dev/null" },
+                restoreFromCapture = { game, previous ->
+                    val level = previous?.takeIf { it in SETTABLE_RESTRICTION_LEVELS } ?: "adaptive_bucket"
+                    "cmd activity set-bg-restriction-level --user 0 ${game.packageOrDefault} $level"
+                }
             ),
             stage = Stage.POWER,
             toggle = Toggle.CPU_PRIORITY_LOCK,
@@ -80,7 +105,8 @@ object GamingCommandCatalog {
             target = CommandTarget.ServiceCommand(
                 stableId = "cpu_priority_standby_bucket",
                 activate = { "am set-standby-bucket --user 0 ${it.packageOrDefault} active" },
-                fixedRevert = { "am set-standby-bucket --user 0 ${it.packageOrDefault} working_set" }
+                capture = { "am get-standby-bucket --user 0 ${it.packageOrDefault} 2>/dev/null" },
+                restoreFromCapture = { game, previous -> restoreStandbyBucket(game.packageOrDefault, previous) }
             ),
             stage = Stage.POWER,
             toggle = Toggle.CPU_PRIORITY_LOCK,
@@ -96,7 +122,12 @@ object GamingCommandCatalog {
             target = CommandTarget.ServiceCommand(
                 stableId = "network_restrict_bg_whitelist",
                 activate = { "cmd netpolicy add restrict-background-whitelist ${it.uid}" },
-                fixedRevert = { "cmd netpolicy remove restrict-background-whitelist ${it.uid}" }
+                capture = {
+                    "cmd netpolicy list restrict-background-whitelist 2>/dev/null | tr ' ' '\\n' | grep -cx ${it.uid}"
+                },
+                restoreFromCapture = { game, previous ->
+                    removeUnlessListed(previous, "cmd netpolicy remove restrict-background-whitelist ${game.uid}")
+                }
             ),
             stage = Stage.NETWORK,
             toggle = Toggle.NETWORK_FIREWALL,
@@ -107,7 +138,10 @@ object GamingCommandCatalog {
             target = CommandTarget.ServiceCommand(
                 stableId = "network_deviceidle_whitelist",
                 activate = { "cmd deviceidle whitelist +${it.packageOrDefault}" },
-                fixedRevert = { "cmd deviceidle whitelist -${it.packageOrDefault}" }
+                capture = { "cmd deviceidle whitelist 2>/dev/null | grep -c ',${it.packageOrDefault},'" },
+                restoreFromCapture = { game, previous ->
+                    removeUnlessListed(previous, "cmd deviceidle whitelist -${game.packageOrDefault}")
+                }
             ),
             stage = Stage.NETWORK,
             toggle = Toggle.NETWORK_FIREWALL,
@@ -134,7 +168,15 @@ object GamingCommandCatalog {
             target = CommandTarget.ServiceCommand(
                 stableId = "phantom_proc_max_override",
                 activate = { "device_config put activity_manager max_phantom_processes 2147483647" },
-                fixedRevert = { "device_config delete activity_manager max_phantom_processes" }
+                capture = { "device_config get activity_manager max_phantom_processes 2>/dev/null" },
+                restoreFromCapture = { _, previous ->
+                    val limit = previous?.takeIf { value -> value.all(Char::isDigit) && value != "2147483647" }
+                    if (limit != null) {
+                        "device_config put activity_manager max_phantom_processes $limit"
+                    } else {
+                        "device_config delete activity_manager max_phantom_processes"
+                    }
+                }
             ),
             stage = Stage.KERNEL,
             toggle = Toggle.PHANTOM_PROC_KILLER,

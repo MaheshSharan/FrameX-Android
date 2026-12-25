@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import com.framex.app.ui.components.asString
 import androidx.compose.ui.res.stringResource
 import com.framex.app.R
 import com.framex.app.ui.screens.thermal.ThermalThresholds
@@ -38,7 +39,8 @@ fun ThermalReadingsGrid(
         ) {
             ReadingCard(
                 label = stringResource(R.string.thermal_card_cpu),
-                value = getThermalDisplayValue(metricsState.thermalCpuC, metricsState.hasThermalCpu, metricsState.thermalReadStatus),
+                kind = "CPU",
+                value = getThermalDisplayValue(metricsState.thermalCpuC, metricsState.hasThermalCpu, metricsState.thermalReadStatus).asString(),
                 delta30s = cpuDelta,
                 peakVal = cpuPeak,
                 avgVal = cpuAvg,
@@ -46,7 +48,8 @@ fun ThermalReadingsGrid(
             )
             ReadingCard(
                 label = stringResource(R.string.thermal_card_gpu),
-                value = getThermalDisplayValue(metricsState.thermalGpuC, metricsState.hasThermalGpu, metricsState.thermalReadStatus),
+                kind = "GPU",
+                value = getThermalDisplayValue(metricsState.thermalGpuC, metricsState.hasThermalGpu, metricsState.thermalReadStatus).asString(),
                 delta30s = 0f,
                 peakVal = gpuPeak,
                 avgVal = gpuAvg,
@@ -64,7 +67,8 @@ fun ThermalReadingsGrid(
         ) {
             ReadingCard(
                 label = stringResource(R.string.thermal_card_skin),
-                value = getThermalDisplayValue(metricsState.thermalSkinC, metricsState.hasThermalSkin, metricsState.thermalReadStatus),
+                kind = "SKIN",
+                value = getThermalDisplayValue(metricsState.thermalSkinC, metricsState.hasThermalSkin, metricsState.thermalReadStatus).asString(),
                 delta30s = skinDelta,
                 peakVal = skinPeak,
                 avgVal = skinAvg,
@@ -72,7 +76,8 @@ fun ThermalReadingsGrid(
             )
             ReadingCard(
                 label = stringResource(R.string.thermal_card_npu),
-                value = getThermalDisplayValue(metricsState.thermalNpuC, metricsState.hasThermalNpu, metricsState.thermalReadStatus),
+                kind = "NPU",
+                value = getThermalDisplayValue(metricsState.thermalNpuC, metricsState.hasThermalNpu, metricsState.thermalReadStatus).asString(),
                 delta30s = 0f,
                 peakVal = 0f,
                 modifier = Modifier.weight(1f).fillMaxHeight()
@@ -89,7 +94,8 @@ fun ThermalReadingsGrid(
         ) {
             ReadingCard(
                 label = stringResource(R.string.thermal_card_battery),
-                value = getBatteryDisplayValue(metricsState.batteryTempC),
+                kind = "BATTERY",
+                value = getBatteryDisplayValue(metricsState.batteryTempC).asString(),
                 delta30s = batteryDelta,
                 peakVal = batteryPeak,
                 avgVal = batteryAvg,
@@ -105,6 +111,7 @@ fun ThermalReadingsGrid(
             )
             ReadingCard(
                 label = stringResource(R.string.thermal_card_jank_rate),
+                kind = "JANK RATE",
                 value = "$jankRate ($jankLabel)",
                 delta30s = 0f,
                 peakVal = 0f,

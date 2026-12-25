@@ -115,7 +115,8 @@ fun DashboardScreen(
                     item(key = "live_metrics_card") {
                         LiveFpsSparklineCard(
                             fpsHistory = uiState.fpsHistory,
-                            stats = uiState.fpsStats
+                            stats = uiState.fpsStats,
+                            showConnectHint = !uiState.isPrivilegeReady
                         )
                     }
 

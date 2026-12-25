@@ -1,9 +1,10 @@
 package com.framex.app.ui.screens.about.components
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -67,7 +68,7 @@ fun ToggleSettingCard(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                letterSpacing = 0.5.sp
+                letterSpacing = tracking(0.5.sp)
             )
         }
 

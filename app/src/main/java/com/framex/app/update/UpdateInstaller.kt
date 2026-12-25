@@ -1,12 +1,17 @@
 package com.framex.app.update
 
 import android.app.PendingIntent
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
 import android.provider.Settings
+import android.widget.Toast
+import com.framex.app.R
 import com.framex.app.utils.FrameXLog
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -48,19 +53,15 @@ open class UpdateInstaller @Inject constructor(
             return@withContext
         }
 
-        withContext(Dispatchers.Main) {
-            performStandardPackageInstall(context, apkFile, onResult)
-        }
+        // Copying and syncing the APK stays off the main thread; only the report goes back.
+        val failure = performStandardPackageInstall(context, apkFile)
+        if (failure != null) withContext(Dispatchers.Main) { onResult(failure) }
     }
 
-    private fun performStandardPackageInstall(
-        context: Context,
-        apkFile: File,
-        onResult: (InstallResult) -> Unit
-    ) {
+    /** Null once the session is committed; [UpdateInstallerReceiver] reports from then on. */
+    private fun performStandardPackageInstall(context: Context, apkFile: File): InstallResult? {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
-            onResult(InstallResult.PermissionRequired)
-            return
+            return InstallResult.PermissionRequired
         }
 
         var session: PackageInstaller.Session? = null
@@ -88,10 +89,11 @@ open class UpdateInstaller @Inject constructor(
 
             session.commit(pendingIntent.intentSender)
             committed = true
+            return null
         } catch (e: RuntimeException) {
-            reportSessionFailure(e, onResult)
+            return sessionFailure(e)
         } catch (e: IOException) {
-            reportSessionFailure(e, onResult)
+            return sessionFailure(e)
         } finally {
             // A session that was never committed would otherwise stay open on the device.
             runCatching {
@@ -101,9 +103,9 @@ open class UpdateInstaller @Inject constructor(
         }
     }
 
-    private fun reportSessionFailure(e: Exception, onResult: (InstallResult) -> Unit) {
+    private fun sessionFailure(e: Exception): InstallResult {
         FrameXLog.w("Package installer session failed", e, tag = TAG)
-        onResult(InstallResult.Failed(e.localizedMessage ?: "Failed to launch package installer session"))
+        return InstallResult.Failed(e.localizedMessage ?: "Failed to launch package installer session")
     }
 
     fun openUnknownAppSourcesSettings() {
@@ -123,39 +125,13 @@ open class UpdateInstaller @Inject constructor(
         targetVersionName: String,
         onAppClosing: () -> Unit
     ) = withContext(Dispatchers.IO) {
-        if (downloadedApkFile != null && downloadedApkFile.exists()) {
-            try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    val resolver = context.contentResolver
-                    val contentValues = android.content.ContentValues().apply {
-                        put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, "FrameX_v${targetVersionName}-release.apk")
-                        put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "application/vnd.android.package-archive")
-                        put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS)
-                    }
-                    val uri = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues)
-                    if (uri != null) {
-                        resolver.openOutputStream(uri)?.use { output ->
-                            downloadedApkFile.inputStream().use { input ->
-                                input.copyTo(output)
-                            }
-                        }
-                    }
-                } else {
-                    val publicDownloadsDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
-                    val targetFile = File(publicDownloadsDir, "FrameX_v${targetVersionName}-release.apk")
-                    downloadedApkFile.copyTo(targetFile, overwrite = true)
-                }
-                withContext(Dispatchers.Main) {
-                    android.widget.Toast.makeText(
-                        context,
-                        "Saved FrameX_v${targetVersionName}-release.apk to Downloads folder",
-                        android.widget.Toast.LENGTH_LONG
-                    ).show()
-                }
-            } catch (e: Exception) {
-                FrameXLog.e("Failed to copy APK to MediaStore/Downloads", e)
-            }
+        val saved = downloadedApkFile != null && saveToDownloads(downloadedApkFile, targetVersionName)
+        withContext(Dispatchers.Main) {
+            val message = if (saved) R.string.update_saved_to_downloads else R.string.update_save_failed
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
+        // Uninstalling without a saved APK would leave the person with no app to reinstall.
+        if (!saved) return@withContext
 
         withContext(Dispatchers.Main) {
             onAppClosing()
@@ -170,6 +146,29 @@ open class UpdateInstaller @Inject constructor(
             } catch (e: Exception) {
                 FrameXLog.e("Failed to launch uninstaller intent", e)
             }
+        }
+    }
+
+    /** Android 8 and 9 need a storage permission FrameX does not declare, so they report false. */
+    private fun saveToDownloads(apk: File, versionName: String): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !apk.exists()) return false
+        return try {
+            val resolver = context.contentResolver
+            val values = ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, "FrameX_v$versionName-release.apk")
+                put(MediaStore.MediaColumns.MIME_TYPE, "application/vnd.android.package-archive")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+            }
+            val output = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                ?.let { resolver.openOutputStream(it) } ?: return false
+            output.use { out -> apk.inputStream().use { it.copyTo(out) } }
+            true
+        } catch (e: IOException) {
+            FrameXLog.e("Failed to copy APK to Downloads", e, tag = TAG)
+            false
+        } catch (e: RuntimeException) {
+            FrameXLog.e("Failed to copy APK to Downloads", e, tag = TAG)
+            false
         }
     }
 

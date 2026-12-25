@@ -2,6 +2,7 @@ package com.framex.app.metrics
 
 import com.framex.app.R
 import androidx.annotation.StringRes
+import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
 import androidx.compose.runtime.Immutable
@@ -77,7 +78,9 @@ data class SessionMetadataHeader(
     val targetPackageName: String,
     val targetAppVersion: String,
     val startTimeFormatted: String,
-    val selectedMetrics: Set<RecordableMetric>
+    val selectedMetrics: Set<RecordableMetric>,
+    /** Why Android last ended FrameX, which tells a crash apart from the system killing it. */
+    val lastExitReason: String? = null
 )
 
 /**
@@ -147,6 +150,7 @@ class SessionLogger @Inject constructor(
         val fileTag = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(startMs)
         val file = File(dir, "framex_session_$fileTag.csv")
         activeSessionFile = file
+        deleteOldRecordings(dir, keep = file)
 
         val channel = Channel<MetricsEngine.MetricsSnapshot>(
             capacity = CHANNEL_CAPACITY,
@@ -157,25 +161,7 @@ class SessionLogger @Inject constructor(
         val stop = CompletableDeferred<Unit>().also { stopSignal = it }
         _isRecording.value = true
 
-        // Producer: non-blocking O(1) offer into ring-buffered channel on each new snapshot
-        collectorJob = ioScope.launch {
-            var lastSeenTimestamp = startMs - 1L
-            metricsEngine.snapshotHistory.collect { history ->
-                val latest = history.lastOrNull() ?: return@collect
-                if (latest.timestampMs > lastSeenTimestamp) {
-                    lastSeenTimestamp = latest.timestampMs
-                    channel.trySend(latest)
-                    val snapshotCopy = synchronized(bufferLock) {
-                        if (recordedBuffer.size >= MAX_SESSION_SAMPLES) {
-                            recordedBuffer.removeFirst()
-                        }
-                        recordedBuffer.add(latest)
-                        recordedBuffer.toList()
-                    }
-                    _recordedSnapshots.value = snapshotCopy
-                }
-            }
-        }
+        collectorJob = ioScope.launch { collectSnapshots(startMs, channel) }
 
         // Consumer: writes crash-safe header immediately and flushes chunks every 5 seconds
         writerJob = ioScope.launch {
@@ -186,12 +172,48 @@ class SessionLogger @Inject constructor(
         }
     }
 
+    /** Offers each new snapshot to the writer without blocking, and keeps it for the screens. */
+    private suspend fun collectSnapshots(startMs: Long, channel: Channel<MetricsEngine.MetricsSnapshot>) {
+        var lastSeenTimestamp = startMs - 1L
+        metricsEngine.snapshotHistory.collect { history ->
+            val latest = history.lastOrNull() ?: return@collect
+            if (latest.timestampMs <= lastSeenTimestamp) return@collect
+            lastSeenTimestamp = latest.timestampMs
+            channel.trySend(latest)
+            // The full copy is only made while a screen is showing the recording.
+            val snapshotCopy = synchronized(bufferLock) {
+                if (recordedBuffer.size >= MAX_SESSION_SAMPLES) recordedBuffer.removeFirst()
+                recordedBuffer.add(latest)
+                if (_recordedSnapshots.subscriptionCount.value > 0) recordedBuffer.toList() else null
+            }
+            if (snapshotCopy != null) _recordedSnapshots.value = snapshotCopy
+        }
+    }
+
+    /** Stops recording and returns once the last rows are on disk. */
+    suspend fun stopRecordingAndAwait() {
+        val writer = writerJob
+        stopRecording()
+        writer?.join()
+    }
+
+    /** Keeps the newest recordings so they cannot grow without limit. */
+    private fun deleteOldRecordings(dir: File, keep: File) {
+        dir.listFiles().orEmpty()
+            .filter { it != keep }
+            .sortedByDescending { it.lastModified() }
+            .drop(MAX_KEPT_RECORDINGS - 1)
+            .forEach { if (!it.delete()) FrameXLog.w("Could not delete an old recording: ${it.name}") }
+    }
+
     fun stopRecording() {
         if (!_isRecording.value) return
         _isRecording.value = false
         metricsEngine.setScreenOverrideModules(emptySet(), requesterKey = REQUESTER_KEY)
         collectorJob?.cancel()
         collectorJob = null
+        // Copies were skipped while no screen was watching, so publish the whole recording now.
+        _recordedSnapshots.value = synchronized(bufferLock) { recordedBuffer.toList() }
         snapshotChannel?.close()
         snapshotChannel = null
         // Wakes the writer so the last rows reach disk now, not after the next flush interval.
@@ -244,6 +266,7 @@ class SessionLogger @Inject constructor(
         writer.write("# Device Model: ${meta.deviceModel}\n")
         writer.write("# SoC Platform: ${meta.socIdentifier}\n")
         writer.write("# Android OS: ${meta.androidVersion} | Kernel: ${meta.kernelVersion}\n")
+        meta.lastExitReason?.let { writer.write("# Last app exit: $it\n") }
         writer.write("# Display Max Refresh Rate: ${meta.maxRefreshRateHz} Hz\n")
         writer.write("# Target App: ${meta.targetAppLabel} (${meta.targetPackageName.ifEmpty { "system" }}) ${meta.targetAppVersion}\n")
         writer.write("# Session Start: ${meta.startTimeFormatted}\n")
@@ -292,6 +315,14 @@ class SessionLogger @Inject constructor(
         }
     }
 
+    private fun lastExitReason(): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        val manager = context.getSystemService(ActivityManager::class.java) ?: return null
+        val exit = manager.getHistoricalProcessExitReasons(context.packageName, 0, 1).firstOrNull()
+            ?: return null
+        return "reason=${exit.reason} importance=${exit.importance} ${exit.description.orEmpty()}".trim()
+    }
+
     private fun buildMetadataHeader(
         cfg: SessionRecordingConfig,
         startMs: Long
@@ -310,7 +341,8 @@ class SessionLogger @Inject constructor(
             targetPackageName = cfg.targetPackageName.orEmpty(),
             targetAppVersion = cfg.targetAppVersion,
             startTimeFormatted = startFormatted,
-            selectedMetrics = cfg.selectedMetrics
+            selectedMetrics = cfg.selectedMetrics,
+            lastExitReason = lastExitReason()
         )
     }
 
@@ -361,6 +393,7 @@ class SessionLogger @Inject constructor(
     companion object {
         private const val TAG = "SessionLogger"
         private const val LOG_DIR = "session_logs"
+        private const val MAX_KEPT_RECORDINGS = 20
         private const val WRITER_BUFFER_BYTES = 8192
         private const val WRITER_JOIN_MS = 3_000L
         private const val ROW_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss"

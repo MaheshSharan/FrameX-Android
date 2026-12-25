@@ -1,5 +1,8 @@
 package com.framex.app.ui.screens.thermal.components
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
 import com.framex.app.ui.screens.thermal.rememberDurationFormats
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -185,143 +188,147 @@ internal fun MetricChartCard(
                     Text(
                         text = rightSubtitle,
                         color = Color.Gray,
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Medium
                     )
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(148.dp)
-                        .clearAndSetSemantics { }
-                ) {
-                    val leftGutter = 34.dp.toPx()
-                    val rightGutter = if (rightYLabels != null) 34.dp.toPx() else 6.dp.toPx()
-                    val topPad = 8.dp.toPx()
-                    val bottomPad = 8.dp.toPx()
-                    val plotW = (size.width - leftGutter - rightGutter).coerceAtLeast(10f)
-                    val plotH = (size.height - topPad - bottomPad).coerceAtLeast(10f)
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(148.dp)
+                            .clearAndSetSemantics { }
+                    ) {
+                        val leftGutter = 34.dp.toPx()
+                        val rightGutter = if (rightYLabels != null) 34.dp.toPx() else 6.dp.toPx()
+                        val topPad = 8.dp.toPx()
+                        val bottomPad = 8.dp.toPx()
+                        val plotW = (size.width - leftGutter - rightGutter).coerceAtLeast(10f)
+                        val plotH = (size.height - topPad - bottomPad).coerceAtLeast(10f)
 
-                    val gridCol = Color.White.copy(alpha = 0.06f)
-                    val steps = (leftYLabels.size - 1).coerceAtLeast(1)
+                        val gridCol = Color.White.copy(alpha = 0.06f)
+                        val steps = (leftYLabels.size - 1).coerceAtLeast(1)
 
-                    for (i in leftYLabels.indices) {
-                        val y = topPad + plotH * (i.toFloat() / steps)
-                        drawLine(
-                            color = gridCol,
-                            start = Offset(leftGutter, y),
-                            end = Offset(leftGutter + plotW, y),
-                            strokeWidth = 1f
-                        )
-                        drawContext.canvas.nativeCanvas.drawText(
-                            leftYLabels[i],
-                            0f,
-                            y + 3.dp.toPx(),
-                            leftAxisPaint
-                        )
-                        if (rightYLabels != null && i < rightYLabels.size) {
+                        for (i in leftYLabels.indices) {
+                            val y = topPad + plotH * (i.toFloat() / steps)
+                            drawLine(
+                                color = gridCol,
+                                start = Offset(leftGutter, y),
+                                end = Offset(leftGutter + plotW, y),
+                                strokeWidth = 1f
+                            )
                             drawContext.canvas.nativeCanvas.drawText(
-                                rightYLabels[i],
-                                size.width,
+                                leftYLabels[i],
+                                0f,
                                 y + 3.dp.toPx(),
-                                rightAxisPaint
+                                leftAxisPaint
+                            )
+                            if (rightYLabels != null && i < rightYLabels.size) {
+                                drawContext.canvas.nativeCanvas.drawText(
+                                    rightYLabels[i],
+                                    size.width,
+                                    y + 3.dp.toPx(),
+                                    rightAxisPaint
+                                )
+                            }
+                        }
+
+                        if (referenceLineRatio != null && referenceLineRatio in 0f..1f) {
+                            val refY = topPad + plotH * (1f - referenceLineRatio)
+                            drawLine(
+                                color = Color(0xFF34D399).copy(alpha = 0.35f),
+                                start = Offset(leftGutter, refY),
+                                end = Offset(leftGutter + plotW, refY),
+                                strokeWidth = 1.5f,
+                                pathEffect = dashEffect
                             )
                         }
-                    }
 
-                    if (referenceLineRatio != null && referenceLineRatio in 0f..1f) {
-                        val refY = topPad + plotH * (1f - referenceLineRatio)
-                        drawLine(
-                            color = Color(0xFF34D399).copy(alpha = 0.35f),
-                            start = Offset(leftGutter, refY),
-                            end = Offset(leftGutter + plotW, refY),
-                            strokeWidth = 1.5f,
-                            pathEffect = dashEffect
-                        )
-                    }
+                        val count = snapshots.size
+                        if (count < 2) return@Canvas
+                        val stepX = plotW / (count - 1).coerceAtLeast(1)
+                        val plotBottom = topPad + plotH
 
-                    val count = snapshots.size
-                    if (count < 2) return@Canvas
-                    val stepX = plotW / (count - 1).coerceAtLeast(1)
-                    val plotBottom = topPad + plotH
+                        for (sIdx in seriesList.indices) {
+                            val series = seriesList[sIdx]
+                            val linePath = strokePaths[sIdx].apply { reset() }
+                            val areaPath = fillPaths[sIdx].apply { reset() }
+                            val seriesMax = series.maxScale.coerceAtLeast(1f)
 
-                    for (sIdx in seriesList.indices) {
-                        val series = seriesList[sIdx]
-                        val linePath = strokePaths[sIdx].apply { reset() }
-                        val areaPath = fillPaths[sIdx].apply { reset() }
-                        val seriesMax = series.maxScale.coerceAtLeast(1f)
+                            // A NaN sample is a gap: the line and fill end there and restart at the next reading.
+                            var segmentOpen = false
+                            var lastX = 0f
+                            for (i in 0 until count) {
+                                val sample = series.selector(snapshots[i])
+                                if (sample.isNaN()) {
+                                    if (series.fillArea && segmentOpen) {
+                                        areaPath.lineTo(lastX, plotBottom)
+                                        areaPath.close()
+                                    }
+                                    segmentOpen = false
+                                    continue
+                                }
+                                val raw = sample.coerceIn(0f, seriesMax)
+                                val x = leftGutter + i * stepX
+                                val y = plotBottom - (raw / seriesMax) * plotH
+                                if (segmentOpen) {
+                                    linePath.lineTo(x, y)
+                                    if (series.fillArea) areaPath.lineTo(x, y)
+                                } else {
+                                    linePath.moveTo(x, y)
+                                    if (series.fillArea) {
+                                        areaPath.moveTo(x, plotBottom)
+                                        areaPath.lineTo(x, y)
+                                    }
+                                    segmentOpen = true
+                                }
+                                lastX = x
+                            }
 
-                        // A NaN sample is a gap: the line and fill end there and restart at the next reading.
-                        var segmentOpen = false
-                        var lastX = 0f
-                        for (i in 0 until count) {
-                            val sample = series.selector(snapshots[i])
-                            if (sample.isNaN()) {
-                                if (series.fillArea && segmentOpen) {
+                            if (series.fillArea) {
+                                if (segmentOpen) {
                                     areaPath.lineTo(lastX, plotBottom)
                                     areaPath.close()
                                 }
-                                segmentOpen = false
-                                continue
-                            }
-                            val raw = sample.coerceIn(0f, seriesMax)
-                            val x = leftGutter + i * stepX
-                            val y = plotBottom - (raw / seriesMax) * plotH
-                            if (segmentOpen) {
-                                linePath.lineTo(x, y)
-                                if (series.fillArea) areaPath.lineTo(x, y)
-                            } else {
-                                linePath.moveTo(x, y)
-                                if (series.fillArea) {
-                                    areaPath.moveTo(x, plotBottom)
-                                    areaPath.lineTo(x, y)
-                                }
-                                segmentOpen = true
-                            }
-                            lastX = x
-                        }
-
-                        if (series.fillArea) {
-                            if (segmentOpen) {
-                                areaPath.lineTo(lastX, plotBottom)
-                                areaPath.close()
-                            }
-                            drawPath(
-                                path = areaPath,
-                                brush = Brush.verticalGradient(
-                                    colors = listOf(series.color.copy(alpha = 0.22f), Color.Transparent),
-                                    startY = topPad,
-                                    endY = plotBottom
+                                drawPath(
+                                    path = areaPath,
+                                    brush = Brush.verticalGradient(
+                                        colors = listOf(series.color.copy(alpha = 0.22f), Color.Transparent),
+                                        startY = topPad,
+                                        endY = plotBottom
+                                    )
                                 )
+                            }
+
+                            drawPath(
+                                path = linePath,
+                                color = series.color,
+                                style = Stroke(width = 3f, cap = StrokeCap.Round, join = StrokeJoin.Round)
                             )
                         }
-
-                        drawPath(
-                            path = linePath,
-                            color = series.color,
-                            style = Stroke(width = 3f, cap = StrokeCap.Round, join = StrokeJoin.Round)
-                        )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 34.dp, end = if (rightYLabels != null) 34.dp else 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    xLabels.forEach { tLabel ->
-                        Text(
-                            text = tLabel,
-                            color = Color.Gray,
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Medium
-                        )
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 34.dp, end = if (rightYLabels != null) 34.dp else 6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        xLabels.forEach { tLabel ->
+                            Text(
+                                text = tLabel,
+                                color = Color.Gray,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
                     }
                 }
 
@@ -340,7 +347,7 @@ internal fun MetricChartCard(
                                     .background(s.color)
                             )
                             Spacer(modifier = Modifier.width(5.dp))
-                            Text(s.label, color = Color.LightGray, fontSize = 10.sp, fontWeight = FontWeight.Medium)
+                            Text(s.label, color = Color.LightGray, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                         }
                     }
                 }
@@ -350,11 +357,12 @@ internal fun MetricChartCard(
                     Text(
                         text = footerText,
                         color = Color.Gray,
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
             }
         }
     }
+
 }

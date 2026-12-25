@@ -230,7 +230,7 @@ fun metricValueFor(
     MetricModuleId.PING -> when (metricsState.pingReadStatus) {
         MetricReadStatus.Ok -> "${metricsState.pingMs} ms"
         MetricReadStatus.Loading -> "-- ms"
-        else -> "timeout"
+        else -> "\u2014"
     }
 }
 
@@ -247,17 +247,16 @@ fun thermalStatusShortLabel(
     val isErroneousHighStatus = status >= 3 && cpuTempC > 0f && cpuTempC < 45f && skinTempC < 38f
     if (status > 0 && !isErroneousHighStatus) {
         return when (status) {
-            1 -> "LGT"
+            1 -> "WARM"
             2 -> "WARM"
             3 -> "HOT"
-            4 -> "CRIT"
-            5, 6 -> "!!!"
-            else -> "THROT"
+            4, 5, 6 -> "CRITICAL"
+            else -> "HOT"
         }
     }
     // 2. Hardware CPU cooling throttling
     if (isThrottling) {
-        return "THROT"
+        return "HOT"
     }
     // 3. Sensor temperature advisory when system status is nominal (0)
     val advisory = SensorTemperatureAdvisory.fromTemperatures(cpuTempC, skinTempC)

@@ -58,7 +58,6 @@ class PermissionsManager @Inject constructor(
         AppPermission.NOTIFICATIONS -> hasNotificationPermission()
         AppPermission.BATTERY_OPT -> context.getSystemService(PowerManager::class.java)
             ?.isIgnoringBatteryOptimizations(context.packageName) == true
-        AppPermission.WRITE_SETTINGS -> Settings.System.canWrite(context)
         AppPermission.DND -> context.getSystemService(NotificationManager::class.java)
             ?.isNotificationPolicyAccessGranted == true
         AppPermission.NOTIF_LISTENER ->

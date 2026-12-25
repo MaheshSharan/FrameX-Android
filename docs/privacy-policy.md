@@ -40,6 +40,8 @@ All user preferences (overlay position, appearance settings, enabled metrics, an
 
 ## Permissions Explained
 
+If you choose **Set up everything**, FrameX uses Shizuku or root to grant itself only the permissions you tick. It never grants anything to another app, and you can revoke each one in Android settings.
+
 | Permission | Purpose |
 |---|---|
 | Draw over other apps | Display the performance overlay on top of games and apps |
@@ -50,7 +52,6 @@ All user preferences (overlay position, appearance settings, enabled metrics, an
 | Accessibility service (optional) | Detects which app window is in front so Automatic Gaming Mode can start and stop. It cannot read screen content, and nothing is stored or sent |
 | Notification access (optional) | Dismisses non-essential notifications during Gaming Mode. Notification content is not stored or sent |
 | Internet | Used to measure network latency (ping to `8.8.8.8`, Google Public DNS) and to check GitHub for new FrameX releases and download the update file you choose to install. No personal data or browsing data is transmitted. |
-| Modify system settings | Apply and restore the per-game display and sound overrides you configure. |
 | Install and delete packages | Hand a downloaded FrameX update to the system installer, and uninstall a debug build that conflicts with the release signature. |
 | Query all packages | List installed apps and games so you can choose what to protect or suspend. |
 | Access notification policy | Required to toggle Do Not Disturb mode during Gaming sessions. |

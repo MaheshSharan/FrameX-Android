@@ -134,6 +134,8 @@ class AutoGamingController @Inject constructor(
             false
         }
         if (active) {
+            // Per-game commands and session history both need to know which game this is.
+            engine.promoteGamePid(game)
             log("AUTO: Gaming Mode on", "Started for $game", LogStatus.SUCCESS)
         } else {
             giveUp(game, "Activation did not complete")

@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.thermal.components
 
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.res.stringResource
 import com.framex.app.ui.screens.thermal.targetDisplayLabel
 import androidx.compose.foundation.Image
@@ -126,7 +127,7 @@ internal fun MetricCheckboxItem(
                 uncheckedColor = Color.Gray,
                 checkmarkColor = Color.White
             ),
-            modifier = Modifier.size(28.dp)
+            modifier = Modifier.minimumInteractiveComponentSize().size(28.dp)
         )
         Spacer(modifier = Modifier.width(4.dp))
         Text(

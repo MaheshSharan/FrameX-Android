@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">القياس عن بُعد</string>
     <string name="dashboard_theme_title">السمة</string>
     <string name="dashboard_theme_desc">المظهر</string>
-    <string name="dashboard_performance_title">الأداء</string>
-    <string name="dashboard_performance_desc">وضع الألعاب</string>
+    <string name="dashboard_performance_title">الألعاب</string>
+    <string name="dashboard_performance_desc">تسريع الألعاب</string>
     <string name="dashboard_system_title">النظام</string>
     <string name="dashboard_system_ready">جاهز</string>
     <string name="dashboard_system_setup_needed">يلزم الإعداد</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">المقاييس المباشرة</string>
     <string name="dashboard_realtime">الوقت الفعلي</string>
     <string name="dashboard_tools">الأدوات</string>
-    <string name="dashboard_session_logs_title">سجلات الجلسة</string>
+    <string name="dashboard_session_logs_title">سجل النشاط</string>
     <string name="dashboard_session_logs_desc">عرض وتصدير سجلات اللعب</string>
     <string name="dashboard_recent_sessions">الجلسات الأخيرة</string>
     <string name="dashboard_view_all">عرض الكل</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">تظهر ألعابك هنا</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">سجلات الجلسة</string>
+    <string name="session_logs_title">سجل النشاط</string>
     <string name="session_logs_recording_active">التسجيل نشط</string>
     <string name="session_logs_recording_paused">التسجيل متوقف مؤقتاً</string>
     <string name="session_logs_toggle_desc">التقاط انتقالات حالة النظام وعمليات Shizuku Shell وأحداث تحسين العتاد في الوقت الفعلي.</string>
@@ -97,9 +97,6 @@
     <string name="about_current_version">الإصدار الحالي</string>
     <string name="about_check_updates">التحقق من التحديثات</string>
     <string name="about_checking_updates">جارٍ التحقق…</string>
-    <string name="splash_checking_updates">جارٍ التحقق من التحديثات…</string>
-    <string name="splash_no_updates_found">لا توجد تحديثات</string>
-    <string name="splash_launching_framex">جارٍ تشغيل FrameX…</string>
     <string name="splash_powered_by_shizuku">مدعوم بواسطة Shizuku</string>
 
     <!-- Overlay Preview -->
@@ -107,11 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">فلسفة FPS أولاً</string>
-    <string name="onboarding_page1_desc">يعطي FrameX الأولوية لمعدل الإطارات فوق كل شيء. جرّب نظاماً معيارياً مصمماً للحفاظ على سير عملك بأقصى معدلات تحديث.</string>
-    <string name="onboarding_page2_title">مقاييس في الوقت الفعلي</string>
-    <string name="onboarding_page2_desc">راقب المؤشرات الحيوية لجهازك بما في ذلك أحمال CPU وRAM وGPU بنظرة واحدة دون مغادرة لعبتك.</string>
-    <string name="onboarding_page3_title">Shizuku أو Root</string>
-    <string name="onboarding_page3_desc">تتيح الصلاحيات المتقدمة على مستوى النظام لـ FrameX جمع قياسات Android أعمق. لا يحتاج Shizuku إلى Root؛ بينما يفتح Root ضبط CPU وGPU.</string>
+    <string name="onboarding_page1_desc">شاهد معدل الإطارات الحقيقي أثناء اللعب.</string>
     <string name="onboarding_essentials_title">إعداد الوصول</string>
     <string name="onboarding_essentials_desc">اختر كيف يقرأ FrameX مقاييس النظام، ثم اسمح بالتراكب والإشعارات. يمكنك تغيير كل ذلك لاحقاً في حالة النظام.</string>
     <string name="onboarding_page_n_of_m">صفحة %1$d من %2$d</string>
@@ -136,8 +129,6 @@
     <string name="perm_battery_disable">تعطيل</string>
     <string name="perm_notifications_title">الإشعارات</string>
     <string name="perm_notifications_desc">يعرض حالة التراكب وتنبيهات استعادة وضع الألعاب</string>
-    <string name="perm_write_settings_title">كتابة إعدادات النظام</string>
-    <string name="perm_write_settings_desc">مطلوب لتبديل السطوع التلقائي &amp; التدوير</string>
     <string name="perm_dnd_title">الوصول إلى عدم الإزعاج (DND)</string>
     <string name="perm_dnd_desc">يتيح لوضع الألعاب كتم المكالمات والتنبيهات أثناء اللعب</string>
     <string name="perm_listener_title">مستمع الإشعارات</string>
@@ -148,7 +139,6 @@
     <string name="perm_granted_count">%1$d من %2$d</string>
     <string name="perm_why_title">لماذا هذه الأذونات مطلوبة؟</string>
     <string name="perm_why_desc">يقرأ FrameX مقاييس النظام عبر Shizuku أو Root. يتيح الوصول للتراكب رسم الواجهة فوق لعبتك وتعرض الإشعارات حالته. وتفتح البقية ميزات وضع الألعاب مثل DND.</string>
-    <string name="perm_return_dashboard">العودة إلى لوحة التحكم</string>
     <string name="perm_shizuku_not_found">تطبيق Shizuku غير موجود</string>
     <string name="perm_open_settings_failed">تعذر فتح هذه الشاشة على جهازك</string>
     <string name="perm_start_shizuku_first">شغّل خدمة Shizuku أولاً</string>
@@ -233,7 +223,7 @@
     <string name="thermal_export_empty">لم يتم تسجيل شيء بعد — ابدأ جلسة أولاً</string>
     <string name="thermal_report_clip_label">ملخص تشخيص FrameX</string>
     <string name="thermal_report_copied">تم نسخ ملخص التشخيص إلى الحافظة!</string>
-    <string name="performance_title">الأداء</string>
+    <string name="performance_title">وضع الألعاب</string>
     <string name="view_on_github">عرض على GitHub</string>
     <string name="contact_developer">التواصل مع المطور</string>
 
@@ -325,7 +315,7 @@
     <string name="gaming_status_suspending_count">جارٍ تعليق %1$d من تطبيقات الخلفية…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">يرجى إضافة لعبة واحدة على الأقل في مشغّل الألعاب</string>
+    <string name="perf_toast_add_one_game">أضف لعبة أولاً</string>
     <string name="perf_open_system_status">فتح حالة النظام</string>
     <string name="perf_req_details">التفاصيل</string>
     <string name="perf_req_hide">إخفاء</string>
@@ -336,9 +326,6 @@
     <string name="perf_req_privilege">الصلاحية</string>
     <string name="perf_req_privilege_ok">متصل عبر وضع الصلاحيات المحدد</string>
     <string name="perf_req_privilege_missing">غير متصل. افتح حالة النظام لإصلاح ذلك</string>
-    <string name="perf_req_write_settings">كتابة الإعدادات</string>
-    <string name="perf_req_write_settings_ok">مصرّح له بتعديل السطوع &amp; التدوير</string>
-    <string name="perf_req_write_settings_missing">مطلوب لتجاوزات السطوع/التدوير المخصصة</string>
     <string name="perf_req_dnd">سياسة DND</string>
     <string name="perf_req_dnd_ok">يمكنه كتم الإشعارات عبر DND</string>
     <string name="perf_req_dnd_missing">مطلوب لتفعيل عدم الإزعاج أثناء اللعب</string>
@@ -347,8 +334,6 @@
     <string name="perf_req_listener_missing">اختياري: يلغي الإشعارات التي تتجاوز DND</string>
     <string name="perf_state_connected">متصل</string>
     <string name="perf_state_offline">غير متصل</string>
-    <string name="perf_state_authorized">مصرّح به</string>
-    <string name="perf_state_denied">مرفوض</string>
     <string name="perf_state_available">متاح</string>
     <string name="perf_state_missing">مفقود</string>
     <string name="perf_state_active">نشط</string>
@@ -362,7 +347,6 @@
     <string name="thermal_window_all">الكل</string>
     <string name="cd_timeline_window_label">نطاق الخط الزمني</string>
     <string name="cd_metric_chart_summary">مخطط %1$s، الحالي %2$s %3$s، الأدنى %4$s %3$s، الأقصى %5$s %3$s</string>
-    <string name="cd_gauge_summary">مقياس %1$s، الحالي %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">اكتشاف الألعاب التلقائي FrameX</string>
@@ -384,7 +368,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">اللغة</string>
     <string name="language_picker_title">لغة التطبيق</string>
-    <string name="language_system_default">افتراضي النظام (الإنجليزية)</string>
+    <string name="language_system_default">لغة النظام</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">التحقق التلقائي من التحديثات</string>
@@ -430,8 +414,6 @@
     <string name="about_exec_collapsed_desc">إدارة أوامر التحسين الفردية</string>
     <string name="about_exec_collapse">طي</string>
     <string name="about_exec_expand">توسيع</string>
-    <string name="about_exec_tab_common">شائع</string>
-    <string name="about_exec_tab_generic">عام</string>
     <string name="about_exec_thermal_title">تجاوز الاختناق الحراري</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">يمنع تجاوز الأمان الحراري خفض تردد CPU/GPU أثناء ارتفاع الحرارة، مما قد يزيد من حرارة الجهاز وتآكل العتاد على المدى الطويل.</string>
@@ -465,7 +447,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• يقلل زمن استجابة اللمس ويحسّن إرسال إشارات الشاشة</string>
     <string name="about_exec_touch_on">لمس بزمن استجابة منخفض</string>
     <string name="about_exec_touch_off">تصفية اللمس الافتراضية</string>
-    <string name="about_exec_footer_note">تجاوزات منخفضة المستوى للنظام وcgroup. آمنة للتشغيل القياسي.</string>
+    <string name="about_exec_footer_note">تختلف النتائج بين الهواتف.</string>
     <string name="about_exec_rescan">إعادة فحص الجهاز</string>
 
     <!-- Overlay Metric Modules -->
@@ -507,9 +489,9 @@
     <string name="thermal_chart_power_sub">يسار: واط · يمين: البطارية %</string>
     <string name="thermal_chart_soc_temp_title">حرارة المعالج / SoC (°C)</string>
     <string name="thermal_chart_soc_temp_sub">مقياس 0–100°C</string>
-    <string name="thermal_shizuku_not_running">خدمة Shizuku لا تعمل</string>
+    <string name="thermal_shizuku_not_running">غير متصل</string>
     <string name="thermal_shizuku_auth_req">مطلوب تفويض Shizuku</string>
-    <string name="thermal_shizuku_not_running_desc">شغّل Shizuku عبر تصحيح الأخطاء اللاسلكي أو adb لقراءة المناطق الحرارية المميزة لـ CPU/GPU وFPS.</string>
+    <string name="thermal_shizuku_not_running_desc">صِل Shizuku أو الروت لقراءة الحرارة وFPS.</string>
     <string name="thermal_shizuku_auth_req_desc">فوّض FrameX في تطبيق Shizuku لقراءة إحصائيات النظام الحرارية وتفريغات المعالج.</string>
     <string name="thermal_shizuku_open">فتح Shizuku</string>
     <string name="thermal_shizuku_grant">منح الإذن</string>
@@ -555,9 +537,6 @@
     <string name="perf_swipe_reset_done">تمت إعادة التعيين</string>
     <string name="perf_swipe_done">تم</string>
     <string name="perf_live_performance">الأداء المباشر</string>
-    <string name="perf_real_time">الوقت الفعلي</string>
-    <string name="perf_frame_time_title">زمن الإطار</string>
-    <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">مشغل الألعاب</string>
     <string name="perf_launcher_add">إضافة لعبة</string>
     <string name="perf_launcher_empty_title">لم تتم إضافة ألعاب إلى المشغل</string>
@@ -613,7 +592,7 @@
     <string name="perf_add_games_hint">اختر التطبيقات التي تريد عرضها في مشغّل الألعاب.</string>
     <string name="perf_game_config_title">إعدادات اللعبة</string>
     <string name="perf_game_config_boost">تعزيز الذاكرة عند التشغيل</string>
-    <string name="perf_game_config_boost_desc">أغلق التطبيقات العاملة قبل بدء اللعبة</string>
+    <string name="perf_game_config_boost_desc">تتوقف تذكيرات التطبيقات المغلقة حتى تُفتح</string>
     <string name="perf_game_config_action">تعزيز</string>
     <string name="perf_deploying_title">جارٍ تطبيق التحسينات</string>
     <string name="perf_deploying_hint">تُعاد جدولة موارد النظام لتحقيق أفضل ثبات وأداء في الألعاب.</string>
@@ -650,7 +629,6 @@
     <string name="overlay_mode_compact">مدمج</string>
     <string name="overlay_mode_expanded">موسّع</string>
     <string name="a11y_overlay_opacity">شفافية التراكب %1$s</string>
-    <string name="a11y_accent_color">خيار لون التمييز %1$d</string>
     <string name="a11y_auto_value_color">لون القيمة التلقائي: يلوّن المقاييس ديناميكياً بحسب أداء FPS الحي</string>
     <string name="a11y_value_color">لون القيمة: %1$s</string>
     <string name="a11y_text_size">حجم النص %1$s</string>
@@ -671,7 +649,7 @@
     <string name="about_update_checking">جارٍ الاتصال بـ GitHub…</string>
     <string name="about_update_available">يتوفر تحديث: v%1$s</string>
     <string name="about_up_to_date">FrameX محدّث (v%1$s)</string>
-    <string name="about_check_failed">فشل التحقق</string>
+    <string name="about_check_failed">تعذر الوصول إلى GitHub. حاول مجددًا.</string>
     <string name="perf_session_active_title">وضع الألعاب نشط</string>
     <string name="perf_banner_latency_ok">اكتمل فحص زمن الاستجابة: %1$d مللي ثانية</string>
     <string name="perf_banner_latency_failed">فشل فحص زمن الاستجابة: الشبكة غير متاحة</string>
@@ -779,4 +757,87 @@
     <string name="overlay_tap_collapse_desc">طي الطبقة أو توسيعها</string>
     <string name="overlay_long_press_title">الضغط المطوّل للتبديل</string>
     <string name="overlay_long_press_desc">تغيير وضع الطبقة</string>
+    <string name="update_saved_to_downloads">تم حفظ التحديث في مجلد التنزيلات</string>
+    <string name="update_save_failed">تعذر حفظ التحديث. نزّله من GitHub.</string>
+    <string name="perm_setup_all_title">إعداد كل شيء</string>
+    <string name="perm_setup_dialog_title">منح الأذونات</string>
+    <string name="perm_setup_dialog_note">يتم تفعيل العناصر المحددة فقط. يمكنك إلغاؤها من إعدادات Android.</string>
+    <string name="perm_setup_confirm">السماح بالمحدد (%1$d)</string>
+    <string name="perm_setup_select_all">تحديد الكل</string>
+    <string name="perm_setup_done">تم</string>
+    <string name="perm_setup_granted">ممنوح</string>
+    <string name="perm_setup_open">فتح</string>
+    <string name="perm_setup_restricted">الخيار معطل؟ افتح معلومات التطبيق ثم القائمة ثم السماح بالإعدادات المقيّدة.</string>
+    <string name="perm_setup_vendor">Xiaomi: فعّل تصحيح USB (إعدادات الأمان). OPPO وOnePlus: عطّل مراقبة الأذونات.</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="theme_app_section">مظهر التطبيق</string>
+    <string name="theme_pure_black_title">أسود خالص</string>
+    <string name="theme_pure_black_desc">يوفر الطاقة على OLED</string>
+    <string name="theme_wallpaper_title">ألوان الخلفية</string>
+    <string name="theme_wallpaper_desc">تطابق هاتفك</string>
+    <string name="legal_licenses_title">تراخيص المصدر المفتوح</string>
+    <string name="legal_licenses_subtitle">المكتبات التي يستخدمها FrameX</string>
+    <string name="legal_privacy_title">سياسة الخصوصية</string>
+    <string name="legal_privacy_subtitle">كيفية التعامل مع بياناتك</string>
+    <string name="legal_terms_title">الشروط والقيود</string>
+    <string name="legal_terms_subtitle">قبل استخدام FrameX</string>
+    <string name="legal_licenses_intro">FrameX مرخّص برخصة GPL-3.0 ويعتمد على هذه المكتبات:</string>
+    <string name="legal_no_data">لا جمع للبيانات</string>
+    <string name="legal_no_data_body">لا يجمع FrameX البيانات الشخصية أو الموقع أو التحليلات ولا يرسلها أو يبيعها.</string>
+    <string name="legal_local">مخزّنة على هاتفك</string>
+    <string name="legal_local_body">تبقى الإعدادات وقائمة الألعاب وسجل الجلسات على هذا الجهاز.</string>
+    <string name="legal_telemetry">الوصول المميّز</string>
+    <string name="legal_telemetry_body">يُستخدم Shizuku أو الروت لقراءة بيانات الأداء وتطبيق الخيارات التي تفعّلها.</string>
+    <string name="legal_as_is">يُقدَّم كما هو</string>
+    <string name="legal_as_is_body">يأتي FrameX دون أي ضمان بموجب رخصة GPL-3.0.</string>
+    <string name="legal_privileged">تغييرات على نظامك</string>
+    <string name="legal_privileged_body">تغيّر خيارات الضبط إعدادات النظام. يحفظ FrameX القيم السابقة ويستعيدها.</string>
+    <string name="legal_oem">تختلف الهواتف</string>
+    <string name="legal_oem_body">قد لا تعمل بعض الخيارات على بعض الهواتف، وتُحجب الخطرة على علامات معروفة.</string>
+    <string name="legal_view_web">عرض على الويب</string>
+    <string name="action_close">إغلاق</string>
+    <string name="accent_red">أحمر</string>
+    <string name="accent_blue">أزرق</string>
+    <string name="accent_green">أخضر</string>
+    <string name="accent_teal">أزرق مخضر</string>
+    <string name="accent_purple">بنفسجي</string>
+    <string name="accent_amber">كهرماني</string>
+    <string name="perf_search_apps">ابحث في التطبيقات</string>
+    <string name="perf_group_games">الألعاب</string>
+    <string name="perf_group_other">تطبيقات أخرى</string>
+    <string name="unsaved_title">تطبيق التغييرات؟</string>
+    <string name="unsaved_apply">تطبيق</string>
+    <string name="unsaved_discard">تجاهل</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_about_row">حول FrameX</string>
+    <string name="thermal_history_section">الحرارة</string>
+    <string name="thermal_history_title">سجل الحرارة</string>
+    <string name="thermal_history_desc">رسوم أثناء اللعب</string>
+    <string name="sensor_needs_shizuku">يتطلب Shizuku</string>
+    <string name="sensor_restricted">مقيّد</string>
+    <string name="sensor_unavailable">غير متاح</string>
+    <string name="sensor_parse_failed">تعذرت القراءة</string>
+    <string name="sensor_waiting">في الانتظار…</string>
+    <string name="sensor_no_process">لا بيانات عمليات</string>
+    <string name="sensor_details_title">تفاصيل المستشعرات</string>
+    <string name="a11y_open_item">فتح %1$s</string>
+    <string name="about_exec_thermal_plain">يحافظ على السرعة عند سخونة الهاتف</string>
+    <string name="about_exec_ram_plain">يحرر الذاكرة قبل اللعب</string>
+    <string name="about_exec_ppk_plain">يسمح للألعاب بإبقاء عملياتها</string>
+    <string name="about_exec_cpu_plain">يمنح لعبتك الأولوية القصوى</string>
+    <string name="about_exec_fixed_plain">يثبّت سرعة المعالج</string>
+    <string name="about_exec_net_plain">يبقي اللعبة متصلة أثناء الخمول</string>
+    <string name="about_exec_refresh_plain">يثبّت أعلى معدل تحديث</string>
+    <string name="about_exec_touch_plain">استجابة لمس أسرع</string>
+    <string name="about_exec_show_command">عرض الأمر</string>
+    <string name="about_exec_none">لا خيارات متاحة على هذا الهاتف</string>
+    <string name="about_exec_turn_on">تشغيل</string>
+    <string name="dashboard_start_without_shizuku">البدء بدون Shizuku</string>
+    <string name="dashboard_fps_needs_shizuku">صِل Shizuku لقراءة FPS</string>
+    <string name="link_copied">لا يوجد تطبيق لفتحه، تم نسخ العنوان</string>
+    <string name="session_logs_english_note">تُكتب المدخلات بالإنجليزية لتقارير الأخطاء.</string>
+    <string name="unsaved_keep">متابعة التعديل</string>
+    <string name="auto_mode_on">مفعّل</string>
+    <string name="auto_mode_off">متوقف</string>
+    <string name="cd_load_trace">المعالج خلال الدقيقة الأخيرة، من %1$d إلى %2$d بالمئة.</string>
 </resources>

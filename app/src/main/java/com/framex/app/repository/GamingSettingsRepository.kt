@@ -88,6 +88,9 @@ class GamingSettingsRepository @Inject constructor(
         store.putStringSet(KEY_UNSUSPENDABLE, merged)
     }
 
+    /** Lets "Rescan Device" try every app again, after a system update or a wrong entry. */
+    fun clearUnsuspendablePackages() = store.putStringSet(KEY_UNSUSPENDABLE, emptySet())
+
     fun setRoleOverride(packageName: String, allowSuspend: Boolean) {
         val current = _roleOverrides.value.toMutableSet()
         if (allowSuspend) current.add(packageName) else current.remove(packageName)
@@ -141,6 +144,8 @@ class GamingSettingsRepository @Inject constructor(
      * Returns false when a recovery key could not be written, in which case nothing may be changed.
      */
     suspend fun flushWrites(): Boolean = store.flush(*RECOVERY_KEYS)
+
+    suspend fun flushEverything(): Boolean = store.flush()
 
     fun isGamingModeActive(): Boolean = store.getBoolean(KEY_ACTIVE, false)
 
@@ -264,7 +269,7 @@ class GamingSettingsRepository @Inject constructor(
         /** The keys a session needs on disk before it changes anything on the device. */
         private val RECOVERY_KEYS = arrayOf(
             KEY_ACTIVE, KEY_APPLIED_VIA, KEY_AFFECTED_PACKAGES, KEY_THERMAL_RECOVERY,
-            KEY_GAMING_BASELINES, KEY_DND_BASELINE
+            KEY_GAMING_BASELINES, KEY_DND_BASELINE, KEY_ACTIVE_GAME_PACKAGE, KEY_ACTIVE_GAME_UID
         )
     }
 }

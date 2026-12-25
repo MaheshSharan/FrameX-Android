@@ -1,5 +1,9 @@
 package com.framex.app.ui.screens.sessionlogs.components
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.framex.app.ui.theme.FrameXMotion
+import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -104,11 +108,13 @@ private fun RecordingStatusIndicatorRow(
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = if (isLoggingEnabled) Color(0xFF34D399) else Color(0xFF94A3B8),
-                letterSpacing = 0.6.sp
+                letterSpacing = tracking(0.6.sp)
             )
         }
 
+        val switchName = stringResource(R.string.session_logs_title)
         Switch(
+            modifier = Modifier.semantics { contentDescription = switchName },
             checked = isLoggingEnabled,
             onCheckedChange = onToggleLogging,
             colors = SwitchDefaults.colors(
@@ -128,12 +134,13 @@ private fun PulsingLedDot(isLoggingEnabled: Boolean) {
             modifier = Modifier
                 .size(10.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF64748B))
+                .background(Color(0xFF9E9E9E))
         )
         return
     }
 
     val infiniteTransition = rememberInfiniteTransition(label = "recordingPulse")
+    val reduceMotion = FrameXMotion.rememberReduceMotion()
     val pulseAlpha by infiniteTransition.animateFloat(
         initialValue = 0.4f,
         targetValue = 1.0f,
@@ -148,7 +155,7 @@ private fun PulsingLedDot(isLoggingEnabled: Boolean) {
         modifier = Modifier
             .size(10.dp)
             .clip(CircleShape)
-            .graphicsLayer { alpha = pulseAlpha }
+            .graphicsLayer { alpha = if (reduceMotion) 1f else pulseAlpha }
             .background(Color(0xFF10B981))
     )
 }
@@ -182,7 +189,7 @@ private fun SessionLogsTelemetryStatsRow(
             modifier = Modifier.weight(1f)
         )
 
-        val errColor = if (failedCount > 0) Color(0xFFEF4444) else Color(0xFF64748B)
+        val errColor = if (failedCount > 0) Color(0xFFEF4444) else Color(0xFF9E9E9E)
         StatTile(
             label = stringResource(R.string.session_logs_stat_errors),
             value = failedCount.toString(),
@@ -220,10 +227,10 @@ private fun StatTile(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = label,
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color(0xFF64748B),
-                letterSpacing = 0.3.sp
+                color = Color(0xFF9E9E9E),
+                letterSpacing = tracking(0.3.sp)
             )
         }
     }

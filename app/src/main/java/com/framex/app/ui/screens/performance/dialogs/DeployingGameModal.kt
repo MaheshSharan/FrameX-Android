@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance.dialogs
 
+import com.framex.app.ui.theme.tracking
 import com.framex.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
@@ -97,9 +98,9 @@ fun DeployingGameModal(
                     stringResource(R.string.perf_deploying_title),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        letterSpacing = 2.sp
+                        letterSpacing = tracking(2.sp)
                     ),
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.tertiary
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -119,7 +120,7 @@ fun DeployingGameModal(
                         .fillMaxWidth()
                         .height(6.dp)
                         .clip(RoundedCornerShape(3.dp)),
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.tertiary,
                     trackColor = Color.White.copy(0.06f)
                 )
 

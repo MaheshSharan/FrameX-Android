@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">Telemetri</string>
     <string name="dashboard_theme_title">Tema</string>
     <string name="dashboard_theme_desc">Tampilan</string>
-    <string name="dashboard_performance_title">Performa</string>
-    <string name="dashboard_performance_desc">Mode Game</string>
+    <string name="dashboard_performance_title">Game</string>
+    <string name="dashboard_performance_desc">Percepat game</string>
     <string name="dashboard_system_title">Sistem</string>
     <string name="dashboard_system_ready">Siap</string>
     <string name="dashboard_system_setup_needed">Perlu pengaturan</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">METRIK LANGSUNG</string>
     <string name="dashboard_realtime">Real-time</string>
     <string name="dashboard_tools">ALAT</string>
-    <string name="dashboard_session_logs_title">Log sesi</string>
+    <string name="dashboard_session_logs_title">Log aktivitas</string>
     <string name="dashboard_session_logs_desc">Lihat dan ekspor log bermain</string>
     <string name="dashboard_recent_sessions">SESI TERBARU</string>
     <string name="dashboard_view_all">Lihat semua</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">Game yang dimainkan muncul di sini</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">Log Sesi</string>
+    <string name="session_logs_title">Log aktivitas</string>
     <string name="session_logs_recording_active">PEREKAMAN AKTIF</string>
     <string name="session_logs_recording_paused">PEREKAMAN DIJEDA</string>
     <string name="session_logs_toggle_desc">Rekam transisi status sistem, operasi shell Shizuku, dan peristiwa optimasi perangkat keras secara real-time.</string>
@@ -97,9 +97,6 @@
     <string name="about_current_version">Versi saat ini</string>
     <string name="about_check_updates">Periksa pembaruan</string>
     <string name="about_checking_updates">Memeriksa…</string>
-    <string name="splash_checking_updates">Memeriksa pembaruan…</string>
-    <string name="splash_no_updates_found">Tidak ada pembaruan</string>
-    <string name="splash_launching_framex">Membuka FrameX…</string>
     <string name="splash_powered_by_shizuku">Didukung oleh Shizuku</string>
 
     <!-- Overlay Preview -->
@@ -107,11 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">Filosofi FPS Utama</string>
-    <string name="onboarding_page1_desc">FrameX memprioritaskan frame rate di atas segalanya. Nikmati sistem modular yang dirancang untuk menjaga alur kerja Anda pada refresh rate maksimal.</string>
-    <string name="onboarding_page2_title">Metrik Real-time</string>
-    <string name="onboarding_page2_desc">Pantau kondisi inti perangkat termasuk beban CPU, RAM, dan GPU dalam sekali lihat tanpa keluar dari game Anda.</string>
-    <string name="onboarding_page3_title">Shizuku atau Root</string>
-    <string name="onboarding_page3_desc">Hak akses tingkat sistem lanjutan memungkinkan FrameX mengumpulkan telemetri Android lebih mendalam. Shizuku tanpa root; Root membuka penyetelan CPU dan GPU.</string>
+    <string name="onboarding_page1_desc">Lihat FPS asli saat bermain.</string>
     <string name="onboarding_essentials_title">Atur akses</string>
     <string name="onboarding_essentials_desc">Pilih cara FrameX membaca metrik sistem, lalu izinkan overlay dan notifikasi. Semua ini dapat diubah nanti di Status Sistem.</string>
     <string name="onboarding_page_n_of_m">Halaman %1$d dari %2$d</string>
@@ -136,8 +129,6 @@
     <string name="perm_battery_disable">Nonaktifkan</string>
     <string name="perm_notifications_title">Notifikasi</string>
     <string name="perm_notifications_desc">Menampilkan status overlay dan peringatan pemulihan Mode Game</string>
-    <string name="perm_write_settings_title">Ubah Pengaturan Sistem</string>
-    <string name="perm_write_settings_desc">Diperlukan untuk mengalihkan kecerahan otomatis &amp; rotasi</string>
     <string name="perm_dnd_title">Akses Jangan Ganggu</string>
     <string name="perm_dnd_desc">Memungkinkan Mode Game membisukan panggilan dan peringatan saat bermain</string>
     <string name="perm_listener_title">Pendengar Notifikasi</string>
@@ -148,7 +139,6 @@
     <string name="perm_granted_count">%1$d dari %2$d</string>
     <string name="perm_why_title">Mengapa izin ini diperlukan?</string>
     <string name="perm_why_desc">FrameX membaca metrik sistem melalui Shizuku atau Root. Akses overlay memungkinkannya menggambar HUD di atas game dan notifikasi menampilkan statusnya. Sisanya membuka fitur Mode Game seperti Jangan Ganggu.</string>
-    <string name="perm_return_dashboard">Kembali ke Dasbor</string>
     <string name="perm_shizuku_not_found">Aplikasi Shizuku tidak ditemukan</string>
     <string name="perm_open_settings_failed">Tidak dapat membuka layar ini di perangkat Anda</string>
     <string name="perm_start_shizuku_first">Jalankan layanan Shizuku terlebih dahulu</string>
@@ -233,7 +223,7 @@
     <string name="thermal_export_empty">Belum ada yang tercatat — mulai sesi terlebih dahulu</string>
     <string name="thermal_report_clip_label">Ringkasan Diagnostik FrameX</string>
     <string name="thermal_report_copied">Ringkasan diagnostik disalin ke papan klip!</string>
-    <string name="performance_title">Performa</string>
+    <string name="performance_title">Mode Game</string>
     <string name="view_on_github">Lihat di GitHub</string>
     <string name="contact_developer">Hubungi Pengembang</string>
 
@@ -325,7 +315,7 @@
     <string name="gaming_status_suspending_count">Menangguhkan %1$d aplikasi latar belakang…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">Tambahkan minimal satu game di peluncur game</string>
+    <string name="perf_toast_add_one_game">Tambahkan game dulu</string>
     <string name="perf_open_system_status">Buka Status Sistem</string>
     <string name="perf_req_details">Detail</string>
     <string name="perf_req_hide">Sembunyikan</string>
@@ -336,9 +326,6 @@
     <string name="perf_req_privilege">Hak Istimewa</string>
     <string name="perf_req_privilege_ok">Terhubung melalui mode hak istimewa yang dipilih</string>
     <string name="perf_req_privilege_missing">Belum terhubung. Buka Status Sistem untuk memperbaiki</string>
-    <string name="perf_req_write_settings">Ubah Pengaturan</string>
-    <string name="perf_req_write_settings_ok">Diizinkan untuk mengubah kecerahan &amp; rotasi</string>
-    <string name="perf_req_write_settings_missing">Diperlukan untuk penimpaan kecerahan/rotasi kustom</string>
     <string name="perf_req_dnd">Kebijakan DND</string>
     <string name="perf_req_dnd_ok">Dapat membisukan notifikasi melalui DND</string>
     <string name="perf_req_dnd_missing">Diperlukan untuk mengaktifkan Jangan Ganggu saat bermain</string>
@@ -347,8 +334,6 @@
     <string name="perf_req_listener_missing">Opsional: membatalkan notifikasi yang melewati DND</string>
     <string name="perf_state_connected">Terhubung</string>
     <string name="perf_state_offline">Luring</string>
-    <string name="perf_state_authorized">Diizinkan</string>
-    <string name="perf_state_denied">Ditolak</string>
     <string name="perf_state_available">Tersedia</string>
     <string name="perf_state_missing">Hilang</string>
     <string name="perf_state_active">Aktif</string>
@@ -362,7 +347,6 @@
     <string name="thermal_window_all">Semua</string>
     <string name="cd_timeline_window_label">Rentang linimasa</string>
     <string name="cd_metric_chart_summary">Grafik %1$s, saat ini %2$s %3$s, minimum %4$s %3$s, maksimum %5$s %3$s</string>
-    <string name="cd_gauge_summary">Pengukur %1$s, saat ini %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">Deteksi Game Otomatis FrameX</string>
@@ -384,7 +368,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">BAHASA</string>
     <string name="language_picker_title">Bahasa Aplikasi</string>
-    <string name="language_system_default">Default sistem (Bahasa Indonesia)</string>
+    <string name="language_system_default">Bawaan sistem</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">Periksa pembaruan otomatis</string>
@@ -430,8 +414,6 @@
     <string name="about_exec_collapsed_desc">Kelola perintah optimasi individual</string>
     <string name="about_exec_collapse">Ciutkan</string>
     <string name="about_exec_expand">Perluas</string>
-    <string name="about_exec_tab_common">Umum</string>
-    <string name="about_exec_tab_generic">Generik</string>
     <string name="about_exec_thermal_title">Lewati Pembatasan Termal</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">Melewati pengaman termal mencegah penurunan clock CPU/GPU saat panas meningkat, yang dapat menaikkan suhu perangkat dan keausan perangkat keras jangka panjang.</string>
@@ -465,7 +447,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• Meminimalkan latensi sentuh dan mengoptimalkan pengiriman digitizer</string>
     <string name="about_exec_touch_on">Sentuhan Latensi Rendah</string>
     <string name="about_exec_touch_off">Penyaringan Sentuh Default</string>
-    <string name="about_exec_footer_note">Pengabaian sistem tingkat rendah dan cgroup. Aman untuk pengoperasian standar.</string>
+    <string name="about_exec_footer_note">Hasil berbeda tiap ponsel.</string>
     <string name="about_exec_rescan">Pindai Ulang Perangkat</string>
 
     <!-- Overlay Metric Modules -->
@@ -507,9 +489,9 @@
     <string name="thermal_chart_power_sub">Kiri: Watt · Kanan: Baterai (%)</string>
     <string name="thermal_chart_soc_temp_title">Suhu CPU / SoC (°C)</string>
     <string name="thermal_chart_soc_temp_sub">Skala 0–100°C</string>
-    <string name="thermal_shizuku_not_running">Layanan Shizuku Tidak Berjalan</string>
+    <string name="thermal_shizuku_not_running">Tidak terhubung</string>
     <string name="thermal_shizuku_auth_req">Otorisasi Shizuku Diperlukan</string>
-    <string name="thermal_shizuku_not_running_desc">Jalankan Shizuku melalui debugging nirkabel atau adb untuk membaca zona termal CPU/GPU dan FPS istimewa.</string>
+    <string name="thermal_shizuku_not_running_desc">Hubungkan Shizuku atau root untuk suhu dan FPS.</string>
     <string name="thermal_shizuku_auth_req_desc">Otorisasikan FrameX di aplikasi Shizuku untuk membaca statistik termal sistem dan dump CPU.</string>
     <string name="thermal_shizuku_open">Buka Shizuku</string>
     <string name="thermal_shizuku_grant">Berikan Izin</string>
@@ -555,9 +537,6 @@
     <string name="perf_swipe_reset_done">RESET SELESAI</string>
     <string name="perf_swipe_done">SELESAI</string>
     <string name="perf_live_performance">Performa Langsung</string>
-    <string name="perf_real_time">Waktu nyata</string>
-    <string name="perf_frame_time_title">Waktu Frame</string>
-    <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">Peluncur Game</string>
     <string name="perf_launcher_add">Tambah Game</string>
     <string name="perf_launcher_empty_title">Belum Ada Game di Peluncur</string>
@@ -613,7 +592,7 @@
     <string name="perf_add_games_hint">Pilih aplikasi yang ingin ditampilkan di peluncur game.</string>
     <string name="perf_game_config_title">KONFIGURASI GAME</string>
     <string name="perf_game_config_boost">Boost RAM saat dibuka</string>
-    <string name="perf_game_config_boost_desc">Tutup aplikasi yang berjalan sebelum game dimulai</string>
+    <string name="perf_game_config_boost_desc">Pengingat aplikasi tertutup berhenti sampai dibuka</string>
     <string name="perf_game_config_action">BOOST</string>
     <string name="perf_deploying_title">MENERAPKAN OPTIMALISASI</string>
     <string name="perf_deploying_hint">Sumber daya sistem dialokasikan ulang untuk stabilitas dan performa game maksimal.</string>
@@ -650,7 +629,6 @@
     <string name="overlay_mode_compact">Ringkas</string>
     <string name="overlay_mode_expanded">Diperluas</string>
     <string name="a11y_overlay_opacity">Opasitas overlay %1$s</string>
-    <string name="a11y_accent_color">Opsi warna aksen %1$d</string>
     <string name="a11y_auto_value_color">Warna nilai otomatis: mewarnai metrik berdasarkan performa FPS langsung</string>
     <string name="a11y_value_color">Warna nilai: %1$s</string>
     <string name="a11y_text_size">Ukuran teks %1$s</string>
@@ -671,7 +649,7 @@
     <string name="about_update_checking">Memeriksa GitHub…</string>
     <string name="about_update_available">Pembaruan tersedia: v%1$s</string>
     <string name="about_up_to_date">FrameX sudah terbaru (v%1$s)</string>
-    <string name="about_check_failed">Pemeriksaan gagal</string>
+    <string name="about_check_failed">GitHub tidak terjangkau. Coba lagi.</string>
     <string name="perf_session_active_title">Mode Gaming aktif</string>
     <string name="perf_banner_latency_ok">Pemeriksaan latensi selesai: %1$d ms</string>
     <string name="perf_banner_latency_failed">Pemeriksaan latensi gagal: jaringan tidak terjangkau</string>
@@ -764,4 +742,87 @@
     <string name="overlay_tap_collapse_desc">Ciutkan atau bentangkan overlay</string>
     <string name="overlay_long_press_title">Tekan lama untuk beralih</string>
     <string name="overlay_long_press_desc">Ubah mode overlay</string>
+    <string name="update_saved_to_downloads">Pembaruan disimpan di folder Download</string>
+    <string name="update_save_failed">Gagal menyimpan pembaruan. Unduh dari GitHub.</string>
+    <string name="perm_setup_all_title">Atur semuanya</string>
+    <string name="perm_setup_dialog_title">Izinkan akses</string>
+    <string name="perm_setup_dialog_note">Hanya yang dicentang diaktifkan. Bisa dicabut di setelan Android.</string>
+    <string name="perm_setup_confirm">Izinkan pilihan (%1$d)</string>
+    <string name="perm_setup_select_all">Pilih semua</string>
+    <string name="perm_setup_done">Selesai</string>
+    <string name="perm_setup_granted">Diberikan</string>
+    <string name="perm_setup_open">Buka</string>
+    <string name="perm_setup_restricted">Berwarna abu-abu? Info aplikasi, menu, Izinkan setelan terbatas.</string>
+    <string name="perm_setup_vendor">Xiaomi: aktifkan debugging USB (setelan keamanan). OPPO, OnePlus: matikan pemantauan izin.</string>
+    <string name="action_cancel">Batal</string>
+    <string name="theme_app_section">TEMA APLIKASI</string>
+    <string name="theme_pure_black_title">Hitam pekat</string>
+    <string name="theme_pure_black_desc">Hemat daya di OLED</string>
+    <string name="theme_wallpaper_title">Warna wallpaper</string>
+    <string name="theme_wallpaper_desc">Sesuai ponsel</string>
+    <string name="legal_licenses_title">Lisensi sumber terbuka</string>
+    <string name="legal_licenses_subtitle">Pustaka yang dipakai</string>
+    <string name="legal_privacy_title">Kebijakan privasi</string>
+    <string name="legal_privacy_subtitle">Cara data ditangani</string>
+    <string name="legal_terms_title">Ketentuan dan batasan</string>
+    <string name="legal_terms_subtitle">Sebelum memakai FrameX</string>
+    <string name="legal_licenses_intro">FrameX berlisensi GPL-3.0 dan memakai pustaka ini:</string>
+    <string name="legal_no_data">Tanpa pengumpulan data</string>
+    <string name="legal_no_data_body">FrameX tidak mengumpulkan, mengirim, atau menjual data pribadi, lokasi, atau analitik.</string>
+    <string name="legal_local">Disimpan di ponsel</string>
+    <string name="legal_local_body">Setelan, daftar game, dan riwayat tetap di perangkat ini.</string>
+    <string name="legal_telemetry">Akses istimewa</string>
+    <string name="legal_telemetry_body">Shizuku atau root membaca performa dan menerapkan opsi yang Anda aktifkan.</string>
+    <string name="legal_as_is">Apa adanya</string>
+    <string name="legal_as_is_body">FrameX tanpa jaminan di bawah Lisensi GPL-3.0.</string>
+    <string name="legal_privileged">Perubahan pada sistem</string>
+    <string name="legal_privileged_body">Penyetelan mengubah setelan sistem. FrameX menyimpan dan memulihkan nilai lama.</string>
+    <string name="legal_oem">Tiap merek berbeda</string>
+    <string name="legal_oem_body">Sebagian opsi tidak berpengaruh di beberapa ponsel; yang berisiko ditahan.</string>
+    <string name="legal_view_web">Lihat online</string>
+    <string name="action_close">Tutup</string>
+    <string name="accent_red">Merah</string>
+    <string name="accent_blue">Biru</string>
+    <string name="accent_green">Hijau</string>
+    <string name="accent_teal">Toska</string>
+    <string name="accent_purple">Ungu</string>
+    <string name="accent_amber">Kuning tua</string>
+    <string name="perf_search_apps">Cari aplikasi</string>
+    <string name="perf_group_games">Game</string>
+    <string name="perf_group_other">Aplikasi lain</string>
+    <string name="unsaved_title">Terapkan perubahan?</string>
+    <string name="unsaved_apply">Terapkan</string>
+    <string name="unsaved_discard">Buang</string>
+    <string name="settings_title">Setelan</string>
+    <string name="settings_about_row">Tentang FrameX</string>
+    <string name="thermal_history_section">TERMAL</string>
+    <string name="thermal_history_title">Riwayat suhu</string>
+    <string name="thermal_history_desc">Grafik saat bermain</string>
+    <string name="sensor_needs_shizuku">Perlu Shizuku</string>
+    <string name="sensor_restricted">Dibatasi</string>
+    <string name="sensor_unavailable">Tidak tersedia</string>
+    <string name="sensor_parse_failed">Tidak terbaca</string>
+    <string name="sensor_waiting">Menunggu…</string>
+    <string name="sensor_no_process">Tak ada data proses</string>
+    <string name="sensor_details_title">Detail sensor</string>
+    <string name="a11y_open_item">Buka %1$s</string>
+    <string name="about_exec_thermal_plain">Menjaga kecepatan saat panas</string>
+    <string name="about_exec_ram_plain">Melegakan memori sebelum main</string>
+    <string name="about_exec_ppk_plain">Proses latar game tetap hidup</string>
+    <string name="about_exec_cpu_plain">Game tetap prioritas utama</string>
+    <string name="about_exec_fixed_plain">Menjaga kecepatan prosesor stabil</string>
+    <string name="about_exec_net_plain">Game tetap online saat diam</string>
+    <string name="about_exec_refresh_plain">Menahan refresh rate tertinggi</string>
+    <string name="about_exec_touch_plain">Sentuhan lebih responsif</string>
+    <string name="about_exec_show_command">Lihat perintah</string>
+    <string name="about_exec_none">Tak ada opsi di ponsel ini</string>
+    <string name="about_exec_turn_on">Aktifkan</string>
+    <string name="dashboard_start_without_shizuku">Mulai tanpa Shizuku</string>
+    <string name="dashboard_fps_needs_shizuku">Hubungkan Shizuku untuk FPS</string>
+    <string name="link_copied">Tak ada aplikasi, alamat disalin</string>
+    <string name="session_logs_english_note">Entri ditulis dalam bahasa Inggris untuk laporan bug.</string>
+    <string name="unsaved_keep">Lanjut mengedit</string>
+    <string name="auto_mode_on">Aktif</string>
+    <string name="auto_mode_off">Nonaktif</string>
+    <string name="cd_load_trace">CPU satu menit terakhir, dari %1$d sampai %2$d persen.</string>
 </resources>

@@ -1,11 +1,11 @@
 package com.framex.app.ui.screens.hardware
 
+import com.framex.app.ui.components.FrameXTopBar
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -67,21 +67,14 @@ fun HardwareTuningScreen(
             }
         },
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.tuning_screen_title), fontWeight = FontWeight.Bold) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
-                    }
-                },
+            FrameXTopBar(
+                title = stringResource(R.string.tuning_screen_title),
+                onNavigateBack = onNavigateBack,
                 actions = {
                     IconButton(onClick = { viewModel.refreshHardware() }) {
                         Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.action_refresh))
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+                }
             )
         }
     ) { paddingValues ->
@@ -140,7 +133,7 @@ fun HardwareTuningScreen(
                         text = stringResource(R.string.tuning_gpu_section),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.tertiary
                     )
                 }
 
@@ -161,7 +154,7 @@ fun HardwareTuningScreen(
                         text = stringResource(R.string.tuning_cpu_section),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.tertiary
                     )
                 }
 
@@ -210,7 +203,7 @@ private fun PrivilegeBanner(mode: PrivilegeMode, canTune: Boolean) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun GpuControlCard(
     gpu: GpuTuningState,
@@ -248,7 +241,7 @@ private fun GpuControlCard(
                 )
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -256,7 +249,7 @@ private fun GpuControlCard(
                     ExposedDropdownMenuBox(
                         expanded = freqExpanded,
                         onExpandedChange = { if (enabled) freqExpanded = !freqExpanded },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f).widthIn(min = 170.dp)
                     ) {
                         OutlinedTextField(
                             value = "${(draftFreqKHz ?: gpu.maxFreqKHz) / 1000} MHz",
@@ -287,7 +280,7 @@ private fun GpuControlCard(
                     ExposedDropdownMenuBox(
                         expanded = govExpanded,
                         onExpandedChange = { if (enabled) govExpanded = !govExpanded },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f).widthIn(min = 170.dp)
                     ) {
                         OutlinedTextField(
                             value = (draftGovernor ?: gpu.currentGovernor).ifEmpty { stringResource(R.string.tuning_default_governor) },
@@ -319,7 +312,7 @@ private fun GpuControlCard(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun CpuClusterCard(
     cluster: CpuClusterPolicy,
@@ -364,7 +357,7 @@ private fun CpuClusterCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -372,7 +365,7 @@ private fun CpuClusterCard(
                 ExposedDropdownMenuBox(
                     expanded = freqExpanded,
                     onExpandedChange = { if (enabled) freqExpanded = !freqExpanded },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f).widthIn(min = 170.dp)
                 ) {
                     OutlinedTextField(
                         value = "${(draftFreqKHz ?: cluster.maxFreqKHz) / 1000} MHz",
@@ -403,7 +396,7 @@ private fun CpuClusterCard(
                 ExposedDropdownMenuBox(
                     expanded = govExpanded,
                     onExpandedChange = { if (enabled) govExpanded = !govExpanded },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f).widthIn(min = 170.dp)
                 ) {
                     OutlinedTextField(
                         value = draftGovernor ?: cluster.currentGovernor,

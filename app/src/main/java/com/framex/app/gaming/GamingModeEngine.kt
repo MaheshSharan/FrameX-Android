@@ -5,7 +5,7 @@ import androidx.annotation.StringRes
 import com.framex.app.R
 import com.framex.app.gaming.catalog.GamingCommandExecutor
 import com.framex.app.gaming.catalog.GamingCommandRestorer
-import com.framex.app.gaming.catalog.ResolveContext
+import com.framex.app.gaming.catalog.ResolveContextFactory
 import com.framex.app.gaming.ledger.ExecutionLedger
 import com.framex.app.gaming.ledger.LedgerExecutor
 import com.framex.app.gaming.ledger.OpPriority
@@ -19,6 +19,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,17 +36,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
-
-sealed class GamingModeState {
-    data object Idle : GamingModeState()
-    data class Enabling(
-        val progress: Float = 0f,
-        val statusText: String = "Activating Gaming Mode…"
-    ) : GamingModeState()
-    data object Active : GamingModeState()
-    data object Disabling : GamingModeState()
-    data class Error(val message: String) : GamingModeState()
-}
 
 /**
  * Core orchestrator for FrameX Gaming Mode. Command execution/rollback is delegated to the
@@ -67,7 +57,8 @@ class GamingModeEngine @Inject constructor(
     private val backgroundSuspender: BackgroundAppSuspender,
     private val executionLedger: ExecutionLedger,
     private val ledgerExecutor: LedgerExecutor,
-    private val auditLog: SystemAuditLogRepository
+    private val auditLog: SystemAuditLogRepository,
+    private val resolveContexts: ResolveContextFactory
 ) {
 
     internal val recoveryScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -195,7 +186,8 @@ class GamingModeEngine @Inject constructor(
 
     suspend fun enableGamingMode(
         whitelist: Set<String> = settingsRepository.gamingModeWhitelist.value
-    ) = withContext(Dispatchers.IO) {
+    ) = withContext(Dispatchers.IO + NonCancellable) {
+        // Not cancellable: leaving a screen must never stop a session change half way.
         if (!privilegeManager.isReady.value) {
             fail(R.string.gaming_err_shizuku_unavailable, "Privileged access is not available")
             return@withContext
@@ -205,11 +197,23 @@ class GamingModeEngine @Inject constructor(
                 runActivation(whitelist)
             } catch (e: Exception) {
                 FrameXLog.e("enableGamingMode failed", e, tag = TAG)
-                _state.value = GamingModeState.Error(
-                    e.localizedMessage ?: safeString(R.string.gaming_err_snapshot_failed, "Activation failed")
-                )
+                rollBackFailedActivation(e.localizedMessage)
             }
         }
+    }
+
+    /** Undoes whatever a failed activation already applied, then reports the failure. */
+    private suspend fun rollBackFailedActivation(reason: String?) {
+        try {
+            runDeactivation()
+        } catch (e: Exception) {
+            FrameXLog.e("Rollback of a failed activation also failed", e, tag = TAG)
+        }
+        // An incomplete rollback has already reported itself with a retry.
+        if (_state.value is GamingModeState.Error) return
+        _state.value = GamingModeState.Error(
+            reason ?: safeString(R.string.gaming_err_snapshot_failed, "Activation failed")
+        )
     }
 
     private fun fail(@StringRes resId: Int, fallback: String) {
@@ -230,6 +234,7 @@ class GamingModeEngine @Inject constructor(
         executionLedger.clear()
         enabling(0.10f, R.string.gaming_status_preparing, "Preparing…")
 
+        gamingDeviceReset.retireLegacyCleanupIfNothingPending()
         if (!persistRecoveryRecord()) {
             clearRecoveryFlags()
             fail(R.string.gaming_err_record_failed, "Could not save recovery data. Nothing was changed.")
@@ -275,7 +280,7 @@ class GamingModeEngine @Inject constructor(
      * app suspension and DND, from taking effect.
      */
     private suspend fun applyBaselineOptimizations(): Boolean {
-        val context = ResolveContext(targetPackage = _activeGamePackage.value, uid = null)
+        val context = resolveContexts.create(_activeGamePackage.value)
         val outcome = gamingCommandExecutor.activate(context)
         if (!outcome.baselinesCaptured) {
             clearRecoveryFlags()
@@ -327,7 +332,7 @@ class GamingModeEngine @Inject constructor(
         )
     }
 
-    suspend fun disableGamingMode() = withContext(Dispatchers.IO) {
+    suspend fun disableGamingMode() = withContext(Dispatchers.IO + NonCancellable) {
         engineMutex.withLock {
             _state.value = GamingModeState.Disabling
             if (!privilegeManager.awaitReady(READY_WAIT_MS)) {
@@ -339,7 +344,8 @@ class GamingModeEngine @Inject constructor(
             } catch (e: Exception) {
                 FrameXLog.e("disableGamingMode failed", e, tag = TAG)
                 _state.value = GamingModeState.Error(
-                    safeString(R.string.gaming_err_deactivate_failed, "Deactivation failed unexpectedly. Tap to retry.")
+                    safeString(R.string.gaming_err_deactivate_failed, "Deactivation failed unexpectedly. Tap to retry."),
+                    whileDeactivating = true
                 )
             }
         }
@@ -353,7 +359,7 @@ class GamingModeEngine @Inject constructor(
     private fun reportDeactivationUnavailable() {
         // Do Not Disturb needs no privileged access, so it is put back even now.
         GamingDnd.restore(context, settingsRepository)
-        _state.value = GamingModeState.Error(deactivationUnavailableMessage())
+        _state.value = GamingModeState.Error(deactivationUnavailableMessage(), whileDeactivating = true)
         GamingNotificationHelper.showRecoveryNotification(context)
     }
 
@@ -368,9 +374,9 @@ class GamingModeEngine @Inject constructor(
         timer.log("thermal recovery", t)
 
         t = System.nanoTime()
-        val pkg = _activeGamePackage.value
-        val uid = GamingProcessResolver.uidOf(context, pkg)
-        val restoreOutcome = gamingCommandRestorer.restore(ResolveContext(pkg, uid))
+        // A restarted process only knows the game through the saved record.
+        val (pkg, uid) = sessionGame()
+        val restoreOutcome = gamingCommandRestorer.restore(resolveContexts.create(pkg, uid))
         timer.log("catalog restore ranAtAll=${restoreOutcome.ranAtAll} allReverted=${restoreOutcome.allReverted}", t)
 
         t = System.nanoTime()
@@ -388,7 +394,8 @@ class GamingModeEngine @Inject constructor(
                     R.string.gaming_err_deactivate_partial,
                     "Deactivation incomplete: ${remainingSuspended.size} apps still suspended. Tap to retry.",
                     remainingSuspended.size
-                )
+                ),
+                whileDeactivating = true
             )
             GamingNotificationHelper.showRecoveryNotification(context)
             return
@@ -435,7 +442,8 @@ class GamingModeEngine @Inject constructor(
 
     private fun clearSessionState() {
         clearRecoveryFlags()
-        settingsRepository.setGamingActiveGame(null, null)
+        // A per-game undo that failed is retried later, and only the right package can do it.
+        if (!gamingCommandRestorer.hasPerGameBaselines()) settingsRepository.setGamingActiveGame(null, null)
         _activeGamePackage.value = null
         _isSessionActive.value = false
         _isActive.value = false
@@ -444,13 +452,34 @@ class GamingModeEngine @Inject constructor(
         GamingNotificationHelper.dismissRecoveryNotification(context)
     }
 
-    /** Re-applies the per-game catalog entries now that the real package/uid are known. */
+    /** The game the current or interrupted session belongs to, with its uid. */
+    private fun sessionGame(): Pair<String?, Int?> {
+        val saved = settingsRepository.getGamingActiveGamePackage()
+        val pkg = _activeGamePackage.value ?: saved
+        val uid = settingsRepository.getGamingActiveGameUid().takeIf { pkg == saved }
+        return pkg to (uid ?: GamingProcessResolver.uidOf(context, pkg))
+    }
+
+    /**
+     * Applies the per-game catalog entries to [packageName] during an active session, after
+     * undoing them for any game they were applied to before.
+     */
     suspend fun promoteGamePid(packageName: String) = withContext(Dispatchers.IO) {
         val safePkg = ShellSanitizer.sanitizePackageName(packageName) ?: return@withContext
-        _activeGamePackage.value = safePkg
-        val uid = GamingProcessResolver.uidOf(context, safePkg)
-        settingsRepository.setGamingActiveGame(safePkg, uid)
-        gamingCommandExecutor.promote(ResolveContext(safePkg, uid))
+        engineMutex.withLock {
+            if (_state.value !is GamingModeState.Active) return@withLock
+            val (previous, previousUid) = sessionGame()
+            // Moving on would drop the record of a game whose changes could not be undone.
+            if (previous != null && previous != safePkg &&
+                !gamingCommandRestorer.restorePerGame(resolveContexts.create(previous, previousUid))
+            ) {
+                return@withLock
+            }
+            _activeGamePackage.value = safePkg
+            val uid = GamingProcessResolver.uidOf(context, safePkg)
+            settingsRepository.setGamingActiveGame(safePkg, uid)
+            gamingCommandExecutor.promote(resolveContexts.create(safePkg, uid))
+        }
     }
 
     companion object {

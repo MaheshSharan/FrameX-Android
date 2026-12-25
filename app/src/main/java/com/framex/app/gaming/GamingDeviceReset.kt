@@ -1,7 +1,7 @@
 package com.framex.app.gaming
 
 import com.framex.app.gaming.catalog.GamingCommandRestorer
-import com.framex.app.gaming.catalog.ResolveContext
+import com.framex.app.gaming.catalog.ResolveContextFactory
 import com.framex.app.privilege.PrivilegeManager
 import com.framex.app.repository.SettingsRepository
 import com.framex.app.utils.FrameXLog
@@ -23,7 +23,8 @@ class GamingDeviceReset @Inject constructor(
     private val privilegeManager: PrivilegeManager,
     private val settingsRepository: SettingsRepository,
     private val restorer: GamingCommandRestorer,
-    private val suspendPipeline: GamingSuspendPipeline
+    private val suspendPipeline: GamingSuspendPipeline,
+    private val resolveContexts: ResolveContextFactory
 ) {
 
     suspend fun recoverThermalOverrideIfNeeded(): Boolean {
@@ -40,8 +41,26 @@ class GamingDeviceReset @Inject constructor(
         return true
     }
 
+    /**
+     * With no earlier session on record there is nothing an old version could have left, so a
+     * later crash must not trigger the cleanup and delete the person's own settings.
+     */
+    fun retireLegacyCleanupIfNothingPending() {
+        if (settingsRepository.isGamingModeActive() || settingsRepository.getGamingBaselines().isNotEmpty()) return
+        if (settingsRepository.needsLegacySettingsCleanup()) settingsRepository.markLegacySettingsCleanupComplete()
+    }
+
+    /**
+     * Removes keys written by versions that predate baselines. A recorded baseline means the
+     * running code wrote them and will put the person's own values back, so there is nothing to
+     * clean. Must run before the restore, which clears the baselines.
+     */
     suspend fun performLegacyCleanupIfNeeded(): Boolean {
         if (!settingsRepository.needsLegacySettingsCleanup()) return true
+        if (settingsRepository.getGamingBaselines().isNotEmpty()) {
+            settingsRepository.markLegacySettingsCleanupComplete()
+            return true
+        }
         if (!privilegeManager.isReady.value) return false
 
         FrameXLog.i("Performing one-time legacy settings cleanup", tag = TAG)
@@ -60,7 +79,11 @@ class GamingDeviceReset @Inject constructor(
      * .usedLegacyFallback] tells the caller to surface that this happened, per AGENTS.md §2.8:
      * a silent generic guess must not be presented as a precise restore.
      */
-    suspend fun resetToDeviceDefaults(forceReset: Boolean = false): ResetOutcome {
+    suspend fun resetToDeviceDefaults(
+        forceReset: Boolean = false,
+        /** A session was just undone from its baselines, so nothing is left to guess at. */
+        sessionRestored: Boolean = false
+    ): ResetOutcome {
         if (!forceReset && !settingsRepository.needsLegacySettingsCleanup()) {
             return ResetOutcome(success = true, usedLegacyFallback = false)
         }
@@ -71,24 +94,27 @@ class GamingDeviceReset @Inject constructor(
         unsuspendAllTrackedPackages()
 
         val hasBaseline = settingsRepository.getGamingBaselines().isNotEmpty()
-        val context = ResolveContext(
+        val context = resolveContexts.create(
             targetPackage = settingsRepository.getGamingActiveGamePackage(),
             uid = settingsRepository.getGamingActiveGameUid()
         )
-        val success = if (hasBaseline) {
-            restorer.restore(context).allReverted
-        } else {
-            executeCommandList(LEGACY_RESET_COMMANDS)
+        // The generic list deletes the person's display settings, so it is only for the case
+        // where nothing is known about what they were.
+        val guessing = !hasBaseline && !sessionRestored
+        val success = when {
+            hasBaseline -> restorer.restore(context).allReverted
+            guessing -> executeCommandList(LEGACY_RESET_COMMANDS)
+            else -> true
         }
 
         settingsRepository.markLegacySettingsCleanupComplete()
         settingsRepository.setGamingActiveGame(null, null)
 
         FrameXLog.i(
-            "Device defaults reset complete (success=$success, legacyFallback=${!hasBaseline})",
+            "Device defaults reset complete (success=$success, legacyFallback=$guessing)",
             tag = TAG
         )
-        return ResetOutcome(success = success, usedLegacyFallback = !hasBaseline)
+        return ResetOutcome(success = success, usedLegacyFallback = guessing)
     }
 
     /** Restores tracked apps and keeps any that are still suspended so a retry can find them. */
@@ -101,8 +127,12 @@ class GamingDeviceReset @Inject constructor(
 
     private suspend fun executeCommandList(commands: List<String>): Boolean {
         if (commands.isEmpty()) return true
-        val exitCode = privilegeManager.execExit(commands.joinToString("; "))
-        return exitCode == 0
+        // A subshell keeps every command running and still reports an earlier failure. Service
+        // commands that an older Android lacks must not keep the cleanup pending for ever.
+        val script = commands.joinToString("; ", prefix = "(rc=0; ", postfix = "; exit \$rc)") {
+            if (it.startsWith("cmd ")) "$it || true" else "$it || rc=1"
+        }
+        return privilegeManager.execExit(script) == 0
     }
 
     private companion object {

@@ -76,8 +76,6 @@ class ShizukuBackend @Inject constructor(
         return SuspendOutcome(result.failedPackages.orEmpty().toList(), result.successCount)
     }
 
-    override suspend fun setAppOpMode(packages: List<String>, opCode: Int, mode: Int): Int =
-        manager.setAppOpMode(packages, opCode, mode)
 
     /** The user service returns an empty string when a read failed or timed out. */
     private fun telemetryOutcome(output: String): PrivilegedOutcome =

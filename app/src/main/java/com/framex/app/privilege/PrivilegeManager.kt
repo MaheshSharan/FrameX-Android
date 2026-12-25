@@ -183,8 +183,6 @@ class PrivilegeManager internal constructor(
     suspend fun suspendPackages(packages: List<String>, suspended: Boolean): SuspendOutcome? =
         backendFor(_currentMode.value).suspendPackages(packages, suspended)
 
-    suspend fun setAppOpMode(packages: List<String>, opCode: Int, mode: Int): Int =
-        backendFor(_currentMode.value).setAppOpMode(packages, opCode, mode)
 
     /** Probes [backend]; a probe that was cancelled by a mode change never writes its result. */
     private suspend fun probeCapabilities(backend: PrivilegeBackend) {

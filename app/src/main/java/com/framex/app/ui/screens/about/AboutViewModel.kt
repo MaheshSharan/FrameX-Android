@@ -49,7 +49,6 @@ class AboutViewModel @Inject constructor(
     private val _versionName = MutableStateFlow(BuildConfig.VERSION_NAME)
     private val _versionCode = MutableStateFlow(BuildConfig.VERSION_CODE.toLong())
 
-    private val _selectedExecutionTab = MutableStateFlow(ExecutionCenterTab.COMMON)
     private val _isCheckingUpdate = MutableStateFlow(false)
     private val _statusMessage = MutableStateFlow<UiText?>(null)
     private val _updateInfoState = MutableStateFlow<AppUpdateInfo?>(null)
@@ -68,19 +67,19 @@ class AboutViewModel @Inject constructor(
     private val settingsStream = combine(
         baseSettingsStream,
         settingsRepository.overlayTapToCollapse,
-        settingsRepository.overlayLongPressSwitch
-    ) { base, tap, longPress ->
-        base.copy(overlayTapToCollapse = tap, overlayLongPressSwitch = longPress)
+        settingsRepository.overlayLongPressSwitch,
+        settingsRepository.thermalHistoryInGaming
+    ) { base, tap, longPress, thermalHistory ->
+        base.copy(overlayTapToCollapse = tap, overlayLongPressSwitch = longPress, thermalHistory = thermalHistory)
     }
 
     private val executionCenterCommonStream = combine(
-        _selectedExecutionTab,
         settingsRepository.disableThermalThrottling,
         settingsRepository.ramCachePreTrimEnabled,
         settingsRepository.disablePhantomProcKiller,
         settingsRepository.cpuPriorityLock
-    ) { tab, thermal, ram, phantom, cpu ->
-        CommonSnapshot(tab, thermal, ram, phantom, cpu)
+    ) { thermal, ram, phantom, cpu ->
+        CommonSnapshot(thermal, ram, phantom, cpu)
     }
 
     private val executionCenterGenericStream = combine(
@@ -97,7 +96,6 @@ class AboutViewModel @Inject constructor(
         executionCenterGenericStream
     ) { common, generic ->
         ExecutionCenterSnapshot(
-            selectedTab = common.tab,
             disableThermal = common.thermal,
             ramCachePreTrim = common.ram,
             disablePhantom = common.phantom,
@@ -145,6 +143,7 @@ class AboutViewModel @Inject constructor(
             seasonalEffectsEnabled = settings.seasonalEffects,
             startOnBootEnabled = settings.startOnBoot,
             overlayTapToCollapse = settings.overlayTapToCollapse,
+            thermalHistoryInGaming = settings.thermalHistory,
             overlayLongPressSwitch = settings.overlayLongPressSwitch,
             recentSessionsEnabled = settings.recentSessions,
             recentSessionMetrics = settings.recentSessionMetrics,
@@ -153,7 +152,6 @@ class AboutViewModel @Inject constructor(
             updateInfoState = actions.updateInfo,
             signatureErrorMessage = actions.signatureError,
             downloadState = downloadState,
-            selectedExecutionTab = exec.selectedTab,
             disableThermalThrottling = exec.disableThermal,
             ramCachePreTrimEnabled = exec.ramCachePreTrim,
             disablePhantomProcKiller = exec.disablePhantom,
@@ -240,13 +238,13 @@ class AboutViewModel @Inject constructor(
             is AboutUiEvent.SetAutoUpdateCheck -> settingsRepository.setAutoUpdateCheckEnabled(event.enabled)
             is AboutUiEvent.SetSeasonalEffects -> settingsRepository.setSeasonalEffectsEnabled(event.enabled)
             is AboutUiEvent.SetStartOnBoot -> settingsRepository.setStartOnBootEnabled(event.enabled)
+            is AboutUiEvent.SetThermalHistory -> settingsRepository.setThermalHistoryInGaming(event.enabled)
             is AboutUiEvent.SetOverlayTapToCollapse ->
                 settingsRepository.setOverlayTapToCollapse(event.enabled)
             is AboutUiEvent.SetOverlayLongPressSwitch ->
                 settingsRepository.setOverlayLongPressSwitch(event.enabled)
             is AboutUiEvent.SetRecentSessions -> settingsRepository.setRecentSessionsEnabled(event.enabled)
             is AboutUiEvent.SetRecentSessionMetric -> settingsRepository.setRecentSessionMetric(event.metricId, event.enabled)
-            is AboutUiEvent.SelectExecutionCenterTab -> _selectedExecutionTab.value = event.tab
             is AboutUiEvent.SetDisableThermalThrottling -> settingsRepository.setDisableThermalThrottling(event.enabled)
             is AboutUiEvent.SetRamCachePreTrim -> settingsRepository.setRamCachePreTrimEnabled(event.enabled)
             is AboutUiEvent.SetDisablePhantomProcKiller -> settingsRepository.setDisablePhantomProcKiller(event.enabled)
@@ -286,6 +284,7 @@ class AboutViewModel @Inject constructor(
         if (_isRescanningDevice.value) return
         viewModelScope.launch {
             _isRescanningDevice.value = true
+            settingsRepository.clearUnsuspendablePackages()
             capabilityProbe.runProbe()
             refreshCapableCommandIds()
             _isRescanningDevice.value = false
@@ -312,7 +311,7 @@ class AboutViewModel @Inject constructor(
                     _statusMessage.value = UiText.Res(R.string.about_up_to_date, listOf(_versionName.value))
                 }
             }.onFailure { err ->
-                _statusMessage.value = err.localizedMessage?.let { UiText.Raw(it) } ?: UiText.Res(R.string.about_check_failed)
+                _statusMessage.value = UiText.Res(R.string.about_check_failed)
             }
         }
     }

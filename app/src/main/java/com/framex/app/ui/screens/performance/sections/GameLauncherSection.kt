@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.sections
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.IconButton
 import com.framex.app.ui.components.asString
 import com.framex.app.ui.components.UiText
 import androidx.compose.foundation.BorderStroke
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -62,6 +65,9 @@ import com.framex.app.ui.theme.FrameXSpacing
 /**
  * Console-styled Game Launcher carousel for quick game configuration and launch.
  */
+/** About four or five words; anything longer is cut with an ellipsis. */
+private val MaxGameNameWidth = 200.dp
+
 @Composable
 fun GameLauncherSection(
     launcherGames: Set<String>,
@@ -111,7 +117,7 @@ fun GameLauncherSection(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                modifier = Modifier.height(32.dp)
+                modifier = Modifier.heightIn(min = 48.dp)
             ) {
                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(15.dp))
                 Spacer(modifier = Modifier.width(4.dp))
@@ -199,7 +205,6 @@ fun GameLauncherSection(
                     Box {
                         Card(
                             modifier = Modifier
-                                .width(180.dp)
                                 .clip(FrameXShapes.Card)
                                 .clickable(role = Role.Button) { onGameConfigClicked(pkg) },
                             shape = FrameXShapes.Card,
@@ -208,8 +213,7 @@ fun GameLauncherSection(
                         ) {
                             Row(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(12.dp),
+                                    .padding(start = 12.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 var iconBitmap by remember(app.packageName) {
@@ -257,30 +261,19 @@ fun GameLauncherSection(
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.widthIn(max = MaxGameNameWidth)
                                 )
+                                IconButton(onClick = { onRemoveGame(pkg) }, modifier = Modifier.size(48.dp)) {
+                                    Icon(
+                                        imageVector = Icons.Default.Close,
+                                        contentDescription = stringResource(R.string.perf_launcher_remove_cd, app.label),
+                                        tint = Color(0xFF9E9E9E),
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
                             }
                         }
 
-                        // Remove badge
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .offset(x = 4.dp, y = (-4).dp)
-                                .size(22.dp)
-                                .clip(CircleShape)
-                                .background(Color(0xFF1E1F29))
-                                .border(1.dp, Color.White.copy(0.12f), CircleShape)
-                                .clickable { onRemoveGame(pkg) },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = stringResource(R.string.perf_launcher_remove_cd, app.label),
-                                tint = Color(0xFFFF5252),
-                                modifier = Modifier.size(12.dp)
-                            )
-                        }
                     }
                 }
             }

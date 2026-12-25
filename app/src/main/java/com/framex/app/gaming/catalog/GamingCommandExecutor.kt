@@ -56,7 +56,7 @@ class GamingCommandExecutor @Inject constructor(
                 tag = TAG
             )
         }
-        if (!restorer.capture(capturable)) {
+        if (!restorer.capture(capturable, context)) {
             FrameXLog.w("activate(): capture() failed, aborting before any write", tag = TAG)
             return ActivationOutcome(baselinesCaptured = false, allCommandsApplied = false, failedIds = emptyList())
         }
@@ -70,7 +70,7 @@ class GamingCommandExecutor @Inject constructor(
         val plan = plan()
         val perGame = plan.enabled.filter { it.need != Need.NONE }
         if (perGame.isEmpty()) return true
-        if (!restorer.capture(perGame)) return false
+        if (!restorer.capture(perGame.filter { context.satisfies(it.need) }, context)) return false
         return write(perGame, emptyList(), context).first
     }
 

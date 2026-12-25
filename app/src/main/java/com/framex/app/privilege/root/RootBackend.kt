@@ -101,13 +101,6 @@ class RootBackend @Inject constructor() : PrivilegeBackend {
         }
     }
 
-    override suspend fun setAppOpMode(packages: List<String>, opCode: Int, mode: Int): Int {
-        val valid = PackageCommands.validPackages(packages)
-        if (valid.isEmpty()) return 0
-        val outcome = exec(PackageCommands.appOpBatch(valid, opCode, mode), BATCH_TIMEOUT_MS)
-        return PackageCommands.countAppOpSuccesses(outcome.output)
-    }
-
     /** Uses the strategy that worked last time and re-discovers when it stops yielding data. */
     private suspend fun readThermalBody(): String? {
         thermalStrategy?.let { cached ->

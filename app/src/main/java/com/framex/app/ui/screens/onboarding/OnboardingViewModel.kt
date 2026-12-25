@@ -36,6 +36,7 @@ class OnboardingViewModel @Inject constructor(
         privilegeManager.currentMode,
         privilegeManager.isReady,
         permissionsManager.status,
+        privilegeManager.isAvailable,
         ::buildState
     ).stateIn(
         scope = viewModelScope,
@@ -43,7 +44,8 @@ class OnboardingViewModel @Inject constructor(
         initialValue = buildState(
             privilegeManager.currentMode.value,
             privilegeManager.isReady.value,
-            permissionsManager.status.value
+            permissionsManager.status.value,
+            privilegeManager.isAvailable.value
         )
     )
 
@@ -52,6 +54,7 @@ class OnboardingViewModel @Inject constructor(
             OnboardingUiEvent.CompleteOnboarding -> settingsRepository.setOnboardingCompleted(true)
             is OnboardingUiEvent.SelectMode -> selectMode(event.mode)
             OnboardingUiEvent.RefreshPermissions -> permissionsManager.refresh()
+            OnboardingUiEvent.RequestPrivilegeAccess -> requestPrivilegeAccess()
         }
     }
 
@@ -61,13 +64,19 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
+    private fun requestPrivilegeAccess() {
+        viewModelScope.launch { privilegeManager.requestAccess() }
+    }
+
     private fun buildState(
         mode: PrivilegeMode,
         isPrivilegeReady: Boolean,
-        status: Map<AppPermission, Boolean>
+        status: Map<AppPermission, Boolean>,
+        isAvailable: Boolean
     ) = OnboardingUiState(
         selectedMode = mode,
         isPrivilegeReady = isPrivilegeReady,
+        isPrivilegeAvailable = isAvailable,
         essentials = AppPermission.ESSENTIAL.map { it.toItem(status[it] == true) }
     )
 

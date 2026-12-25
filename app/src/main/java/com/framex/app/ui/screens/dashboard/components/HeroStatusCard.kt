@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.dashboard.components
 
+import com.framex.app.ui.theme.tracking
+import com.framex.app.ui.theme.readingSideGradient
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -148,6 +150,7 @@ fun HeroStatusCard(
             )
         }
 
+        val (scrimStart, scrimEnd) = readingSideGradient()
         // 2. Horizontal gradient scrim: Dark on the left for contrast, transparent on right
         Box(
             modifier = Modifier
@@ -157,7 +160,9 @@ fun HeroStatusCard(
                         0.0f to cardBackground,
                         0.40f to cardBackground.copy(alpha = 0.95f),
                         0.65f to cardBackground.copy(alpha = 0.50f),
-                        1.0f to Color.Transparent
+                        1.0f to Color.Transparent,
+                        startX = scrimStart,
+                        endX = scrimEnd
                     )
                 )
         )
@@ -191,8 +196,8 @@ fun HeroStatusCard(
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF9E9E9E),
-                    letterSpacing = 0.8.sp,
-                    fontSize = 10.sp
+                    letterSpacing = tracking(0.8.sp),
+                    fontSize = 11.sp
                 )
 
                 Box(
@@ -224,7 +229,7 @@ fun HeroStatusCard(
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = if (uiState.isOverlayRunning) emeraldColor else Color(0xFF9E9E9E),
-                            fontSize = 10.sp
+                            fontSize = 11.sp
                         )
                     }
                 }
@@ -304,7 +309,7 @@ fun HeroStatusCard(
                             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
                             modifier = Modifier
                                 .fillMaxWidth(0.68f)
-                                .height(44.dp)
+                                .heightIn(min = 48.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Stop,
@@ -333,7 +338,7 @@ fun HeroStatusCard(
                             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
                             modifier = Modifier
                                 .fillMaxWidth(0.68f)
-                                .height(44.dp)
+                                .heightIn(min = 48.dp)
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_play_premium),
@@ -352,32 +357,44 @@ fun HeroStatusCard(
                         }
                     }
                     OverlayActionState.MISSING_PERMISSIONS -> {
-                        Button(
-                            onClick = onNavigateToPermissions,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = accentColor,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            ),
-                            shape = FrameXShapes.Pill,
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                            modifier = Modifier
-                                .fillMaxWidth(0.68f)
-                                .height(44.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Settings,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = stringResource(R.string.dashboard_complete_setup),
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Button(
+                                onClick = onNavigateToPermissions,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = accentColor,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
+                                ),
+                                shape = FrameXShapes.Pill,
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth(0.68f)
+                                    .heightIn(min = 48.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = stringResource(R.string.dashboard_complete_setup),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            // RAM, battery, clock, network and ping work without Shizuku.
+                            if (uiState.canStartWithoutPrivilege) {
+                                TextButton(onClick = onStartOverlay) {
+                                    Text(
+                                        text = stringResource(R.string.dashboard_start_without_shizuku),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = Color.White.copy(alpha = 0.7f)
+                                    )
+                                }
+                            }
                         }
                     }
                 }

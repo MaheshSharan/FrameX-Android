@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.splash.components
 
+import com.framex.app.ui.theme.FrameXMotion
+import com.framex.app.ui.theme.tracking
 import android.graphics.PathMeasure as AndroidPathMeasure
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -49,6 +51,7 @@ fun SplashAnimatedLogo(
     onLogoComplete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val reduceMotion = FrameXMotion.rememberReduceMotion()
     val frameProgress = remember { Animatable(0f) }
     val xProgress = remember { Animatable(0f) }
     val textAlpha = remember { Animatable(0f) }
@@ -110,12 +113,20 @@ fun SplashAnimatedLogo(
     val tanArray = remember { FloatArray(2) }
 
     LaunchedEffect(Unit) {
+        if (reduceMotion) {
+            frameProgress.snapTo(1f)
+            xProgress.snapTo(1f)
+            textAlpha.snapTo(1f)
+            textOffsetY.snapTo(0f)
+            onLogoComplete()
+            return@LaunchedEffect
+        }
         coroutineScope {
             // 1. Draw outer frame
             launch {
                 frameProgress.animateTo(
                     targetValue = 1f,
-                    animationSpec = tween(durationMillis = 650, delayMillis = 100, easing = FrameDrawEasing)
+                    animationSpec = tween(durationMillis = 325, delayMillis = 50, easing = FrameDrawEasing)
                 )
             }
 
@@ -123,7 +134,7 @@ fun SplashAnimatedLogo(
             launch {
                 xProgress.animateTo(
                     targetValue = 1f,
-                    animationSpec = tween(durationMillis = 600, delayMillis = 520, easing = FrameDrawEasing)
+                    animationSpec = tween(durationMillis = 300, delayMillis = 260, easing = FrameDrawEasing)
                 )
             }
 
@@ -131,13 +142,13 @@ fun SplashAnimatedLogo(
             launch {
                 textAlpha.animateTo(
                     targetValue = 1f,
-                    animationSpec = tween(durationMillis = 400, delayMillis = 850, easing = FastOutSlowInEasing)
+                    animationSpec = tween(durationMillis = 200, delayMillis = 425, easing = FastOutSlowInEasing)
                 )
             }
             launch {
                 textOffsetY.animateTo(
                     targetValue = 0f,
-                    animationSpec = tween(durationMillis = 400, delayMillis = 850, easing = FastOutSlowInEasing)
+                    animationSpec = tween(durationMillis = 200, delayMillis = 425, easing = FastOutSlowInEasing)
                 )
             }
 
@@ -145,21 +156,21 @@ fun SplashAnimatedLogo(
             launch {
                 pulseAlpha.animateTo(
                     targetValue = 0.9f,
-                    animationSpec = tween(durationMillis = 280, delayMillis = 1050)
+                    animationSpec = tween(durationMillis = 140, delayMillis = 525)
                 )
                 pulseAlpha.animateTo(
                     targetValue = 0f,
-                    animationSpec = tween(durationMillis = 420)
+                    animationSpec = tween(durationMillis = 210)
                 )
             }
             launch {
                 logoScale.animateTo(
                     targetValue = 1.025f,
-                    animationSpec = tween(durationMillis = 250, delayMillis = 1050)
+                    animationSpec = tween(durationMillis = 125, delayMillis = 525)
                 )
                 logoScale.animateTo(
                     targetValue = 1.0f,
-                    animationSpec = tween(durationMillis = 250)
+                    animationSpec = tween(durationMillis = 125)
                 )
                 onLogoComplete()
             }
@@ -315,7 +326,7 @@ fun SplashAnimatedLogo(
                 color = Color.White.copy(alpha = 0.40f),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                letterSpacing = 2.5.sp
+                letterSpacing = tracking(2.5.sp)
             )
         }
     }

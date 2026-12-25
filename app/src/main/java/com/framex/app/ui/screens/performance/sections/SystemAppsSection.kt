@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.performance.sections
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -189,7 +191,9 @@ private fun DeepFreezeToggleCard(
                     )
                 }
 
+                val switchName = stringResource(R.string.perf_deep_freeze_title)
                 Switch(
+                    modifier = Modifier.semantics { contentDescription = switchName },
                     checked = deepFreezeEnabled,
                     onCheckedChange = onToggleDeepFreeze,
                     colors = SwitchDefaults.colors(

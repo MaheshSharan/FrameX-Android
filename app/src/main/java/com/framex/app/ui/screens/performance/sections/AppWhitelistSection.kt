@@ -74,7 +74,7 @@ private fun AppWhitelistContent(
                     stringResource(R.string.perf_protected_count, switchState.whitelist.size)
                 },
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.tertiary
             )
         }
 
@@ -99,7 +99,7 @@ private fun AppWhitelistContent(
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator(
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.tertiary,
                     modifier = Modifier.size(24.dp),
                     strokeWidth = 2.dp
                 )

@@ -54,7 +54,10 @@ object CommandRenderer {
      * .ServiceCommand.capture]. Null when there is nothing meaningful to capture — the restorer
      * must treat that as "nothing to read", not a failure.
      */
-    fun captureLine(entry: CommandEntry, context: ResolveContext = ResolveContext(null)): String? =
+    fun captureLine(
+        entry: CommandEntry,
+        context: ResolveContext = ResolveContext(null, refreshRateHz = 0)
+    ): String? =
         when (val t = entry.target) {
             is CommandTarget.SettingsKey ->
                 "echo \"FXB|${entry.id}|\$(settings get ${t.table.argument} ${t.key} 2>/dev/null)\""

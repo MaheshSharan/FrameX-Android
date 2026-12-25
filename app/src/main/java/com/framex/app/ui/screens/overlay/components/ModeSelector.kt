@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.overlay.components
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -32,15 +33,17 @@ import androidx.compose.ui.unit.sp
 import com.framex.app.R
 
 private data class ModeCardItem(
+    /** The stored setting value; [titleRes] is what people read. */
     val name: String,
+    val titleRes: Int,
     val icon: ImageVector,
     val descRes: Int
 )
 
 private val MODE_ITEMS = listOf(
-    ModeCardItem("Minimal", Icons.Outlined.ViewStream, R.string.overlay_mode_minimal_desc),
-    ModeCardItem("Compact", Icons.AutoMirrored.Outlined.FormatListBulleted, R.string.overlay_mode_compact_desc),
-    ModeCardItem("Expanded", Icons.Outlined.GridView, R.string.overlay_mode_expanded_desc)
+    ModeCardItem("Minimal", R.string.overlay_mode_minimal, Icons.Outlined.ViewStream, R.string.overlay_mode_minimal_desc),
+    ModeCardItem("Compact", R.string.overlay_mode_compact, Icons.AutoMirrored.Outlined.FormatListBulleted, R.string.overlay_mode_compact_desc),
+    ModeCardItem("Expanded", R.string.overlay_mode_expanded, Icons.Outlined.GridView, R.string.overlay_mode_expanded_desc)
 )
 
 /**
@@ -59,7 +62,7 @@ fun ModeSelector(
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             color = Color.White,
-            letterSpacing = 0.5.sp,
+            letterSpacing = tracking(0.5.sp),
             modifier = Modifier.padding(bottom = 12.dp)
         )
 
@@ -86,7 +89,7 @@ fun ModeSelector(
                     label = "modeCardIconText"
                 )
                 val descTextColor by animateColorAsState(
-                    targetValue = if (isSelected) accentColor else Color(0xFF6B7280),
+                    targetValue = if (isSelected) accentColor else Color(0xFF9E9E9E),
                     animationSpec = tween(200),
                     label = "modeCardDesc"
                 )
@@ -128,7 +131,7 @@ fun ModeSelector(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = item.name,
+                                text = stringResource(item.titleRes),
                                 color = iconTextColor,
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
@@ -143,7 +146,7 @@ fun ModeSelector(
                         text = stringResource(item.descRes),
                         color = descTextColor,
                         style = MaterialTheme.typography.bodySmall,
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         lineHeight = 13.sp,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(horizontal = 2.dp)

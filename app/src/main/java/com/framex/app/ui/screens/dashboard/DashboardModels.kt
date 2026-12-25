@@ -22,6 +22,9 @@ data class DashboardUiState(
     val isOverlayRunning: Boolean = false,
     /** Shared readiness rule from [com.framex.app.permissions.PermissionsManager]. */
     val isReady: Boolean = false,
+    /** The overlay's permissions are granted but Shizuku or root is not connected. */
+    val canStartWithoutPrivilege: Boolean = false,
+    val isPrivilegeReady: Boolean = true,
     val fpsHistory: List<Int> = emptyList(),
     val fpsStats: FpsStatsSummary = FpsStatsSummary(),
     /** True only under Root; write-locking sysfs nodes needs Root, Shizuku support is partial. */

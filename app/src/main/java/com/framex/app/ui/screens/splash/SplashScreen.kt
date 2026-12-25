@@ -1,15 +1,11 @@
 package com.framex.app.ui.screens.splash
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
+import com.framex.app.ui.theme.tracking
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -32,22 +28,10 @@ import com.framex.app.ui.components.SignatureMismatchDialog
 import com.framex.app.ui.components.UpdateDialog
 import com.framex.app.ui.seasonal.SnowfallOverlay
 import com.framex.app.ui.screens.splash.components.SplashAnimatedLogo
-import com.framex.app.ui.screens.splash.components.SplashProgressSection
-import kotlinx.coroutines.delay
 
 private val SplashBackgroundColor = Color(0xFF0A0A0A)
 
-/**
- * High-performance 8-stage animated Splash Screen:
- * 1. Clockwise outer frame drawing from left stub with a glowing leading tip.
- * 2. Inner X building and contour stroke.
- * 3. Text reveal for FrameX and PERFORMANCE SUITE.
- * 4. Subtle neon bloom pulse and scale settle.
- * 5. 400ms pause, followed by circular loader appearance.
- * 6. Smooth update check state.
- * 7. In-place transition into checkmark status ("No updates found" / "Launching FrameX...").
- * 8. Automatic transition to dashboard or onboarding.
- */
+/** The logo plays once while the update check runs, then the app opens. */
 @Composable
 fun SplashScreen(
     state: SplashUiState,
@@ -55,21 +39,12 @@ fun SplashScreen(
     modifier: Modifier = Modifier
 ) {
     var isLogoComplete by remember { mutableStateOf(false) }
-    var showProgressSection by remember { mutableStateOf(false) }
-    val currentAutoUpdateEnabled by rememberUpdatedState(state.autoUpdateEnabled)
     val currentOnEvent by rememberUpdatedState(onEvent)
 
-    // Coordinates transition after logo drawing finishes: skips update loader
-    // when startup update checks are disabled by user preference.
-    LaunchedEffect(isLogoComplete) {
-        if (isLogoComplete) {
-            // 400ms delay between logo pulse finish and next stage.
-            delay(400)
-            if (currentAutoUpdateEnabled) {
-                showProgressSection = true
-            } else {
-                currentOnEvent(SplashUiEvent.ProceedToNextScreen)
-            }
+    // Leaves as soon as the logo has played and the update check has nothing to show.
+    LaunchedEffect(isLogoComplete, state.isCheckFinished, state.updateInfoState) {
+        if (isLogoComplete && state.isCheckFinished && state.updateInfoState == null) {
+            currentOnEvent(SplashUiEvent.ProceedToNextScreen)
         }
     }
 
@@ -85,35 +60,18 @@ fun SplashScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Stages 1–4: Animated FrameX Master Logo
             SplashAnimatedLogo(
                 onLogoComplete = { isLogoComplete = true }
             )
-
-            Spacer(modifier = Modifier.height(36.dp))
-
-            // Stages 5–8: Progress Track & Status Completion
-            AnimatedVisibility(
-                visible = showProgressSection,
-                enter = fadeIn(tween(350))
-            ) {
-                SplashProgressSection(
-                    isCheckingUpdates = state.isCheckingUpdates,
-                    hasUpdateAvailable = state.updateInfoState != null,
-                    onSequenceComplete = {
-                        onEvent(SplashUiEvent.ProceedToNextScreen)
-                    }
-                )
-            }
         }
 
         // Subdued Footer
         Text(
             text = stringResource(R.string.splash_powered_by_shizuku),
             color = Color.White.copy(alpha = 0.40f),
-            fontSize = 11.5.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Light,
-            letterSpacing = 1.sp,
+            letterSpacing = tracking(1.sp),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()

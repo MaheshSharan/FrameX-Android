@@ -49,8 +49,8 @@
     <string name="dashboard_metrics_desc">遥测数据</string>
     <string name="dashboard_theme_title">主题</string>
     <string name="dashboard_theme_desc">外观样式</string>
-    <string name="dashboard_performance_title">性能</string>
-    <string name="dashboard_performance_desc">游戏模式</string>
+    <string name="dashboard_performance_title">游戏</string>
+    <string name="dashboard_performance_desc">游戏加速</string>
     <string name="dashboard_system_title">系统</string>
     <string name="dashboard_system_ready">就绪</string>
     <string name="dashboard_system_setup_needed">需要设置</string>
@@ -61,7 +61,7 @@
     <string name="dashboard_live_metrics">实时指标</string>
     <string name="dashboard_realtime">实时</string>
     <string name="dashboard_tools">工具</string>
-    <string name="dashboard_session_logs_title">会话日志</string>
+    <string name="dashboard_session_logs_title">操作日志</string>
     <string name="dashboard_session_logs_desc">查看并导出游戏日志</string>
     <string name="dashboard_recent_sessions">最近会话</string>
     <string name="dashboard_view_all">查看全部</string>
@@ -69,7 +69,7 @@
     <string name="dashboard_no_recent_sessions_desc">玩过的游戏会显示在这里</string>
 
     <!-- Session Logs Screen -->
-    <string name="session_logs_title">会话日志</string>
+    <string name="session_logs_title">操作日志</string>
     <string name="session_logs_recording_active">正在记录</string>
     <string name="session_logs_recording_paused">记录已暂停</string>
     <string name="session_logs_toggle_desc">实时捕获系统状态转换、Shizuku Shell 操作和硬件优化事件。</string>
@@ -97,9 +97,6 @@
     <string name="about_current_version">当前版本</string>
     <string name="about_check_updates">检查更新</string>
     <string name="about_checking_updates">正在检查…</string>
-    <string name="splash_checking_updates">正在检查更新…</string>
-    <string name="splash_no_updates_found">未发现更新</string>
-    <string name="splash_launching_framex">正在启动 FrameX…</string>
     <string name="splash_powered_by_shizuku">由 Shizuku 驱动</string>
 
     <!-- Overlay Preview -->
@@ -107,11 +104,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_page1_title">FPS 至上理念</string>
-    <string name="onboarding_page1_desc">FrameX 将帧率放在首位。体验专为保持最高刷新率工作流而设计的模块化系统。</string>
-    <string name="onboarding_page2_title">实时指标</string>
-    <string name="onboarding_page2_desc">无需离开游戏，一眼即可监控设备的核心状态，包括 CPU、RAM 和 GPU 负载。</string>
-    <string name="onboarding_page3_title">Shizuku 或 Root</string>
-    <string name="onboarding_page3_desc">高级系统级权限让 FrameX 能够收集更深入的 Android 遥测数据。Shizuku 无需 Root；Root 可解锁 CPU 和 GPU 调校。</string>
+    <string name="onboarding_page1_desc">游戏时查看真实帧率。</string>
     <string name="onboarding_essentials_title">设置权限</string>
     <string name="onboarding_essentials_desc">选择 FrameX 读取系统指标的方式，然后允许悬浮窗和通知权限。稍后可在“系统状态”中随时更改。</string>
     <string name="onboarding_page_n_of_m">第 %1$d 页，共 %2$d 页</string>
@@ -136,8 +129,6 @@
     <string name="perm_battery_disable">关闭优化</string>
     <string name="perm_notifications_title">通知权限</string>
     <string name="perm_notifications_desc">显示悬浮窗状态及游戏模式恢复提醒</string>
-    <string name="perm_write_settings_title">修改系统设置</string>
-    <string name="perm_write_settings_desc">用于切换自动亮度和屏幕旋转</string>
     <string name="perm_dnd_title">勿扰模式权限</string>
     <string name="perm_dnd_desc">允许游戏模式在游玩时静音来电与提醒</string>
     <string name="perm_listener_title">通知使用权</string>
@@ -148,7 +139,6 @@
     <string name="perm_granted_count">%1$d / %2$d</string>
     <string name="perm_why_title">为什么需要这些权限？</string>
     <string name="perm_why_desc">FrameX 通过 Shizuku 或 Root 读取系统指标。悬浮窗权限用于在游戏画面上绘制 HUD，通知权限用于显示运行状态，其余权限用于解锁勿扰等游戏模式功能。</string>
-    <string name="perm_return_dashboard">返回仪表盘</string>
     <string name="perm_shizuku_not_found">未找到 Shizuku 应用</string>
     <string name="perm_open_settings_failed">无法在您的设备上打开此页面</string>
     <string name="perm_start_shizuku_first">请先启动 Shizuku 服务</string>
@@ -233,7 +223,7 @@
     <string name="thermal_export_empty">暂无记录 — 请先开始一次会话</string>
     <string name="thermal_report_clip_label">FrameX 诊断摘要</string>
     <string name="thermal_report_copied">诊断摘要已复制到剪贴板！</string>
-    <string name="performance_title">性能</string>
+    <string name="performance_title">游戏模式</string>
     <string name="view_on_github">在 GitHub 上查看</string>
     <string name="contact_developer">联系开发者</string>
 
@@ -325,7 +315,7 @@
     <string name="gaming_status_suspending_count">正在挂起 %1$d 个后台应用…</string>
 
     <!-- Performance Screen Toasts & Banners -->
-    <string name="perf_toast_add_one_game">请在游戏启动器中至少添加一款游戏</string>
+    <string name="perf_toast_add_one_game">请先添加游戏</string>
     <string name="perf_open_system_status">打开系统状态</string>
     <string name="perf_req_details">详情</string>
     <string name="perf_req_hide">隐藏</string>
@@ -336,9 +326,6 @@
     <string name="perf_req_privilege">特权</string>
     <string name="perf_req_privilege_ok">已通过所选权限模式连接</string>
     <string name="perf_req_privilege_missing">未连接。请打开系统状态进行修复</string>
-    <string name="perf_req_write_settings">修改设置</string>
-    <string name="perf_req_write_settings_ok">已授权修改亮度与屏幕旋转</string>
-    <string name="perf_req_write_settings_missing">自定义亮度/旋转覆盖所需</string>
     <string name="perf_req_dnd">DND 策略</string>
     <string name="perf_req_dnd_ok">可通过 DND 屏蔽通知</string>
     <string name="perf_req_dnd_missing">游戏期间开启勿扰模式所需</string>
@@ -347,8 +334,6 @@
     <string name="perf_req_listener_missing">可选：取消绕过 DND 的通知</string>
     <string name="perf_state_connected">已连接</string>
     <string name="perf_state_offline">离线</string>
-    <string name="perf_state_authorized">已授权</string>
-    <string name="perf_state_denied">已拒绝</string>
     <string name="perf_state_available">可用</string>
     <string name="perf_state_missing">缺失</string>
     <string name="perf_state_active">已激活</string>
@@ -362,7 +347,6 @@
     <string name="thermal_window_all">全部</string>
     <string name="cd_timeline_window_label">时间跨度</string>
     <string name="cd_metric_chart_summary">%1$s 图表，当前 %2$s %3$s，最低 %4$s %3$s，最高 %5$s %3$s</string>
-    <string name="cd_gauge_summary">%1$s 仪表，当前 %2$s</string>
 
     <!-- Automatic Gaming Mode -->
     <string name="auto_gaming_service_label">FrameX 自动游戏检测</string>
@@ -384,7 +368,7 @@
     <!-- Language Picker -->
     <string name="language_section_title">语言</string>
     <string name="language_picker_title">应用语言</string>
-    <string name="language_system_default">系统默认（简体中文）</string>
+    <string name="language_system_default">跟随系统</string>
 
     <!-- Additional Service & Performance Toast Strings -->
     <string name="about_auto_update_title">自动检查更新</string>
@@ -430,8 +414,6 @@
     <string name="about_exec_collapsed_desc">管理各项独立优化命令</string>
     <string name="about_exec_collapse">收起</string>
     <string name="about_exec_expand">展开</string>
-    <string name="about_exec_tab_common">常用</string>
-    <string name="about_exec_tab_generic">通用</string>
     <string name="about_exec_thermal_title">绕过温控降频</string>
     <string name="about_exec_thermal_summary">• \'cmd thermalservice override-status 0\'</string>
     <string name="about_exec_thermal_warning">绕过温控保护会阻止发热时的 CPU/GPU 降频，可能导致设备温度升高并增加长期硬件损耗。</string>
@@ -465,7 +447,7 @@
     <string name="about_exec_touch_summary">• \'settings put system touch_response_speed 2\'\n• 降低触控延迟并优化触控采样分发</string>
     <string name="about_exec_touch_on">低延迟触控</string>
     <string name="about_exec_touch_off">默认触控滤波</string>
-    <string name="about_exec_footer_note">底层系统与 cgroup 覆盖。常规使用下安全。</string>
+    <string name="about_exec_footer_note">效果因机型而异。</string>
     <string name="about_exec_rescan">重新扫描设备</string>
 
     <!-- Overlay Metric Modules -->
@@ -507,9 +489,9 @@
     <string name="thermal_chart_power_sub">左：瓦特 · 右：电池百分比</string>
     <string name="thermal_chart_soc_temp_title">CPU / SoC 温度 (°C)</string>
     <string name="thermal_chart_soc_temp_sub">0–100°C 量程</string>
-    <string name="thermal_shizuku_not_running">Shizuku 服务未运行</string>
+    <string name="thermal_shizuku_not_running">未连接</string>
     <string name="thermal_shizuku_auth_req">需要 Shizuku 授权</string>
-    <string name="thermal_shizuku_not_running_desc">请通过无线调试或 adb 启动 Shizuku，以读取特权 CPU/GPU 温区及 FPS 数据。</string>
+    <string name="thermal_shizuku_not_running_desc">连接 Shizuku 或 root 以读取温度和 FPS。</string>
     <string name="thermal_shizuku_auth_req_desc">请在 Shizuku 应用中授权 FrameX 读取系统温度统计与 CPU 转储信息。</string>
     <string name="thermal_shizuku_open">打开 Shizuku</string>
     <string name="thermal_shizuku_grant">授予权限</string>
@@ -555,9 +537,6 @@
     <string name="perf_swipe_reset_done">重置完成</string>
     <string name="perf_swipe_done">完成</string>
     <string name="perf_live_performance">实时性能</string>
-    <string name="perf_real_time">实时</string>
-    <string name="perf_frame_time_title">帧时间</string>
-    <string name="perf_approx_fps">≈ %1$d FPS</string>
     <string name="perf_launcher_title">游戏启动器</string>
     <string name="perf_launcher_add">添加游戏</string>
     <string name="perf_launcher_empty_title">启动器中暂无游戏</string>
@@ -613,7 +592,7 @@
     <string name="perf_add_games_hint">选择要在游戏启动器中显示的应用。</string>
     <string name="perf_game_config_title">游戏配置</string>
     <string name="perf_game_config_boost">启动时加速内存</string>
-    <string name="perf_game_config_boost_desc">游戏启动前关闭正在运行的应用</string>
+    <string name="perf_game_config_boost_desc">被关闭的应用重新打开前不会提醒</string>
     <string name="perf_game_config_action">加速</string>
     <string name="perf_deploying_title">正在应用优化</string>
     <string name="perf_deploying_hint">正在重新分配系统资源，以获得最佳游戏稳定性和性能。</string>
@@ -650,7 +629,6 @@
     <string name="overlay_mode_compact">紧凑</string>
     <string name="overlay_mode_expanded">展开</string>
     <string name="a11y_overlay_opacity">悬浮窗不透明度 %1$s</string>
-    <string name="a11y_accent_color">强调色选项 %1$d</string>
     <string name="a11y_auto_value_color">自动数值颜色：根据实时 FPS 表现为指标着色</string>
     <string name="a11y_value_color">数值颜色：%1$s</string>
     <string name="a11y_text_size">文字大小 %1$s</string>
@@ -671,7 +649,7 @@
     <string name="about_update_checking">正在检查 GitHub…</string>
     <string name="about_update_available">有可用更新：v%1$s</string>
     <string name="about_up_to_date">FrameX 已是最新版本（v%1$s）</string>
-    <string name="about_check_failed">检查失败</string>
+    <string name="about_check_failed">无法连接 GitHub，请重试。</string>
     <string name="perf_session_active_title">游戏模式已启用</string>
     <string name="perf_banner_latency_ok">延迟检测完成：%1$d ms</string>
     <string name="perf_banner_latency_failed">延迟检测失败：网络不可达</string>
@@ -764,4 +742,87 @@
     <string name="overlay_tap_collapse_desc">收起或展开悬浮窗</string>
     <string name="overlay_long_press_title">长按切换</string>
     <string name="overlay_long_press_desc">更改悬浮窗模式</string>
+    <string name="update_saved_to_downloads">更新已保存到下载文件夹</string>
+    <string name="update_save_failed">无法保存更新，请从 GitHub 下载。</string>
+    <string name="perm_setup_all_title">一键设置</string>
+    <string name="perm_setup_dialog_title">授予权限</string>
+    <string name="perm_setup_dialog_note">仅开启勾选项，可在 Android 设置中撤销。</string>
+    <string name="perm_setup_confirm">允许所选 (%1$d)</string>
+    <string name="perm_setup_select_all">全选</string>
+    <string name="perm_setup_done">完成</string>
+    <string name="perm_setup_granted">已授予</string>
+    <string name="perm_setup_open">打开</string>
+    <string name="perm_setup_restricted">显示灰色？应用信息、菜单、允许受限设置。</string>
+    <string name="perm_setup_vendor">小米：开启 USB 调试（安全设置）。OPPO、一加：关闭权限监控。</string>
+    <string name="action_cancel">取消</string>
+    <string name="theme_app_section">应用主题</string>
+    <string name="theme_pure_black_title">纯黑模式</string>
+    <string name="theme_pure_black_desc">OLED 屏更省电</string>
+    <string name="theme_wallpaper_title">壁纸取色</string>
+    <string name="theme_wallpaper_desc">与手机一致</string>
+    <string name="legal_licenses_title">开源许可</string>
+    <string name="legal_licenses_subtitle">使用的开源库</string>
+    <string name="legal_privacy_title">隐私政策</string>
+    <string name="legal_privacy_subtitle">数据处理方式</string>
+    <string name="legal_terms_title">条款与限制</string>
+    <string name="legal_terms_subtitle">使用前须知</string>
+    <string name="legal_licenses_intro">FrameX 采用 GPL-3.0 许可，使用以下库：</string>
+    <string name="legal_no_data">不收集数据</string>
+    <string name="legal_no_data_body">FrameX 不收集、发送或出售个人数据、位置或分析信息。</string>
+    <string name="legal_local">仅存于手机</string>
+    <string name="legal_local_body">设置、游戏列表和记录仅保存在本机。</string>
+    <string name="legal_telemetry">特权访问</string>
+    <string name="legal_telemetry_body">Shizuku 或 root 用于读取性能数据并应用你开启的选项。</string>
+    <string name="legal_as_is">按原样提供</string>
+    <string name="legal_as_is_body">FrameX 依据 GPL-3.0 许可提供，不含任何担保。</string>
+    <string name="legal_privileged">系统更改</string>
+    <string name="legal_privileged_body">调节会修改系统设置，FrameX 会保存并恢复原值。</string>
+    <string name="legal_oem">机型差异</string>
+    <string name="legal_oem_body">部分选项在某些手机上无效，高风险项在特定品牌上会被禁用。</string>
+    <string name="legal_view_web">网页查看</string>
+    <string name="action_close">关闭</string>
+    <string name="accent_red">红色</string>
+    <string name="accent_blue">蓝色</string>
+    <string name="accent_green">绿色</string>
+    <string name="accent_teal">青色</string>
+    <string name="accent_purple">紫色</string>
+    <string name="accent_amber">琥珀色</string>
+    <string name="perf_search_apps">搜索应用</string>
+    <string name="perf_group_games">游戏</string>
+    <string name="perf_group_other">其他应用</string>
+    <string name="unsaved_title">应用更改吗？</string>
+    <string name="unsaved_apply">应用</string>
+    <string name="unsaved_discard">放弃</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_about_row">关于 FrameX</string>
+    <string name="thermal_history_section">温度</string>
+    <string name="thermal_history_title">温度历史</string>
+    <string name="thermal_history_desc">游戏时记录曲线</string>
+    <string name="sensor_needs_shizuku">需要 Shizuku</string>
+    <string name="sensor_restricted">受限</string>
+    <string name="sensor_unavailable">不可用</string>
+    <string name="sensor_parse_failed">无法读取</string>
+    <string name="sensor_waiting">等待中…</string>
+    <string name="sensor_no_process">无进程数据</string>
+    <string name="sensor_details_title">传感器详情</string>
+    <string name="a11y_open_item">打开%1$s</string>
+    <string name="about_exec_thermal_plain">手机发热时保持性能</string>
+    <string name="about_exec_ram_plain">游戏前释放内存</string>
+    <string name="about_exec_ppk_plain">保留游戏的后台进程</string>
+    <string name="about_exec_cpu_plain">让游戏保持最高优先级</string>
+    <string name="about_exec_fixed_plain">保持处理器速度稳定</string>
+    <string name="about_exec_net_plain">空闲时保持游戏联网</string>
+    <string name="about_exec_refresh_plain">保持最高刷新率</string>
+    <string name="about_exec_touch_plain">触控响应更快</string>
+    <string name="about_exec_show_command">查看命令</string>
+    <string name="about_exec_none">此手机无可用选项</string>
+    <string name="about_exec_turn_on">开启</string>
+    <string name="dashboard_start_without_shizuku">不使用 Shizuku 启动</string>
+    <string name="dashboard_fps_needs_shizuku">连接 Shizuku 以读取 FPS</string>
+    <string name="link_copied">没有可打开的应用，已复制地址</string>
+    <string name="session_logs_english_note">日志以英文记录，便于提交问题。</string>
+    <string name="unsaved_keep">继续编辑</string>
+    <string name="auto_mode_on">开</string>
+    <string name="auto_mode_off">关</string>
+    <string name="cd_load_trace">最近一分钟的 CPU，从百分之 %1$d 到 %2$d。</string>
 </resources>

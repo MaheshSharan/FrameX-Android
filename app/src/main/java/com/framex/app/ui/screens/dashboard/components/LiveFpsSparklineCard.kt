@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.dashboard.components
 
+import com.framex.app.ui.theme.tracking
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,6 +34,8 @@ import com.framex.app.ui.theme.FrameXMotion
 import com.framex.app.ui.theme.FrameXShapes
 import com.framex.app.ui.theme.FrameXSpacing
 
+private const val IDLE_FPS_CEILING = 5
+
 /**
  * Live Metrics section showing strictly the real-time FPS ECG/oscilloscope curve
  * and live FPS readout. CPU, GPU, RAM, and Frame Time cards are excluded per design specification.
@@ -43,6 +46,7 @@ fun LiveFpsSparklineCard(
     fpsHistory: List<Int>,
     stats: FpsStatsSummary = FpsStatsSummary(),
     currentFps: Int = stats.currentFps,
+    showConnectHint: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val lineColor = MaterialTheme.colorScheme.primary
@@ -50,7 +54,8 @@ fun LiveFpsSparklineCard(
     val liveRed = Color(0xFFE6193C)
 
     val infiniteTransition = rememberInfiniteTransition(label = "sparklineDotPulse")
-    val dotGlowRadius by infiniteTransition.animateFloat(
+    val reduceMotion = FrameXMotion.rememberReduceMotion()
+    val animatedGlow = infiniteTransition.animateFloat(
         initialValue = 6f,
         targetValue = 10f,
         animationSpec = infiniteRepeatable(
@@ -65,6 +70,14 @@ fun LiveFpsSparklineCard(
     ) + ": $currentFps " + stringResource(R.string.dashboard_fps_unit)
 
     Column(modifier = modifier.fillMaxWidth()) {
+        if (showConnectHint) {
+            Text(
+                text = stringResource(R.string.dashboard_fps_needs_shizuku),
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFF9E9E9E),
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+        }
         // Section Header: White ECG pulse icon, title, and real-time live indicator
         Row(
             modifier = Modifier
@@ -84,7 +97,7 @@ fun LiveFpsSparklineCard(
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color.White,
-                    letterSpacing = 0.5.sp
+                    letterSpacing = tracking(0.5.sp)
                 )
             }
 
@@ -129,11 +142,12 @@ fun LiveFpsSparklineCard(
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF9E9E9E),
-                        letterSpacing = 0.5.sp
+                        letterSpacing = tracking(0.5.sp)
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "$currentFps",
+                        // An idle screen draws a few frames, which is not a frame rate anyone means.
+                        text = if (currentFps > IDLE_FPS_CEILING) "$currentFps" else "\u2014",
                         style = MaterialTheme.typography.displaySmall.copy(
                             fontSize = 38.sp,
                             fontWeight = FontWeight.Black
@@ -228,7 +242,7 @@ fun LiveFpsSparklineCard(
                                         // Animated pulsing end dot
                                         drawCircle(
                                             color = lineColor.copy(alpha = 0.35f),
-                                            radius = dotGlowRadius.dp.toPx(),
+                                            radius = (if (reduceMotion) 6f else animatedGlow.value).dp.toPx(),
                                             center = Offset(lastX, lastY)
                                         )
                                         drawCircle(
@@ -253,7 +267,7 @@ fun LiveFpsSparklineCard(
                                         )
                                         drawCircle(
                                             color = lineColor.copy(alpha = 0.35f),
-                                            radius = dotGlowRadius.dp.toPx(),
+                                            radius = (if (reduceMotion) 6f else animatedGlow.value).dp.toPx(),
                                             center = Offset(w, baseY)
                                         )
                                         drawCircle(
@@ -279,20 +293,20 @@ fun LiveFpsSparklineCard(
                         Text(
                             text = "120",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFF616161),
-                            fontSize = 10.sp
+                            color = Color(0xFF9E9E9E),
+                            fontSize = 11.sp
                         )
                         Text(
                             text = "60",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFF616161),
-                            fontSize = 10.sp
+                            color = Color(0xFF9E9E9E),
+                            fontSize = 11.sp
                         )
                         Text(
                             text = "0",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFF616161),
-                            fontSize = 10.sp
+                            color = Color(0xFF9E9E9E),
+                            fontSize = 11.sp
                         )
                     }
                 }

@@ -13,11 +13,11 @@ internal data class SettingsSnapshot(
     val recentSessions: Boolean,
     val recentSessionMetrics: Set<String>,
     val overlayTapToCollapse: Boolean = true,
+    val thermalHistory: Boolean = true,
     val overlayLongPressSwitch: Boolean = true
 )
 
 internal data class CommonSnapshot(
-    val tab: ExecutionCenterTab,
     val thermal: Boolean,
     val ram: Boolean,
     val phantom: Boolean,
@@ -32,7 +32,6 @@ internal data class GenericSnapshot(
 )
 
 internal data class ExecutionCenterSnapshot(
-    val selectedTab: ExecutionCenterTab,
     val disableThermal: Boolean,
     val ramCachePreTrim: Boolean,
     val disablePhantom: Boolean,

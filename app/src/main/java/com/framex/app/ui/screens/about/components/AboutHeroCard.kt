@@ -1,5 +1,7 @@
 package com.framex.app.ui.screens.about.components
 
+import androidx.compose.material.icons.automirrored.filled.NavigateNext
+import com.framex.app.ui.theme.readingSideGradient
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,7 +20,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -129,8 +130,11 @@ private fun HeroBackgroundArtwork(
         }
 
         // Left-to-right scrim: keeps text & logo clear on left while artwork shines on right
-        val horizontalScrim = remember {
+        val (scrimStart, scrimEnd) = readingSideGradient()
+        val horizontalScrim = remember(scrimStart) {
             Brush.horizontalGradient(
+                startX = scrimStart,
+                endX = scrimEnd,
                 colors = listOf(
                     DarkBackground.copy(alpha = 0.94f),
                     DarkBackground.copy(alpha = 0.72f),
@@ -217,7 +221,7 @@ private fun HeroBrandingContent(
                 text = "X",
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.tertiary
             )
         }
 
@@ -294,7 +298,7 @@ private fun HeroButton(
             Icon(
                 painter = painterResource(id = iconRes),
                 contentDescription = null,
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(15.dp)
             )
         }
@@ -303,7 +307,7 @@ private fun HeroButton(
 
         Text(
             text = title,
-            fontSize = 12.5.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             color = Color.White,
             maxLines = 1,
@@ -311,7 +315,7 @@ private fun HeroButton(
         )
 
         Icon(
-            imageVector = Icons.Default.ChevronRight,
+            imageVector = Icons.AutoMirrored.Filled.NavigateNext,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.40f),
             modifier = Modifier.size(16.dp)

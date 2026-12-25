@@ -119,13 +119,19 @@ internal class RootShell(
 
         val ordered = listOfNotNull(preferred) + candidates.filter { it != preferred }
         for (candidate in ordered) {
-            val opened = spawn(candidate)
-            if (opened != null && verifyRoot(opened)) {
+            val opened = spawn(candidate) ?: continue
+            var verified = false
+            // Also runs when the request is cancelled, so an unverified su process never leaks.
+            try {
+                verified = verifyRoot(opened)
+            } finally {
+                if (!verified) destroy(opened)
+            }
+            if (verified) {
                 preferred = candidate
                 session = opened
                 return opened
             }
-            if (opened != null) destroy(opened)
         }
         lastSpawnFailureNs = System.nanoTime()
         return null

@@ -5,6 +5,9 @@ import com.framex.app.privilege.PrivilegeManager
 import com.framex.app.utils.FrameXLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import java.time.LocalTime
@@ -67,6 +70,11 @@ class FpsMonitor @Inject constructor(
             }
             delay(POLL_INTERVAL_MS)
         }
+    }.onCompletion {
+        // SurfaceFlinger keeps counting frames until told to stop.
+        withContext(NonCancellable) {
+            if (privilegeManager.isReady.value) privilegeManager.execText(CMD_TIMESTATS_DISABLE)
+        }
     }
 
     private suspend fun poll(useRingBuffer: Boolean, misses: Int, lastKnownFps: Int): PollStep {
@@ -89,6 +97,7 @@ class FpsMonitor @Inject constructor(
         private const val TAG = "FpsMonitor"
         private const val POLL_INTERVAL_MS = 1000L
         private const val CMD_TIMESTATS_RESET = "dumpsys SurfaceFlinger --timestats -clear -enable"
+        private const val CMD_TIMESTATS_DISABLE = "dumpsys SurfaceFlinger --timestats -disable"
         private const val CMD_TIMESTATS_DUMP = "dumpsys SurfaceFlinger --timestats -dump"
         private const val CMD_RING_BUFFER_SLICE =
             "dumpsys SurfaceFlinger | sed -n '/FPS ring buffer:/,+12p'"
@@ -163,7 +172,8 @@ class FpsMonitor @Inject constructor(
                 jankyFrames = janky,
                 totalFrames = total,
                 maxFrameTimeMs = estimateWorstFrameTimeMs(effectiveFps, janky),
-                readStatus = MetricReadStatus.Ok
+                // No frames this window: the number shown is the previous one, not a live reading.
+                readStatus = if (parsed > 0) MetricReadStatus.Ok else MetricReadStatus.Stale
             )
         }
 

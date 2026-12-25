@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Kotlin-1.9-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin"/>
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"/>
+    <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="License"/>
   </a>
 </p>
 
@@ -94,6 +94,8 @@ cd FrameX-Android
 
 ## Permissions
 
+With Shizuku or root connected, **Set up everything** (System Status or onboarding) grants the ones you tick in one step. Nothing is granted without that tap.
+
 | Permission | Why |
 |---|---|
 | Draw over other apps | Display the overlay on top of games |
@@ -106,7 +108,6 @@ cd FrameX-Android
 | Internet | Ping measurement to `8.8.8.8` (Google Public DNS), and checking GitHub for FrameX updates |
 | Install and delete packages | Install a downloaded FrameX update and remove a conflicting debug build |
 | Access notification policy | Required to toggle Do Not Disturb mode automatically |
-| Modify system settings | Required to deploy per-game brightness, volume, and rotation overrides |
 | Foreground service (Special Use) | Ensures Gaming Mode stays active on Android 14+ |
 | Post Notifications (Android 13+) | Display session status & quick-control notification controls |
 | QUERY_ALL_PACKAGES | Load installed games and apps for Game Launcher optimization |
@@ -140,4 +141,8 @@ A small number of metrics depend on data some device vendors don't expose. See [
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright (C) 2026 MaheshSharan
+
+FrameX is free software, licensed under the GNU General Public License, version 3 or later. See [LICENSE](LICENSE). If you distribute a modified version, you must publish its source under the same licence.
+
+Releases up to 1.6.2 were published under the MIT License and remain available under it.

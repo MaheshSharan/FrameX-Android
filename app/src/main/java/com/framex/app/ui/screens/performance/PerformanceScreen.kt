@@ -1,5 +1,6 @@
 package com.framex.app.ui.screens.performance
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -15,6 +16,9 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -35,7 +39,7 @@ import com.framex.app.ui.screens.performance.sections.SuspendedAppsSection
 import com.framex.app.ui.screens.performance.sections.SystemAppsSection
 import com.framex.app.ui.screens.performance.sections.HeroGamingCard
 import com.framex.app.ui.screens.performance.sections.RequirementsSection
-import com.framex.app.ui.screens.performance.sections.SystemHealthGaugesSection
+import com.framex.app.ui.screens.performance.sections.LivePerformanceSection
 import com.framex.app.ui.theme.FrameXSpacing
 import com.framex.app.ui.theme.StatusGreen
 
@@ -46,12 +50,17 @@ fun PerformanceScreen(
     getGameConfigBoostRam: (String) -> Boolean,
     setGameConfigBoostRam: (String, Boolean) -> Unit,
     onNavigateToPermissions: () -> Unit,
+    onNavigateToSettings: () -> Unit,
+    autoModeEnabled: Boolean,
+    cpuMinute: CpuMinute,
+    fpsHistory: List<Int>,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState()
 ) {
     val shizukuReady = uiState.isShizukuAvailable && uiState.hasShizukuPermission
     val canActivate = shizukuReady
+    var showDeepFreezeNotice by rememberSaveable { mutableStateOf(false) }
 
     val isActive = uiState.gamingState is GamingModeState.Active
     val isBusy = uiState.gamingState is GamingModeState.Enabling || uiState.gamingState is GamingModeState.Disabling
@@ -91,12 +100,6 @@ fun PerformanceScreen(
         label = "progress"
     )
 
-    val ramPercentage = if (uiState.metricsState.ramTotalGb > 0f) {
-        (uiState.metricsState.ramUsedGb / uiState.metricsState.ramTotalGb * 100f).coerceIn(0f, 100f)
-    } else {
-        0f
-    }
-
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -124,15 +127,18 @@ fun PerformanceScreen(
                     gamingState = uiState.gamingState,
                     animatedProgress = animatedProgress,
                     canActivate = canActivate,
+                    onCompleteSetup = onNavigateToPermissions,
                     isActive = isActive,
                     isBusy = isBusy,
                     activeColor = activeColor,
                     primaryRed = primaryRed,
                     activeSession = uiState.activeGamingSession,
                     onActivate = { if (canActivate) onEvent(PerformanceUiEvent.EnableGamingMode) },
-                    onDeactivate = { onEvent(PerformanceUiEvent.DisableGamingMode) }
+                    onDeactivate = { onEvent(PerformanceUiEvent.DisableGamingMode) },
+                    autoModeEnabled = autoModeEnabled,
+                    onOpenAutoMode = onNavigateToSettings
                 )
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(16.dp))
             }
 
             // Requirements & Status section
@@ -145,14 +151,12 @@ fun PerformanceScreen(
                 Spacer(modifier = Modifier.height(24.dp))
             }
 
-            // System Health Gauges
-            item(key = "system_health_gauges_section") {
-                SystemHealthGaugesSection(
-                    ramPercentage = ramPercentage,
-                    cpuPercentage = uiState.metricsState.cpuPercentage?.toFloat(),
-                    ramUsedGb = uiState.metricsState.ramUsedGb,
-                    ramTotalGb = uiState.metricsState.ramTotalGb,
-                    fps = uiState.metricsState.fps
+            // Live load of the device
+            item(key = "live_performance_section") {
+                LivePerformanceSection(
+                    metrics = uiState.metricsState,
+                    cpuMinute = cpuMinute,
+                    fpsHistory = fpsHistory
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }
@@ -207,17 +211,25 @@ fun PerformanceScreen(
                 onToggle = onAppSwitch,
                 onRememberChoiceChange = { onEvent(PerformanceUiEvent.SetRememberLiveAppChoices(it)) },
                 deepFreezeEnabled = uiState.deepFreezeEnabled,
-                onToggleDeepFreeze = { enabled -> onEvent(PerformanceUiEvent.ToggleDeepFreeze(enabled)) }
+                onToggleDeepFreeze = { enabled ->
+                    // The first time it is switched on, the safeguard notice asks first.
+                    if (enabled && !uiState.hasSeenDeepFreezeNotice) {
+                        showDeepFreezeNotice = true
+                    } else {
+                        onEvent(PerformanceUiEvent.ToggleDeepFreeze(enabled))
+                    }
+                }
             )
         }
 
         // Deep Freeze Safeguard Notice Dialog
-        if (!uiState.hasSeenDeepFreezeNotice) {
+        if (showDeepFreezeNotice) {
             DeepFreezeSafeguardDialog(
-                onDismiss = { onEvent(PerformanceUiEvent.DismissDeepFreezeNotice) },
+                onDismiss = { showDeepFreezeNotice = false },
                 onConfirmEnable = {
                     onEvent(PerformanceUiEvent.ToggleDeepFreeze(true))
                     onEvent(PerformanceUiEvent.DismissDeepFreezeNotice)
+                    showDeepFreezeNotice = false
                 }
             )
         }

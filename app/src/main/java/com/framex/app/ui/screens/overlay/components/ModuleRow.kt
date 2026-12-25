@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -48,8 +49,7 @@ private fun getModuleCategoryColor(id: MetricModuleId): Color = when (id) {
 }
 
 /**
- * Interactive row item for a single metric module with category-tinted squircle,
- * title/preview values, capability status badge, explicit [Icon] toggle pill, enable switch, and drag handle.
+ * Interactive row item for a single metric module with its drag handle, title and preview value,, capability status badge, icon toggle and enable switch.
  */
 @Composable
 fun ModuleRow(
@@ -62,7 +62,6 @@ fun ModuleRow(
     dragHandleModifier: Modifier? = null
 ) {
     val info = METRIC_MODULE_REGISTRY.getValue(module.id)
-    val categoryColor = getModuleCategoryColor(module.id)
 
     val borderWidth by animateDpAsState(
         targetValue = if (isDragging) 2.dp else 1.dp,
@@ -88,28 +87,20 @@ fun ModuleRow(
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Leading category squircle (pure visual icon, non-clickable)
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(categoryColor.copy(alpha = 0.15f))
-                .border(
-                    width = 1.dp,
-                    color = categoryColor.copy(alpha = 0.35f),
-                    shape = RoundedCornerShape(12.dp)
-                ),
-            contentAlignment = Alignment.Center
-        ) {
+        // Drag handle first, so the name and value keep the width they need.
+        if (dragHandleModifier != null) {
             Icon(
-                imageVector = info.icon,
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(20.dp)
+                imageVector = Icons.Default.DragIndicator,
+                contentDescription = stringResource(R.string.cd_drag_handle),
+                tint = Color.Gray,
+                modifier = dragHandleModifier
             )
+        } else {
+            Spacer(modifier = Modifier.size(24.dp))
         }
-
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(4.dp))
+        ModuleIcon(icon = info.icon, color = getModuleCategoryColor(module.id))
+        Spacer(modifier = Modifier.width(10.dp))
 
         // Title, capability badge, and preview sample value / explanation
         Column(
@@ -122,7 +113,7 @@ fun ModuleRow(
                     color = Color.White,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
                 )
@@ -139,7 +130,7 @@ fun ModuleRow(
                             text = stringResource(module.capability.shortBadgeRes),
                             color = Color(0xFFFBBF24),
                             style = MaterialTheme.typography.labelSmall,
-                            fontSize = 9.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1
                         )
@@ -165,7 +156,7 @@ fun ModuleRow(
             )
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(2.dp))
 
         // Dedicated Eye Icon Toggle Button (eye when visible, crossed eye when hidden)
         val isIconActive = module.showIcon
@@ -210,10 +201,12 @@ fun ModuleRow(
             }
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(2.dp))
 
         // Module Enable / Disable Switch
+        val moduleName = if (info.displayNameRes != 0) stringResource(info.displayNameRes) else info.displayName
         Switch(
+            modifier = Modifier.semantics { contentDescription = moduleName },
             checked = module.enabled,
             onCheckedChange = onEnabledChanged,
             colors = SwitchDefaults.colors(
@@ -224,18 +217,21 @@ fun ModuleRow(
             )
         )
 
-        Spacer(modifier = Modifier.width(6.dp))
+    }
+}
 
-        // Drag Handle
-        if (dragHandleModifier != null) {
-            Icon(
-                imageVector = Icons.Default.DragIndicator,
-                contentDescription = stringResource(R.string.cd_drag_handle),
-                tint = Color.Gray,
-                modifier = dragHandleModifier
-            )
-        } else {
-            Spacer(modifier = Modifier.size(24.dp))
-        }
+/** Tells the modules apart at a glance; small, so long names keep their room. */
+@Composable
+private fun ModuleIcon(icon: ImageVector, color: Color) {
+    val shape = RoundedCornerShape(10.dp)
+    Box(
+        modifier = Modifier
+            .size(34.dp)
+            .clip(shape)
+            .background(color.copy(alpha = 0.15f))
+            .border(1.dp, color.copy(alpha = 0.35f), shape),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(imageVector = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
     }
 }
