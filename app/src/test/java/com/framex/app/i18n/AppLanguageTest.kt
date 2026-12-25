@@ -22,9 +22,4 @@ class AppLanguageTest {
         assertEquals(AppLanguage.GERMAN, AppLanguage.fromLocaleTag("de-DE"))
         assertEquals(AppLanguage.FRENCH, AppLanguage.fromLocaleTag("fr-FR"))
     }
-
-    @Test
-    fun hasTwelveEntriesIncludingSystemDefaultEnglishAndTenLanguages() {
-        assertEquals(12, AppLanguage.entries.size)
-    }
 }

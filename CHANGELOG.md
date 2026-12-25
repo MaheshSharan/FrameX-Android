@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.3
+## 1.7.0
 
 ### Fixed
 - **Reordering overlay modules** no longer sticks or leaves gaps when dragging through a long list.
@@ -10,20 +10,33 @@
 - **Suspended apps.** A slow phone no longer marks apps as impossible to suspend.
 - **Stability** fixes for leaving a screen mid-change, Exit App, updates, the overlay and the Gaming Mode notification.
 - **Right-to-left, landscape, contrast and screen reader** problems.
+- **CPU governor** is restored when you reset a cluster.
+- **FPS** marks old readings as stale and stops tracking when idle.
+- **Fixed performance mode** is detected correctly.
+- **Recordings** have a size limit, and the screen-off wake lock is held only while recording.
+- **Updates** are rejected without a checksum and install more safely.
+- **Session history** can no longer be overwritten by a session saved right at start-up.
 
 ### Added
 - **Set up everything:** grant permissions in one step with Shizuku or root, and connect from onboarding.
 - **Settings screen**, separate from About, with overlay gesture switches. Closes #167.
 - **Themes:** pure black and wallpaper colours.
 - **Battery saver** (off by default): reads only what the overlay shows and keeps no thermal history during Gaming Mode.
-- **Game search** and start the overlay without Shizuku.
+- **Game search**, with games listed first.
+- **Start the overlay without Shizuku**, with a note when FPS is unavailable.
+- **Activity log** records why Android last closed the app.
+- **Themed app icon.**
 
 ### Changed
 - **Nothing is read while the screen is off**, which saves battery. An active session log keeps recording. Closes #164.
 - **Performance** is now **Gaming** on the home screen and **Gaming Mode** inside, and Session logs is now **Activity log**.
+- **Live performance** has separate CPU, RAM and FPS cards with real readings.
+- **Gaming Mode** shows automatic mode in its main card, and Recent sessions has a new backdrop.
+- **Overlay** values are steadier, with clearer warnings.
+- **Larger text and touch targets**, and reduced motion is respected.
 - Faster start-up and one intro page.
 - **Write Settings permission removed.**
-- **Licence changed to GPL-3.0 or later.** Releases up to 1.6.2 stay MIT.
+- **Licence changed to GPL-3.0 or later.** Releases up to 1.6.2 stay MIT, and the Shizuku and font licences are now credited correctly.
 
 ### Removed
 - **Swipe to reset device defaults.** Gaming Mode already restores your settings when it ends. Closes #155.

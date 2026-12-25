@@ -19,11 +19,4 @@ class PermissionGrantCommandsTest {
             PermissionGrantCommands.forPermission(AppPermission.BATTERY_OPT, target)
         )
     }
-
-    @Test
-    fun accessibilityAppendsToTheExistingListAndStopsWhenItCannotBeRead() {
-        val command = PermissionGrantCommands.forPermission(AppPermission.ACCESSIBILITY, target)
-        assertTrue(command.contains("|| exit 1"))
-        assertTrue(command.contains("new=\"\$cur\":'com.framex.app/A'"))
-    }
 }

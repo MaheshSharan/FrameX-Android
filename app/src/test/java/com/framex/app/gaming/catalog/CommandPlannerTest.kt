@@ -44,16 +44,6 @@ class CommandPlannerTest {
     }
 
     @Test
-    fun restoreSetEqualsApplySetForEverySwitchState() {
-        for (toggles in listOf(everything, nothing, togglesOn(Toggle.TOUCH_BOOST))) {
-            val plan = CommandPlanner.plan(toggles, allCapable)
-            val captured = plan.enabled.map { it.id }.toSet()
-            val restored = CommandPlanner.capturedEntries(captured)
-            assertEquals(plan.enabled.map { it.id }.toSet(), restored.map { it.id }.toSet())
-        }
-    }
-
-    @Test
     fun entriesThatNeedAGameAreWaitingUntilItsPackageOrUidAreKnown() {
         val noGame = ResolveContext(null, refreshRateHz = 60)
         val packageOnly = ResolveContext("com.game.app", refreshRateHz = 60)

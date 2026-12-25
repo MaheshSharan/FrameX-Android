@@ -194,8 +194,9 @@ class FrameXPreferenceStore @Inject constructor(
             store.data.collect { prefs ->
                 hydrate(prefs)
                 lastSnapshot = prefs
-                loaded.complete(Unit)
+                // Listeners first: whoever waited for the load must find their values in place.
                 for (callback in listeners.values) callback(prefs)
+                loaded.complete(Unit)
             }
         }.onFailure { e ->
             FrameXLog.e("DataStore observation failed", e)

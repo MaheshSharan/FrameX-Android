@@ -53,7 +53,9 @@ sealed class DownloadState {
 @Singleton
 class UpdateRepository internal constructor(
     private val updatesDir: File,
-    private val versionName: String
+    private val versionName: String,
+    /** Only tests change this, to download from a local server. */
+    private val downloadProtocol: String = HTTPS
 ) {
     @Inject
     constructor(@ApplicationContext context: Context) :
@@ -156,7 +158,7 @@ class UpdateRepository internal constructor(
         val part = File.createTempFile(target.name, PART_SUFFIX, updatesDir)
         var connection: HttpURLConnection? = null
         return try {
-            if (URL(url).protocol != HTTPS) return DownloadState.Failed("Unsupported download address")
+            if (URL(url).protocol != downloadProtocol) return DownloadState.Failed("Unsupported download address")
             connection = openConnection(url)
             // Closing the connection is what wakes a read that is blocked on a stalled socket.
             val open = connection

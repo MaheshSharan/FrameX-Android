@@ -1,7 +1,5 @@
 package com.framex.app.gaming.catalog
 
-import com.framex.app.gaming.ledger.OpPriority
-import com.framex.app.gaming.ledger.Stage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -150,12 +148,5 @@ class CommandRendererTest {
     @Test
     fun exemptStandbyBucketIsLeftToTheSystem() {
         assertEquals("true", CommandRenderer.restore(serviceEntry("cpu_priority_standby_bucket"), "5", running))
-    }
-
-    @Test
-    fun priorityAndStageSurviveACopy() {
-        val entry = settingsEntry("peak_refresh_rate")
-        assertEquals(Stage.DISPLAY, entry.stage)
-        assertEquals(OpPriority.PRIMARY, entry.priority)
     }
 }

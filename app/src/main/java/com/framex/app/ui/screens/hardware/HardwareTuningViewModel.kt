@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.framex.app.R
 import com.framex.app.hardware.CpuTuningController
+import com.framex.app.hardware.restoreStock
 import com.framex.app.hardware.GpuTuningController
 import com.framex.app.hardware.HardwareTuningSnapshot
 import com.framex.app.privilege.PrivilegeManager
@@ -212,8 +213,7 @@ class HardwareTuningViewModel @Inject constructor(
         viewModelScope.launch {
             // The saved governor goes back before its record is dropped.
             val governor = baselines.cpuBaseline(policyId)?.governor.orEmpty()
-            val governorOk = governor.isBlank() || cpuTuningController.setClusterGovernor(policyId, governor)
-            if (cpuTuningController.resetClusterToStock(policyId) && governorOk) {
+            if (cpuTuningController.restoreStock(policyId, governor)) {
                 baselines.clearCpu(policyId)
                 _message.value = TuningMessage(R.string.tuning_msg_cluster_reset)
             } else {

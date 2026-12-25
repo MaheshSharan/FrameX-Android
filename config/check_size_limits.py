@@ -22,7 +22,7 @@ def offenders():
                 continue
             path = os.path.join(root, name)
             lines = open(path, encoding="utf-8").read().split("\n")
-            rel = path.split("com/framex/app/")[-1]
+            rel = path.replace(os.sep, "/").split("com/framex/app/")[-1]
             if len(lines) > MAX_FILE:
                 found.add(f"file {rel}")
             for i, line in enumerate(lines):

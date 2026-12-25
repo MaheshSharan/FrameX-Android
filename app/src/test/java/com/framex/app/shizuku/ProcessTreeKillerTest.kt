@@ -28,6 +28,6 @@ class ProcessTreeKillerTest {
     @Test
     fun descendantsOf_ignoresGarbageAndCycles() {
         val messy = "PID PPID\n10 20\n20 10\nnot a row\n"
-        assertEquals(listOf(20), ProcessTreeKiller.descendantsOf(10, messy).distinct().filter { it != 10 })
+        assertEquals(listOf(20), ProcessTreeKiller.descendantsOf(10, messy))
     }
 }

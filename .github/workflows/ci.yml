@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ "main" ]
   workflow_call:
+    inputs:
+      skip-release-build:
+        description: Set by callers that build the signed release APK themselves.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,58 +20,173 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-jobs:
-  verify:
-    name: Lint, tests and debug build
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+# Reuses task outputs from the restored Gradle cache instead of rebuilding them.
+env:
+  GRADLE_OPTS: -Dorg.gradle.caching=true
 
-      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+jobs:
+  lint:
+    name: Lint and repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Privilege layer boundary
+        run: sh config/check_privilege_boundary.sh
+
+      # Each check reports even when an earlier one failed.
+      - name: Size limits (functions 60 lines, files 500 lines)
+        if: ${{ !cancelled() }}
+        run: python3 config/check_size_limits.py
+
+      - uses: ./.github/actions/setup-android
+        if: ${{ !cancelled() }}
+
+      - name: Android lint
+        if: ${{ !cancelled() }}
+        run: ./gradlew lint --stacktrace
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lint-reports
+          path: app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
+          retention-days: 7
+
+  type-check:
+    name: Type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-android
 
-      - name: Privilege layer boundary
+      - name: Compile app and test sources
+        run: ./gradlew compileDebugKotlin compileDebugUnitTestKotlin --stacktrace
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-android
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest -PtestKind=unit --stacktrace
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unit-test-reports
+          path: app/build/reports/tests/testDebugUnitTest
+          if-no-files-found: ignore
+          retention-days: 7
+
+  integration-tests:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-android
+
+      - name: Integration tests
+        run: ./gradlew testDebugUnitTest -PtestKind=integration --stacktrace
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: integration-test-reports
+          path: app/build/reports/tests/testDebugUnitTest
+          if-no-files-found: ignore
+          retention-days: 7
+
+  e2e-tests:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-android
+
+      # Without KVM access the emulator is too slow to boot.
+      - name: Enable KVM
         run: |
-          if grep -rIl --include='*.kt' 'ShizukuManager' app/src/main \
-              | grep -v -e '/privilege/' -e '/shizuku/'; then
-            echo "ShizukuManager may only be used inside privilege/ and shizuku/" >&2
-            exit 1
-          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
 
-      - name: Size limits (functions 60 lines, files 500 lines)
-        run: python3 config/check_size_limits.py
+      - name: End-to-end tests
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 30
+          arch: x86_64
+          script: ./gradlew connectedDebugAndroidTest --stacktrace
 
-      # One invocation: Gradle shares its daemon and configuration across the tasks.
-      - name: Lint, unit tests, debug build
-        run: ./gradlew lint testDebugUnitTest assembleDebug --stacktrace
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-test-reports
+          path: app/build/reports/androidTests
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build-debug:
+    name: Debug build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-android
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload debug APK
-        if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: framex-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
 
-      - name: Upload reports
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: reports
-          path: |
-            app/build/reports/lint-results-debug.*
-            app/build/reports/tests/testDebugUnitTest
-          if-no-files-found: ignore
-          retention-days: 7
+  # Branch protection requires this name. It runs even when a job failed, because
+  # GitHub counts a skipped required check as passing.
+  verify:
+    name: Lint, tests and debug build
+    if: ${{ always() }}
+    needs: [lint, type-check, unit-tests, integration-tests, e2e-tests, build-debug]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to have succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
 
   release-build:
     name: Release build (R8)
+    if: ${{ !inputs.skip-release-build }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-android
 

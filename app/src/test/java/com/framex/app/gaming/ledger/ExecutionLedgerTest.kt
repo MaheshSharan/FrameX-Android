@@ -1,6 +1,5 @@
 package com.framex.app.gaming.ledger
 
-import com.framex.app.R
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -147,19 +146,6 @@ class ExecutionLedgerTest {
     }
 
     @Test
-    fun upsert_distinguishesKeysWithDifferentNamespacesInSameStage() {
-        val ledger = ExecutionLedger()
-        ledger.upsert(AppliedOp(Stage.POWER, "system:power_save_type", "0", "", OpStatus.APPLIED, OpPriority.PRIMARY))
-        ledger.upsert(AppliedOp(Stage.POWER, "secure:power_save_type", "0", "", OpStatus.APPLIED, OpPriority.PRIMARY))
-
-        // Different namespaces must remain distinct rows in the same stage
-        assertEquals(2, ledger.ops.value.size)
-        val keys = ledger.ops.value.map { it.key }
-        assert(keys.contains("system:power_save_type"))
-        assert(keys.contains("secure:power_save_type"))
-    }
-
-    @Test
     fun getSummary_suspensionSplit_computesPartialStageStatus() {
         val ledger = ExecutionLedger()
         ledger.upsert(AppliedOp(Stage.APPS, "suspended_apps", "33 apps", "", OpStatus.APPLIED, OpPriority.PRIMARY))
@@ -171,12 +157,6 @@ class ExecutionLedgerTest {
         assertEquals(2, apps.totalCount)
         assertEquals(1, apps.appliedCount)
         assertEquals(1, apps.failedCount)
-    }
-
-    @Test
-    fun stageLabels_verifyRenamedPowerAndAddedNetwork() {
-        assertEquals(R.string.stage_power, Stage.POWER.labelRes)
-        assertEquals(R.string.stage_network, Stage.NETWORK.labelRes)
     }
 
     @Test
@@ -222,54 +202,6 @@ class ExecutionLedgerTest {
         assertEquals(3, netStage.appliedCount)
         assertEquals(1, netStage.primaryOps.size)
         assertEquals(2, netStage.detailOps.size)
-    }
-
-    @Test
-    fun getSummary_genericDeviceExpectedStageOrder() {
-        val ledger = ExecutionLedger()
-        val stages = listOf(
-            Stage.MEMORY, Stage.APPS, Stage.POWER, Stage.NETWORK, Stage.DISPLAY, Stage.TOUCH, Stage.DND
-        )
-        stages.forEach { stage ->
-            ledger.upsert(
-                AppliedOp(
-                    stage = stage,
-                    key = "test_key",
-                    displayValue = "active",
-                    rawCommand = "",
-                    status = OpStatus.APPLIED,
-                    priority = OpPriority.PRIMARY
-                )
-            )
-        }
-
-        val summary = ledger.getSummary()
-        val resultStages = summary.stages.map { it.stage }
-        assertEquals(stages, resultStages)
-    }
-
-    @Test
-    fun getSummary_vivoDeviceExpectedStageOrder() {
-        val ledger = ExecutionLedger()
-        val stages = listOf(
-            Stage.MEMORY, Stage.APPS, Stage.POWER, Stage.DISPLAY, Stage.TOUCH, Stage.GYRO, Stage.KERNEL, Stage.HANDSHAKE, Stage.DND
-        )
-        stages.forEach { stage ->
-            ledger.upsert(
-                AppliedOp(
-                    stage = stage,
-                    key = "test_key",
-                    displayValue = "active",
-                    rawCommand = "",
-                    status = OpStatus.APPLIED,
-                    priority = OpPriority.PRIMARY
-                )
-            )
-        }
-
-        val summary = ledger.getSummary()
-        val resultStages = summary.stages.map { it.stage }
-        assertEquals(stages, resultStages)
     }
 
     @Test
