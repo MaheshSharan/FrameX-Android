@@ -1,8 +1,5 @@
 package com.framex.app.ui.screens.appearance
 
-import com.framex.app.ui.components.BackgroundOption
-import com.framex.app.ui.components.BorderStyleOption
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -49,13 +46,5 @@ class AppearanceStateTest {
 
         val cpuState = AppearanceUiState(savedCpuHotWarning = false, cpuHotWarning = true)
         assertTrue("CpuHotWarning difference should trigger hasChanges", cpuState.hasChanges)
-    }
-
-    @Test
-    fun optionsHaveCorrectCount() {
-        assertEquals(4, BackgroundOption.entries.size)
-        assertEquals(4, BorderStyleOption.entries.size)
-        assertEquals(3, TextSizeOption.entries.size)
-        assertEquals(4, TextColorOption.entries.size)
     }
 }

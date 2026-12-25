@@ -10,10 +10,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -21,7 +20,7 @@ import org.junit.Test
 
 class GamingRecoveryCoordinatorTest {
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
     private val settings = SettingsRepository.inMemory()
 
     @After
@@ -45,23 +44,25 @@ class GamingRecoveryCoordinatorTest {
             FakePrivilegeBackend(PrivilegeMode.ROOT),
             scope
         ).also { it.start() }
-        val modeAtDisable = CompletableDeferred<PrivilegeMode>()
+        var modeAtDisable: PrivilegeMode? = null
+        val settled = CompletableDeferred<Unit>()
         val coordinator = GamingRecoveryCoordinator(ContextWrapper(null), manager, settings)
 
         val job = scope.launch {
             coordinator.watch(
                 isSessionActive = { sessionActive },
                 disable = {
-                    modeAtDisable.complete(manager.currentMode.value)
+                    modeAtDisable = manager.currentMode.value
                     settings.setGamingModeActive(false)
                 },
-                legacyCleanup = {}
+                legacyCleanup = {},
+                onSettled = { settled.complete(Unit) }
             )
         }
-        val result = withTimeoutOrNull(WAIT_MS) { modeAtDisable.await() }
-        if (result == null) delay(SETTLE_MS)
+        // The first pass has finished, so "nothing happened" is a result and not a timeout.
+        withTimeout(WAIT_MS) { settled.await() }
         job.cancel()
-        result
+        modeAtDisable
     }
 
     @Test
@@ -86,6 +87,5 @@ class GamingRecoveryCoordinatorTest {
 
     private companion object {
         const val WAIT_MS = 3_000L
-        const val SETTLE_MS = 200L
     }
 }

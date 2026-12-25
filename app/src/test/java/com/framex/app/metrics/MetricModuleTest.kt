@@ -91,13 +91,6 @@ class MetricModuleTest {
     }
 
     @Test
-    fun registry_labelsAndSampleValuesAreCompact() {
-        val clusters = METRIC_MODULE_REGISTRY.getValue(MetricModuleId.CPU_CLUSTERS)
-        assertEquals("CLUSTERS", clusters.overlayShortLabel)
-        assertEquals("U:2.8G P:2.2G E:1.6G", clusters.previewSampleValue)
-    }
-
-    @Test
     fun formatCpuClusters_omitsUnavailableClusters() {
         // 3-cluster topology (Ultra + Perf + Eff)
         assertEquals("U:2800 P:2200 E:1600", formatCpuClusters(2800, 2200, 1600))

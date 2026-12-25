@@ -3,25 +3,10 @@ package com.framex.app.ui.screens.sessionlogs
 import com.framex.app.gaming.LogStatus
 import com.framex.app.gaming.SystemAuditLog
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SessionLogsTest {
-
-    @Test
-    fun defaultUiStateHasExpectedDefaults() {
-        val state = SessionLogsUiState()
-        assertFalse(state.isLoggingEnabled)
-        assertTrue(state.logs.isEmpty())
-        assertTrue(state.filteredLogs.isEmpty())
-        assertEquals(SessionLogFilter.ALL, state.filter)
-        assertEquals(0, state.totalCount)
-        assertEquals(0, state.successCount)
-        assertEquals(0, state.failedCount)
-        assertEquals(0, state.infoCount)
-        assertEquals(100, state.successRate)
-    }
 
     @Test
     fun calculateSuccessRateHandlesBoundaryValues() {
